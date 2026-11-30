@@ -179,13 +179,13 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
     <p>You start as a small bacterium in a sunny pond. Eat copepods and other cells, grow, and evolve real molecular machines. You can go on to become a eukaryote, a colony, a multicellular animal and finally a stinging Hydra. Clear four ponds by beating each pond's boss.</p>
     <div class="levels" id="levelCards"></div>
     <div class="keys">
-      <kbd>Mouse / touch</kbd><span>Swim toward the pointer, or steer with the arrow keys<span id="wasdNote" hidden> or WASD</span>. <kbd>Shift</kbd> sprints. <kbd>Space</kbd> dodge-rolls through attacks. <kbd>X</kbd> or right-click tumbles while you're a bacterium.</span>
+      <kbd>Move</kbd><span>WASD or the arrow keys, and the mouse aims (default layout). In the QWER layout you swim toward the pointer. On a touch screen, tap where to swim. <kbd>Shift</kbd> sprints. <kbd>Space</kbd> dodge-rolls through attacks. <kbd>X</kbd> or right-click tumbles while you're a bacterium.</span>
       <kbd>Energy</kbd><span>Your energy bar is stamina: attacks and dodges spend it and it refills after a short pause. Enemies glow before they shoot, so watch for the wind-up. If you die, you drop half your nucleotides: swim back to the glowing remains to get them back.</span>
-      <kbd id="abKeys">Q W E R T</kbd><span>Pilus, spear, toxin cloud, engulfing lunge and cnidocyte volley, once evolved.</span>
+      <kbd id="abKeys">Q W E R T</kbd><span>Pilus, spear, toxin cloud, engulfing lunge and cnidocyte volley, once evolved. In the default layout, hold the mouse button to keep firing spears.</span>
       <kbd>1 2 3 4</kbd><span>Organelle specials, usable when charged: enzyme burst, ATP overdrive, photon flare and water jet.</span>
       <kbd>V C M</kbd><span>Evolve pop-up, codex, music.</span>
     </div>
-    <div class="seedrow"><span class="lbl">Keys</span><button class="ghost" data-keys="qwer">QWER abilities, mouse or arrows move</button><button class="ghost" data-keys="wasd">WASD move, Q E F R G abilities</button></div>
+    <div class="seedrow"><span class="lbl">Keys</span><button class="ghost" data-keys="mouse">WASD move, click to shoot</button><button class="ghost" data-keys="qwer">QWER abilities, mouse or arrows move</button><button class="ghost" data-keys="wasd">WASD move, Q E F R G abilities</button></div>
     <div class="seedrow"><span class="lbl">Graphics</span><button class="ghost sel" data-q="auto">Auto</button><button class="ghost" data-q="2">High</button><button class="ghost" data-q="1">Medium</button><button class="ghost" data-q="0">Low</button></div>
     <h3>Play together</h3>
     <div class="seedrow"><label for="nick" class="lbl">Name</label><input id="nick" maxlength="16"><button class="ghost sel" data-mode="coop">Co-op</button><button class="ghost" data-mode="pvp">Versus</button></div>
@@ -788,8 +788,8 @@ const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spe
 function spawnPlayer(b,parts){let x=WORLD/2,z=WORLD/2;for(let k=0;k<200;k++){const t=openTiles[(rand()*openTiles.length)|0];[x,z]=tileCenterRandom(t);if(!pointInRock(x,z)&&tileAt(x,z)===W)break}player=makeCell('player',x,z,b,parts);player.hp=100}
 const keys={};let ptrSX=innerWidth/2,ptrSY=innerHeight/2,rmb=false,ptrActive=false;const hold={tumble:false,sprint:false};
 const ptr={x:0,z:0};
-let keyLayout='qwer';try{if(localStorage.getItem('pd-keys')==='wasd')keyLayout='wasd'}catch(e){}
-const KEYMAP={qwer:{pilus:'Q',spear:'W',toxin:'E',engulf:'R',cnido:'T'},wasd:{pilus:'Q',spear:'E',toxin:'F',engulf:'R',cnido:'G'}};
+let keyLayout='mouse';try{const v=localStorage.getItem('pd-keys2');if(v==='wasd'||v==='qwer'||v==='mouse')keyLayout=v}catch(e){}
+const KEYMAP={qwer:{pilus:'Q',spear:'W',toxin:'E',engulf:'R',cnido:'T'},wasd:{pilus:'Q',spear:'E',toxin:'F',engulf:'R',cnido:'G'},mouse:{pilus:'R-click',spear:'Click',toxin:'Q',engulf:'E',cnido:'R'}};
 const FIRE={pilus:()=>firePilus(),spear:()=>fireSpear(),toxin:()=>fireToxin(),engulf:()=>fireEngulf(),cnido:()=>fireCnido()};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=true;if(k===' ')e.preventDefault();
   if(k===' '&&!e.repeat&&S.started&&!S.levelDone&&$('evoPop').hidden)doDodge();
@@ -802,11 +802,16 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 canvas.addEventListener('pointermove',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true});
-canvas.addEventListener('pointerdown',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;if(e.button===2)rmb=true});
-addEventListener('pointerup',e=>{if(e.button===2)rmb=false});
+canvas.addEventListener('pointerdown',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;lastTouch=e.pointerType==='touch';if(lastTouch)return;if(e.button===2)rmb=true;if(e.button===0)lmb=true;
+  if(keyLayout==='mouse'&&S.started&&!S.levelDone&&player){if(e.button===0&&player.parts.t6ss)fireSpear();if(e.button===2&&player.parts.pilus)firePilus()}});
+addEventListener('pointerup',e=>{if(e.button===2)rmb=false;if(e.button===0)lmb=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v2=new THREE.Vector2(),hitP=new THREE.Vector3();
-function updatePointerWorld(){const W=keyLayout==='wasd';const kx=((W&&keys.d)||keys.arrowright?1:0)-((W&&keys.a)||keys.arrowleft?1:0),kz=((W&&keys.s)||keys.arrowdown?1:0)-((W&&keys.w)||keys.arrowup?1:0);
+const aim={x:0,z:0};let lmb=false,lastTouch=false;
+function updatePointerWorld(){const W=keyLayout!=='qwer';
+  if(ptrActive){v2.set(ptrSX/innerWidth*2-1,-(ptrSY/innerHeight)*2+1);ray.setFromCamera(v2,camera);if(ray.ray.intersectPlane(plane,hitP)){aim.x=hitP.x;aim.z=hitP.z}}else{aim.x=player.x+Math.cos(player.a)*5;aim.z=player.z+Math.sin(player.a)*5}
+  if(keyLayout==='mouse'){const kx2=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz2=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(kx2||kz2){ptr.x=player.x+kx2*20;ptr.z=player.z+kz2*20}else if(lastTouch&&ptrActive){ptr.x=aim.x;ptr.z=aim.z}else{ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1}return}
+  const kx=((W&&keys.d)||keys.arrowright?1:0)-((W&&keys.a)||keys.arrowleft?1:0),kz=((W&&keys.s)||keys.arrowdown?1:0)-((W&&keys.w)||keys.arrowup?1:0);
   if(kx||kz){ptr.x=player.x+kx*20;ptr.z=player.z+kz*20;ptrActive=false;return}
   if(!ptrActive){ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1;return}
   v2.set(ptrSX/innerWidth*2-1,-(ptrSY/innerHeight)*2+1);ray.setFromCamera(v2,camera);if(ray.ray.intersectPlane(plane,hitP)){ptr.x=hitP.x;ptr.z=hitP.z}}
@@ -861,7 +866,7 @@ function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints
 function setLine(l,x1,z1,x2,z2){const a=l.geometry.attributes.position.array;a[0]=x1;a[1]=0.1;a[2]=z1;a[3]=x2;a[4]=0.1;a[5]=z2;l.geometry.attributes.position.needsUpdate=true}
 const flashes=[];function lineFlash(x1,z1,x2,z2,col,life){const l=makeLine(col);setLine(l,x1,z1,x2,z2);flashes.push({l,life})}
 function updateFlashes(dt){for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;if(f.life<=0){scene.remove(f.l);f.l.geometry.dispose();f.l.material.dispose();flashes.splice(i,1)}}}
-const ptrAng=()=>Math.atan2(ptr.z-player.z,ptr.x-player.x);
+const ptrAng=()=>Math.atan2(aim.z-player.z,aim.x-player.x);
 let remains=null;
 function clearRemains(){if(remains){scene.remove(remains.m);remains=null}}
 function dropRemains(x,z,b,nt){const lost=remains;clearRemains();if(lost)toast('Your old remains are gone for good.',2.5);if(b<1&&nt<1)return;
@@ -987,7 +992,7 @@ function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue
 function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}"><kbd>${c.key}</kbd><div><div class="row" style="font-size:11px"><span>${c.name}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
 function refreshCharges(){for(const c of CHG){const b=$('chgb-'+c.k);if(!b)continue;const v=Math.floor(S.charge[c.k]);b.style.width=v+'%';$('chgp-'+c.k).textContent=v>=100?'Ready':v+'%';$('chg-'+c.k).classList.toggle('full',v>=100)}}
 const isSprint=()=>!!(keys.shift||hold.sprint);
-const isTumble=()=>!!(keys.x||rmb||hold.tumble);
+const isTumble=()=>!!(keys.x||(rmb&&keyLayout!=='mouse')||hold.tumble);
 
 /* ================= codex ================= */
 const CODEX=[
@@ -1395,6 +1400,7 @@ function frame(now){requestAnimationFrame(frame);
   if(flashT>0){flashT-=dt;$('flash').style.opacity=Math.max(0,flashT*1.6)}
   const h=13+player.r*9;camPos.set(player.x,h,player.z+h*0.5);camera.position.lerp(camPos,Math.min(1,dt*4));camera.lookAt(camera.position.x,0,camera.position.z-h*0.5);
   if(snow){snow.material.uniforms.uT.value=t;snow.material.uniforms.uC.value.set(camera.position.x,0,camera.position.z-h*0.5)}
+  if(S.started&&!paused&&lmb&&keyLayout==='mouse'&&player&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   Water.render()}
@@ -1423,8 +1429,8 @@ document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>
 $('go').addEventListener('click',()=>{$('start').hidden=true;S.started=true;if(Music.on)startMusic();toast('Pond 1: '+LV().name+'. Eat copepods. Bigger ones are worth more.',3.5)});
 const nickEl=$('nick');nickEl.value='Cell-'+((Math.random()*900+100)|0);Net.nick=nickEl.value;nickEl.addEventListener('input',()=>{Net.nick=nickEl.value.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,16)});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');Net.pvp=b.dataset.mode==='pvp'}));
-function applyKeys(){document.querySelectorAll('[data-keys]').forEach(x=>x.classList.toggle('sel',x.dataset.keys===keyLayout));const KM=KEYMAP[keyLayout];$('abKeys').textContent=[KM.pilus,KM.spear,KM.toxin,KM.engulf,KM.cnido].join(' ');$('wasdNote').hidden=keyLayout!=='wasd';if(player)renderAbil()}
-document.querySelectorAll('[data-keys]').forEach(b=>b.addEventListener('click',()=>{keyLayout=b.dataset.keys;try{localStorage.setItem('pd-keys',keyLayout)}catch(e){}applyKeys()}));applyKeys();
+function applyKeys(){document.querySelectorAll('[data-keys]').forEach(x=>x.classList.toggle('sel',x.dataset.keys===keyLayout));const KM=KEYMAP[keyLayout];$('abKeys').textContent=[KM.pilus,KM.spear,KM.toxin,KM.engulf,KM.cnido].join(' ');if(player)renderAbil()}
+document.querySelectorAll('[data-keys]').forEach(b=>b.addEventListener('click',()=>{keyLayout=b.dataset.keys;try{localStorage.setItem('pd-keys2',keyLayout)}catch(e){}applyKeys()}));applyKeys();
 Net.init();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
