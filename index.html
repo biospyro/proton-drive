@@ -185,7 +185,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
       <kbd>1 2 3 4</kbd><span>Organelle specials, usable when charged: enzyme burst, ATP overdrive, photon flare and water jet.</span>
       <kbd>V C M</kbd><span>Evolve pop-up, codex, music.</span>
     </div>
-    <div class="seedrow"><span class="lbl">Keys</span><button class="ghost" data-keys="mouse">WASD move, click to shoot</button><button class="ghost" data-keys="qwer">QWER abilities, mouse or arrows move</button><button class="ghost" data-keys="wasd">WASD move, Q E F R G abilities</button></div>
+    <div class="seedrow"><span class="lbl">Keys</span><button class="ghost" data-keys="wasd">WASD move, Q E F R G abilities</button><button class="ghost" data-keys="mouse">WASD move, click and mouse buttons</button><button class="ghost" data-keys="qwer">QWER abilities, mouse or arrows move</button></div>
     <div class="seedrow"><span class="lbl">Graphics</span><button class="ghost sel" data-q="auto">Auto</button><button class="ghost" data-q="2">High</button><button class="ghost" data-q="1">Medium</button><button class="ghost" data-q="0">Low</button></div>
     <h3>Play together</h3>
     <div class="seedrow"><label for="nick" class="lbl">Name</label><input id="nick" maxlength="16"><button class="ghost sel" data-mode="coop">Co-op</button><button class="ghost" data-mode="pvp">Versus</button></div>
@@ -229,13 +229,20 @@ const $=id=>document.getElementById(id);
 
 /* ================= levels ================= */
 const LEVELS=[
-  {name:'Sunny Shallows',tiles:['#e8dcaa','#b88a56','#86c56c','#cfc6a4'],water:'#7fd3d6',goal:40,newKind:null,boss:'pelomyxa',style:0,design:'open',weights:[8,1.2,1.8,1.1],blurb:'Open sandy shallows. Boss: a giant amoeba.'},
-  {name:'Lily Pad Cove',tiles:['#e3d7b5','#a77e52','#7fbf8a','#c5c2a8'],water:'#74cbbf',goal:70,newKind:'paramecium',boss:'stentor',style:1,design:'lily',weights:[6.5,1,2.4,1.1],blurb:'Lily stems to weave between. New: Paramecium. Boss: the trumpet ciliate Stentor.'},
-  {name:'Mossy Creek',tiles:['#d9d4a6','#9a7a4a','#6fb36a','#b8bf9c'],water:'#86cfa4',goal:110,newKind:'didinium',boss:'rotifer',style:2,design:'creek',weights:[5,1,3.2,1.6],blurb:'A mossy creek with a current running through it. New: Didinium. Boss: a rotifer.'},
-  {name:'Moonlit Marsh',tiles:['#cfd3b8','#8f7a5a','#6aa784','#aab7a8'],water:'#6fb2d4',goal:160,newKind:'cyclops',boss:'tardigrade',style:3,design:'marsh',weights:[4.5,1.3,3.4,1.0],blurb:'Reeds, sticky mud and glowing plankton by moonlight. New: Cyclops copepods. Boss: a tardigrade.'},
+  {name:'Sunny Shallows',tiles:['#e8dcaa','#b88a56','#86c56c','#cfc6a4'],water:'#7fd3d6',goal:40,boss:'pelomyxa',sub:'sb0',style:0,design:'open',flora:'springs',weights:[8,1.2,1.8,1.1],blurb:'Open sandy shallows with nitrifying bacteria and soil Bacillus. Boss: a giant amoeba.'},
+  {name:'Lily Pad Cove',tiles:['#e3d7b5','#a77e52','#7fbf8a','#c5c2a8'],water:'#74cbbf',goal:70,boss:'stentor',sub:'sb1',style:1,design:'lily',flora:'ferns',weights:[6.5,1,2.4,1.1],blurb:'Lily stems to weave between. New: Paramecium, Vorticella, desmids and Aeromonas swarms. Boss: Stentor.'},
+  {name:'Mossy Creek',tiles:['#d9d4a6','#9a7a4a','#6fb36a','#b8bf9c'],water:'#86cfa4',goal:110,boss:'rotifer',sub:'sb2',style:2,design:'creek',flora:'duckweed',weights:[5,1,3.2,1.6],blurb:'A creek with a current. New: Didinium, Euplotes, diatoms and Flavobacterium swarms. Boss: a rotifer.'},
+  {name:'Moonlit Marsh',tiles:['#cfd3b8','#8f7a5a','#6aa784','#aab7a8'],water:'#6fb2d4',goal:160,boss:'tardigrade',sub:'sb3',style:3,design:'marsh',flora:'hornwort',night:true,weights:[4.5,1.3,3.4,1.0],blurb:'Reeds and sticky mud by moonlight. New: Cyclops, Anabaena, Peranema and Difflugia. Boss: a tardigrade.'},
+  {name:'Green Bloom',tiles:['#d7dca0','#8f8a4a','#5fb85a','#b9c29a'],water:'#7cc98a',goal:220,boss:'volvox',sub:'sb4',style:4,design:'open',flora:'spirogyra',weights:[5.5,1.4,3.6,1.0],blurb:'A summer algal bloom tangled with Spirogyra. New: Microcystis, Daphnia and Bosmina water fleas. Boss: a giant Volvox.'},
+  {name:'Leaf Litter Hollow',tiles:['#d8c9a0','#7d5a36','#8aa860','#b5a888'],water:'#9cc4a4',goal:290,boss:'spirostomum',sub:'sb5',style:5,design:'marsh',flora:'elodea',weights:[4.5,3.2,2.4,1.2],blurb:'Rotting leaves everywhere, so muck digesters thrive. New: Cellulomonas, Cytophaga swarms, Blepharisma, Asellus. Boss: Spirostomum.'},
+  {name:'Iron Spring',tiles:['#e2c9a0','#b0643a','#7a9a5a','#c09a7a'],water:'#9ab8a8',goal:370,boss:'arcella',sub:'sb6',style:6,design:'creek',flora:'moss',weights:[5,1.6,2.4,2.2],blurb:'Rusty iron-rich spring water. New: Gallionella, Leptothrix, Actinosphaerium and ostracods. Boss: a giant Arcella.'},
+  {name:'Stonewort Meadow',tiles:['#e0e0c0','#9a8a5a','#7ab88a','#c8ccb4'],water:'#7ccfc8',goal:460,boss:'gammarus',sub:'sb7',style:7,design:'lily',flora:'chara',weights:[6,1.1,3,1.4],blurb:'Clear limey water and stoneworts. New: denitrifiers, Stylonychia, Micrasterias and Hyalella. Boss: Gammarus.'},
+  {name:'Eelgrass Channel',tiles:['#d8dcb0','#8a7a52','#5aa070','#b0bca0'],water:'#6cb8c0',goal:560,boss:'argulus',sub:'sb8',style:8,design:'creek',flora:'eelgrass',weights:[5,1.2,3.4,1.3],blurb:'Long eelgrass ribbons and fish parasites. New: Ich, Lernaea, Legionella, Ceratium. Boss: Argulus, the fish louse.'},
+  {name:'Crayfish Burrow',tiles:['#c8bc98','#6a5a3a','#6a8a5a','#9a9a8a'],water:'#5f9fb4',goal:680,boss:'crayfish',sub:'sb9',style:9,design:'marsh',flora:'roots',night:true,weights:[4.5,1.8,2.6,1.6],blurb:'A dark root-lined burrow. New: grass shrimp, Naegleria, comammox Nitrospira. Boss: the crayfish.'},
 ];
-let level=0;
-const LV=()=>LEVELS[level%LEVELS.length];
+let level=0;const netLv=()=>level*2+(S.sub?1:0);
+const SUBL={};function SUBLV(){const L=LEVELS[level%LEVELS.length];return SUBL[level]||(SUBL[level]={name:L.name+' substratum',tiles:['#5a5040','#2f2a20','#6a6640','#6a6458'],water:'#4a5a4c',goal:1e9,boss:L.sub,style:L.style,design:'open',flora:'mats',night:true,weights:[6,3.4,1.4,1.3],blurb:'',sub:true})}
+const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[level%LEVELS.length];
 const loopMul=()=>1+Math.floor(level/LEVELS.length)*0.5;
 
 /* ================= wave function collapse ================= */
@@ -243,17 +250,21 @@ const ADJ=[(1<<W)|(1<<NU)|(1<<B),(1<<W)|(1<<NU),(1<<W)|(1<<B)|(1<<R),(1<<B)|(1<<
 const WEIGHT=[7,1.1,2.4,1.5];
 const POP=[0,1,1,2,1,2,2,3,1,2,2,3,2,3,3,4];
 function wfcOnce(seed,WEIGHT,forced){
-  const rnd=mulberry32(seed),g=new Uint8Array(N*N).fill(15),st=[];
-  const nb=i=>{const x=i%N,y=(i/N)|0,o=[];if(x>0)o.push(i-1);if(x<N-1)o.push(i+1);if(y>0)o.push(i-N);if(y<N-1)o.push(i+N);return o};
-  const prop=()=>{while(st.length){const i=st.pop();let m=0;for(let t=0;t<4;t++)if(g[i]&(1<<t))m|=ADJ[t];for(const j of nb(i)){const nm=g[j]&m;if(nm!==g[j]){if(!nm)return false;g[j]=nm;st.push(j)}}}return true};
-  for(let i=0;i<N*N;i++){const x=i%N,y=(i/N)|0;if(!x||!y||x===N-1||y===N-1){g[i]=1<<R;st.push(i)}}
+  const rnd=mulberry32(seed),NN=N*N,g=new Uint8Array(NN).fill(15),st=[],fr=[],inF=new Uint8Array(NN);
+  const touch=j=>{if(!inF[j]&&POP[g[j]]>1){inF[j]=1;fr.push(j)}};
+  const prop=()=>{while(st.length){const i=st.pop(),x=i%N,y=(i/N)|0;let m=0;for(let t=0;t<4;t++)if(g[i]&(1<<t))m|=ADJ[t];
+    for(let q=0;q<4;q++){let j;if(q===0){if(x<=0)continue;j=i-1}else if(q===1){if(x>=N-1)continue;j=i+1}else if(q===2){if(y<=0)continue;j=i-N}else{if(y>=N-1)continue;j=i+N}
+      const nm=g[j]&m;if(nm!==g[j]){if(!nm)return false;g[j]=nm;st.push(j);touch(j)}}}return true};
+  for(let i=0;i<NN;i++){const x=i%N,y=(i/N)|0;if(!x||!y||x===N-1||y===N-1){g[i]=1<<R;st.push(i)}}
   if(forced)for(const [i,t] of forced){g[i]=1<<t;st.push(i)}
-  if(!prop())return null;
-  for(;;){let best=-1,be=1e9;for(let i=0;i<N*N;i++){const p=POP[g[i]];if(p>1){const e=p+rnd()*.5;if(e<be){be=e;best=i}}}
-    if(best<0)break;let tot=0;for(let t=0;t<4;t++)if(g[best]&(1<<t))tot+=WEIGHT[t];
+  if(!prop())return null;let scan=0;
+  for(;;){let best=-1,be=1e9;
+    for(let k=fr.length-1;k>=0;k--){const i=fr[k],p=POP[g[i]];if(p<=1){inF[i]=0;fr[k]=fr[fr.length-1];fr.pop();continue}const e=p+rnd()*.5;if(e<be){be=e;best=i}}
+    if(best<0){while(scan<NN&&POP[g[scan]]<=1)scan++;if(scan>=NN)break;best=scan}
+    let tot=0;for(let t=0;t<4;t++)if(g[best]&(1<<t))tot+=WEIGHT[t];
     let r=rnd()*tot,pick=0;for(let t=0;t<4;t++)if(g[best]&(1<<t)){pick=t;r-=WEIGHT[t];if(r<=0)break}
     g[best]=1<<pick;st.push(best);if(!prop())return null}
-  const out=new Uint8Array(N*N);for(let i=0;i<N*N;i++)out[i]=Math.log2(g[i]);return out;
+  const out=new Uint8Array(NN);for(let i=0;i<NN;i++)out[i]=Math.log2(g[i]);return out;
 }
 function wfc(seed,w,f){w=w||[7,1.1,2.4,1.5];for(let k=0;k<40;k++){const r=wfcOnce(seed+k*7919,w,f);if(r)return r}return new Uint8Array(N*N)}
 
@@ -397,7 +408,7 @@ let worldMats=[],gate=null,creekPh=0,tiles=null,rockGrid=[],worldObjs=[],floorCa
 const tileAt=(x,z)=>tiles[clamp((z/TILE)|0,0,N-1)*N+clamp((x/TILE)|0,0,N-1)];
 const FLOOR_VS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
 const FLOOR_FS=`uniform float uWS;uniform float uFlow;uniform float uPh;uniform sampler2D map;uniform sampler2D uH;uniform vec2 uHd;uniform float uSim;uniform float uT;uniform float uDay;uniform vec3 uWater;varying vec2 vUv;
-void main(){vec3 base=texture2D(map,vUv).rgb;vec2 p=vUv*58.0;
+void main(){vec3 base=texture2D(map,vUv).rgb;vec2 p=vUv*uWS*0.36;
 float c=sin(p.x*1.3+uT*0.7+sin(p.y*0.9+uT*0.5)*1.6)*sin(p.y*1.1-uT*0.6+sin(p.x*0.8-uT*0.45)*1.6);
 float caus=smoothstep(0.6,0.85,c)*0.1*uDay;
 if(uSim>0.5){vec2 q=vec2(vUv.x,1.0-vUv.y);float h=texture2D(uH,q).r;float lap=texture2D(uH,q+vec2(uHd.x,0.0)).r+texture2D(uH,q-vec2(uHd.x,0.0)).r+texture2D(uH,q+vec2(0.0,uHd.y)).r+texture2D(uH,q-vec2(0.0,uHd.y)).r-4.0*h;
@@ -423,6 +434,19 @@ function updateGate(dt,t){if(!gate)return;if(gate.open){gate.t+=dt;gate.bars.pos
     const p=player;if(p&&!S.dead){const dx=gate.x-p.x,dz=gate.z-p.z,d=Math.hypot(dx,dz);gate.arrow.visible=d>12;if(gate.arrow.visible){const a=Math.atan2(dz,dx);gate.arrow.position.set(p.x+Math.cos(a)*(p.r+2.5),1.5,p.z+Math.sin(a)*(p.r+2.5));gate.arrow.rotation.y=-a}
       if(!gate.entered&&Math.abs(p.x-gate.x)<gate.w+2&&p.z<gate.z+0.8){gate.entered=true;gate.arrow.visible=false;toast('Into the pipe…',1.2);S.levelDone=1.0}}}}
 
+
+/* ---- siphon down to the substratum, and the vent back up ---- */
+let siphon=null,siphonTip=false;
+function buildSiphon(L,rnd){let x=WORLD/2,z=WORLD*0.6;const clear=(xx,zz)=>{for(let k=0;k<8;k++){const a=k/8*6.28;if(pointInRock(xx+Math.cos(a)*3.5,zz+Math.sin(a)*3.5))return false}return !pointInRock(xx,zz)&&tileAt(xx,zz)===W};
+  for(let k=0;k<400;k++){const t=openTiles[(rnd()*openTiles.length)|0];if(t===undefined)break;const xx=((t%N)+0.5)*TILE,zz=(((t/N)|0)+0.5)*TILE;if((S.sub||zz>WORLD*0.35)&&clear(xx,zz)){x=xx;z=zz;break}}
+  const g=new THREE.Group();const dm=new THREE.MeshBasicMaterial({color:S.sub?'#bff8ff':'#10222a',transparent:true,opacity:S.sub?0:0.88,depthWrite:false});worldMats.push(dm);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3,32).rotateX(-Math.PI/2),dm);disc.position.y=-0.6;const ring=withOut(new THREE.TorusGeometry(3,0.35,8,32).rotateX(Math.PI/2),toon(S.sub?'#8a9a90':'#6a5a40'),1.1);ring.position.y=-0.45;
+  const sw=new THREE.Group();const am=new THREE.MeshBasicMaterial({color:'#9ff7ff',transparent:true,opacity:S.sub?0.15:0.6,depthWrite:false});worldMats.push(am);for(let k=0;k<3;k++){const arm=new THREE.Mesh(new THREE.TorusGeometry(1.9,0.09,4,20,Math.PI*0.8).rotateX(Math.PI/2),am);arm.rotation.y=k*2.1;sw.add(arm)}sw.position.y=-0.35;
+  g.add(disc,ring,sw);g.position.set(x,0,z);scene.add(g);worldObjs.push(g);siphon={x,z,r:3,g,sw,dm,am,open:!S.sub,cd:3,hold:0}}
+function updateSiphon(dt,t){const q=siphon;if(!q||!player)return;q.sw.rotation.y+=dt*(q.open?(S.sub?-3:3):0.3);if(S.sub&&q.open){q.dm.opacity=0.45+0.25*Math.sin(t*4);q.am.opacity=0.7}
+  q.cd-=dt;const d=Math.hypot(player.x-q.x,player.z-q.z);
+  if(!S.sub&&!siphonTip&&d<12&&canAct()){siphonTip=true;toast('A siphon! Swim into it to drop to the substratum. You can only come back up after beating its sub-boss.',4)}
+  if(q.open&&q.cd<=0&&canAct()&&d<q.r*0.75+player.r*0.3){q.hold+=dt;if(q.hold>0.5){q.hold=0;goSub(!S.sub)}}else q.hold=0}
 /* ---- pond flora: one signature plant per pond ---- */
 function mergeG(list){let n=0;const parts=list.map(g=>{const q=g.index?g.toNonIndexed():g;n+=q.attributes.position.count;return q});const pos=new Float32Array(n*3);let o=0;for(const q of parts){pos.set(q.attributes.position.array,o);o+=q.attributes.position.array.length}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.computeVertexNormals();return g}
@@ -433,15 +457,26 @@ function fernGeo(){const L=[];for(let k=0;k<5;k++){const f=frondGeo();f.rotateY(
 function duckGeo(){const L=[];for(let k=0;k<3;k++){const d=new THREE.CircleGeometry(0.32,10);d.rotateX(-Math.PI/2);d.scale(1,1,0.75);d.translate(Math.cos(k*2.1)*0.3,0,Math.sin(k*2.1)*0.3);L.push(d)}return mergeG(L)}
 function hornGeo(){const L=[];const st=new THREE.CylinderGeometry(0.03,0.04,2.4,4);st.translate(0,1.2,0);L.push(st);
   for(let w=0;w<5;w++){const y=0.4+w*0.45;for(let k=0;k<8;k++){const nd=new THREE.ConeGeometry(0.035,0.55-w*0.05,3);nd.rotateZ(-Math.PI/2);nd.translate(0.27,0,0);nd.rotateZ(0.35);nd.rotateY(k/8*Math.PI*2+w*0.4);nd.translate(0,y,0);L.push(nd)}}return mergeG(L)}
+function tubeG(pts,r){return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),Math.max(8,pts.length*4),r,4)}
+function spiroGeo(){const L=[];for(let k=0;k<3;k++){const pts=[];const a=k*2.1;for(let i=0;i<8;i++){const t=i/7;pts.push([Math.cos(a)*t*2+Math.sin(t*9+k)*0.3,0.15+0.25*Math.sin(t*5+k),Math.sin(a)*t*2+Math.cos(t*8+k)*0.3])}L.push(tubeG(pts,0.05))}return mergeG(L)}
+function matGeo(){const L=[];for(let k=0;k<5;k++){const pts=[];const a=k*1.3;for(let i=0;i<6;i++){const t=i/5;pts.push([Math.cos(a)*t*1.4+Math.sin(t*7+k)*0.25,0.05,Math.sin(a)*t*1.4+Math.cos(t*6+k)*0.25])}L.push(tubeG(pts,0.04))}return mergeG(L)}
+function whorlGeo(n,per,len,wid,h){const L=[];const st=new THREE.CylinderGeometry(0.03,0.04,h,4);st.translate(0,h/2,0);L.push(st);
+  for(let w=0;w<n;w++){const y=0.3+w*(h-0.4)/n;for(let k=0;k<per;k++){const nd=new THREE.ConeGeometry(wid,len,3);nd.scale(1,1,0.35);nd.rotateZ(-Math.PI/2);nd.translate(len/2,0,0);nd.rotateZ(0.5);nd.rotateY(k/per*Math.PI*2+w*0.6);nd.translate(0,y,0);L.push(nd)}}return mergeG(L)}
+function elodeaGeo(){return whorlGeo(7,3,0.45,0.1,2.6)}
+function charaGeo(){return whorlGeo(4,7,0.6,0.025,2.4)}
+function mossGeo(){const L=[];for(let k=0;k<7;k++){const c=new THREE.ConeGeometry(0.08,0.9,4);c.translate(0,0.45,0);c.rotateZ(0.5+0.3*Math.sin(k*3));c.rotateY(k/7*Math.PI*2);L.push(c)}return mergeG(L)}
+function eelGeo(){const L=[];for(let k=0;k<5;k++){const g=new THREE.PlaneGeometry(0.16,3.6,1,8);g.translate(0,1.8,0);const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)+Math.sin(y*0.9+k)*0.25*y/3.6);p.setZ(i,0.35*y*y/12)}g.rotateY(k/5*Math.PI*2+0.3);L.push(g)}return mergeG(L)}
+function rootGeo(){const L=[];for(let k=0;k<3;k++){const a=k*2.2;L.push(tubeG([[0,2.4,0],[Math.cos(a)*0.6,1.4,Math.sin(a)*0.6],[Math.cos(a)*1.5,0.5,Math.sin(a)*1.5],[Math.cos(a)*2.4,0.05,Math.sin(a)*2.4]],0.12))}return mergeG(L)}
 function springGeo(){const g=new THREE.ConeGeometry(0.25,1.4,5);g.translate(0,0.7,0);return g}
-const FLORA={open:{geo:springGeo,col:'#3f8f52',name:'green springs'},lily:{geo:fernGeo,col:'#4f9a3e',name:'ferns'},creek:{geo:springGeo,col:'#3f8f52',name:'duckweed',duck:true},marsh:{geo:hornGeo,col:'#3e7d4a',name:'hornwort'}};
+const FLORA={springs:{geo:springGeo,col:'#3f8f52',name:'green springs'},ferns:{geo:fernGeo,col:'#4f9a3e',name:'ferns'},duckweed:{geo:springGeo,col:'#3f8f52',name:'duckweed',duck:true},hornwort:{geo:hornGeo,col:'#3e7d4a',name:'hornwort'},spirogyra:{geo:spiroGeo,col:'#5fcf55',name:'Spirogyra filaments'},elodea:{geo:elodeaGeo,col:'#4a9a40',name:'waterweed (Elodea)'},moss:{geo:mossGeo,col:'#4f7a3a',name:'water moss (Fontinalis)'},chara:{geo:charaGeo,col:'#7aa88a',name:'stoneworts (Chara)'},eelgrass:{geo:eelGeo,col:'#4f9a50',name:'eelgrass (Vallisneria)'},roots:{geo:rootGeo,col:'#7a5a3a',name:'tangled roots'},mats:{geo:matGeo,col:'#ecebe2',name:'white Beggiatoa mats'}};
+FLORA.open=FLORA.springs;
 function buildWorld(seed){
-  N=Math.round(40*Math.pow(1.2,level));WORLD=TILE*N;
+  N=Math.min(128,Math.round(80*Math.pow(1.055,level%LEVELS.length)));if(S.sub)N=Math.round(N*0.62);WORLD=TILE*N;const AF=N*N/1600;
   const L=LV();let forced=null;creekPh=(seed%628)/100;
   if(L.design==='creek'){forced=new Map();for(let x=1;x<N-1;x++){const cy=Math.round(N/2+Math.sin(x*0.25+creekPh)*6);for(let y=cy-1;y<=cy+1;y++)forced.set(y*N+x,(x===1||x===N-2)?B:W)}}
   {const vr=mulberry32(seed^0x5bd1e995);const w=L.weights.map(x=>x*(0.7+vr()*0.6));forced=forced||new Map();
-    const nc=2+(vr()*3|0);for(let k=0;k<nc;k++){const cx=4+vr()*(N-8),cy=4+vr()*(N-8),rr=2+vr()*2.5;for(let y=Math.floor(cy-rr);y<=cy+rr;y++)for(let x=Math.floor(cx-rr);x<=cx+rr;x++){if(x<2||y<2||x>N-3||y>N-3)continue;const i=y*N+x;if(!forced.has(i)&&Math.hypot(x-cx,y-cy)<=rr)forced.set(i,W)}}
-    const ni=1+(vr()*3|0);for(let k=0;k<ni;k++){const cx=5+vr()*(N-10),cy=5+vr()*(N-10);let ok=true;for(let y=cy-3|0;y<=cy+3;y++)for(let x=cx-3|0;x<=cx+3;x++)if(forced.has((y|0)*N+(x|0)))ok=false;if(!ok)continue;
+    const nc=Math.round((2+vr()*3)*AF*0.7);for(let k=0;k<nc;k++){const cx=4+vr()*(N-8),cy=4+vr()*(N-8),rr=2+vr()*2.5;for(let y=Math.floor(cy-rr);y<=cy+rr;y++)for(let x=Math.floor(cx-rr);x<=cx+rr;x++){if(x<2||y<2||x>N-3||y>N-3)continue;const i=y*N+x;if(!forced.has(i)&&Math.hypot(x-cx,y-cy)<=rr)forced.set(i,W)}}
+    const ni=Math.round((1+vr()*3)*AF*0.7);for(let k=0;k<ni;k++){const cx=5+vr()*(N-10),cy=5+vr()*(N-10);let ok=true;for(let y=cy-3|0;y<=cy+3;y++)for(let x=cx-3|0;x<=cx+3;x++)if(forced.has((y|0)*N+(x|0)))ok=false;if(!ok)continue;
       for(let y=Math.floor(cy-2);y<=cy+2;y++)for(let x=Math.floor(cx-2);x<=cx+2;x++){const d=Math.hypot(x-cx,y-cy);if(d<=1.2)forced.set(y*N+x,R);else if(d<=2.2)forced.set(y*N+x,B)}}
     {const gx=N>>1;for(let x=gx-2;x<=gx+2;x++){forced.set(x,B);forced.set(N+x,B);forced.set(2*N+x,Math.abs(x-gx)<2?W:B);forced.set(3*N+x,Math.abs(x-gx)<2?W:B)}}
     tiles=wfc(seed,w,forced);let bad=true;for(let i=0;i<N*N;i++)if(tiles[i]){bad=false;break}if(bad)tiles=wfc(seed,L.weights,null)}
@@ -460,7 +495,7 @@ function buildWorld(seed){
   for(let i=0;i<N*N;i++){const tx=i%N,ty=(i/N)|0,cx=(tx+.5)*TILE,cz=(ty+.5)*TILE,t=tiles[i];
     if(t===R){const edge=!tx||!ty||tx===N-1||ty===N-1;const n=edge?1:1+(rnd()<.5);
       for(let k=0;k<n;k++){const r=edge?2.6:(k?0.8+rnd()*.6:1.4+rnd()*.7);const x=cx+(k?(rnd()-.5)*2.4:(rnd()-.5)*.8),z=cz+(k?(rnd()-.5)*2.4:(rnd()-.5)*.8);rocks.push([x,z,r]);rockGrid[i].push([x,z,r])}}
-    else if(t===B){const n=(L.design==='creek'||L.design==='marsh'?4:2)+(rnd()*3|0);for(let k=0;k<n;k++)tufts.push([cx+(rnd()-.5)*TILE,cz+(rnd()-.5)*TILE,.3+rnd()*.35])}
+    else if(t===B){const n=(L.sub?2:L.design==='creek'||L.design==='marsh'?4:2)+(rnd()*3|0);for(let k=0;k<n;k++)tufts.push([cx+(rnd()-.5)*TILE,cz+(rnd()-.5)*TILE,.3+rnd()*.35])}
     else if(t===NU){seepTiles.push(i);for(let k=0;k<3;k++)leaves.push([cx+(rnd()-.5)*TILE,cz+(rnd()-.5)*TILE,.6+rnd()*.6,rnd()*6])}
     if(t===W||t===NU)openTiles.push(i);
   }
@@ -471,7 +506,7 @@ function buildWorld(seed){
   const ro=new THREE.InstancedMesh(rg,OUT,rocks.length);
   rocks.forEach((r,i)=>{d.position.set(r[0],-0.35,r[1]);d.rotation.set(rnd()*6,rnd()*6,rnd()*6);d.scale.set(r[2],r[2]*0.45,r[2]);d.updateMatrix();rm.setMatrixAt(i,d.matrix);rm.setColorAt(i,col.set(rockCols[i%4]));d.scale.multiplyScalar(1.07);d.updateMatrix();ro.setMatrixAt(i,d.matrix)});
   scene.add(ro,rm);worldObjs.push(ro,rm);
-  const FLR=FLORA[L.design]||FLORA.open;const tg=FLR.geo();const fm=toon(FLR.col).clone();fm.side=THREE.DoubleSide;worldMats.push(fm);
+  const FLR=FLORA[L.flora]||FLORA.open;const tg=FLR.geo();const fm=toon(FLR.col).clone();fm.side=THREE.DoubleSide;worldMats.push(fm);
   const tm=new THREE.InstancedMesh(tg,fm,Math.max(1,tufts.length));
   tufts.forEach((f,i)=>{d.position.set(f[0],-0.7,f[1]);d.rotation.set((rnd()-.5)*.5,rnd()*6,(rnd()-.5)*.5);d.scale.setScalar(f[2]);d.updateMatrix();tm.setMatrixAt(i,d.matrix)});tm.count=tufts.length;scene.add(tm);worldObjs.push(tm);
   const lg=new THREE.SphereGeometry(1,8,4);lg.scale(1,0.05,0.45);
@@ -488,8 +523,8 @@ function buildWorld(seed){
     const dg=duckGeo();const dmat=new THREE.MeshToonMaterial({gradientMap:grad,color:'#7cc63f',transparent:true,opacity:0.82,depthWrite:false,side:THREE.DoubleSide});worldMats.push(dmat);
     const dm=new THREE.InstancedMesh(dg,dmat,dw.length);dw.forEach((q,i)=>{d.position.set(q[0],SURF_Y-0.9,q[1]);d.rotation.set(0,q[3],0);d.scale.setScalar(q[2]);d.updateMatrix();dm.setMatrixAt(i,d.matrix)});dm.renderOrder=8;scene.add(dm);worldObjs.push(dm);
     const sh=new THREE.InstancedMesh(dg,softMat(0x0d3a3a,0.1),dw.length);dw.forEach((q,i)=>{d.position.set(q[0]+0.8,-0.66,q[1]+0.5);d.rotation.set(0,q[3],0);d.scale.setScalar(q[2]*1.1);d.updateMatrix();sh.setMatrixAt(i,d.matrix)});scene.add(sh);worldObjs.push(sh)}
-  buildGate(L,rnd);
-  const nPads=L.design==='lily'?16:L.design==='marsh'?3:7;
+  if(!S.sub)buildGate(L,rnd);buildSiphon(L,rnd);
+  const nPads=Math.round((L.design==='lily'?16:L.design==='marsh'?3:7)*AF*0.6);
   for(let k=0;k<nPads;k++){const m=new THREE.Mesh(GEO.cloud,softMat(0x0d3a3a,L.design==='lily'?0.2:0.12));m.scale.setScalar(L.design==='lily'?6+rnd()*5:5+rnd()*6);m.position.set(rnd()*WORLD,-0.66,rnd()*WORLD);scene.add(m);worldObjs.push(m);pads.push({m,vx:(rnd()-.5)*0.4,vz:(rnd()-.5)*0.4})}
 }
 function rockPush(c){const tx=(c.x/TILE)|0,ty=(c.z/TILE)|0;let hit=false;
@@ -595,6 +630,159 @@ const BOSS={
   rotifer:{name:'Rotifer, the wheel animal',col:'#e6c88a'},
   tardigrade:{name:'Tardigrade, the water bear',col:'#d9b8a0'},
 };
+const SPX=`nitrosomonas|Nitrosomonas (nitrifier)|#d9925a|rod|nitrifier|0|7|.3|.7|
+bsubtilis|Bacillus subtilis (muck digester)|#e3c06a|rod|detritivore|0|9|.4|.9|b
+chlamy|Chlamydomonas|#6fcf5a|flagellate2|drift|0|8|.5|1.2|p
+vorticella|Vorticella|#a9d8e0|bell|sessile|1|7|.8|1.6|
+pseudomonas|Pseudomonas (denitrifier)|#9ee0c8|rod|denitrifier|1|8|.3|.8|
+nitrobacter|Nitrobacter (nitrifier)|#c9a25a|coccus|nitrifier|1|6|.3|.7|
+closterium|Closterium|#7fcf6a|crescent|drift|1|6|.6|1.4|p
+aeromonas|Aeromonas swarm|#f0b4a0|rod|swarm|1|4|.12|.25|
+euplotes|Euplotes|#d8c8a8|ciliate|hunter|2|7|.8|1.5|
+flavo|Flavobacterium swarm|#f2d23c|rod|swarm|2|4|.1|.22|b
+cosmarium|Cosmarium|#86c96a|lobes|drift|2|5|.5|1.2|p
+pinnularia|Pinnularia|#d8a850|boat|drift|2|5|.5|1.4|ps
+fragilaria|Fragilaria|#d0a84e|ribbon|drift|2|4|.6|1.5|ps
+pputida|Pseudomonas putida (muck digester)|#a8e8a0|rod|detritivore|2|6|.3|.8|b
+anabaena|Anabaena|#3fb08a|chain|toxic|3|7|.6|1.5|p
+peranema|Peranema|#e8dcc8|flagellate|hunter|3|6|.8|1.5|
+difflugia|Difflugia|#a89070|urn|armored|3|5|.9|1.8|s
+actinophrys|Actinophrys sun animalcule|#e8e0b0|sunburst|sessile|3|5|.8|1.6|
+oscillatoria|Oscillatoria|#2f8f6a|filament|drift|3|5|.6|1.5|p
+asterionella|Asterionella|#d8b860|star|drift|3|4|.5|1.3|ps
+ulothrix|Ulothrix|#5fbf5a|filament|drift|3|4|.6|1.4|p
+microcystis|Microcystis|#3ab06a|colony|toxic|4|8|.7|1.8|p
+aphanizomenon|Aphanizomenon|#4ab890|filament|toxic|4|5|.7|1.6|p
+spirogyra|Spirogyra|#5fd06a|filament|drift|4|4|.8|1.8|p
+daphnia|Daphnia water flea|#e8b8a0|flea|filter|4|7|1.2|2.4|
+bosmina|Bosmina|#e0c0a8|flea|filter|4|5|.8|1.6|
+pandorina|Pandorina|#5fcf6a|colony|drift|4|5|.6|1.4|p
+eudorina|Eudorina|#56c060|colony|drift|4|4|.7|1.5|p
+scenedesmus|Scenedesmus|#6fd06a|grid|drift|4|5|.4|1|p
+pediastrum|Pediastrum|#8ad870|wheel|drift|4|4|.6|1.3|p
+nitrosospira|Nitrosospira (nitrifier)|#d8a070|spiral|nitrifier|4|4|.3|.7|
+cellulomonas|Cellulomonas (muck digester)|#e8c890|rod|detritivore|5|8|.3|.8|b
+cytophaga|Cytophaga swarm|#f0a860|rod|swarm|5|5|.1|.22|
+blepharisma|Blepharisma|#f08aa8|worm|hunter|5|7|1|2|
+asellus|Asellus water louse|#9a8a78|isopod|charger|5|5|1.4|2.6|
+chydorus|Chydorus|#d8b088|flea|filter|5|4|.7|1.4|
+ceriodaphnia|Ceriodaphnia|#e0b098|flea|filter|5|4|.8|1.6|
+nitrospira|Nitrospira (nitrifier)|#d0885a|spiral|nitrifier|5|5|.3|.7|
+oedogonium|Oedogonium|#5ab860|filament|drift|5|4|.6|1.4|p
+volvoxs|Volvox|#4fc060|colony|drift|5|4|1|2|p
+gallionella|Gallionella (iron bacterium)|#d8783a|stalk|sessile|6|6|.4|.9|
+leptothrix|Leptothrix (iron sheath)|#c8703a|sheath|sessile|6|5|.8|1.6|
+sphaerotilus|Sphaerotilus (sewage fungus)|#d8c8a0|sheath|sessile|6|5|.8|1.6|
+thiobacillus|Thiobacillus (denitrifier)|#e8e070|rod|denitrifier|6|6|.3|.8|
+actinosphaerium|Actinosphaerium|#f0e8c0|sunburst|sessile|6|5|1.4|2.6|
+canthocamptus|Canthocamptus|#c89878|copepod|charger|6|5|.9|1.6|
+cypris|Cypris seed shrimp|#b8a070|ostracod|armored|6|5|.9|1.8|s
+spirost|Spirostomum|#e8d8b8|worm|drift|6|4|1.2|2.2|
+paracoccus|Paracoccus (denitrifier)|#e0a0c0|coccus|denitrifier|7|6|.3|.7|
+alcaligenes|Alcaligenes (denitrifier)|#c8d8e8|rod|denitrifier|7|5|.3|.8|
+rhodobacter|Rhodobacter|#d0607a|rod|drift|7|5|.3|.8|p
+stylonychia|Stylonychia|#d8d0b0|ciliate|hunter|7|6|.9|1.7|
+micrasterias|Micrasterias|#7ad070|desmid|drift|7|5|.8|1.6|p
+hyalella|Hyalella scud|#a8b890|amphipod|charger|7|6|1.3|2.4|
+diaptomus|Diaptomus|#d86a4a|copepod|charger|7|5|1|1.8|
+moina|Moina|#e8b0a0|flea|filter|7|4|1|2|
+planktothrix|Planktothrix|#c86a7a|filament|toxic|7|4|.7|1.6|p
+arcellas|Arcella|#c8a060|shell|armored|7|4|.9|1.7|s
+mmarinum|Mycobacterium marinum|#e8d8a8|rod|armored|8|5|.4|.9|
+legionella|Legionella|#b8e0f0|rod|shooter|8|5|.4|.9|
+salmonella|Salmonella swarm|#e0907a|rod|swarm|8|4|.1|.22|
+campylobacter|Campylobacter|#c8b0f0|spiral|runner|8|5|.3|.7|
+enterococcus|Enterococcus|#a8d0a0|chain|runner|8|4|.3|.7|
+ich|Ichthyophthirius (Ich)|#f0f0e0|ciliate|parasite|8|5|.5|1|
+ichthyobodo|Ichthyobodo|#c8e8d8|flagellate|parasite|8|4|.3|.7|
+lernaea|Lernaea anchor worm|#e8d8b0|copepod|parasite|8|3|.6|1.2|
+arguluss|Argulus|#c8c0a0|louse|parasite|8|3|.8|1.4|
+ceratium|Ceratium|#d8a868|dino|drift|8|5|.6|1.4|p
+peridinium|Peridinium|#c89860|dino|drift|8|4|.6|1.3|p
+candona|Candona|#c8b890|ostracod|armored|8|4|.8|1.6|s
+gammaruss|Gammarus scud|#9fae86|amphipod|charger|8|4|1.4|2.6|
+shrimp|Grass shrimp (Palaemonetes)|#d8e0d0|shrimp|charger|9|5|1.6|3|
+naegleria|Naegleria fowleri|#c8b8a0|amoeba|hunter|9|5|1|2|
+acanthamoeba|Acanthamoeba|#b8b090|amoeba|hunter|9|4|1|2|
+paeruginosa|Pseudomonas aeruginosa|#6ad0a8|rod|shooter|9|5|.4|.9|
+nitrococcus|Nitrococcus (nitrifier)|#d89878|coccus|nitrifier|9|4|.3|.7|
+nitrosovibrio|Nitrosovibrio (nitrifier)|#e0a070|spiral|nitrifier|9|4|.3|.7|
+comammox|Nitrospira inopinata (comammox)|#e07850|spiral|nitrifier|9|4|.3|.8|
+caecidotea|Caecidotea cave isopod|#e8e0d8|isopod|charger|9|4|1.4|2.6|
+crayfishy|Juvenile crayfish|#b8603a|crayfish|charger|9|2|2|3.2|
+desulfovibrio|Desulfovibrio (sulfate reducer)|#8a7ad0|spiral|shooter|0|8|.3|.8|u
+clostridium|Clostridium (muck digester)|#b89a6a|rod|detritivore|0|8|.4|.9|u
+beggiatoa|Beggiatoa|#f0f0f0|filament|sessile|0|6|.8|1.8|u
+chromatium|Chromatium (purple sulfur)|#c05a90|coccus|drift|0|7|.4|.9|u
+bliche|Bacillus licheniformis (denitrifier)|#e8d080|rod|denitrifier|0|6|.3|.8|u
+thiocapsa|Thiocapsa|#d0709a|cluster|drift|1|6|.4|.9|u
+thiothrix|Thiothrix|#e8e8d8|filament|sessile|2|5|.8|1.6|u
+nitrosococcus|Nitrosococcus (nitrifier)|#d8a080|coccus|nitrifier|3|5|.3|.7|u
+volvoxd|Volvox daughter|#5fd06a|colony|drift|99|0|.4|.6|p`;
+for(const ln of SPX.split('\n')){const f=ln.split('|');SP[f[0]]={name:f[1],col:f[2],shape:f[3],ai:f[4],lvl:+f[5],w:+f[6],mult:[+f[7],+f[8]],photo:f[9].includes('p'),shell:f[9].includes('s'),u:f[9].includes('u'),both:f[9].includes('b')}}
+Object.assign(BOSS,{
+  volvox:{name:'Volvox, the rolling colony',col:'#4fc060',shape:'colony',as:'volvox'},
+  spirostomum:{name:'Spirostomum, the giant ciliate',col:'#e8d0a8',shape:'worm',as:'rotifer'},
+  arcella:{name:'Arcella, the shelled amoeba',col:'#c8a060',shape:'shell',as:'tardigrade'},
+  gammarus:{name:'Gammarus, the scud',col:'#9fae86',shape:'amphipod',as:'shrimp'},
+  argulus:{name:'Argulus, the fish louse',col:'#c8c0a0',shape:'louse',as:'rotifer'},
+  crayfish:{name:'The crayfish',col:'#b8603a',shape:'crayfish',as:'crayfish'},
+  sb0:{name:'Beggiatoa tangle, a sulfur mat',col:'#f0f0f0',shape:'filament',as:'stentor'},
+  sb1:{name:'Chromatium queen, purple sulfur',col:'#c05a90',shape:'coccus',as:'pelomyxa'},
+  sb2:{name:'Clostridium spore-king',col:'#b89a6a',shape:'rod',as:'rotifer'},
+  sb3:{name:'Desulfovibrio titan',col:'#8a7ad0',shape:'spiral',as:'shrimp'},
+  sb4:{name:'Thiocapsa raft',col:'#d0709a',shape:'cluster',as:'volvox'},
+  sb5:{name:'Pelomyxa palustris, the mud amoeba',col:'#8a7a62',shape:'amoeba',as:'pelomyxa'},
+  sb6:{name:'Leptothrix sheath worm',col:'#c8703a',shape:'sheath',as:'rotifer'},
+  sb7:{name:'Thiothrix rosette',col:'#e8e8d8',shape:'sunburst',as:'stentor'},
+  sb8:{name:'Naegleria, the brain eater',col:'#c8b8a0',shape:'amoeba',as:'rotifer'},
+  sb9:{name:'The blind cave isopod',col:'#e8e0d8',shape:'isopod',as:'crayfish'},
+});
+function genBody(c,g,shape){const body=(geo,s)=>bodyOf(c,geo,s);const add=(o,x=0,z=0,y=0)=>{o.position.set(x,y,z);g.add(o);return o};const dk='#2c4650';
+  switch(shape){
+    case 'rod':{g.add(body(GEO.ecoli));addDecal(g,GEO.dot,dk,0.1,0.45,0.05,2,1.2);addFlag(c,g,-1.0,0,0,0.8);break}
+    case 'coccus':{g.add(body(ell(0.95,0.8,0.95)));addDecal(g,GEO.dot,dk,0,0.78,0,1.4,1.4);break}
+    case 'cluster':{for(const q of [[-0.4,-0.3],[0.4,-0.3],[0,0.4],[0.05,-0.05]]){const b=body(ell(0.5,0.45,0.5));b.position.set(q[0],0,q[1]);g.add(b)}break}
+    case 'chain':{for(let k=0;k<5;k++){const b=body(ell(0.36,0.32,0.36));b.position.set(-1.2+k*0.6,0,0);g.add(b)}addDecal(g,GEO.dot,'#e2f1b4',0,0.33,0,1.3,1.3);break}
+    case 'spiral':{const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push([-1.2+t*2.4,0,Math.sin(t*Math.PI*4)*0.35])}g.add(body(tubeG(pts,0.18),1.15));addFlag(c,g,-1.3,0,0,0.7);addFlag(c,g,1.3,0,Math.PI,0.7);break}
+    case 'filament':{g.add(body(new THREE.CylinderGeometry(0.22,0.22,3,10).rotateZ(Math.PI/2)));for(let k=0;k<9;k++){const r=new THREE.Mesh(GEO.ring,lineMat(dk));r.scale.set(0.24,1,0.24);r.rotation.z=Math.PI/2;r.position.set(-1.3+k*0.33,0,0);g.add(r)}break}
+    case 'sheath':{const sm=toonU(c.mat.color.getStyle(),{transparent:true,opacity:0.45});c.sheathMat=sm;const t=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,3,12).rotateZ(Math.PI/2),sm);g.add(t);g.add(withOut(new THREE.CylinderGeometry(0.34,0.34,3,12,1,true).rotateZ(Math.PI/2),sm,1.06));for(let k=0;k<6;k++){const b=body(ell(0.2,0.16,0.16));b.position.set(-1.1+k*0.44,0,0);g.add(b)}break}
+    case 'colony':{g.add(body(ell(1,0.85,1)));for(let k=0;k<14;k++){const a=k*2.4,r=0.25+0.6*((k*0.37)%1);addDecal(g,GEO.dot,'#2f7a35',Math.cos(a)*r,0.8,Math.sin(a)*r,1.1,1.1)}break}
+    case 'bell':{const b=body(new THREE.CylinderGeometry(0.75,0.25,0.9,16).rotateZ(-Math.PI/2));g.add(b);c.wobble=b;addCilia(c,g,16,0.1,0.72);c.cilia.forEach(m=>m.position.x+=0.5);const st=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2.4,5).rotateZ(Math.PI/2),lineMat(dk));st.position.x=-1.6;g.add(st);break}
+    case 'shell':{g.add(body(ell(1,0.55,1)));const r=new THREE.Mesh(GEO.fatRing,lineMat('#6a4a2a'));r.scale.setScalar(0.62);r.position.y=0.4;g.add(r);addDecal(g,GEO.dot,'#3a2a1a',0,0.56,0,2.2,2.2);break}
+    case 'urn':{g.add(body(ell(1.1,0.6,0.75)));const n=body(new THREE.CylinderGeometry(0.25,0.4,0.6,10).rotateZ(-Math.PI/2));n.position.x=1.1;g.add(n);for(let k=0;k<10;k++)addDecal(g,GEO.dot,'#7a6040',(rand()-.5)*1.4,0.55,(rand()-.5)*0.8,1,1);break}
+    case 'sunburst':{g.add(body(ell(0.8,0.6,0.8)));for(let k=0;k<18;k++){const a=k/18*Math.PI*2;const sp=new THREE.Mesh(new THREE.ConeGeometry(0.04,1.1,4).rotateZ(-Math.PI/2).translate(1.25,0,0),lineMat('#7a7050'));sp.rotation.y=-a;g.add(sp)}addDecal(g,GEO.dot,'#b0a060',0,0.6,0,2,2);break}
+    case 'worm':{g.add(body(ell(2,0.32,0.42)));addDecal(g,flat(0.12,0.5),'#a04a6a',0.8,0.3,0,2,1);for(let k=0;k<5;k++)addDecal(g,GEO.dot,'#8a5a6a',-1.4+k*0.55,0.3,0,1,1);addCilia(c,g,34,2.02,0.44);break}
+    case 'ciliate':{g.add(body(ell(1.1,0.55,0.85)));addDecal(g,flat(0.3,0.5),'#8a7a5a',0.1,0.5,0.1,1.4,1);for(let k=0;k<6;k++){const m=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.5,4).rotateZ(Math.PI/2),lineMat(dk));m.position.set(-0.7+k*0.3,-0.3,(k%2?1:-1)*0.75);g.add(m)}addCilia(c,g,20,1.12,0.86);break}
+    case 'flagellate':case 'flagellate2':{const b=body(GEO.spindle);g.add(b);c.wobble=b;addDecal(g,GEO.dot,'#e5484d',1.0,0.3,0.1,0.8,0.8);const w=new THREE.Mesh(GEO.whip,lineMat(dk));w.position.set(1.5,0,0);g.add(w);c.whip=w;if(shape==='flagellate2'){const w2=w.clone();w2.position.z=0.2;g.add(w2);for(let k=0;k<4;k++)addDecal(g,GEO.dot,'#2f8a35',-0.6+k*0.35,0.36,0,1.4,1)}break}
+    case 'crescent':{const t=new THREE.TorusGeometry(1,0.22,8,20,Math.PI*0.9);t.rotateX(Math.PI/2);t.rotateY(Math.PI*0.55);t.translate(0,0,-0.6);g.add(body(t,1.1));addDecal(g,GEO.dot,'#2f8a35',0,0.2,0.35,1.6,1.2);break}
+    case 'lobes':{for(const x of [-0.45,0.45]){const b=body(ell(0.5,0.4,0.62));b.position.x=x;g.add(b)}break}
+    case 'boat':{g.add(body(GEO.boat));addDecal(g,GEO.dot,'#8a5a14',-0.6,0.28,0,3,1.3);addDecal(g,GEO.dot,'#8a5a14',0.6,0.28,0,3,1.3);break}
+    case 'ribbon':{for(let k=0;k<5;k++){const b=body(new THREE.BoxGeometry(0.28,0.3,1.6));b.position.x=-0.6+k*0.3;g.add(b)}break}
+    case 'star':{for(let k=0;k<6;k++){const b=body(new THREE.BoxGeometry(1.1,0.18,0.18).translate(0.6,0,0));b.rotation.y=k/6*Math.PI*2;g.add(b)}break}
+    case 'grid':{for(let k=0;k<4;k++){const b=body(ell(0.28,0.25,0.75));b.position.x=-0.45+k*0.3;g.add(b)}for(const z of [-0.8,0.8])for(const x of [-0.45,0.45]){const sp=new THREE.Mesh(new THREE.ConeGeometry(0.03,0.5,4),lineMat(dk));sp.rotation.x=z>0?Math.PI/2:-Math.PI/2;sp.position.set(x,0,z);g.add(sp)}break}
+    case 'wheel':{g.add(body(new THREE.CylinderGeometry(1,1,0.25,16)));for(let k=0;k<16;k++){const a=k/16*Math.PI*2;addDecal(g,GEO.dot,'#4f9a40',Math.cos(a)*0.75,0.14,Math.sin(a)*0.75,1.1,1.1)}break}
+    case 'desmid':{g.add(body(new THREE.CylinderGeometry(1,1,0.2,8)));const n=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,2.1),toon('#cfe8c8'));g.add(n);for(let k=0;k<8;k++){const a=k/8*Math.PI*2;addDecal(g,GEO.dot,'#3f8a35',Math.cos(a)*0.6,0.12,Math.sin(a)*0.6,1.4,1.4)}break}
+    case 'dino':{g.add(body(ell(0.8,0.6,0.8)));for(const q of [[1.3,0,0.3],[-1.1,0.4,0.25],[-1.1,-0.4,0.25]]){const h=body(new THREE.ConeGeometry(0.16,1.1,6).rotateZ(-Math.PI/2).translate(0.55,0,0));h.position.set(q[0]*0.4,0,q[1]);h.rotation.y=q[0]>0?0:Math.PI+(q[1]>0?-0.3:0.3);g.add(h)}const r=new THREE.Mesh(GEO.ring,lineMat(dk));r.scale.set(0.82,1,0.82);g.add(r);break}
+    case 'flea':{g.add(body(ell(1,0.75,0.65)));const hd=body(ell(0.42,0.4,0.38));hd.position.x=0.95;g.add(hd);addDecal(g,GEO.dot,'#1a1a1a',1.12,0.32,0,2,2);addDecal(g,flat(0.2,0.5),'#5a8a3a',-0.1,0.66,0,2,1);
+      c.arms2=[];for(const sd of [1,-1]){const a=new THREE.Group();a.position.set(0.9,0.1,sd*0.35);const m=body(new THREE.CylinderGeometry(0.06,0.06,1.2,5).rotateX(Math.PI/2).translate(0,0,sd*0.6));a.add(m);g.add(a);c.arms2.push({a,sd})}const sp=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.8,4).rotateZ(Math.PI/2),lineMat(dk));sp.position.x=-1.3;g.add(sp);break}
+    case 'ostracod':{g.add(body(ell(1,0.6,0.7)));const r=new THREE.Mesh(GEO.ring,lineMat('#5a4a2a'));r.scale.set(1,1,0.04);r.rotation.x=Math.PI/2;g.add(r);c.arms2=[];for(const sd of [1,-1]){const a=new THREE.Group();a.position.set(0.85,-0.1,sd*0.3);a.add(new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.7,4).rotateX(Math.PI/2).translate(0,0,sd*0.35),lineMat(dk)));g.add(a);c.arms2.push({a,sd})}break}
+    case 'copepod':{const m=withOut(copepodGeo(false),c.mat,1.04);g.add(m);c.cyclops=m;break}
+    case 'amphipod':case 'isopod':case 'shrimp':{const amp=shape==='amphipod',iso=shape==='isopod',n=iso?7:6;c.segs2=[];for(let k=0;k<n;k++){const t=k/(n-1);const sg=body(iso?ell(0.24,0.18,0.55*(1-0.4*Math.abs(t-0.4))):ell(0.26,0.32,0.3*(1-0.3*t)));const ang=amp?(t-0.5)*1.4:0;sg.position.set(0.9-t*1.9+(amp?0:0),amp?0:0,amp?Math.sin(ang)*0.5-0.2:0);if(amp)sg.position.z=(Math.cos((t-0.5)*2.2)-0.6)*0.6;g.add(sg);c.segs2.push(sg)}
+      const hd=body(ell(0.3,0.26,0.28));hd.position.x=1.15;g.add(hd);addDecal(g,GEO.dot,'#1a1a1a',1.3,0.22,0.12,1.2,1.2);addDecal(g,GEO.dot,'#1a1a1a',1.3,0.22,-0.12,1.2,1.2);
+      for(const sd of [1,-1]){const an=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,shape==='shrimp'?2.6:1.2,4).rotateZ(Math.PI/2).translate(shape==='shrimp'?1.3:0.6,0,0),lineMat(dk));an.position.set(1.3,0.1,sd*0.1);an.rotation.y=sd*0.35;g.add(an)}
+      if(shape==='shrimp'){const fan=body(new THREE.ConeGeometry(0.4,0.6,4).rotateZ(Math.PI/2));fan.position.x=-1.3;fan.scale.y=0.3;g.add(fan);const ro=body(new THREE.ConeGeometry(0.06,0.6,4).rotateZ(-Math.PI/2));ro.position.x=1.55;g.add(ro)}
+      if(!iso){for(let k=0;k<5;k++)for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.5,3).rotateX(Math.PI/2).translate(0,0,sd*0.25),lineMat(dk));l.position.set(0.7-k*0.3,-0.15,sd*0.2);g.add(l)}}
+      else{for(let k=0;k<6;k++)for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.45,3).rotateX(Math.PI/2).translate(0,0,sd*0.22),lineMat(dk));l.position.set(0.8-k*0.3,-0.1,sd*0.45);g.add(l)}}break}
+    case 'crayfish':{const cb=body(ell(0.75,0.45,0.48));cb.position.x=0.4;g.add(cb);c.segs2=[];for(let k=0;k<5;k++){const sg=body(ell(0.22,0.28,0.36*(1-k*0.1)));sg.position.x=-0.5-k*0.32;g.add(sg);c.segs2.push(sg)}const fan=body(new THREE.ConeGeometry(0.45,0.5,5).rotateZ(Math.PI/2));fan.scale.y=0.3;fan.position.x=-2.1;g.add(fan);
+      c.claws=[];for(const sd of [1,-1]){const arm=new THREE.Group();arm.position.set(1.0,0,sd*0.35);const up=body(new THREE.CylinderGeometry(0.09,0.12,0.8,6).rotateZ(-Math.PI/2).translate(0.4,0,0));arm.add(up);const cl=body(ell(0.45,0.2,0.24));cl.position.set(1.05,0,sd*0.1);arm.add(cl);const f=body(new THREE.ConeGeometry(0.08,0.45,4).rotateZ(-Math.PI/2));f.position.set(1.5,0,sd*0.2);arm.add(f);arm.rotation.y=-sd*0.5;g.add(arm);c.claws.push({arm,sd})}
+      for(const sd of [1,-1]){const an=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,2.4,4).rotateZ(Math.PI/2).translate(1.2,0,0),lineMat(dk));an.position.set(1.1,0.15,sd*0.1);an.rotation.y=sd*0.25;g.add(an)}
+      for(let k=0;k<4;k++)for(const sd of [1,-1]){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.6,3).rotateX(Math.PI/2).translate(0,0,sd*0.3),lineMat(dk));l.position.set(0.7-k*0.25,-0.2,sd*0.4);g.add(l)}addDecal(g,GEO.dot,'#1a1a1a',1.1,0.35,0.15,1.2,1.2);addDecal(g,GEO.dot,'#1a1a1a',1.1,0.35,-0.15,1.2,1.2);break}
+    case 'louse':{g.add(body(ell(1,0.3,0.9)));for(const sd of [1,-1]){const r=new THREE.Mesh(GEO.fatRing,lineMat(dk));r.scale.setScalar(0.22);r.position.set(0.45,0.3,sd*0.38);g.add(r)}addDecal(g,GEO.dot,'#1a1a1a',0.7,0.28,0.15,1.1,1.1);addDecal(g,GEO.dot,'#1a1a1a',0.7,0.28,-0.15,1.1,1.1);break}
+    case 'stalk':{g.add(body(GEO.comma));const pts=[];for(let i=0;i<=10;i++){const t=i/10;pts.push([-0.6-t*2,0,Math.sin(t*12)*0.25])}g.add(new THREE.Mesh(tubeG(pts,0.06),toon('#b8602a')));break}
+    case 'amoeba':{amoebaBody(c,g,'#6d8f69');break}
+    default:{g.add(body(ell(1,0.7,0.85)))}
+  }}
 const PLAYER_COL='#ff7f5c';
 const cells=[];let player=null;
 const radiusOf=b=>0.6*Math.sqrt(b/10);
@@ -627,6 +815,7 @@ function buildSpecies(c){
       const pro=withOut(new THREE.ConeGeometry(0.18,0.5,8).rotateZ(-Math.PI/2),c.mat,1.15);pro.position.set(1.15,0,0);g.add(pro);addCilia(c,g,22,1.02,0.9,0.05);break}
     case 'cyclops':{const m=withOut(copepodGeo(true),c.mat,1.04);g.add(m);addDecal(g,GEO.dot,'#e5272d',1.05,0.62,0,2.2,2.2);c.cyclops=m;break}
     case 'boss':{buildBoss(c,g);break}
+    default:{genBody(c,g,sp.shape)}
   }
   hpBar(c,g);return g}
 function amoebaBody(c,g,nuc){c.geo=new THREE.SphereGeometry(1,22,14);c.base=c.geo.attributes.position.array.slice();const o=new THREE.Mesh(c.geo,OUT);o.scale.setScalar(1.06);g.add(o,new THREE.Mesh(c.geo,c.mat));
@@ -645,6 +834,7 @@ function buildBoss(c,g){const body=(geo,s)=>bodyOf(c,geo,s);
       const head=body(ell(0.42,0.38,0.45));head.position.set(1.35,0,0);g.add(head);addDecal(g,GEO.dot,'#22343c',1.55,0.3,0.18,1,1);addDecal(g,GEO.dot,'#22343c',1.55,0.3,-0.18,1,1);
       c.legs=[];for(let k=0;k<4;k++)for(const sd of [1,-1]){const leg=new THREE.Group();leg.position.set(0.9-k*0.62,-0.1,sd*0.55);const l=body(new THREE.CylinderGeometry(0.14,0.18,0.5,8).rotateX(Math.PI/2).translate(0,0,sd*0.22));leg.add(l);for(const cx of [-0.06,0.06]){const cl=new THREE.Mesh(new THREE.ConeGeometry(0.03,0.16,4).rotateX(sd*Math.PI/2),lineMat('#22343c'));cl.position.set(cx,0,sd*0.5);leg.add(cl)}g.add(leg);c.legs.push({leg,sd,k})}
       break}
+    default:genBody(c,g,BOSS[c.boss].shape)
   }}
 
 /* ---------- player bodies ---------- */
@@ -714,7 +904,7 @@ function makeCell(kind,x,z,b,parts,extra){
   const c=Object.assign({kind,x,z,vx:0,vz:0,a:rand()*Math.PI*2,b,b0:b,r:radiusOf(b),hp:100,eater:null,eatT:0,flash:0,cool:1+rand()*2,runT:0,tumbleT:0,stun:0,slow:0,hpShow:0,
     parts:Object.assign({stator:3,flagella:1},parts||{})},extra||{});
   c.g=kind==='player'?buildPlayer(c):kind==='remote'?buildRemote(c):buildSpecies(c);scene.add(c.g);cells.push(c);return c}
-function disposeCell(c){scene.remove(c.g);if(c.wallMesh){c.wallMesh.geometry.dispose()}if(c.vortex){scene.remove(c.vortex);c.vortex=null}if(c.mat)c.mat.dispose();if(c.geo)c.geo.dispose();if(c.beads)c.beads.forEach(m=>m.dispose());const i=cells.indexOf(c);if(i>=0)cells.splice(i,1);if(c===S.boss)S.boss=null}
+function disposeCell(c){scene.remove(c.g);if(c.wallMesh){c.wallMesh.geometry.dispose()}if(c.vortex){scene.remove(c.vortex);c.vortex=null}c.gone=true;if(c.sheathMat)c.sheathMat.dispose();if(c.mat)c.mat.dispose();if(c.geo)c.geo.dispose();if(c.beads)c.beads.forEach(m=>m.dispose());const i=cells.indexOf(c);if(i>=0)cells.splice(i,1);if(c===S.boss)S.boss=null}
 function rebuildPlayer(){if(player.memMat2){player.memMat2.dispose();player.memMat2=null}scene.remove(player.g);if(player.wallGeo){player.wallGeo.dispose();player.wallGeo=null}if(player.vortex){scene.remove(player.vortex);player.vortex=null}player.mat.dispose();player.g=buildPlayer(player);scene.add(player.g)}
 function eatRatio(e,t){if(t.boss||e.boss||e.remote)return 1e9;if(t.remote&&(e!==player||!Net.pvpWith(t)||t.eatCd>0||t.dead))return 1e9;let r=e===player?ST.ratio[stageOf(e)]:(e.kind==='amoeba'?1.5:1.25);if(SP[t.kind]&&SP[t.kind].shell)r*=1.25;return r}
 const canEngulfCells=c=>c===player||c.kind==='amoeba';
@@ -723,9 +913,15 @@ const canEngulfCells=c=>c===player||c.kind==='amoeba';
 /* ================= kill-based level-ups (Movement / Weapon / Defence) ================= */
 const MAXLV=150;
 function p_has_spear(){return player&&player.parts.t6ss}
-const PL={lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[]};
-function resetPL(){Object.assign(PL,{lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[]})}
-const needXP=L=>2+Math.floor(L/5);
+const PL={lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{}};
+function resetPL(){Object.assign(PL,{lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{}})}
+const geneM=(k,per)=>1+per*((PL.genes&&PL.genes[k])||0);
+const GENEOF={runner:'spd',denitrifier:'regen',swarm:'spd',hunter:'dmg',shooter:'dmg',charger:'dmg',toxic:'dmg',armored:'def',sessile:'def',parasite:'def',filter:'regen',detritivore:'food',nitrifier:'regen',drift:'food'};
+const GENE_OLD={ecoli:'spd',vibrio:'dmg',diph:'dmg',cyano:'food',euglena:'food',diatomC:'def',diatomP:'def',amoeba:'def',paramecium:'spd',didinium:'dmg',cyclops:'dmg'};
+const GENENAME={spd:'4% speed',dmg:'5% damage',def:'5% defence',regen:'5% energy regen',food:'6% food from copepods'};
+function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;
+  toast('Gene absorbed from '+sp.name.split(' (')[0]+': +'+GENENAME[g]+'. You have '+Object.keys(PL.gk).length+' genes.',3.2);sfx('evolve');floatText(player.x,player.z,'GENE!',true)}
+const needXP=L=>3+Math.floor(L/3);
 const WALLS=['Peptidoglycan wall','Cellulose wall','Chitin wall','Silica frustule','Calcite lorica','Sporopollenin armour'];
 const WALLCOL=['#d9c38a','#9fd18b','#c9a16b','#bfe9ff','#f2efe6','#e0b85a'];
 const ADV={w:['Twin spear burst','Triple spear burst','Piercing spears','Heavy spears','Venom-tipped spears'],m:['Flagellar overdrive','Quick recovery','Slipstream','Afterimage','Rotary blur'],d:WALLS};
@@ -743,10 +939,10 @@ function comboPreview(k){const w=PL.win.concat(k);if(w.length<3)return w.length=
   if(ck==='www')return 'Advancement: '+(ADV.w[PL.adv.w]||'Weapon mastery '+(PL.adv.w+1));if(ck==='mmm')return 'Advancement: '+(ADV.m[PL.adv.m]||'Speed mastery '+(PL.adv.m+1));if(ck==='ddd')return 'Advancement: '+(ADV.d[PL.adv.d]||'Wall mastery '+(PL.adv.d+1));
   const P=PERKS[ck];return 'Combo: '+P.name+' '+roman((PL.perk[ck]||0)+1)}
 const pk=k=>PL.perk[k]||0;
-const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*(isSprint()?1+0.12*pk('mmw'):1),
+const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint()?1+0.12*pk('mmw'):1),
   spd:()=>(1+0.6*(1-Math.exp(-PL.mv/40)))*(1+0.08*PL.adv.m),
-  regen:()=>1+0.02*PL.mv+(PL.adv.m>=2?0.3:0),
-  def:()=>1/((1+0.04*PL.df)*(1+0.1*PL.adv.d)),
+  regen:()=>(1+0.02*PL.mv+(PL.adv.m>=2?0.3:0))*geneM('regen',0.05),
+  def:()=>1/((1+0.04*PL.df)*(1+0.1*PL.adv.d)*geneM('def',0.05)),
   burst:()=>Math.min(3,1+PL.adv.w),
   cd:()=>1+0.02*PL.wp};
 function gainXP(v){if(PL.lvl>=MAXLV||!player)return;PL.xp+=v;let up=0;while(PL.lvl+PL.pend<MAXLV&&PL.xp>=needXP(PL.lvl+PL.pend)){PL.xp-=needXP(PL.lvl+PL.pend);PL.pend++;up++}if(up){sfx('evolve');floatText(player.x,player.z,'LEVEL UP!',true);S.lvlT=0.5}}
@@ -788,7 +984,7 @@ const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spe
 function spawnPlayer(b,parts){let x=WORLD/2,z=WORLD/2;for(let k=0;k<200;k++){const t=openTiles[(rand()*openTiles.length)|0];[x,z]=tileCenterRandom(t);if(!pointInRock(x,z)&&tileAt(x,z)===W)break}player=makeCell('player',x,z,b,parts);player.hp=100}
 const keys={};let ptrSX=innerWidth/2,ptrSY=innerHeight/2,rmb=false,ptrActive=false;const hold={tumble:false,sprint:false};
 const ptr={x:0,z:0};
-let keyLayout='mouse';try{const v=localStorage.getItem('pd-keys2');if(v==='wasd'||v==='qwer'||v==='mouse')keyLayout=v}catch(e){}
+let keyLayout='wasd';try{const v=localStorage.getItem('pd-keys3');if(v==='wasd'||v==='qwer'||v==='mouse')keyLayout=v}catch(e){}
 const KEYMAP={qwer:{pilus:'Q',spear:'W',toxin:'E',engulf:'R',cnido:'T'},wasd:{pilus:'Q',spear:'E',toxin:'F',engulf:'R',cnido:'G'},mouse:{pilus:'R-click',spear:'Click',toxin:'Q',engulf:'E',cnido:'R'}};
 const FIRE={pilus:()=>firePilus(),spear:()=>fireSpear(),toxin:()=>fireToxin(),engulf:()=>fireEngulf(),cnido:()=>fireCnido()};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=true;if(k===' ')e.preventDefault();
@@ -803,14 +999,14 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 canvas.addEventListener('pointermove',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true});
 canvas.addEventListener('pointerdown',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;lastTouch=e.pointerType==='touch';if(lastTouch)return;if(e.button===2)rmb=true;if(e.button===0)lmb=true;
-  if(keyLayout==='mouse'&&S.started&&!S.levelDone&&player){if(e.button===0&&player.parts.t6ss)fireSpear();if(e.button===2&&player.parts.pilus)firePilus()}});
+  if(keyLayout!=='qwer'&&S.started&&!S.levelDone&&player){if(e.button===0&&player.parts.t6ss)fireSpear();if(e.button===2&&player.parts.pilus&&keyLayout==='mouse')firePilus()}});
 addEventListener('pointerup',e=>{if(e.button===2)rmb=false;if(e.button===0)lmb=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v2=new THREE.Vector2(),hitP=new THREE.Vector3();
 const aim={x:0,z:0};let lmb=false,lastTouch=false;
 function updatePointerWorld(){const W=keyLayout!=='qwer';
   if(ptrActive){v2.set(ptrSX/innerWidth*2-1,-(ptrSY/innerHeight)*2+1);ray.setFromCamera(v2,camera);if(ray.ray.intersectPlane(plane,hitP)){aim.x=hitP.x;aim.z=hitP.z}}else{aim.x=player.x+Math.cos(player.a)*5;aim.z=player.z+Math.sin(player.a)*5}
-  if(keyLayout==='mouse'){const kx2=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz2=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(kx2||kz2){ptr.x=player.x+kx2*20;ptr.z=player.z+kz2*20}else if(lastTouch&&ptrActive){ptr.x=aim.x;ptr.z=aim.z}else{ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1}return}
+  if(keyLayout!=='qwer'){const kx2=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz2=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(kx2||kz2){ptr.x=player.x+kx2*20;ptr.z=player.z+kz2*20}else if(lastTouch&&ptrActive){ptr.x=aim.x;ptr.z=aim.z}else{ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1}return}
   const kx=((W&&keys.d)||keys.arrowright?1:0)-((W&&keys.a)||keys.arrowleft?1:0),kz=((W&&keys.s)||keys.arrowdown?1:0)-((W&&keys.w)||keys.arrowup?1:0);
   if(kx||kz){ptr.x=player.x+kx*20;ptr.z=player.z+kz*20;ptrActive=false;return}
   if(!ptrActive){ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1;return}
@@ -859,9 +1055,9 @@ function damage(o,amt,att){
 function lyse(o,att){const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
   for(let k=0;k<Math.min(10,n/2);k++)spawnBubble(o.x+(rand()-.5)*o.r*2,o.z+(rand()-.5)*o.r*2,0.6+rand()*0.8);
   if(o.boss){gainXP(8);bossDefeated(o);disposeCell(o);return}
-  if(att===player){toast(SP[o.kind].name+' burst open. Eat the pieces!',1.6);sfx('burst');gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
+  if(att===player){toast(SP[o.kind].name+' burst open. Eat the pieces!',1.6);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
   disposeCell(o)}
-function killPlayer(msg){if(S.dead)return;S.dead=2.8;S.deaths++;toast(msg+' Respawning… Your remains hold half your nucleotides: go back and touch them.',3.2);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
+function killPlayer(msg){if(S.dead)return;S.dead=2.8;S.deaths++;toast(msg+' You will wake up as you were when you entered this pond. Your remains hold everything since.',3.6);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
 function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));scene.add(l);return l}
 function setLine(l,x1,z1,x2,z2){const a=l.geometry.attributes.position.array;a[0]=x1;a[1]=0.1;a[2]=z1;a[3]=x2;a[4]=0.1;a[5]=z2;l.geometry.attributes.position.needsUpdate=true}
 const flashes=[];function lineFlash(x1,z1,x2,z2,col,life){const l=makeLine(col);setLine(l,x1,z1,x2,z2);flashes.push({l,life})}
@@ -869,11 +1065,11 @@ function updateFlashes(dt){for(let i=flashes.length-1;i>=0;i--){const f=flashes[
 const ptrAng=()=>Math.atan2(aim.z-player.z,aim.x-player.x);
 let remains=null;
 function clearRemains(){if(remains){scene.remove(remains.m);remains=null}}
-function dropRemains(x,z,b,nt){const lost=remains;clearRemains();if(lost)toast('Your old remains are gone for good.',2.5);if(b<1&&nt<1)return;
+function dropRemains(x,z,st){const lost=remains;clearRemains();if(lost)toast('Your old remains are gone for good.',2.5);const sn=S.snap;if(sn&&st.pl.lvl<=sn.pl.lvl&&st.nt<=sn.nt+1&&st.b<=sn.b+1&&JSON.stringify(st.parts)===JSON.stringify(sn.parts))return;const b=st.b,nt=st.nt;
   const g=new THREE.Group();const core=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),new THREE.MeshBasicMaterial({color:'#9ff7ff'}));const ring=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:'#e8fbff',transparent:true,opacity:0.7,depthWrite:false}));ring.scale.setScalar(1.3);g.add(core,ring);g.position.set(x,0.8,z);scene.add(g);
-  remains={x,z,b,nt,m:g,ring}}
+  remains={x,z,st,m:g,ring}}
 function updateRemains(t){if(!remains||!player||S.dead)return;remains.m.position.y=0.8+Math.sin(t*3)*0.2;remains.ring.scale.setScalar(1.3+0.25*Math.sin(t*4));
-  if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){player.b+=remains.b;player.r=radiusOf(player.b);S.nt+=remains.nt;floatText(player.x,player.z,'+'+Math.round(remains.b)+' fg',true);toast('You got your remains back: +'+remains.nt+' nt',2.5);sfx('evolve');clearRemains()}}
+  if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){const st=remains.st,base=S.snap?S.snap.nt:0;if(st.pl.lvl>=PL.lvl)Object.assign(PL,JSON.parse(JSON.stringify(st.pl)));S.nt=st.nt+Math.max(0,S.nt-base);for(const k in st.parts)player.parts[k]=Math.max(+player.parts[k]||0,+st.parts[k]||0);player.b=Math.max(player.b,st.b);player.r=radiusOf(player.b);rebuildPlayer();renderEvo();renderAbil();renderCharges();floatText(player.x,player.z,'RESTORED',true);toast('You got your remains back: level '+PL.lvl+', '+Math.floor(S.nt)+' nt and every evolution.',3);sfx('evolve');clearRemains()}}
 function canAct(){return player&&!S.dead&&!S.levelDone}
 function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}S.pmf-=20*(PL.adv.m>=3?0.6:1);S.rd=0.8*(PL.adv.m>=2?0.5:1);S.cd.dodge=0.75*(PL.adv.m>=2?0.6:1);S.roll=0.26;S.iframe=0.42+0.12*pk('dmm');if(pk('mww')){S.cd.spear=0;S.cd.pilus=0}if(PL.adv.m>=4)launchWave(player,4+player.r*2,6,'#5ad1ff',16);S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
 function firePilus(){const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=1.0;
@@ -900,16 +1096,16 @@ function special(kind){const p=player;if(!canAct())return;const need={protein:'r
 
 /* ================= bosses & levels ================= */
 function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++){const a=rand()*6.28,d=16+p.r*4;x=p.x+Math.cos(a)*d;z=p.z+Math.sin(a)*d;if(!pointInRock(x,z)&&x>8&&z>8&&x<WORLD-8&&z<WORLD-8)break}
-  const b=Math.max(60,p.b*4)*loopMul();const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:1+PL.lvl*0.02,dmgMul:1+PL.lvl*0.015});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
+  const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:1+PL.lvl*0.02,dmgMul:1+PL.lvl*0.015});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
   $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;toast(BOSS[L.boss].name+' has appeared!',3.5);sfx('die');Water.drop(x,z,8,0.3)}
-function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=80;$('boss').hidden=true;setTimeout(openGate,2500)}
+function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const nx=LEVELS[(level+1)%LEVELS.length];$('ldTitle').textContent=LV().name+' cleared!';
   $('ldText').textContent=(level+1)%LEVELS.length===0?'You cleared every pond. The ponds start again, tougher, with all your evolutions kept.':'Next: '+nx.name+'. '+nx.blurb+' The music changes too: '+STYLES[nx.style].name+'. You keep everything you evolved.';
   $('levelDone').hidden=false;paused=true}
 $('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts),b=player.b,nt=S.nt;startLevel(seed+level*101,keep,b,nt)});
 function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
   const alive=!S.dead;
-  switch(c.boss){
+  switch(BOSS[c.boss].as||c.boss){
     case 'pelomyxa':{speed=1.4;if(c.cool<=0&&d<16){launchWave(c,7+c.r*1.5,22,0x8a7a62,8);c.cool=5.5}break}
     case 'stentor':{speed=d>10?0.8:0.2;const vr=12+c.r*2;pulls.push({x:c.x+Math.cos(c.a)*c.r,z:c.z+Math.sin(c.a)*c.r,r:vr,s:5});
       if(alive&&d<vr){const pull=2.4*(1-d/vr)+0.6;p.x-=dx/d*pull*dt;p.z-=dz/d*pull*dt}
@@ -921,18 +1117,21 @@ function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx
     case 'tardigrade':{speed=c.tun>0?0:2.0;if(c.tun>0){c.tun-=dt}else if(c.hp<35&&!c.tunned){c.tun=4;c.tunned=true;toast('The tardigrade curls into a tun! It can\'t be hurt for a moment.',2.5)}
       if(c.hp<15&&c.tunned===true&&c.tun<=0){c.tunned=2}
       if(c.cool<=0&&d<12&&!(c.tun>0)){launchWave(c,6+c.r*1.4,24,0xd9b8a0,8);c.cool=4.8}break}
+    case 'volvox':{speed=1.0;turn=0.8;if(c.cool<=0&&d<20){for(let k=0;k<3;k++){const a=rand()*6.28;const dd=makeCell('volvoxd',c.x+Math.cos(a)*c.r,c.z+Math.sin(a)*c.r,Math.max(4,p.b*0.5),{},{lvl:1,hpMul:1,dmgMul:1,spdMul:1});dd.a=a}launchWave(c,6+c.r,20,0x4fc060,7);c.cool=7}break}
+    case 'shrimp':{if(c.dash>0){c.dash-=dt;speed=-11;turn=0}else{speed=d>8?2.2:0.6;if(c.cool<=0&&d<11){c.dash=0.3;c.cool=3.6;setTimeout(()=>{if(cells.includes(c)&&!S.dead){const a0=Math.atan2(player.z-c.z,player.x-c.x);for(const o of [-0.25,0,0.25])launch(c,a0+o,{col:'#e8f0e0',dmg:22,speed:16})}},350)}}break}
+    case 'crayfish':{speed=d>c.r*2?1.8:0.5;turn=1.4;c.pinchA=(c.pinchA||0)-dt;const fr=Math.abs(angDiff(c.a,toP))<0.6;if(alive&&fr&&d<c.r*1.7+p.r&&c.pinchA<=-0.9){c.pinchA=0.35;damage(p,34,c);S.slow=Math.max(S.slow,1);sfx('lunge')}if(c.cool<=0&&d<16){launchWave(c,7+c.r,22,0xb8603a,8);c.cool=6}break}
   }
   if(c.stun>0){c.stun-=dt;speed=0;turn=0}
-  if(alive&&d<c.r+p.r&&c.boss!=='stentor')damage(p,18*dt,c);
+  if(alive&&d<c.r+p.r&&(BOSS[c.boss].as||c.boss)!=='stentor')damage(p,18*dt,c);
   c.a=turnToward(c.a,want,turn*dt);c.vx=Math.cos(c.a)*speed;c.vz=Math.sin(c.a)*speed;
   if(speed>0.5&&rand()<dt*2)Water.drop(c.x,c.z,2+c.r,0.03)}
 
 /* ================= evolution ================= */
 const PARTS=[
   {grp:'Body',id:'stage1',name:'Become a eukaryote',protein:'Nucleus and microtubule cytoskeleton',pdb:'1JFF',cost:()=>60,req:p=>p.b<45?'Needs 45 fg biomass':'',effect:'A bigger, tougher cell with a see-through membrane, so you can watch your organelles work. Unlocks organelles, cilia and the phagocytic cup.'},
-  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>!p.parts.stage1?'Become a eukaryote first':p.b<110?'Needs 110 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
-  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
-  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
+  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>level<1?'Unlocks in pond 2':!p.parts.stage1?'Become a eukaryote first':p.b<110?'Needs 110 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
+  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>level<3?'Unlocks in pond 4':!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
+  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>level<5?'Unlocks in pond 6':!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
   {grp:'Organelles',id:'ribo',name:'Ribosomes & rough ER',protein:'80S ribosome on the endoplasmic reticulum, plus Golgi',pdb:'4V6X',cost:()=>35,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Digested food becomes protein: ribosomes flash, and Golgi vesicles carry it out. A full charge unlocks 1: enzyme burst.'},
   {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Energy refills twice as fast and they glow as they make ATP. A full charge unlocks 2: ATP overdrive.'},
   {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Photosynthesis grows you in daylight, and they glow when lit. A full charge unlocks 3: photon flare.'},
@@ -1016,22 +1215,26 @@ const CODEX=[
   ['Contractile vacuole','Pumps out water that seeps into freshwater cells. It swells, then squeezes empty.','3J9T'],
   ['Archaellum','The archaeal propeller.','5O4U'],['Type IV pilus','A grappling hook.','2HI2'],['Type III injectisome','A molecular syringe.','2LPZ'],
 ];
+const ROLE={drift:'Drifts and photosynthesises or grazes',runner:'Runs and tumbles, flees bigger cells',denitrifier:'Turns nitrate back into nitrogen gas (bubbles)',swarm:'Hunts in a flock and nibbles you',hunter:'Chases and bites',shooter:'Shoots toxin darts',toxic:'Releases a toxin cloud',detritivore:'Eats debris, releases ammonium and food',nitrifier:'Turns ammonium into nitrate that feeds algae and your chloroplasts',sessile:'Anchored; some sting, some suck in food',filter:'Hops and filter-feeds',charger:'Dashes and bites',parasite:'Latches on and drains you; dodge to shake it off',armored:'Slow and heavily armoured'};for(const k in SP){const q=SP[k];if(q.ai&&q.w)CODEX.push([q.name,'Pond '+(q.lvl+1)+(q.u?' substratum':'')+'. '+ROLE[q.ai]+'.','—'])}
 $('codexBody').innerHTML=CODEX.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]==='—'?'—':r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')}</td></tr>`).join('');
 let paused=false;function openCodex(on){$('codex').hidden=!on;syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
 $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addEventListener('click',()=>openCodex(false));
 
 /* ================= population ================= */
-const TARGET_POP=38;let spawnNear=false;
-function speciesPool(){const L=LV(),out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>Math.min(level,LEVELS.length-1)&&level<LEVELS.length)continue;if(level<LEVELS.length&&s.lvl>level)continue;out.push([k,s.w*(L.newKind===k?2.2:1)])}return out}
+const TARGET_POP=44;let spawnNear=false;
+function speciesPool(){const lv=level%LEVELS.length,out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>lv)continue;if(S.sub){if(!s.u&&!s.both)continue}else if(s.u)continue;let w=s.w;if(!S.sub){if(s.lvl===lv)w*=2.2;else if(s.lvl<lv-3)w*=0.3}out.push([k,w])}return out}
 function addEliteWall(c){const t=Math.min(WALLS.length-1,Math.floor(c.lvl/30));const m=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.09,6,36).rotateX(Math.PI/2),toon(WALLCOL[t]));m.position.y=0.15;c.g.add(m);c.wallMesh=m}
 function spawnNPC(){const pool=speciesPool();let tot=0;for(const q of pool)tot+=q[1];let r=rand()*tot,kind=pool[0][0];for(const q of pool){r-=q[1];if(r<=0){kind=q[0];break}}
-  const m=SP[kind].mult;const b=Math.max(3,player.b*(m[0]+rand()*(m[1]-m[0])));
+  const m=SP[kind].mult;const b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));const pf=level%LEVELS.length;
   for(let k=0;k<30;k++){const t=openTiles[(rand()*openTiles.length)|0];const [x,z]=tileCenterRandom(t);const d=Math.hypot(x-player.x,z-player.z);
     if(d>(spawnNear?9:20)+player.r*6&&d<(spawnNear?24:55)+player.r*8&&!pointInRock(x,z)){const lv=Math.max(1,Math.round(PL.lvl*(0.7+rand()*0.5)));const elite=lv>=12&&rand()<0.12+lv/500;
-      const c=makeCell(kind,x,z,b,{},{lvl:lv,elite,hpMul:(1+lv*0.025)*(elite?1.8:1),dmgMul:(1+lv*0.02)*(elite?1.3:1),spdMul:1+Math.min(0.4,lv*0.004)});if(elite)addEliteWall(c);return}}}
+      const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.025)*(elite?1.8:1)*(1+0.12*pf)*(SP[kind].ai==='armored'?2:1),dmgMul:(1+lv*0.02)*(elite?1.3:1)*(1+0.08*pf),spdMul:1+Math.min(0.4,lv*0.004)});
+      if(SP[kind].ai==='swarm'){const fl={m:[]};const n=6+(rand()*6|0);for(let j=0;j<n;j++){const a=rand()*6.28,r=rand()*2.5;const c=makeCell(kind,x+Math.cos(a)*r,z+Math.sin(a)*r,b*(0.8+rand()*0.4),{},Object.assign(ex(),{elite:false,flock:fl}));fl.m.push(c)}return n}
+      const c=makeCell(kind,x,z,b,{},ex());if(elite)addEliteWall(c);return 1}}return 1}
 function maintain(){
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(c===player||c.eater||c.boss||c.remote)continue;if(Math.hypot(c.x-player.x,c.z-player.z)>80+player.r*10)disposeCell(c)}
-  let n=cells.length-1-(S.boss?1:0)-Net.remotes.size;while(n<TARGET_POP){spawnNPC();n++}
+  let n=cells.length-1-(S.boss?1:0)-Net.remotes.size;while(n<TARGET_POP){n+=spawnNPC()||1}
+  if(rand()<0.6){const src=seepTiles.length?seepTiles:openTiles;const [x,z]=tileCenterRandom(src[(rand()*src.length)|0]);if(Math.hypot(x-player.x,z-player.z)<60)for(let k=0;k<3;k++)spawnDebris(x+(rand()-.5)*2,z+(rand()-.5)*2)}
   for(let i=0;i<CMAX;i++)if(cpOn[i]&&Math.hypot(cpx[i]-player.x,cpz[i]-player.z)>85+player.r*10)killCope(i);
   const want=Math.min(CMAX-10,150+seepTiles.length*3);
   for(let k=0;k<10&&cpCount<want;k++){let x,z;if(seepTiles.length&&rand()<.6)[x,z]=tileCenterRandom(seepTiles[(rand()*seepTiles.length)|0]);else[x,z]=tileCenterRandom(openTiles[(rand()*openTiles.length)|0]);if(Math.hypot(x-player.x,z-player.z)<80+player.r*10)spawnCope(x,z,pickCopeClass())}
@@ -1039,15 +1242,63 @@ function maintain(){
 }
 
 /* ================= simulation ================= */
-function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player)S.nt+=db*0.5}
+function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player)S.nt+=db*0.35}
 function nutrient(v,x,z){const p=player;S.food+=v;v*=1+0.35*Math.max(0,stageOf(p)-1);if(stageOf(p)>=1&&stageOf(p)<=3&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
 function eatSmall(c){const isP=c===player,rr=c.r;
   for(let i=0;i<CMAX;i++){if(!cpOn[i]||c.r<=cps[i]*1.15)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,m=rr+cps[i]*0.5;if(dx*dx+dz*dz<m*m){
     if(c.kind==='euglena'&&daylight>0.3)continue;if(c.boss)continue;
-    grow(c,cpVal[i]*(isP?1:0.4));if(isP){S.pmf=Math.min(100,S.pmf+2+cpVal[i]);floatText(cpx[i],cpz[i],'+'+cpVal[i],true);sfx('eat',cpVal[i]);nutrient(cpVal[i],cpx[i],cpz[i])}killCope(i)}}
+    grow(c,cpVal[i]*(isP?geneM('food',0.06):0.4));if(isP){S.pmf=Math.min(100,S.pmf+2+cpVal[i]);floatText(cpx[i],cpz[i],'+'+cpVal[i],true);sfx('eat',cpVal[i]);nutrient(cpVal[i],cpx[i],cpz[i])}killCope(i)}}
   if(isP)for(let i=0;i<DMAX;i++){if(!dOn[i])continue;const dx=dx_[i]-c.x,dz=dz_[i]-c.z;if(dx*dx+dz*dz<(rr+.15)*(rr+.15)){grow(c,1);S.pmf=Math.min(100,S.pmf+2);nutrient(1,dx_[i],dz_[i]);killDebris(i)}}}
 function nearestCope(c,range,maxS){let bi=-1,bd=range*range;for(let i=0;i<CMAX;i+=2){if(!cpOn[i]||cps[i]*1.15>=maxS)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return bi}
+
+/* ---- nutrient cycle: detritivores -> ammonium -> nitrifiers -> nitrate -> algae & you ---- */
+const PUFF=[];const puffGeo=new THREE.TorusGeometry(1,0.12,6,20).rotateX(Math.PI/2);
+function addPuff(kind,x,z){if(PUFF.length>70){const o=PUFF.shift();scene.remove(o.m)}const m=new THREE.Mesh(puffGeo,new THREE.MeshBasicMaterial({color:kind==='n'?'#7dff5a':'#e8c86a',transparent:true,opacity:0.75,depthWrite:false}));m.position.set(x,0.05,z);m.scale.setScalar(0.6);scene.add(m);PUFF.push({k:kind,x,z,t:kind==='n'?16:12,m})}
+function nearPuff(kind,x,z,r){let bi=-1,bd=r*r;for(let i=0;i<PUFF.length;i++){const q=PUFF[i];if(q.k!==kind)continue;const d=(q.x-x)**2+(q.z-z)**2;if(d<bd){bd=d;bi=i}}return bi}
+function takePuff(i){const q=PUFF[i];scene.remove(q.m);q.m.material.dispose();PUFF.splice(i,1);return q}
+function clearPuffs(){while(PUFF.length)takePuff(0)}
+let nitTip=false;
+function updatePuffs(dt,t){for(let i=PUFF.length-1;i>=0;i--){const q=PUFF[i];q.t-=dt;q.m.scale.setScalar(0.6+0.25*Math.sin(t*3+i)+(q.k==='n'?0.3:0));q.m.material.opacity=Math.min(0.75,q.t*0.4);if(q.t<=0){takePuff(i);continue}
+  const p=player;if(p&&!S.dead&&q.k==='n'&&Math.hypot(p.x-q.x,p.z-q.z)<p.r+0.8){takePuff(i);grow(p,p.parts.chloro?2.5:1);if(p.parts.chloro)S.charge.photon=Math.min(100,S.charge.photon+20);nutrient(2,q.x,q.z);floatText(q.x,q.z,'nitrate',true);if(!nitTip){nitTip=true;toast(p.parts.chloro?'Nitrate from nitrifying bacteria: your chloroplasts love it.':'Nitrate made by nitrifiers. Chloroplasts would get even more out of it.',3)}}}}
+function nearDebris(c,r){let bi=-1,bd=r*r;for(let i=0;i<DMAX;i++){if(!dOn[i])continue;const d=(dx_[i]-c.x)**2+(dz_[i]-c.z)**2;if(d<bd){bd=d;bi=i}}return bi}
+function AI(c,sp,dt,t,threat,foe,fd){const p=player;let speed=1,want=c.a,turn=2;const sz=Math.pow(0.6/Math.max(0.3,c.r),0.2);
+  const wander=per=>{if((c.runT-=dt)<=0){c.runT=per*(0.6+rand()*0.8);c.want=c.a+(rand()-.5)*2.5}return c.want??c.a};
+  const flee=threat?Math.atan2(c.z-threat.z,c.x-threat.x):null;const toF=foe?Math.atan2(foe.z-c.z,foe.x-c.x):0;const pd=p&&!S.dead?Math.hypot(p.x-c.x,p.z-c.z):1e9;
+  switch(sp.ai){
+    case 'drift':{speed=0.5;turn=0.6;want=wander(5);if(sp.photo){const ni=nearPuff('n',c.x,c.z,4+c.r);if(ni>=0){takePuff(ni);c.b=Math.min(c.b0*2.6,c.b+c.b0*0.2);c.r=radiusOf(c.b)}}break}
+    case 'runner':case 'denitrifier':{speed=3*sz;turn=4;if(flee!=null&&threat.r>c.r*1.15){want=flee;c.tumbleT=0}else if(c.tumbleT>0){c.tumbleT-=dt;speed*=0.1;turn=0;c.a+=dt*9}
+      else{if(sp.ai==='denitrifier'){const ni=nearPuff('n',c.x,c.z,12);if(ni>=0){const q=PUFF[ni];if(Math.hypot(q.x-c.x,q.z-c.z)<c.r+0.6){takePuff(ni);for(let k=0;k<4;k++)spawnBubble(c.x+(rand()-.5),c.z+(rand()-.5),0.3+rand()*0.3)}else{want=Math.atan2(q.z-c.z,q.x-c.x);break}}}
+        if((c.runT-=dt)<=0){c.tumbleT=0.25;c.runT=0.8+rand()*1.5;const fi=nearestCope(c,10,c.r);c.want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x)+(rand()-.5):rand()*6.28}want=c.want??c.a}break}
+    case 'swarm':{speed=3.6;turn=5;const fl=c.flock;let n=0,ax=0,az=0,cx=0,cz=0,sx=0,sz2=0;if(fl)for(const o of fl.m){if(o===c||o.gone||o.eater)continue;n++;const dx=o.x-c.x,dz=o.z-c.z,d=Math.hypot(dx,dz)||1;cx+=o.x;cz+=o.z;ax+=Math.cos(o.a);az+=Math.sin(o.a);if(d<c.r*3){sx-=dx/d/d;sz2-=dz/d/d}}
+      let vx=Math.cos(c.a),vz=Math.sin(c.a);if(n){vx+=ax/n*0.6+(cx/n-c.x)*0.08+sx*0.9;vz+=az/n*0.6+(cz/n-c.z)*0.08+sz2*0.9}
+      const hunt=pd<18&&n>=2;if(hunt){vx+=(p.x-c.x)/pd*2.2;vz+=(p.z-c.z)/pd*2.2;speed=4.4;if(pd<c.r+p.r+0.15&&c.cool<=0){damage(p,3,c);c.cool=0.8}}else if(pd<10&&n<2){vx-=(p.x-c.x)/pd*2;vz-=(p.z-c.z)/pd*2}else{const w=wander(2);vx+=Math.cos(w)*0.5;vz+=Math.sin(w)*0.5}
+      want=Math.atan2(vz,vx);break}
+    case 'hunter':{speed=2.5*sz;turn=2.6;if(flee!=null&&threat.r>c.r*1.3&&threat!==foe)want=flee;else if(foe&&fd<9+c.r*2){want=toF;speed*=1.3;if(fd<c.r+foe.r+0.25&&c.cool<=0){damage(foe,10*clamp(c.r/foe.r,0.5,2),c);c.cool=1.3}}else want=wander(2.5);break}
+    case 'shooter':{speed=2.3*sz;turn=3;if(flee!=null&&threat.r>c.r*1.6)want=flee;else if(foe&&fd<9+c.r){want=toF+(fd<4?Math.PI:0.9);if(c.cool<=0){launch(c,toF+(rand()-.5)*0.15,{col:sp.col,dmg:22*clamp(c.r/0.9,0.6,2.5)});c.cool=2.6+rand()}}else want=wander(2);break}
+    case 'toxic':{speed=0.5;turn=0.6;want=wander(5);if(foe&&fd<3.5+c.r*2&&c.cool<=0){launchToxin(c,new THREE.Color(sp.col).getHex());c.cool=7+rand()*2}break}
+    case 'detritivore':{speed=1.9*sz;turn=2.6;if(flee!=null&&threat.r>c.r*1.2){want=flee;break}const di=nearDebris(c,14);if(di>=0){want=Math.atan2(dz_[di]-c.z,dx_[di]-c.x);if(Math.hypot(dx_[di]-c.x,dz_[di]-c.z)<c.r+0.4){killDebris(di);c.fed=(c.fed||0)+1;c.b=Math.min(c.b0*1.6,c.b+0.4);c.r=radiusOf(c.b);if(c.fed>=3){c.fed=0;addPuff('a',c.x,c.z);spawnCope(c.x,c.z,0);spawnCope(c.x+0.5,c.z,0)}}}else want=wander(3);break}
+    case 'nitrifier':{speed=1.3;turn=1.6;const ai=nearPuff('a',c.x,c.z,18);if(ai>=0){const q=PUFF[ai];want=Math.atan2(q.z-c.z,q.x-c.x);speed=1.8;if(Math.hypot(q.x-c.x,q.z-c.z)<c.r+0.7){takePuff(ai);addPuff('n',c.x,c.z)}}else{want=wander(4);if(rand()<dt*0.04)addPuff('n',c.x,c.z)}break}
+    case 'sessile':{speed=0;turn=0;if(sp.shape==='bell'){if(foe&&fd<3+c.r){c.contract=0.6}pulls.push({x:c.x,z:c.z,r:2.5+c.r*1.6,s:3})}if(c.contract>0){c.contract-=dt;if(c.wobble)c.wobble.scale.set(0.5,1,1)}
+      if(sp.shape==='sunburst'&&foe&&fd<c.r*1.9+foe.r){damage(foe,12*dt*clamp(c.r/foe.r,0.5,2),c)}break}
+    case 'filter':{turn=2;if(c.hopT>0){c.hopT-=dt;speed=6*c.hopT/0.4}else{speed=0.4;if((c.runT-=dt)<=0){c.runT=0.7+rand()*0.6;c.hopT=0.4;c.want=flee!=null&&threat.r>c.r?flee+(rand()-.5):c.a+(rand()-.5)*1.6}}want=c.want??c.a;pulls.push({x:c.x+Math.cos(c.a)*c.r,z:c.z+Math.sin(c.a)*c.r,r:2+c.r*1.4,s:3.5});break}
+    case 'charger':{turn=2.4;speed=1.3;if(c.dash>0){c.dash-=dt;speed=12;if(foe&&fd<c.r+foe.r+0.3&&!c.bit){damage(foe,24*clamp(c.r/foe.r,0.6,2),c);c.bit=true}}
+      else if(flee!=null&&threat.r>c.r*1.4)want=flee;else if(foe&&fd<6+c.r*1.5&&c.cool<=0){want=toF;if(Math.abs(angDiff(c.a,want))<0.3){c.dash=0.35;c.bit=false;c.cool=3.2}}else{const fi=nearestCope(c,8,c.r);want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x):wander(2)}break}
+    case 'parasite':{if(c.attached){if(S.dead||S.roll>0||(c.attT-=dt)<=0||c.hp<c.attHp){c.attached=false;c.cool=3;c.stun=0.6;if(S.roll>0)floatText(c.x,c.z,'shaken off',true);break}const a=p.a+c.attOff;c.x=p.x+Math.cos(a)*(p.r+c.r*0.95);c.z=p.z+Math.sin(a)*(p.r+c.r*0.95);c.a=a+Math.PI;damage(p,4*dt,c);return [0,c.a,0]}
+      speed=2.8*sz;turn=3.5;if(pd<12&&c.cool<=0){want=Math.atan2(p.z-c.z,p.x-c.x);if(pd<p.r+c.r+0.3){c.attached=true;c.attT=6;c.attHp=c.hp-25;c.attOff=Math.atan2(c.z-p.z,c.x-p.x)-p.a;toast(sp.name.split(' (')[0]+' latched on! Dodge (Space) to shake it off.',2)}}else want=wander(2.5);break}
+    case 'armored':{speed=0.8;turn=1;want=foe&&fd<6?toF:wander(4);if(foe&&fd<c.r+foe.r+0.2&&c.cool<=0){damage(foe,8,c);c.cool=1.5}break}
+  }
+  return [speed,want,turn]}
+
+/* ---- companion symbionts that unlock as you go deeper into the ponds ---- */
+let syms=[];
+function buildSymbionts(){for(const q of syms)scene.remove(q.m);syms=[];const lv=level>=LEVELS.length?99:level;const defs=[];
+  if(lv>=2)defs.push({k:'n',col:'#e0a070',name:'a nitrifier that makes nitrate for you'});if(lv>=5)defs.push({k:'d',col:'#e3c06a',name:'a muck digester that eats debris for you'});if(lv>=8)defs.push({k:'g',col:'#e0a0c0',name:'a guardian that shoots at enemies'});
+  defs.forEach((d,i)=>{const m=withOut(ell(0.32,0.26,0.32),toon(d.col),1.12);scene.add(m);syms.push(Object.assign(d,{m,ph:i*2.1,t:2+i,x:0,z:0}))})}
+function updateSymbionts(dt,t){const p=player;if(!p)return;for(const q of syms){q.m.visible=!S.dead;const a=t*1.4+q.ph,rr=p.r+1.2;q.x=p.x+Math.cos(a)*rr;q.z=p.z+Math.sin(a)*rr;q.m.position.set(q.x,0.3,q.z);if(S.dead)continue;q.t-=dt;
+  if(q.k==='n'&&q.t<=0){q.t=7;addPuff('n',q.x+(rand()-.5)*4,q.z+(rand()-.5)*4)}
+  if(q.k==='d'&&q.t<=0){const di=nearDebris(q,6);if(di>=0){q.t=0.6;killDebris(di);grow(p,0.5);nutrient(1,q.x,q.z)}else q.t=0.3}
+  if(q.k==='g'&&q.t<=0){let best=null,bd=10;for(const o of cells){if(o===p||o.remote||o.eater)continue;const d=Math.hypot(o.x-q.x,o.z-q.z);if(d<bd){bd=d;best=o}}if(best){q.t=2.5;launch(p,Math.atan2(best.z-p.z,best.x-p.x),{col:'#ffd6e6',dmg:10,speed:16,range:12})}else q.t=0.5}}}
 function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;
   if(c.boss){updateBoss(c,dt,t);return}
   const sp=SP[c.kind];
@@ -1063,7 +1314,8 @@ function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;
   if(c.kind==='diph'&&foe&&fd<3.5+c.r*2&&c.cool<=0){launchToxin(c,0xb38cf0);c.cool=6+rand()*2}
   if(c.kind==='didinium'&&foe&&fd<7+c.r&&c.cool<=0){launch(c,Math.atan2(foe.z-c.z,foe.x-c.x),{col:'#3f7fae',dmg:16,speed:14,slow:2,range:8+c.r});c.cool=3+rand()}
   let speed=0,want=c.a,turn=3;
-  switch(c.kind){
+  if(sp.ai){const r=AI(c,sp,dt,t,threat,foe,fd);speed=r[0];want=r[1];turn=r[2];if(c.attached){c.vx=c.vz=0;return}}
+  else switch(c.kind){
     case 'amoeba':{speed=1.1+0.25*Math.sin(t*1.4+c.x);turn=0.9;if(prey)want=Math.atan2(prey.z-c.z,prey.x-c.x);else{if((c.runT-=dt)<=0){c.runT=3+rand()*3;c.want=rand()*6.28}want=c.want}break}
     case 'ecoli':case 'vibrio':{speed=(c.kind==='vibrio'?4:2.6)*Math.pow(0.6/c.r,0.3);
       if(threat){want=Math.atan2(c.z-threat.z,c.x-threat.x);turn=4;c.tumbleT=0}
@@ -1087,12 +1339,12 @@ function updatePlayer(dt){
   const p=player,st=stageOf(p);updatePointerWorld();
   const dx=ptr.x-p.x,dz=ptr.z-p.z,dist=Math.hypot(dx,dz);
   const tumbling=st===0&&isTumble();S.running=!tumbling;
-  const turn=tumbling?10:p.parts.cilia?6:st===0?2.1:3.2;
+  const turn=tumbling?10:p.parts.cilia?7:st===0?3.4:5.2;
   if(dist>0.3&&S.jet<=0)p.a=turnToward(p.a,Math.atan2(dz,dx),turn*dt);
   let thrust=dist>p.r*1.2?1:0;if(tumbling)thrust*=0.1;
   const regen=p.parts.mito?10:5,pmfF=S.pmf>4?1:0.35;
-  let speed=ST2.spd()*(1.8+4.4*p.parts.stator/11)*(1+0.16*(p.parts.flagella-1))*(p.parts.cilia?1.25:1)*ST.speed[st]*pmfF*Math.pow(0.6/p.r,0.3);
-  if(st>0)speed=Math.max(speed,ST2.spd()*3.6*ST.speed[st]*(p.parts.cilia?1.25:1)*pmfF*Math.pow(0.6/p.r,0.3));
+  let speed=ST2.spd()*(1.8+4.4*p.parts.stator/11)*(1+0.16*(p.parts.flagella-1))*(p.parts.cilia?1.25:1)*ST.speed[st]*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04);
+  if(st>0)speed=Math.max(speed,ST2.spd()*3.6*ST.speed[st]*(p.parts.cilia?1.25:1)*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04));
   if(tileAt(p.x,p.z)===B&&!p.parts.pilus)speed*=LV().design==='marsh'?0.42:0.55;
   const sprint=isSprint()&&S.pmf>4&&thrust>0;if(sprint){speed*=1.8;if(S.overdrive<=0)S.pmf-=dt*(p.parts.mito?14:24);if(rand()<dt*8)spawnBubble(p.x-Math.cos(p.a)*p.r,p.z-Math.sin(p.a)*p.r,0.3+rand()*0.3)}
   if(S.overdrive>0){S.overdrive-=dt;speed*=2;S.pmf=100}
@@ -1109,7 +1361,7 @@ function updatePlayer(dt){
   if(S.jet>0){S.jet-=dt;tvx=Math.cos(p.a)*20;tvz=Math.sin(p.a)*20}
   if(S.roll>0){S.roll-=dt;const rs=Math.max(13,speed*3.2);tvx=Math.cos(S.rollA)*rs;tvz=Math.sin(S.rollA)*rs;p.vx=tvx;p.vz=tvz;if(rand()<dt*30)spawnBubble(p.x,p.z,0.3+rand()*0.3)}
   p.g.visible=!(S.iframe>0&&((S.iframe*24)|0)%2);if(S.pop>0){S.pop-=dt;p.popK=1+0.35*Math.sin((0.45-S.pop)/0.45*Math.PI)}else p.popK=1;if(S.lvlT>0){S.lvlT-=dt;if(S.lvlT<=0)maybeOpenLvl()}
-  const k=Math.min(1,dt*14);p.vx+=(tvx-p.vx)*k;p.vz+=(tvz-p.vz)*k;
+  const k=Math.min(1,dt*18);p.vx+=(tvx-p.vx)*k;p.vz+=(tvz-p.vz)*k;
   p.hp=Math.min(100,p.hp+dt*2.5);
   const spd=Math.hypot(p.vx,p.vz);if(spd>0.5&&rand()<dt*10)Water.drop(p.x-Math.cos(p.a)*p.r,p.z-Math.sin(p.a)*p.r,0.6+p.r*0.5,0.004*spd);
   if(p.parts.cilia)pulls.push({x:p.x,z:p.z,r:p.r*3.2+1.8,s:4.5+p.r});
@@ -1135,7 +1387,7 @@ function interactions(dt){const p=player,pst=stageOf(p);
       a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb}}
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(!c.eater)continue;const e=c.eater;if(!cells.includes(e)){c.eater=null;continue}
     c.eatT+=dt;const k=Math.min(1,dt*8);c.x+=(e.x-c.x)*k;c.z+=(e.z-c.z)*k;c.g.scale.setScalar(c.r*Math.max(0.01,1-c.eatT/0.45));
-    if(c.eatT>=0.45){grow(e,c.b*(e===p?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p){gainXP(clamp(c.b/p.b,0.4,3)*(c.elite?2:1));S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(c.b*0.7)+' nt',1.5);sfx('gulp')}
+    if(c.eatT>=0.45){grow(e,c.b*(e===p?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p){gainXP(clamp(c.b/p.b,0.4,3)*(c.elite?2:1));geneKill(c.kind);S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(c.b*0.7)+' nt',1.5);sfx('gulp')}
       if(c===p){c.eater=null;continue}disposeCell(c)}}}
 function startEngulf(big,small){if(small.remote){if(big===player){Net.hit(small,0,true);small.eatCd=3;grow(player,small.b*0.5);toast('You swallowed '+(small.nm||'another player')+'!',2);sfx('gulp')}return}if(big.remote)return;if(small===player&&S.iframe>0)return;if(big.kind==='amoeba')big.full=8;small.eater=big;small.eatT=0;if(small===player)killPlayer(big.kind==='amoeba'?'Swallowed by an amoeba.':'Swallowed by a bigger cell.')}
 function animateOrganelles(c,t,dt){const o=c.org;if(!o)return;
@@ -1176,7 +1428,7 @@ function animateCell(c,t,dt){const g=c.g;g.position.set(c.x,0,c.z);g.rotation.y=
   if(c.wheels)c.wheels.forEach((w,k)=>{w.rotation.y+=dt*(k?6:-6)});
   if(c.jaw){c.jaw.scale.x=1+0.3*Math.sin(t*10)}
   if(c.legs){const tun=c.tun>0;c.legs.forEach(L=>{L.leg.rotation.y=tun?0:0.45*Math.sin(t*5+L.k*1.4+(L.sd>0?0:Math.PI));L.leg.visible=!tun});if(c.segs)c.segs.forEach((s,k)=>{s.position.x=tun?0.45-k*0.32:0.9-k*0.62})}
-  if(c.cyclops)c.cyclops.rotation.z=0.12*Math.sin(t*7);
+  if(c.cyclops)c.cyclops.rotation.z=0.12*Math.sin(t*7);if(c.arms2)c.arms2.forEach(q=>{q.a.rotation.y=q.sd*(0.3+0.5*Math.sin(t*(c.hopT>0?16:5)))});if(c.segs2)c.segs2.forEach((sg,k)=>{sg.rotation.y=0.12*Math.sin(t*6-k*0.8)});if(c.claws)c.claws.forEach(q=>{q.arm.rotation.y=-q.sd*(0.5+(c.pinchA>0?-0.5:0.12*Math.sin(t*3)))});if(c.attached){g.rotation.y+=0.3*Math.sin(t*14)}
   if(c.geo){const pos=c.geo.attributes.position.array,b=c.base;
     const L=c.lobes.map((l,k)=>{const a=k===0?0.2*Math.sin(t*.7):l.a+0.3*Math.sin(t*.4+l.ph);return[Math.cos(a),Math.sin(a),0.35+0.3*Math.sin(t*1.3+l.ph)]});
     for(let i=0;i<pos.length;i+=3){const x=b[i],y=b[i+1],z=b[i+2];let s=1;for(const l of L){const d=x*l[0]+z*l[1];if(d>0){const d2=d*d;s+=l[2]*d2*d2*d2}}pos[i]=x*s;pos[i+1]=y*0.55;pos[i+2]=z*s}
@@ -1184,8 +1436,9 @@ function animateCell(c,t,dt){const g=c.g;g.position.set(c.x,0,c.z);g.rotation.y=
   if(isP){animateOrganelles(c,t,dt);animateTentacles(c,t,dt)}}
 
 /* ================= jazz: one generated style per pond ================= */
-const Music={ctx:null,on:true,started:false,timer:0,style:null,pending:null};
-const mtof=m=>440*Math.pow(2,(m-69)/12);
+const Music={ctx:null,on:true,started:false,timer:0,style:null,pending:null,tr:0,tempo:1,sub:false};
+const mtof=m=>440*Math.pow(2,(m+Music.tr-69)/12);
+function musicSub(on){Music.sub=on;Music.tr=on?-4:0;Music.tempo=on?0.78:1;const ctx=Music.ctx;if(!ctx)return;const t=ctx.currentTime;Music.lp.frequency.cancelScheduledValues(t);Music.lp.frequency.setTargetAtTime(on?620:20000,t,0.6);Music.lfoG.gain.setTargetAtTime(on?260:0,t,0.6);Music.vg.gain.setTargetAtTime(on?0.75:0.28,t,0.6)}
 const STYLES=[
   {name:'medium swing in F',bpm:84,meter:4,swing:0.64,bass:'walk',drums:'swing',vibe:0.13,
     chords:[{r:41,v:[57,60,64,67],t:4},{r:38,v:[53,57,60,64],t:3},{r:43,v:[58,62,65,69],t:3},{r:36,v:[58,62,64,69],t:4},{r:45,v:[55,60,64,67],t:3},{r:38,v:[54,57,60,64],t:4},{r:43,v:[58,62,65,69],t:3},{r:36,v:[58,62,64,69],t:4}],
@@ -1200,10 +1453,12 @@ const STYLES=[
     chords:[{r:45,v:[55,59,60,64],t:3},{r:38,v:[54,57,60,64],t:4},{r:43,v:[54,57,59,62],t:4},{r:36,v:[52,55,59,62],t:4},{r:41,v:[52,57,59,64],t:4},{r:40,v:[56,62,65],t:4},{r:45,v:[55,59,60,64],t:3},{r:40,v:[56,62,65],t:4}],
     comp:[[[0,0]],[[0,0],[2,1]],[[0,0],[3,0]]]},
 ];
+function trStyle(b,name,semi,bpm,o){const s=STYLES[b];return Object.assign({},s,{name,bpm,chords:s.chords.map(c=>({r:c.r+semi,v:c.v.map(m=>m+semi),t:c.t}))},o||{})}
+STYLES.push(trStyle(1,'samba-bossa in G minor',5,126,{vibe:0.12}),trStyle(0,'slow drag swing in B flat',5,70,{vibe:0.18}),trStyle(2,'bright waltz in G',4,118),trStyle(3,'midnight ballad in C minor',3,56,{vibe:0.3}),trStyle(1,'up-tempo bossa in E minor',2,136,{vibe:0.07}),trStyle(0,'hard swing in A flat',3,108,{vibe:0.1}));
 function audioInit(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;const ctx=new AC();Music.ctx=ctx;
-  const master=ctx.createGain();master.gain.value=0;Music.master=master;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;master.connect(comp);comp.connect(ctx.destination);
+  const master=ctx.createGain();master.gain.value=0;Music.master=master;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=20000;lpf.Q.value=4;Music.lp=lpf;const lfo=ctx.createOscillator();lfo.frequency.value=0.23;const lfoG=ctx.createGain();lfoG.gain.value=0;lfo.connect(lfoG);lfoG.connect(lpf.frequency);lfo.start();Music.lfoG=lfoG;master.connect(lpf);lpf.connect(comp);comp.connect(ctx.destination);
   const verb=ctx.createConvolver();const len=ctx.sampleRate*2.4,ir=ctx.createBuffer(2,len,ctx.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}verb.buffer=ir;
-  const vg=ctx.createGain();vg.gain.value=0.28;verb.connect(vg);vg.connect(master);Music.verb=verb;
+  const vg=ctx.createGain();vg.gain.value=0.28;Music.vg=vg;verb.connect(vg);vg.connect(master);Music.verb=verb;
   const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;Music.noise=nb;
   const sfxG=ctx.createGain();sfxG.gain.value=0.5;sfxG.connect(comp);Music.sfx=sfxG;return true}
 function aout(node,send=0.3){node.connect(Music.master);if(send){const g=Music.ctx.createGain();g.gain.value=send;node.connect(g);g.connect(Music.verb)}}
@@ -1219,7 +1474,7 @@ function vibe(m,t){const ctx=Music.ctx,f=mtof(m);const o=ctx.createOscillator();
   const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.09,t+0.008);g.gain.exponentialRampToValueAtTime(0.0005,t+1.6);
   const trem=ctx.createOscillator();trem.frequency.value=5.2;const tg=ctx.createGain();tg.gain.value=0.025;trem.connect(tg);tg.connect(g.gain);o.connect(g);o2.connect(g2);g2.connect(g);aout(g,0.5);[o,o2,trem].forEach(x=>{x.start(t);x.stop(t+1.7)})}
 function bassNote(n){while(n>50)n-=12;while(n<33)n+=12;return n}
-function playStep(step,t){const Y=Music.style,beat=60/Y.bpm,per=Y.meter*2,e=step%per,bi=e>>1,off=e&1,bar=Math.floor(step/per),ch=Y.chords[bar%Y.chords.length],nx=Y.chords[(bar+1)%Y.chords.length];
+function playStep(step,t){const Y=Music.style,beat=60/(Y.bpm*Music.tempo),per=Y.meter*2,e=step%per,bi=e>>1,off=e&1,bar=Math.floor(step/per),ch=Y.chords[bar%Y.chords.length],nx=Y.chords[(bar+1)%Y.chords.length];
   // bass
   if(Y.bass==='walk'&&!off){let n=bi===0?ch.r:bi===1?ch.r+(rand()<.5?ch.t:7):bi===2?ch.r+(rand()<.6?7:ch.t+(ch.t===3?4:3)):nx.r+(rand()<.5?-1:1);bass(bassNote(n),t,beat*0.92)}
   if(Y.bass==='bossa'){if(e===0)bass(bassNote(ch.r),t,beat*1.4);if(e===3)bass(bassNote(ch.r+7),t,beat*0.45);if(e===4)bass(bassNote(ch.r+7),t,beat*1.4);if(e===7)bass(bassNote(nx.r),t,beat*0.45)}
@@ -1235,9 +1490,9 @@ function playStep(step,t){const Y=Music.style,beat=60/Y.bpm,per=Y.meter*2,e=step
   for(const h of Music.pattern||[])if(h[0]===bi&&h[1]===off){const vel=0.05+rand()*0.025;const arp=Y.drums==='brush'?0.06:Y.drums==='bossa'?0.006:0.012;ch.v.forEach((m,k)=>ep(m,t+k*arp,Y.drums==='brush'?beat*2.5:beat*0.7,vel,Y.drums==='bossa'))}
   if(rand()<Y.vibe&&bar%4!==3){const pool=ch.v.map(m=>m+12).concat(ch.v.map(m=>m+24));vibe(pool[(rand()*pool.length)|0],t)}}
 function schedule(){const ctx=Music.ctx;while(Music.next<ctx.currentTime+0.2){if(Music.pending&&Music.step%(Music.style.meter*2)===0){Music.style=Music.pending;Music.pending=null;Music.step=0}
-  const Y=Music.style,beat=60/Y.bpm;playStep(Music.step,Music.next);Music.next+=(Music.step%2===0?beat*Y.swing:beat*(1-Y.swing));Music.step++}}
+  const Y=Music.style,beat=60/(Y.bpm*Music.tempo);playStep(Music.step,Music.next);Music.next+=(Music.step%2===0?beat*Y.swing:beat*(1-Y.swing));Music.step++}}
 function setStyle(i){const s=STYLES[i%STYLES.length];if(!Music.style)Music.style=s;else if(Music.style!==s)Music.pending=s}
-function startMusic(){if(!Music.ctx&&!audioInit())return;const ctx=Music.ctx;ctx.resume();if(!Music.style)setStyle(LV().style);if(!Music.started){Music.started=true;Music.step=0;Music.next=ctx.currentTime+0.15;Music.timer=setInterval(schedule,30)}
+function startMusic(){if(!Music.ctx&&!audioInit())return;const ctx=Music.ctx;ctx.resume();if(!Music.style)setStyle(LV().style);musicSub(!!S.sub);if(!Music.started){Music.started=true;Music.step=0;Music.next=ctx.currentTime+0.15;Music.timer=setInterval(schedule,30)}
   Music.master.gain.cancelScheduledValues(ctx.currentTime);Music.master.gain.setTargetAtTime(Music.on?0.55:0,ctx.currentTime,0.4)}
 function toggleMusic(){Music.on=!Music.on;$('sound').textContent=Music.on?'♪ Music on':'♪ Music off';if(Music.ctx)Music.master.gain.setTargetAtTime(Music.on?0.55:0,Music.ctx.currentTime,0.3);else if(Music.on)startMusic()}
 $('sound').addEventListener('click',()=>{if(!Music.ctx){Music.on=true;startMusic();$('sound').textContent='♪ Music on';return}toggleMusic()});
@@ -1272,7 +1527,7 @@ function drawClock(){const ctx=clockCtx,ph=dayClock/DAY_LEN;ctx.clearRect(0,0,56
   const a=Math.PI+ph*Math.PI*2;ctx.fillStyle=daylight>0.15?'#ffc23d':'#f2f0e6';ctx.beginPath();ctx.arc(Math.cos(a)*16,Math.sin(a)*16,7,0,7);ctx.fill();ctx.lineWidth=2;ctx.stroke();ctx.restore();
   const txt=daylight<0.15?'Night':ph<0.25?'Morning':ph<0.5?'Afternoon':'Dusk';$('clockTxt').textContent=`${LV().name} · Day ${dayCount} · ${txt}`}
 const miniCtx=$('minic').getContext('2d');
-function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);if(gate){ctx.fillStyle=gate.open?'#9ff7ff':'#a7744a';ctx.fillRect(gate.x*s-6,0,12,5)}if(remains){ctx.fillStyle='#2bd9ff';ctx.beginPath();ctx.arc(remains.x*s,remains.z*s,4,0,7);ctx.fill()}
+function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);if(gate){ctx.fillStyle=gate.open?'#9ff7ff':'#a7744a';ctx.fillRect(gate.x*s-6,0,12,5)}if(siphon){ctx.strokeStyle=siphon.open?(S.sub?'#9ff7ff':'#6a4aa0'):'#555';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(siphon.x*s,siphon.z*s,5,0,7);ctx.stroke()}if(remains){ctx.fillStyle='#2bd9ff';ctx.beginPath();ctx.arc(remains.x*s,remains.z*s,4,0,7);ctx.fill()}
   for(const c of cells){if(c===player)continue;ctx.fillStyle=c.boss?'#c6487a':c.remote?c.colHex:SP[c.kind].col;ctx.beginPath();ctx.arc(c.x*s,c.z*s,c.boss?6:Math.max(1.8,c.r*s*1.3),0,7);ctx.fill();if(c.boss){ctx.strokeStyle='#22343c';ctx.lineWidth=2;ctx.stroke()}}
   if(!S.dead){ctx.fillStyle=PLAYER_COL;ctx.strokeStyle='#22343c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x*s,player.z*s,3.5,0,7);ctx.fill();ctx.stroke()}}
 function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';$('sNt').textContent=Math.floor(S.nt)+' nt';
@@ -1332,7 +1587,7 @@ P2PRoom.prototype={
 const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map(),hitSeq:0,out:[],fxSeq:0,fxOut:[],lastFx:new Map(),nick:'',hue:(Math.random()*360)|0,pvp:false,status:'Solo',sendT:0,joining:false,shown:'',
   pvpWith(o){return !!(this.pvp&&o&&o.pvp)},
   async init(){try{const c=window.claude;const room=c&&typeof c.use==='function'?await c.use('room'):null;if(room){this.room=room;this.mode='claude'}else{this.room=P2P;this.mode='p2p'}await this.joinPond()}catch(e){this.status='Solo ('+((e&&e.code)||'error')+')'}},
-  roomName(){return this.mode==='p2p'?('s'+seed):('p'+seed+'-l'+level).slice(0,48)},
+  roomName(){return this.mode==='p2p'?('s'+seed):('p'+seed+'-l'+netLv()).slice(0,48)},
   async joinPond(){if(!this.room||this.joining)return;const name=this.roomName();if(this.named&&this.named.name===name)return;this.joining=true;
     try{if(this.named){const old=this.named;this.named=null;old.leave().catch(()=>{})}this.clear();const r=await this.room.join(name);this.named=r;
       r.onPeers(ch=>this.onPeers(ch),()=>{if(this.named===r){this.named=null;this.clear();this.status='Solo'}});this.status='Online'}catch(e){const c=(e&&e.code)||'error';this.status=c==='peerjs_blocked'?'Solo (could not load multiplayer)':c==='p2p_timeout'?'Solo (no connection)':'Solo (could not join: '+c+')'}
@@ -1340,7 +1595,7 @@ const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map()
   onLevel(){this.clear();if(this.room)this.joinPond()},
   drop(id,c){if(c.tag)c.tag.remove();if(cells.includes(c))disposeCell(c);this.remotes.delete(id)},
   clear(){for(const [id,c] of [...this.remotes])this.drop(id,c)},
-  onPeers(ch){const seen=new Set();for(const p of ch.peers){if(p.sameTab){this.me=p.peer;continue}if(p.kind!=='viewer')continue;if((((p.presence||{}).lv)|0)!==level)continue;seen.add(p.peer);this.upsert(p)}
+  onPeers(ch){const seen=new Set();for(const p of ch.peers){if(p.sameTab){this.me=p.peer;continue}if(p.kind!=='viewer')continue;if((((p.presence||{}).lv)|0)!==netLv())continue;seen.add(p.peer);this.upsert(p)}
     for(const [id,c] of [...this.remotes])if(!seen.has(id))this.drop(id,c)},
   upsert(p){const q=p.presence||{};const num=(v,a,b,d)=>Number.isFinite(v)?clamp(v,a,b):d;
     if(!Number.isFinite(q.x)||!Number.isFinite(q.z))return;
@@ -1364,7 +1619,7 @@ const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map()
     else if(h.k==='w'){launchWave(c,n(h.m,1,60,8),0,okCol(h.c),n(h.s,1,40,9));waves[waves.length-1].ghost=true}},
   hit(o,amt,eat){if(!this.named)return;this.hitSeq++;this.out.push({t:o.peer,d:Math.round(amt),i:this.hitSeq,e:eat?1:0});if(this.out.length>8)this.out.shift()},
   update(dt){if(this.named&&player){this.sendT-=dt;if(this.sendT<=0){this.sendT=1/15;const p=player;
-      this.named.presence({x:Math.round(p.x*100)/100,z:Math.round(p.z*100)/100,a:Math.round(Math.atan2(Math.sin(p.a),Math.cos(p.a))*100)/100,r:Math.round(p.r*1000)/1000,st:stageOf(p),hp:Math.max(0,Math.round(p.hp)),nm:this.nick,hue:this.hue,dead:S.dead>0?1:0,pvp:this.pvp?1:0,lv:level,pl:PL.lvl,h:this.out,fx:this.fxOut}).catch(()=>{})}}
+      this.named.presence({x:Math.round(p.x*100)/100,z:Math.round(p.z*100)/100,a:Math.round(Math.atan2(Math.sin(p.a),Math.cos(p.a))*100)/100,r:Math.round(p.r*1000)/1000,st:stageOf(p),hp:Math.max(0,Math.round(p.hp)),nm:this.nick,hue:this.hue,dead:S.dead>0?1:0,pvp:this.pvp?1:0,lv:netLv(),pl:PL.lvl,h:this.out,fx:this.fxOut}).catch(()=>{})}}
     for(const c of this.remotes.values()){const k=Math.min(1,dt*10);c.x+=(c.tx-c.x)*k;c.z+=(c.tz-c.z)*k;c.a=turnToward(c.a,c.ta,dt*12);c.vx=c.vz=0;if(c.eatCd>0)c.eatCd-=dt;c.g.visible=!c.dead;
       pv.set(c.x,1.2+c.r,c.z-c.r*1.2).project(camera);const on=!c.dead&&pv.z<1&&Math.abs(pv.x)<1.05&&Math.abs(pv.y)<1.05;c.tag.hidden=!on;if(on){c.tag.style.left=((pv.x+1)/2*innerWidth)+'px';c.tag.style.top=((1-pv.y)/2*innerHeight)+'px'}}
     const n=this.remotes.size,txt=this.named?(n?('You + '+n+' here'):'Just you so far'):this.status;if(txt!==this.shown){this.shown=txt;$('sNet').textContent=txt}}
@@ -1376,7 +1631,7 @@ function frame(now){requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
   if(S.started&&!paused){
     pulls.length=0;updateDay(dt);
-    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const keep=Object.assign({},player.parts),b=Math.max(10,player.b*0.6);dropRemains(player.x,player.z,player.b-b,Math.floor(S.nt*0.5));S.nt=Math.ceil(S.nt*0.5);disposeCell(player);spawnPlayer(b,keep);renderEvo();renderAbil();renderCharges()}}
+    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const cur=snapState(),sn=S.snap||cur,dx=player.x,dz=player.z;Object.assign(PL,JSON.parse(JSON.stringify(sn.pl)));S.nt=sn.nt;disposeCell(player);spawnPlayer(sn.b,Object.assign({},sn.parts));dropRemains(dx,dz,cur);renderEvo();renderAbil();renderCharges()}}
     else updatePlayer(dt);
     for(const c of cells){if(c!==player&&!c.eater&&!c.remote)updateNPC(c,dt,t)}
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
@@ -1384,6 +1639,8 @@ function frame(now){requestAnimationFrame(frame);
     updateCopes(dt,t);updateDebris(dt,t);updateBubbles(dt,t);
     if((popT-=dt)<=0){popT=0.5;maintain()}
     if(!S.bossSpawned&&S.food>=LV().goal*loopMul())spawnBoss();
+    if(S.sub&&!S.bossSpawned&&(S.subT+=dt)>10)spawnBoss();
+    updatePuffs(dt,t);updateSymbionts(dt,t);updateSiphon(dt,t);
     if(S.levelDone>0){S.levelDone-=dt;if(S.levelDone<=0){S.levelDone=0;showLevelDone()}}
     if(rand()<dt*2.5){const a=rand()*6.28,d=rand()*18;Water.drop(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,0.5+rand()*0.6,0.008+rand()*0.012)}
     for(const pd of pads){pd.m.position.x+=pd.vx*dt;pd.m.position.z+=pd.vz*dt;if(pd.m.position.x<0||pd.m.position.x>WORLD)pd.vx*=-1;if(pd.m.position.z<0||pd.m.position.z>WORLD)pd.vz*=-1}
@@ -1400,7 +1657,7 @@ function frame(now){requestAnimationFrame(frame);
   if(flashT>0){flashT-=dt;$('flash').style.opacity=Math.max(0,flashT*1.6)}
   const h=13+player.r*9;camPos.set(player.x,h,player.z+h*0.5);camera.position.lerp(camPos,Math.min(1,dt*4));camera.lookAt(camera.position.x,0,camera.position.z-h*0.5);
   if(snow){snow.material.uniforms.uT.value=t;snow.material.uniforms.uC.value.set(camera.position.x,0,camera.position.z-h*0.5)}
-  if(S.started&&!paused&&lmb&&keyLayout==='mouse'&&player&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
+  if(S.started&&!paused&&lmb&&keyLayout!=='qwer'&&player&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   Water.render()}
@@ -1409,15 +1666,23 @@ function frame(now){requestAnimationFrame(frame);
 function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
-  if(S.pil){scene.remove(S.pil.line);S.pil=null}}
-function startLevel(sd,parts,b,nt){if(!parts)resetPL();clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
-  Object.assign(S,{nt,pmf:100,food:0,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0});$('boss').hidden=true;
-  dayClock=DAY_LEN*(level%LEVELS.length===3?0.55:0.12);dayCount=1;updateDay(0);
+  if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs()}
+function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();const L=LV();
+  if(S.started)toast('Pond '+(level+1)+': '+L.name+', home of '+(FLORA[L.flora]||FLORA.open).name+'. Beat the boss to open the grate at the north edge. A siphon somewhere leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':''),5.5)}
+function snapState(){return {pl:JSON.parse(JSON.stringify(PL)),parts:Object.assign({},player.parts),b:player.b,nt:S.nt}}
+function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.nt,hp=player.hp;
+  if(down){S.surfFood=S.food;S.sub=true}else S.sub=false;
+  buildArea(down?(S.seedNow^0x5f17):S.seedNow,keep,b,nt,down?0:(S.surfFood||0));player.hp=hp;
+  if(down){if(siphon){player.x=siphon.x+4;player.z=siphon.z+4;rockPush(player)}toast('You sink into the '+LV().name+'. The music goes murky down here. The only way back up is past the sub-boss.',4.5)}
+  else{if(siphon){player.x=siphon.x;player.z=siphon.z+5;rockPush(player);siphon.cd=6}if(S.surfBeaten){S.bossSpawned=true;if(gate){gate.open=true;gate.t=10}}toast('Back up in '+LV().name+'.',3)}
+  sfx('evolve')}
+function buildArea(sd,parts,b,nt,food){clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
+  Object.assign(S,{nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
+  dayClock=DAY_LEN*(L.night?0.55:0.12);dayCount=1;updateDay(0);
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
   for(let k=0;k<70;k++){const a=rand()*6.28,d=3+rand()*20;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
-  renderEvo();renderAbil();renderCharges();setStyle(L.style);
-  Net.onLevel();
-  if(S.started)toast('Pond '+(level+1)+': '+L.name+', home of '+(FLORA[L.design]||FLORA.open).name+'. Beat the boss to open the grate at the north edge.',4.5)}
+  renderEvo();renderAbil();renderCharges();setStyle(L.style);musicSub(!!S.sub);buildSymbionts();
+  Net.onLevel()}
 Water.init();resize();buildSnow();
 $('levelCards').innerHTML=LEVELS.map((L,i)=>`<div class="lv"><b>${i+1}. ${L.name}</b>${L.blurb}<br><span class="note">${STYLES[L.style].name}</span></div>`).join('');
 const seedEl=$('seed');let seed=(()=>{const d=new Date();let h=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();h=Math.imul(h^0x9e3779b9,2654435761)>>>0;return h%900000+100000})();try{const m=/^#p(\d{1,9})$/.exec(location.hash);if(m)seed=+m[1]}catch(e){}seedEl.value=seed;
@@ -1430,12 +1695,12 @@ $('go').addEventListener('click',()=>{$('start').hidden=true;S.started=true;if(M
 const nickEl=$('nick');nickEl.value='Cell-'+((Math.random()*900+100)|0);Net.nick=nickEl.value;nickEl.addEventListener('input',()=>{Net.nick=nickEl.value.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,16)});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');Net.pvp=b.dataset.mode==='pvp'}));
 function applyKeys(){document.querySelectorAll('[data-keys]').forEach(x=>x.classList.toggle('sel',x.dataset.keys===keyLayout));const KM=KEYMAP[keyLayout];$('abKeys').textContent=[KM.pilus,KM.spear,KM.toxin,KM.engulf,KM.cnido].join(' ');if(player)renderAbil()}
-document.querySelectorAll('[data-keys]').forEach(b=>b.addEventListener('click',()=>{keyLayout=b.dataset.keys;try{localStorage.setItem('pd-keys2',keyLayout)}catch(e){}applyKeys()}));applyKeys();
+document.querySelectorAll('[data-keys]').forEach(b=>b.addEventListener('click',()=>{keyLayout=b.dataset.keys;try{localStorage.setItem('pd-keys3',keyLayout)}catch(e){}applyKeys()}));applyKeys();
 Net.init();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
 window.__game={S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
-  get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100}};
+  get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100}};
 })();
 </script>
 
