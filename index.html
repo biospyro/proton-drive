@@ -168,7 +168,8 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
     <p>You start as a small bacterium in a sunny pond. Eat copepods and other cells, grow, and evolve real molecular machines. You can go on to become a eukaryote, a colony, a multicellular animal and finally a stinging Hydra. Clear four ponds by beating each pond's boss.</p>
     <div class="levels" id="levelCards"></div>
     <div class="keys">
-      <kbd>Mouse / touch</kbd><span>Swim toward the pointer, or steer with the arrow keys<span id="wasdNote" hidden> or WASD</span>. <kbd>Shift</kbd> sprints. <kbd>Space</kbd> tumbles while you're a bacterium.</span>
+      <kbd>Mouse / touch</kbd><span>Swim toward the pointer, or steer with the arrow keys<span id="wasdNote" hidden> or WASD</span>. <kbd>Shift</kbd> sprints. <kbd>Space</kbd> dodge-rolls through attacks. <kbd>X</kbd> or right-click tumbles while you're a bacterium.</span>
+      <kbd>Energy</kbd><span>Your energy bar is stamina: attacks and dodges spend it and it refills after a short pause. Enemies glow before they shoot, so watch for the wind-up. If you die, you drop half your nucleotides: swim back to the glowing remains to get them back.</span>
       <kbd id="abKeys">Q W E R T</kbd><span>Pilus, spear, toxin cloud, engulfing lunge and cnidocyte volley, once evolved.</span>
       <kbd>1 2 3 4</kbd><span>Organelle specials, usable when charged: enzyme burst, ATP overdrive, photon flare and water jet.</span>
       <kbd>V C M</kbd><span>Evolve pop-up, codex, music.</span>
@@ -205,7 +206,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 (()=>{
 "use strict";
 /* ================= basics ================= */
-const TILE=4,N=40,WORLD=TILE*N,SURF_Y=4.2;
+const TILE=4,SURF_Y=4.2;let N=40,WORLD=TILE*N;
 const W=0,NU=1,B=2,R=3;
 const rand=Math.random;
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -384,18 +385,23 @@ const Water={rtA:null,rtB:null,res:0,sceneRT:null,drops:[],dropU:Array.from({len
 let creekPh=0,tiles=null,rockGrid=[],worldObjs=[],floorCanvas=null,seepTiles=[],openTiles=[],floorMat=null,pads=[];
 const tileAt=(x,z)=>tiles[clamp((z/TILE)|0,0,N-1)*N+clamp((x/TILE)|0,0,N-1)];
 const FLOOR_VS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
-const FLOOR_FS=`uniform float uFlow;uniform float uPh;uniform sampler2D map;uniform sampler2D uH;uniform vec2 uHd;uniform float uSim;uniform float uT;uniform float uDay;uniform vec3 uWater;varying vec2 vUv;
+const FLOOR_FS=`uniform float uWS;uniform float uFlow;uniform float uPh;uniform sampler2D map;uniform sampler2D uH;uniform vec2 uHd;uniform float uSim;uniform float uT;uniform float uDay;uniform vec3 uWater;varying vec2 vUv;
 void main(){vec3 base=texture2D(map,vUv).rgb;vec2 p=vUv*58.0;
 float c=sin(p.x*1.3+uT*0.7+sin(p.y*0.9+uT*0.5)*1.6)*sin(p.y*1.1-uT*0.6+sin(p.x*0.8-uT*0.45)*1.6);
 float caus=smoothstep(0.6,0.85,c)*0.1*uDay;
 if(uSim>0.5){vec2 q=vec2(vUv.x,1.0-vUv.y);float h=texture2D(uH,q).r;float lap=texture2D(uH,q+vec2(uHd.x,0.0)).r+texture2D(uH,q-vec2(uHd.x,0.0)).r+texture2D(uH,q+vec2(0.0,uHd.y)).r+texture2D(uH,q-vec2(0.0,uHd.y)).r-4.0*h;
 float rc=clamp(-lap*45.0,0.0,1.0);caus+=smoothstep(0.15,0.6,rc)*0.18*(0.3+0.7*uDay);float sh=clamp(lap*45.0,0.0,1.0);caus-=smoothstep(0.3,0.8,sh)*0.05;}
-if(uFlow>0.5){float wx=vUv.x*160.0,wz=(1.0-vUv.y)*160.0;float cy=(20.0+sin(wx/4.0*0.25+uPh)*6.0+0.5)*4.0;float dd=abs(wz-cy)/4.0;float m=1.0-smoothstep(1.2,2.3,dd);float st=smoothstep(0.7,0.95,sin((wx-uT*3.0)*0.9+sin(wz*0.7)*1.2)*sin(wz*2.1+wx*0.15));caus+=st*0.16*m*(0.4+0.6*uDay);base=mix(base,vec3(0.36,0.56,0.6),m*0.55);float bank=smoothstep(1.7,2.0,dd)*(1.0-smoothstep(2.0,2.4,dd));base=mix(base,vec3(0.42,0.36,0.22),bank*0.6);}
+if(uFlow>0.5){float wx=vUv.x*uWS,wz=(1.0-vUv.y)*uWS;float cy=(uWS/8.0+sin(wx/4.0*0.25+uPh)*6.0+0.5)*4.0;float dd=abs(wz-cy)/4.0;float m=1.0-smoothstep(1.2,2.3,dd);float st=smoothstep(0.7,0.95,sin((wx-uT*3.0)*0.9+sin(wz*0.7)*1.2)*sin(wz*2.1+wx*0.15));caus+=st*0.16*m*(0.4+0.6*uDay);base=mix(base,vec3(0.36,0.56,0.6),m*0.55);float bank=smoothstep(1.7,2.0,dd)*(1.0-smoothstep(2.0,2.4,dd));base=mix(base,vec3(0.42,0.36,0.22),bank*0.6);}
 vec3 col=mix(base,uWater,0.3)*(0.6+0.4*uDay)+caus;gl_FragColor=vec4(col,1.0);}`;
 function buildWorld(seed){
+  N=Math.round(40*Math.pow(1.2,level));WORLD=TILE*N;
   const L=LV();let forced=null;creekPh=(seed%628)/100;
   if(L.design==='creek'){forced=new Map();for(let x=1;x<N-1;x++){const cy=Math.round(N/2+Math.sin(x*0.25+creekPh)*6);for(let y=cy-1;y<=cy+1;y++)forced.set(y*N+x,(x===1||x===N-2)?B:W)}}
-  tiles=wfc(seed,L.weights,forced);
+  {const vr=mulberry32(seed^0x5bd1e995);const w=L.weights.map(x=>x*(0.7+vr()*0.6));forced=forced||new Map();
+    const nc=2+(vr()*3|0);for(let k=0;k<nc;k++){const cx=4+vr()*(N-8),cy=4+vr()*(N-8),rr=2+vr()*2.5;for(let y=Math.floor(cy-rr);y<=cy+rr;y++)for(let x=Math.floor(cx-rr);x<=cx+rr;x++){if(x<2||y<2||x>N-3||y>N-3)continue;const i=y*N+x;if(!forced.has(i)&&Math.hypot(x-cx,y-cy)<=rr)forced.set(i,W)}}
+    const ni=1+(vr()*3|0);for(let k=0;k<ni;k++){const cx=5+vr()*(N-10),cy=5+vr()*(N-10);let ok=true;for(let y=cy-3|0;y<=cy+3;y++)for(let x=cx-3|0;x<=cx+3;x++)if(forced.has((y|0)*N+(x|0)))ok=false;if(!ok)continue;
+      for(let y=Math.floor(cy-2);y<=cy+2;y++)for(let x=Math.floor(cx-2);x<=cx+2;x++){const d=Math.hypot(x-cx,y-cy);if(d<=1.2)forced.set(y*N+x,R);else if(d<=2.2)forced.set(y*N+x,B)}}
+    tiles=wfc(seed,w,forced);let bad=true;for(let i=0;i<N*N;i++)if(tiles[i]){bad=false;break}if(bad)tiles=wfc(seed,L.weights,null)}
   for(const o of worldObjs){scene.remove(o);if(o.geometry&&o.geometry!==GEO.cloud)o.geometry.dispose()}worldObjs=[];pads=[];
   const rnd=mulberry32(seed^0x9e3779b9);
   const px=8,c0=document.createElement('canvas');c0.width=c0.height=N*px;const x0=c0.getContext('2d');
@@ -404,7 +410,7 @@ function buildWorld(seed){
   fx.fillStyle=L.tiles[0];fx.fillRect(0,0,N*px,N*px);fx.filter='blur(4px)';fx.drawImage(c0,0,0);fx.filter='none';
   for(let k=0;k<1800;k++){fx.fillStyle=`rgba(120,100,60,${rnd()*0.12})`;fx.beginPath();fx.arc(rnd()*N*px,rnd()*N*px,rnd()*1.6,0,7);fx.fill()}
   const tex=new THREE.CanvasTexture(floorCanvas);
-  floorMat=new THREE.ShaderMaterial({uniforms:{map:{value:tex},uH:{value:Water.rtA?Water.rtA.texture:Water.blank},uHd:{value:new THREE.Vector2(1/(Water.res||256),1/(Water.res||256))},uSim:{value:Water.res?1:0},uT:{value:0},uDay:{value:1},uWater:{value:new THREE.Color(L.water)},uFlow:{value:L.design==='creek'?1:0},uPh:{value:creekPh}},vertexShader:FLOOR_VS,fragmentShader:FLOOR_FS});
+  floorMat=new THREE.ShaderMaterial({uniforms:{map:{value:tex},uH:{value:Water.rtA?Water.rtA.texture:Water.blank},uHd:{value:new THREE.Vector2(1/(Water.res||256),1/(Water.res||256))},uSim:{value:Water.res?1:0},uT:{value:0},uDay:{value:1},uWater:{value:new THREE.Color(L.water)},uWS:{value:WORLD},uFlow:{value:L.design==='creek'?1:0},uPh:{value:creekPh}},vertexShader:FLOOR_VS,fragmentShader:FLOOR_FS});
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(WORLD,WORLD),floorMat);floor.rotation.x=-Math.PI/2;floor.position.set(WORLD/2,-0.7,WORLD/2);scene.add(floor);worldObjs.push(floor);
   rockGrid=Array.from({length:N*N},()=>[]);seepTiles=[];openTiles=[];
   const rocks=[],tufts=[],leaves=[];
@@ -429,8 +435,8 @@ function buildWorld(seed){
   const lm=new THREE.InstancedMesh(lg,toon('#9a6a3a'),Math.max(1,leaves.length));
   leaves.forEach((f,i)=>{d.position.set(f[0],-0.62,f[1]);d.rotation.set(0,f[3],0);d.scale.setScalar(f[2]);d.updateMatrix();lm.setMatrixAt(i,d.matrix)});lm.count=leaves.length;scene.add(lm);worldObjs.push(lm);
   if(L.design==='lily'||L.design==='marsh'){const stems=[];const isL=L.design==='lily';
-    for(let i=0;i<N*N;i++){const t=tiles[i],tx=i%N,ty=(i/N)|0;if(!tx||!ty||tx===N-1||ty===N-1)continue;const pr=isL?(t===W?0.07:0):(t===B?0.55:t===W?0.04:0);
-      if(rnd()<pr){const n=isL?1:1+(rnd()*3|0);for(let k=0;k<n;k++){const x=(tx+.2+rnd()*.6)*TILE,z=(ty+.2+rnd()*.6)*TILE,r=isL?0.45+rnd()*0.15:0.22+rnd()*0.12;stems.push([x,z,r]);rockGrid[i].push([x,z,r])}}}
+    for(let i=0;i<N*N;i++){const t=tiles[i],tx=i%N,ty=(i/N)|0;if(!tx||!ty||tx===N-1||ty===N-1)continue;const pr=isL?(t===W?0.05:0):(t===B?0.16:t===W?0.015:0);
+      if(rnd()<pr){const n=isL?1:1+(rnd()*2|0);for(let k=0;k<n;k++){const x=(tx+.2+rnd()*.6)*TILE,z=(ty+.2+rnd()*.6)*TILE,r=isL?0.45+rnd()*0.15:0.22+rnd()*0.12;stems.push([x,z,r]);rockGrid[i].push([x,z,r])}}}
     const sg=new THREE.CylinderGeometry(1,1,1,isL?10:6);sg.translate(0,0.5,0);
     const sm=new THREE.InstancedMesh(sg,toon(isL?'#5f9e48':'#4c6b3a'),Math.max(1,stems.length)),so=new THREE.InstancedMesh(sg,OUT,Math.max(1,stems.length));const h=SURF_Y+0.7;
     stems.forEach((q,i)=>{d.position.set(q[0],-0.7,q[1]);d.rotation.set((rnd()-.5)*0.12,0,(rnd()-.5)*0.12);d.scale.set(q[2],h,q[2]);d.updateMatrix();sm.setMatrixAt(i,d.matrix);d.scale.set(q[2]*1.3,h,q[2]*1.3);d.updateMatrix();so.setMatrixAt(i,d.matrix)});
@@ -439,7 +445,7 @@ function buildWorld(seed){
   for(let k=0;k<nPads;k++){const m=new THREE.Mesh(GEO.cloud,softMat(0x0d3a3a,L.design==='lily'?0.2:0.12));m.scale.setScalar(L.design==='lily'?6+rnd()*5:5+rnd()*6);m.position.set(rnd()*WORLD,-0.66,rnd()*WORLD);scene.add(m);worldObjs.push(m);pads.push({m,vx:(rnd()-.5)*0.4,vz:(rnd()-.5)*0.4})}
 }
 function rockPush(c){const tx=(c.x/TILE)|0,ty=(c.z/TILE)|0;let hit=false;
-  for(let y=ty-1;y<=ty+1;y++)for(let x=tx-1;x<=tx+1;x++){if(x<0||y<0||x>=N||y>=N)continue;for(const r of rockGrid[y*N+x]){const dx=c.x-r[0],dz=c.z-r[1],d=Math.hypot(dx,dz),m=r[2]*0.92+c.r*0.85;if(d<m&&d>1e-4){c.x=r[0]+dx/d*m;c.z=r[1]+dz/d*m;hit=true}}}
+  for(let y=ty-1;y<=ty+1;y++)for(let x=tx-1;x<=tx+1;x++){if(x<0||y<0||x>=N||y>=N)continue;for(const r of rockGrid[y*N+x]){if(r[2]<c.r*0.35)continue;const dx=c.x-r[0],dz=c.z-r[1],d=Math.hypot(dx,dz),m=r[2]*0.92+Math.min(c.r*0.85,r[2]*0.6+0.8);if(d<m&&d>1e-4){c.x=r[0]+dx/d*m;c.z=r[1]+dz/d*m;hit=true}}}
   c.x=clamp(c.x,TILE*.9,WORLD-TILE*.9);c.z=clamp(c.z,TILE*.9,WORLD-TILE*.9);return hit}
 function pointInRock(x,z){const tx=(x/TILE)|0,ty=(z/TILE)|0;if(tx<0||ty<0||tx>=N||ty>=N)return true;for(let y=ty-1;y<=ty+1;y++)for(let xx=tx-1;xx<=tx+1;xx++){if(xx<0||y<0||xx>=N||y>=N)continue;for(const r of rockGrid[y*N+xx])if(Math.hypot(x-r[0],z-r[1])<r[2]*0.9)return true}return false}
 function flowAt(x,z){if(LV().design!=='creek')return null;const tx=x/TILE,cy=N/2+Math.sin(tx*0.25+creekPh)*6+0.5,dd=Math.abs(z/TILE-cy);if(dd>2.3)return null;const sp=3.2*(1-Math.max(0,dd-1)/1.3);const sl=Math.cos(tx*0.25+creekPh)*1.5;const l=Math.hypot(1,sl);return [sp/l,sp*sl/l]}
@@ -528,7 +534,7 @@ const SP={
   euglena:{name:'Euglena',col:'#7cc95a',mult:[0.8,1.8],w:12,lvl:0,photo:true},
   diatomC:{name:'Centric diatom',col:'#e0ae4a',mult:[0.4,1.5],w:8,lvl:0,photo:true,shell:true},
   diatomP:{name:'Pennate diatom',col:'#d4a04a',mult:[0.4,1.5],w:8,lvl:0,photo:true,shell:true},
-  amoeba:{name:'Amoeba',col:'#a6c9a2',mult:[2.2,4.2],w:7,lvl:0},
+  amoeba:{name:'Amoeba',col:'#a6c9a2',mult:[1.2,2.2],w:5,lvl:0},
   paramecium:{name:'Paramecium',col:'#ef9fc0',mult:[0.9,1.8],w:16,lvl:1},
   didinium:{name:'Didinium',col:'#8fcdf0',mult:[0.9,1.5],w:12,lvl:2},
   cyclops:{name:'Cyclops copepod',col:'#c75b4a',mult:[1.2,2.2],w:10,lvl:3},
@@ -659,7 +665,7 @@ function makeCell(kind,x,z,b,parts,extra){
   c.g=kind==='player'?buildPlayer(c):kind==='remote'?buildRemote(c):buildSpecies(c);scene.add(c.g);cells.push(c);return c}
 function disposeCell(c){scene.remove(c.g);if(c.vortex){scene.remove(c.vortex);c.vortex=null}if(c.mat)c.mat.dispose();if(c.geo)c.geo.dispose();if(c.beads)c.beads.forEach(m=>m.dispose());const i=cells.indexOf(c);if(i>=0)cells.splice(i,1);if(c===S.boss)S.boss=null}
 function rebuildPlayer(){scene.remove(player.g);if(player.vortex){scene.remove(player.vortex);player.vortex=null}player.mat.dispose();player.g=buildPlayer(player);scene.add(player.g)}
-function eatRatio(e,t){if(t.boss||e.boss||e.remote)return 1e9;if(t.remote&&(e!==player||!Net.pvpWith(t)||t.eatCd>0||t.dead))return 1e9;let r=e===player?ST.ratio[stageOf(e)]:(e.kind==='amoeba'?1.12:1.25);if(SP[t.kind]&&SP[t.kind].shell)r*=1.25;return r}
+function eatRatio(e,t){if(t.boss||e.boss||e.remote)return 1e9;if(t.remote&&(e!==player||!Net.pvpWith(t)||t.eatCd>0||t.dead))return 1e9;let r=e===player?ST.ratio[stageOf(e)]:(e.kind==='amoeba'?1.5:1.25);if(SP[t.kind]&&SP[t.kind].shell)r*=1.25;return r}
 const canEngulfCells=c=>c===player||c.kind==='amoeba';
 
 /* ================= day / night ================= */
@@ -675,7 +681,7 @@ function updateDay(dt){dayClock+=dt;if(dayClock>=DAY_LEN){dayClock-=DAY_LEN;dayC
   if(snow)snow.material.uniforms.uA.value=lerp(LV().design==='marsh'?0.95:0.35,0.6,daylight)}
 
 /* ================= state & input ================= */
-const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spear:0,toxin:0,engulf:0,cnido:0},lunge:0,stabAnim:0,eaten:0,deaths:0,food:0,boss:null,bossSpawned:false,levelDone:0,
+const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spear:0,toxin:0,engulf:0,cnido:0,dodge:0},roll:0,rollA:0,iframe:0,rd:0,lunge:0,stabAnim:0,eaten:0,deaths:0,food:0,boss:null,bossSpawned:false,levelDone:0,
   charge:{protein:0,atp:0,photon:0,vac:0},overdrive:0,jet:0,slow:0,tentT:0,ribFlash:0};
 function spawnPlayer(b,parts){let x=WORLD/2,z=WORLD/2;for(let k=0;k<200;k++){const t=openTiles[(rand()*openTiles.length)|0];[x,z]=tileCenterRandom(t);if(!pointInRock(x,z)&&tileAt(x,z)===W)break}player=makeCell('player',x,z,b,parts);player.hp=100}
 const keys={};let ptrSX=innerWidth/2,ptrSY=innerHeight/2,rmb=false,ptrActive=false;const hold={tumble:false,sprint:false};
@@ -684,6 +690,7 @@ let keyLayout='qwer';try{if(localStorage.getItem('pd-keys')==='wasd')keyLayout='
 const KEYMAP={qwer:{pilus:'Q',spear:'W',toxin:'E',engulf:'R',cnido:'T'},wasd:{pilus:'Q',spear:'E',toxin:'F',engulf:'R',cnido:'G'}};
 const FIRE={pilus:()=>firePilus(),spear:()=>fireSpear(),toxin:()=>fireToxin(),engulf:()=>fireEngulf(),cnido:()=>fireCnido()};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=true;if(k===' ')e.preventDefault();
+  if(k===' '&&!e.repeat&&S.started&&!S.levelDone&&$('evoPop').hidden)doDodge();
   if(k==='m')toggleMusic();if(!S.started||S.levelDone)return;
   if(!$('evoPop').hidden){if(k==='v'||k==='escape')openEvo(false);return}
   {const KM=KEYMAP[keyLayout];for(const id in KM)if(KM[id].toLowerCase()===k){if(!e.repeat)FIRE[id]();break}}
@@ -714,25 +721,27 @@ const projectiles=[],projPool={};
 const HOT=new THREE.MeshBasicMaterial({color:'#e8124f',side:THREE.BackSide});
 const HALO=new THREE.MeshBasicMaterial({color:'#ff2d6f',transparent:true,opacity:0.45,depthWrite:false});
 function projMesh(col,big){const key=col+(big?'b':'');let m=(projPool[key]||(projPool[key]=[])).pop();if(!m){m=withOut(GEO.spear,toon(col),1.25);if(big){const h=new THREE.Mesh(GEO.cloud,HALO);h.scale.set(0.42,1,0.22);h.position.y=-0.05;m.add(h);const o=m.children[0];o.material=HOT;o.scale.setScalar(1.45)}m.userData.key=key}scene.add(m);return m}
-function launch(att,a,o){const foe=att!==player&&!att.remote;const m=projMesh(o.col,foe);const sp=o.speed||18;projectiles.push({x:att.x+Math.cos(a)*att.r,z:att.z+Math.sin(a)*att.r,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,life:(o.range||(8+att.r*3))/sp,owner:att,dmg:o.dmg,slow:o.slow||0,m,a,foe,size:(o.size||(1+att.r*0.4))*(foe?1.7:1)})}
-function updateProjectiles(dt){for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];p.life-=dt;let done=p.life<=0;
+function launch(att,a,o){const foe=att!==player&&!att.remote;if(att===player)Net.fx({k:'p',a:Math.round(a*100)/100,c:o.col,s:o.speed||18,g:Math.round(o.range||(8+att.r*3)),z:Math.round((o.size||(1+att.r*0.4))*100)/100});const m=projMesh(o.col,foe);const sp=o.speed||18;projectiles.push({x:att.x+Math.cos(a)*att.r,z:att.z+Math.sin(a)*att.r,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,life:(o.range||(8+att.r*3))/sp,owner:att,dmg:o.dmg,slow:o.slow||0,m,a,foe,wind:foe&&!o.instant?0.45:0,size:(o.size||(1+att.r*0.4))*(foe?1.7:1)})}
+function updateProjectiles(dt){for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];
+  if(p.wind>0){p.wind-=dt;const ow=p.owner;if(!cells.includes(ow)){p.wind=0;p.life=0}else{p.x=ow.x+Math.cos(p.a)*ow.r;p.z=ow.z+Math.sin(p.a)*ow.r}p.m.position.set(p.x,1.0,p.z);p.m.rotation.y=-p.a;p.m.scale.setScalar(p.size*(0.35+0.65*(1-p.wind/0.45))*(1+0.15*Math.sin(p.wind*60)));if(p.life>0)continue}
+  p.life-=dt;let done=p.life<=0;
   for(let s=0;s<3&&!done;s++){p.x+=p.vx*dt/3;p.z+=p.vz*dt/3;if(pointInRock(p.x,p.z)){done=true;break}
-    for(const o of cells){if(o===p.owner||o.eater)continue;if(o.remote&&(o.dead||!(p.owner===player&&Net.pvpWith(o))))continue;if(o===player&&S.dead)continue;if(p.owner.kind===o.kind&&o!==player)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<o.r+0.15){damage(o,p.dmg*clamp(p.owner.r/o.r,0.5,2),p.owner);if(p.slow){if(o===player)S.slow=p.slow;else o.slow=p.slow}done=true;break}}}
+    for(const o of cells){if(p.ghost)break;if(o===p.owner||o.eater)continue;if(o.remote&&(o.dead||!(p.owner===player&&Net.pvpWith(o))))continue;if(o===player&&S.dead)continue;if(p.owner.kind===o.kind&&o!==player)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<o.r+0.15){damage(o,p.dmg*clamp(p.owner.r/o.r,0.5,2),p.owner);if(p.slow){if(o===player)S.slow=p.slow;else o.slow=p.slow}done=true;break}}}
   p.m.position.set(p.x,p.foe?1.0:0.2,p.z);p.m.rotation.y=-p.a;p.m.scale.setScalar(p.size);
   if(done){scene.remove(p.m);projPool[p.m.userData.key].push(p.m);projectiles.splice(i,1)}}}
 const clouds=[];
-function launchToxin(att,col){const m=new THREE.Mesh(GEO.cloud,softMat(col,0.32));const ring=new THREE.Mesh(GEO.ring,new THREE.MeshBasicMaterial({color:0x22343c,transparent:true,opacity:.5}));m.add(ring);ring.position.y=0.01;scene.add(m);clouds.push({x:att.x,z:att.z,r:0.5,max:2.2+att.r*2.4,life:3.2,owner:att,dps:14+att.r*4,m});Water.drop(att.x,att.z,2+att.r,0.06)}
-function updateClouds(dt,t){for(let i=clouds.length-1;i>=0;i--){const c=clouds[i];c.life-=dt;c.r=Math.min(c.max,c.r+dt*c.max*1.6);c.m.position.set(c.x,0.05,c.z);c.m.scale.setScalar(c.r*(1+0.04*Math.sin(t*6)));c.m.material.opacity=0.32*Math.min(1,c.life);
-  for(const o of cells){if(o===c.owner||o.eater||(c.owner.kind===o.kind&&o!==player))continue;if(o===player&&S.dead)continue;if(Math.hypot(o.x-c.x,o.z-c.z)<c.r+o.r*0.5){o._tox=(o._tox||0)+c.dps*dt;if(o._tox>=4){damage(o,o._tox,c.owner);o._tox=0}}}
+function launchToxin(att,col){if(att===player)Net.fx({k:'c',c:col});const m=new THREE.Mesh(GEO.cloud,softMat(col,0.32));const ring=new THREE.Mesh(GEO.ring,new THREE.MeshBasicMaterial({color:0x22343c,transparent:true,opacity:.5}));m.add(ring);ring.position.y=0.01;scene.add(m);clouds.push({x:att.x,z:att.z,r:0.5,max:(2.2+att.r*2.4)*(att===player?[1,1.15,1.35,1.7,2.3][stageOf(att)]:1),life:3.2,owner:att,dps:14+att.r*4,m});Water.drop(att.x,att.z,2+att.r,0.06)}
+function updateClouds(dt,t){for(let i=clouds.length-1;i>=0;i--){const c=clouds[i];c.life-=dt;c.r=Math.min(c.max,c.r+dt*c.max*1.6);c.m.position.set(c.x,c.owner===player?0.9:0.05,c.z);c.m.scale.setScalar(c.r*(1+0.04*Math.sin(t*6)));c.m.material.opacity=0.32*Math.min(1,c.life);
+  for(const o of cells){if(c.ghost)break;if(o===c.owner||o.eater||(c.owner.kind===o.kind&&o!==player))continue;if(o===player&&S.dead)continue;if(Math.hypot(o.x-c.x,o.z-c.z)<c.r+o.r*0.5){o._tox=(o._tox||0)+c.dps*dt;if(o._tox>=4){damage(o,o._tox,c.owner);o._tox=0}}}
   if(c.life<=0){scene.remove(c.m);c.m.material.dispose();c.m.children[0].material.dispose();clouds.splice(i,1)}}}
 const waves=[];// expanding shockwave rings
-function launchWave(att,max,dmg,col,speed=9){const m=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.8,depthWrite:false}));scene.add(m);waves.push({x:att.x,z:att.z,r:att.r*0.8,max,dmg,owner:att,m,hit:new Set(),speed});Water.drop(att.x,att.z,3+att.r,0.12)}
+function launchWave(att,max,dmg,col,speed=9){if(att===player)Net.fx({k:'w',m:Math.round(max*10)/10,c:col,s:speed});const m=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.8,depthWrite:false}));scene.add(m);waves.push({x:att.x,z:att.z,r:att.r*0.8,max,dmg,owner:att,m,hit:new Set(),speed});Water.drop(att.x,att.z,3+att.r,0.12)}
 function updateWaves(dt){for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r+=w.speed*dt;w.m.position.set(w.x,0.1,w.z);w.m.scale.setScalar(w.r);w.m.material.opacity=0.8*(1-w.r/w.max);
-  for(const o of cells){if(o===w.owner||o.eater||w.hit.has(o))continue;if(o===player&&S.dead)continue;if(w.owner!==player&&o!==player&&!w.owner.boss)continue;if(w.owner.boss&&o!==player)continue;const d=Math.hypot(o.x-w.x,o.z-w.z);if(Math.abs(d-w.r)<o.r+0.5){w.hit.add(o);damage(o,w.dmg,w.owner);const nx=(o.x-w.x)/(d||1),nz=(o.z-w.z)/(d||1);o.x+=nx*1.2;o.z+=nz*1.2}}
+  for(const o of cells){if(w.ghost)break;if(o===w.owner||o.eater||w.hit.has(o))continue;if(o===player&&S.dead)continue;if(w.owner!==player&&o!==player&&!w.owner.boss)continue;if(w.owner.boss&&o!==player)continue;const d=Math.hypot(o.x-w.x,o.z-w.z);if(Math.abs(d-w.r)<o.r+0.5){w.hit.add(o);damage(o,w.dmg,w.owner);const nx=(o.x-w.x)/(d||1),nz=(o.z-w.z)/(d||1);o.x+=nx*1.2;o.z+=nz*1.2}}
   if(w.r>=w.max){scene.remove(w.m);w.m.material.dispose();waves.splice(i,1)}}}
 function damage(o,amt,att){
   if(o.remote){if(att===player&&Net.pvpWith(o)&&!o.dead){Net.hit(o,amt,false);o.flash=1;if(amt>0.8)floatText(o.x,o.z,'-'+Math.round(amt))}return}
-  if(o===player){if(S.dead)return;amt=amt*(o.parts.capsule?0.65:1)/ST.hp[stageOf(o)];o.hp-=amt;o.flash=1;if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
+  if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}amt=amt*(o.parts.capsule?0.65:1)/ST.hp[stageOf(o)];o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
     if(o.hp<=0)killPlayer(att&&att.remote?'Beaten by '+(att.nm||'another player')+'.':att&&att.boss?'Beaten by '+BOSS[att.boss].name.split(',')[0]+'.':att&&att.kind==='vibrio'?'Speared by Vibrio cholerae.':att&&att.kind==='diph'?'Poisoned by diphtheria toxin.':att&&att.kind?'Taken down by '+SP[att.kind].name+'.':'Your membrane burst.');return}
   if(o.boss){if(o.tun>0){floatText(o.x,o.z,'tun!',true);return}amt*=o.armor}
   o.hp-=amt;o.flash=1;o.hpShow=3;if(amt>0.8)floatText(o.x,o.z,'-'+Math.max(1,Math.round(amt)));
@@ -743,23 +752,31 @@ function lyse(o,att){const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5
   if(o.boss){bossDefeated(o);disposeCell(o);return}
   if(att===player){toast(SP[o.kind].name+' burst open. Eat the pieces!',1.6);sfx('burst')}
   disposeCell(o)}
-function killPlayer(msg){if(S.dead)return;S.dead=2.8;S.deaths++;toast(msg+' Respawning…',2.8);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
+function killPlayer(msg){if(S.dead)return;S.dead=2.8;S.deaths++;toast(msg+' Respawning… Your remains hold half your nucleotides: go back and touch them.',3.2);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
 function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));scene.add(l);return l}
 function setLine(l,x1,z1,x2,z2){const a=l.geometry.attributes.position.array;a[0]=x1;a[1]=0.1;a[2]=z1;a[3]=x2;a[4]=0.1;a[5]=z2;l.geometry.attributes.position.needsUpdate=true}
 const flashes=[];function lineFlash(x1,z1,x2,z2,col,life){const l=makeLine(col);setLine(l,x1,z1,x2,z2);flashes.push({l,life})}
 function updateFlashes(dt){for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;if(f.life<=0){scene.remove(f.l);f.l.geometry.dispose();f.l.material.dispose();flashes.splice(i,1)}}}
 const ptrAng=()=>Math.atan2(ptr.z-player.z,ptr.x-player.x);
+let remains=null;
+function clearRemains(){if(remains){scene.remove(remains.m);remains=null}}
+function dropRemains(x,z,b,nt){const lost=remains;clearRemains();if(lost)toast('Your old remains are gone for good.',2.5);if(b<1&&nt<1)return;
+  const g=new THREE.Group();const core=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),new THREE.MeshBasicMaterial({color:'#9ff7ff'}));const ring=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:'#e8fbff',transparent:true,opacity:0.7,depthWrite:false}));ring.scale.setScalar(1.3);g.add(core,ring);g.position.set(x,0.8,z);scene.add(g);
+  remains={x,z,b,nt,m:g,ring}}
+function updateRemains(t){if(!remains||!player||S.dead)return;remains.m.position.y=0.8+Math.sin(t*3)*0.2;remains.ring.scale.setScalar(1.3+0.25*Math.sin(t*4));
+  if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){player.b+=remains.b;player.r=radiusOf(player.b);S.nt+=remains.nt;floatText(player.x,player.z,'+'+Math.round(remains.b)+' fg',true);toast('You got your remains back: +'+remains.nt+' nt',2.5);sfx('evolve');clearRemains()}}
 function canAct(){return player&&!S.dead&&!S.levelDone}
-function firePilus(){const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.cd.pilus=1.0;
+function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}S.pmf-=20;S.rd=0.8;S.cd.dodge=0.75;S.roll=0.26;S.iframe=0.42;S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
+function firePilus(){const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=1.0;
   const a=ptrAng(),dx=Math.cos(a),dz=Math.sin(a),L=5+p.r*5;let best=null,bt=L;
   for(const o of cells){if(o===p||o.eater)continue;const ox=o.x-p.x,oz=o.z-p.z,t=ox*dx+oz*dz;if(t<0||t>bt)continue;if(Math.abs(ox*dz-oz*dx)<o.r+0.25){bt=t;best=o}}
   let rockT=null;for(let t=p.r;t<bt;t+=0.4){if(pointInRock(p.x+dx*t,p.z+dz*t)){rockT=t;break}}if(rockT!==null){best=null;bt=rockT}
   S.pil={t:0,target:best,tx:p.x+dx*bt,tz:p.z+dz*bt,hit:!!best||rockT!==null,line:makeLine()};sfx('pilus')}
-function fireSpear(){const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.cd.spear=0.7;S.stabAnim=0.25;
+function fireSpear(){const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
   launch(p,ptrAng(),{col:'#ff7f5c',dmg:30*clamp(p.r/0.9,0.6,2.5)});Water.drop(p.x,p.z,1.2,0.05);sfx('spear')}
-function fireToxin(){const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.cd.toxin=6;launchToxin(p,0x9bdc5a);sfx('toxin')}
-function fireEngulf(){const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
-function fireCnido(){const p=player;if(!canAct())return;if(!p.parts.cnido){toast('Evolve cnidocytes first');return}if(S.cd.cnido>0||S.pmf<20)return;S.pmf-=20;S.cd.cnido=3;
+function fireToxin(){const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.rd=0.8;S.cd.toxin=6;launchToxin(p,0x9bdc5a);sfx('toxin')}
+function fireEngulf(){const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
+function fireCnido(){const p=player;if(!canAct())return;if(!p.parts.cnido){toast('Evolve cnidocytes first');return}if(S.cd.cnido>0||S.pmf<20)return;S.pmf-=20;S.rd=0.8;S.cd.cnido=3;
   const n=stageOf(p)===4?14:10;for(let k=0;k<n;k++)launch(p,p.a+k/n*Math.PI*2,{col:'#ffffff',dmg:24*clamp(p.r/1.5,0.7,2.5),speed:16,range:6+p.r*2.5,size:0.7+p.r*0.2});Water.drop(p.x,p.z,2+p.r,0.07);sfx('cnido')}
 function special(kind){const p=player;if(!canAct())return;const need={protein:'ribo',atp:'mito',photon:'chloro',vac:'vacuole'}[kind];
   const label={protein:'Ribosomes and ER',atp:'Mitochondria',photon:'Chloroplasts',vac:'Contractile vacuole'}[kind];
@@ -802,10 +819,10 @@ function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx
 
 /* ================= evolution ================= */
 const PARTS=[
-  {grp:'Body',id:'stage1',name:'Become a eukaryote',protein:'Nucleus and microtubule cytoskeleton',pdb:'1JFF',cost:()=>60,req:p=>p.b<30?'Needs 30 fg biomass':'',effect:'A bigger, tougher cell with a see-through membrane, so you can watch your organelles work. Unlocks organelles, cilia and the phagocytic cup.'},
-  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>!p.parts.stage1?'Become a eukaryote first':p.b<70?'Needs 70 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
-  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>!p.parts.stage2?'Form a colony first':p.b<140?'Needs 140 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
-  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>!p.parts.stage3?'Become multicellular first':p.b<220?'Needs 220 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
+  {grp:'Body',id:'stage1',name:'Become a eukaryote',protein:'Nucleus and microtubule cytoskeleton',pdb:'1JFF',cost:()=>60,req:p=>p.b<45?'Needs 45 fg biomass':'',effect:'A bigger, tougher cell with a see-through membrane, so you can watch your organelles work. Unlocks organelles, cilia and the phagocytic cup.'},
+  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>!p.parts.stage1?'Become a eukaryote first':p.b<110?'Needs 110 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
+  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
+  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
   {grp:'Organelles',id:'ribo',name:'Ribosomes & rough ER',protein:'80S ribosome on the endoplasmic reticulum, plus Golgi',pdb:'4V6X',cost:()=>35,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Digested food becomes protein: ribosomes flash, and Golgi vesicles carry it out. A full charge unlocks 1: enzyme burst.'},
   {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Energy refills twice as fast and they glow as they make ATP. A full charge unlocks 2: ATP overdrive.'},
   {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Photosynthesis grows you in daylight, and they glow when lit. A full charge unlocks 3: photon flare.'},
@@ -820,6 +837,7 @@ const PARTS=[
   {grp:'Weapons',id:'cnido',name:'Cnidocytes',protein:'Nematocysts: coiled, harpoon-like stinging capsules',pdb:null,cost:()=>70,req:p=>stageOf(p)<3?'Become multicellular first':'',effect:'Cnidocyte key: fire a ring of stinging nematocyst darts in every direction.'},
   {grp:'Defence',id:'capsule',name:'Capsule',protein:'Polysaccharide coat, Wza exporter',pdb:'2J58',cost:()=>25,effect:'A slimy outer coat. You take 35% less damage.'},
 ];
+for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*1.6)}
 const evolist=$('evolist');
 const GRPS=[...new Set(PARTS.map(P=>P.grp))];let evoTab=null;
 const canBuy=P=>{const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
@@ -846,7 +864,8 @@ $('evoBtn').addEventListener('click',()=>openEvo(true));$('evoClose').addEventLi
 const CHG=[{k:'protein',key:'1',part:'ribo',name:'Ribosomes · ER',sp:'Enzyme burst'},{k:'atp',key:'2',part:'mito',name:'Mitochondria',sp:'ATP overdrive'},{k:'photon',key:'3',part:'chloro',name:'Chloroplasts',sp:'Photon flare'},{k:'vac',key:'4',part:'vacuole',name:'Contractile vacuole',sp:'Water jet'}];
 const ABIL=[
   {id:'sprint',key:'Shift',name:'Sprint',has:()=>true,hold:'sprint'},
-  {id:'tumble',key:'Space',name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
+  {id:'dodge',key:'Space',name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
+  {id:'tumble',key:'X',name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
   {id:'pilus',get key(){return KEYMAP[keyLayout].pilus},name:'Pilus',has:()=>player.parts.pilus,fire:firePilus,cd:()=>S.cd.pilus/1.0},
   {id:'spear',get key(){return KEYMAP[keyLayout].spear},name:'Spear',has:()=>player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/0.7},
   {id:'toxin',get key(){return KEYMAP[keyLayout].toxin},name:'Toxin',has:()=>player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/6},
@@ -862,7 +881,7 @@ function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue
 function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}"><kbd>${c.key}</kbd><div><div class="row" style="font-size:11px"><span>${c.name}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
 function refreshCharges(){for(const c of CHG){const b=$('chgb-'+c.k);if(!b)continue;const v=Math.floor(S.charge[c.k]);b.style.width=v+'%';$('chgp-'+c.k).textContent=v>=100?'Ready':v+'%';$('chg-'+c.k).classList.toggle('full',v>=100)}}
 const isSprint=()=>!!(keys.shift||hold.sprint);
-const isTumble=()=>!!(keys[' ']||rmb||hold.tumble);
+const isTumble=()=>!!(keys.x||rmb||hold.tumble);
 
 /* ================= codex ================= */
 const CODEX=[
@@ -907,7 +926,7 @@ function maintain(){
 }
 
 /* ================= simulation ================= */
-function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player)S.nt+=db}
+function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player)S.nt+=db*0.5}
 function nutrient(v,x,z){const p=player;S.food+=v;if(stageOf(p)===1&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
 function eatSmall(c){const isP=c===player,rr=c.r;
@@ -916,7 +935,7 @@ function eatSmall(c){const isP=c===player,rr=c.r;
     grow(c,cpVal[i]*(isP?1:0.4));if(isP){S.pmf=Math.min(100,S.pmf+2+cpVal[i]);floatText(cpx[i],cpz[i],'+'+cpVal[i],true);sfx('eat',cpVal[i]);nutrient(cpVal[i],cpx[i],cpz[i])}killCope(i)}}
   if(isP)for(let i=0;i<DMAX;i++){if(!dOn[i])continue;const dx=dx_[i]-c.x,dz=dz_[i]-c.z;if(dx*dx+dz*dz<(rr+.15)*(rr+.15)){grow(c,1);S.pmf=Math.min(100,S.pmf+2);nutrient(1,dx_[i],dz_[i]);killDebris(i)}}}
 function nearestCope(c,range,maxS){let bi=-1,bd=range*range;for(let i=0;i<CMAX;i+=2){if(!cpOn[i]||cps[i]*1.15>=maxS)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return bi}
-function updateNPC(c,dt,t){
+function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;
   if(c.boss){updateBoss(c,dt,t);return}
   const sp=SP[c.kind];
   if(sp.photo){if(daylight>0.3)c.b=Math.min(c.b0*2.2,c.b+dt*0.035*c.b*daylight);else c.b=Math.max(c.b0,c.b-dt*0.008*c.b);c.r=radiusOf(c.b);if(c.beads){const n=clamp(Math.round(12+28*(c.b/c.b0-1)/1.2),12,c.beadMax);c.beads[0].count=c.beads[1].count=n}}
@@ -967,13 +986,15 @@ function updatePlayer(dt){
   if(S.lunge>0){S.lunge-=dt;speed*=2.4;thrust=1}
   if(S.slow>0){S.slow-=dt;speed*=0.5}
   if(thrust&&!tumbling&&st===0&&S.overdrive<=0)S.pmf-=dt*0.5*p.parts.stator;
-  S.pmf=clamp(S.pmf+dt*regen,0,100);
+  if(S.rd>0)S.rd-=dt;else S.pmf=clamp(S.pmf+dt*regen,0,100);if(S.iframe>0)S.iframe-=dt;
   if(p.parts.chloro&&daylight>0.2)grow(p,dt*0.45*daylight);
   if(p.parts.mito)S.charge.atp=Math.min(100,S.charge.atp+dt*4);
   if(p.parts.chloro)S.charge.photon=Math.min(100,S.charge.photon+dt*6*daylight);
   if(p.parts.vacuole)S.charge.vac=Math.min(100,S.charge.vac+dt*5);
   let tvx=Math.cos(p.a)*speed*thrust,tvz=Math.sin(p.a)*speed*thrust;
   if(S.jet>0){S.jet-=dt;tvx=Math.cos(p.a)*20;tvz=Math.sin(p.a)*20}
+  if(S.roll>0){S.roll-=dt;const rs=Math.max(13,speed*3.2);tvx=Math.cos(S.rollA)*rs;tvz=Math.sin(S.rollA)*rs;p.vx=tvx;p.vz=tvz;if(rand()<dt*30)spawnBubble(p.x,p.z,0.3+rand()*0.3)}
+  p.g.visible=!(S.iframe>0&&((S.iframe*24)|0)%2);
   const k=Math.min(1,dt*14);p.vx+=(tvx-p.vx)*k;p.vz+=(tvz-p.vz)*k;
   p.hp=Math.min(100,p.hp+dt*2.5);
   const spd=Math.hypot(p.vx,p.vz);if(spd>0.5&&rand()<dt*10)Water.drop(p.x-Math.cos(p.a)*p.r,p.z-Math.sin(p.a)*p.r,0.6+p.r*0.5,0.004*spd);
@@ -992,7 +1013,7 @@ function interactions(dt){const p=player,pst=stageOf(p);
     for(let j=i+1;j<cells.length;j++){const b=cells[j];if(b.eater||b.dead||(b===p&&S.dead))continue;
       const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>a.r+b.r)continue;
       let big=a,small=b;if(b.r>a.r){big=b;small=a}
-      if(canEngulfCells(big)&&big.r>=small.r*eatRatio(big,small)&&d<big.r*0.95){startEngulf(big,small);continue}
+      if(canEngulfCells(big)&&!(big.full>0)&&big.r>=small.r*eatRatio(big,small)&&d<big.r*0.95){startEngulf(big,small);continue}
       if(S.lunge>0&&(a===p||b===p)){const o=a===p?b:a;const fa=Math.cos(p.a)*(o.x-p.x)+Math.sin(p.a)*(o.z-p.z);if(!o.boss&&!(o.remote&&(!Net.pvpWith(o)||o.eatCd>0))&&fa>0&&p.r*(SP[o.kind]&&SP[o.kind].shell?1.2:1.0)>=o.r*0.98){startEngulf(p,o);continue}}
       if((a===p||b===p)&&(ST.grind[pst]||S.overdrive>0)){const o=a===p?b:a;const front=Math.cos(p.a)*(o.x-p.x)+Math.sin(p.a)*(o.z-p.z)>0;o._grind=(o._grind||0)+(ST.grind[pst]*(pst===3&&front?1.6:1)+(S.overdrive>0?30:0))*dt;if(o._grind>=5){damage(o,o._grind,p);o._grind=0;if(!cells.includes(o))continue}}
       if(a.kind==='paramecium'&&!a.back)a.back=0.4;if(b.kind==='paramecium'&&!b.back)b.back=0.4;
@@ -1000,9 +1021,9 @@ function interactions(dt){const p=player,pst=stageOf(p);
       a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb}}
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(!c.eater)continue;const e=c.eater;if(!cells.includes(e)){c.eater=null;continue}
     c.eatT+=dt;const k=Math.min(1,dt*8);c.x+=(e.x-c.x)*k;c.z+=(e.z-c.z)*k;c.g.scale.setScalar(c.r*Math.max(0.01,1-c.eatT/0.45));
-    if(c.eatT>=0.45){grow(e,c.b*0.7);if(e===p){S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(c.b*0.7)+' nt',1.5);sfx('gulp')}
+    if(c.eatT>=0.45){grow(e,c.b*(e===p?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p){S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(c.b*0.7)+' nt',1.5);sfx('gulp')}
       if(c===p){c.eater=null;continue}disposeCell(c)}}}
-function startEngulf(big,small){if(small.remote){if(big===player){Net.hit(small,0,true);small.eatCd=3;grow(player,small.b*0.5);toast('You swallowed '+(small.nm||'another player')+'!',2);sfx('gulp')}return}if(big.remote)return;small.eater=big;small.eatT=0;if(small===player)killPlayer(big.kind==='amoeba'?'Swallowed by an amoeba.':'Swallowed by a bigger cell.')}
+function startEngulf(big,small){if(small.remote){if(big===player){Net.hit(small,0,true);small.eatCd=3;grow(player,small.b*0.5);toast('You swallowed '+(small.nm||'another player')+'!',2);sfx('gulp')}return}if(big.remote)return;if(small===player&&S.iframe>0)return;if(big.kind==='amoeba')big.full=8;small.eater=big;small.eatT=0;if(small===player)killPlayer(big.kind==='amoeba'?'Swallowed by an amoeba.':'Swallowed by a bigger cell.')}
 function animateOrganelles(c,t,dt){const o=c.org;if(!o)return;
   if(o.rib){S.ribFlash=Math.max(0,S.ribFlash-dt*0.4);if(((t*12)|0)!==o._tick){o._tick=(t*12)|0;const cc=new THREE.Color('#5a3f8f'),hot=new THREE.Color('#fff2a0');const n=2+Math.round(S.ribFlash*14+S.charge.protein*0.04);
     for(let i=0;i<o.nR;i++)o.rib.setColorAt(i,cc);for(let k=0;k<n;k++)o.rib.setColorAt((rand()*o.nR)|0,hot);o.rib.instanceColor.needsUpdate=true}
@@ -1137,7 +1158,7 @@ function drawClock(){const ctx=clockCtx,ph=dayClock/DAY_LEN;ctx.clearRect(0,0,56
   const a=Math.PI+ph*Math.PI*2;ctx.fillStyle=daylight>0.15?'#ffc23d':'#f2f0e6';ctx.beginPath();ctx.arc(Math.cos(a)*16,Math.sin(a)*16,7,0,7);ctx.fill();ctx.lineWidth=2;ctx.stroke();ctx.restore();
   const txt=daylight<0.15?'Night':ph<0.25?'Morning':ph<0.5?'Afternoon':'Dusk';$('clockTxt').textContent=`${LV().name} · Day ${dayCount} · ${txt}`}
 const miniCtx=$('minic').getContext('2d');
-function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);
+function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);if(remains){ctx.fillStyle='#2bd9ff';ctx.beginPath();ctx.arc(remains.x*s,remains.z*s,4,0,7);ctx.fill()}
   for(const c of cells){if(c===player)continue;ctx.fillStyle=c.boss?'#c6487a':c.remote?c.colHex:SP[c.kind].col;ctx.beginPath();ctx.arc(c.x*s,c.z*s,c.boss?6:Math.max(1.8,c.r*s*1.3),0,7);ctx.fill();if(c.boss){ctx.strokeStyle='#22343c';ctx.lineWidth=2;ctx.stroke()}}
   if(!S.dead){ctx.fillStyle=PLAYER_COL;ctx.strokeStyle='#22343c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x*s,player.z*s,3.5,0,7);ctx.fill();ctx.stroke()}}
 function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';$('sNt').textContent=Math.floor(S.nt)+' nt';
@@ -1194,7 +1215,7 @@ P2PRoom.prototype={
   presence(patch){Object.assign(this.pres,patch);if(!this.isHost&&this.conn&&this.conn.open)try{this.conn.send({p:this.pres})}catch(e){}return Promise.resolve()},
   leave(){this.dead=true;if(this.tick)clearInterval(this.tick);if(this.watch)clearInterval(this.watch);try{this.peer&&this.peer.destroy()}catch(e){}this.hs=[];return Promise.resolve()}
 };
-const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map(),hitSeq:0,out:[],nick:'',hue:(Math.random()*360)|0,pvp:false,status:'Solo',sendT:0,joining:false,shown:'',
+const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map(),hitSeq:0,out:[],fxSeq:0,fxOut:[],lastFx:new Map(),nick:'',hue:(Math.random()*360)|0,pvp:false,status:'Solo',sendT:0,joining:false,shown:'',
   pvpWith(o){return !!(this.pvp&&o&&o.pvp)},
   async init(){try{const c=window.claude;const room=c&&typeof c.use==='function'?await c.use('room'):null;if(room){this.room=room;this.mode='claude'}else{this.room=P2P;this.mode='p2p'}await this.joinPond()}catch(e){this.status='Solo ('+((e&&e.code)||'error')+')'}},
   roomName(){return this.mode==='p2p'?('s'+seed):('p'+seed+'-l'+level).slice(0,48)},
@@ -1214,16 +1235,22 @@ const Net={mode:'',room:null,named:null,me:null,remotes:new Map(),last:new Map()
     if(c&&(c.st!==st||c.hue!==hue||!cells.includes(c))){this.drop(p.peer,c);c=null}
     if(!c){c=makeCell('remote',num(q.x,0,WORLD,80),num(q.z,0,WORLD,80),10*Math.pow(r/0.6,2),{},{remote:true,peer:p.peer,st,hue});
       const tag=document.createElement('div');tag.className='tag';$('dmgLayer').appendChild(tag);c.tag=tag;this.remotes.set(p.peer,c);
-      if(!this.last.has(p.peer))this.last.set(p.peer,Array.isArray(q.h)?q.h.reduce((m,h)=>Math.max(m,(h&&h.i)|0),0):0)}
+      if(!this.lastFx.has(p.peer))this.lastFx.set(p.peer,Array.isArray(q.fx)?q.fx.reduce((m,h)=>Math.max(m,(h&&h.i)|0),0):0);if(!this.last.has(p.peer))this.last.set(p.peer,Array.isArray(q.h)?q.h.reduce((m,h)=>Math.max(m,(h&&h.i)|0),0):0)}
     c.tx=num(q.x,0,WORLD,c.x);c.tz=num(q.z,0,WORLD,c.z);c.ta=num(q.a,-4,4,0);c.r=r;c.b=10*Math.pow(r/0.6,2);c.hp=num(q.hp,0,100,100);c.hpShow=c.hp<100?1:0;
     c.dead=!!q.dead;c.pvp=!!q.pvp;c.nm=typeof q.nm==='string'?q.nm.slice(0,16):'';c.tag.textContent=(c.nm||'Player')+(c.pvp?' · versus':'');
+    if(Array.isArray(q.fx)&&!c.dead){let lf=this.lastFx.get(p.peer)||0;for(const h of q.fx.slice(-10)){if(!h||typeof h!=='object')continue;const i=h.i|0;if(i<=lf)continue;lf=i;try{this.showFx(c,h)}catch(e){}}this.lastFx.set(p.peer,lf)}
     if(Array.isArray(q.h)){let last=this.last.get(p.peer)||0;for(const h of q.h.slice(-8)){if(!h||typeof h!=='object')continue;const i=h.i|0;if(i<=last)continue;last=i;
         if(!this.me||h.t!==this.me||S.dead||!this.pvp||!c.pvp)continue;
         if(h.e){if(c.r>=player.r*1.1)killPlayer('Swallowed by '+(c.nm||'another player')+'.')}else damage(player,num(Number(h.d),0,200,0),c)}
       this.last.set(p.peer,last)}},
+  fx(o){if(!this.named)return;this.fxSeq++;o.i=this.fxSeq;this.fxOut.push(o);if(this.fxOut.length>10)this.fxOut.shift()},
+  showFx(c,h){const okCol=v=>typeof v==='number'?v:(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:'#ffffff');const n=(v,a,b,d)=>Number.isFinite(v)?clamp(v,a,b):d;
+    if(h.k==='p'){launch(c,n(h.a,-7,7,0),{col:okCol(h.c),dmg:0,speed:n(h.s,1,40,18),range:n(h.g,1,60,10),size:n(h.z,0.2,8,1)});projectiles[projectiles.length-1].ghost=true}
+    else if(h.k==='c'){launchToxin(c,okCol(h.c));clouds[clouds.length-1].ghost=true}
+    else if(h.k==='w'){launchWave(c,n(h.m,1,60,8),0,okCol(h.c),n(h.s,1,40,9));waves[waves.length-1].ghost=true}},
   hit(o,amt,eat){if(!this.named)return;this.hitSeq++;this.out.push({t:o.peer,d:Math.round(amt),i:this.hitSeq,e:eat?1:0});if(this.out.length>8)this.out.shift()},
   update(dt){if(this.named&&player){this.sendT-=dt;if(this.sendT<=0){this.sendT=1/15;const p=player;
-      this.named.presence({x:Math.round(p.x*100)/100,z:Math.round(p.z*100)/100,a:Math.round(Math.atan2(Math.sin(p.a),Math.cos(p.a))*100)/100,r:Math.round(p.r*1000)/1000,st:stageOf(p),hp:Math.max(0,Math.round(p.hp)),nm:this.nick,hue:this.hue,dead:S.dead>0?1:0,pvp:this.pvp?1:0,lv:level,h:this.out}).catch(()=>{})}}
+      this.named.presence({x:Math.round(p.x*100)/100,z:Math.round(p.z*100)/100,a:Math.round(Math.atan2(Math.sin(p.a),Math.cos(p.a))*100)/100,r:Math.round(p.r*1000)/1000,st:stageOf(p),hp:Math.max(0,Math.round(p.hp)),nm:this.nick,hue:this.hue,dead:S.dead>0?1:0,pvp:this.pvp?1:0,lv:level,h:this.out,fx:this.fxOut}).catch(()=>{})}}
     for(const c of this.remotes.values()){const k=Math.min(1,dt*10);c.x+=(c.tx-c.x)*k;c.z+=(c.tz-c.z)*k;c.a=turnToward(c.a,c.ta,dt*12);c.vx=c.vz=0;if(c.eatCd>0)c.eatCd-=dt;c.g.visible=!c.dead;
       pv.set(c.x,1.2+c.r,c.z-c.r*1.2).project(camera);const on=!c.dead&&pv.z<1&&Math.abs(pv.x)<1.05&&Math.abs(pv.y)<1.05;c.tag.hidden=!on;if(on){c.tag.style.left=((pv.x+1)/2*innerWidth)+'px';c.tag.style.top=((1-pv.y)/2*innerHeight)+'px'}}
     const n=this.remotes.size,txt=this.named?(n?('You + '+n+' here'):'Just you so far'):this.status;if(txt!==this.shown){this.shown=txt;$('sNet').textContent=txt}}
@@ -1235,7 +1262,7 @@ function frame(now){requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
   if(S.started&&!paused){
     pulls.length=0;updateDay(dt);
-    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const keep=Object.assign({},player.parts),b=Math.max(10,player.b*0.6);disposeCell(player);spawnPlayer(b,keep);renderEvo();renderAbil();renderCharges()}}
+    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const keep=Object.assign({},player.parts),b=Math.max(10,player.b*0.6);dropRemains(player.x,player.z,player.b-b,Math.floor(S.nt*0.5));S.nt=Math.ceil(S.nt*0.5);disposeCell(player);spawnPlayer(b,keep);renderEvo();renderAbil();renderCharges()}}
     else updatePlayer(dt);
     for(const c of cells){if(c!==player&&!c.eater&&!c.remote)updateNPC(c,dt,t)}
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
@@ -1259,13 +1286,13 @@ function frame(now){requestAnimationFrame(frame);
   if(flashT>0){flashT-=dt;$('flash').style.opacity=Math.max(0,flashT*1.6)}
   const h=13+player.r*9;camPos.set(player.x,h,player.z+h*0.5);camera.position.lerp(camPos,Math.min(1,dt*4));camera.lookAt(camera.position.x,0,camera.position.z-h*0.5);
   if(snow){snow.material.uniforms.uT.value=t;snow.material.uniforms.uC.value.set(camera.position.x,0,camera.position.z-h*0.5)}
-  if(S.started)Net.update(dt,t);
+  if(S.started){Net.update(dt,t);updateRemains(t)}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   Water.render()}
 
 /* ================= boot ================= */
 function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
-function clearWorld(){Net.clear();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
+function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
   if(S.pil){scene.remove(S.pil.line);S.pil=null}}
 function startLevel(sd,parts,b,nt){clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
@@ -1293,7 +1320,7 @@ Net.init();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
 window.__game={S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
-  get creekPh(){return creekPh},launch,makeCell,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100}};
+  get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100}};
 })();
 </script>
 
