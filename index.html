@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style></head><body>
 <title>Proton Drive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +136,25 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   .slot{width:50px;height:48px}
   #boss{top:auto;bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 }
+.panel,.card{zoom:var(--ui,1)}
+.startcard{max-width:520px;text-align:center;justify-items:center}.startcard h1{font-size:48px}.startcard .seedrow{justify-content:center}
+.big button{font-size:15px;padding:9px 16px}
+details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);padding-top:8px}details#opts summary{cursor:pointer;font-weight:700;color:var(--dim);font-size:13px}details#opts[open]{display:grid;gap:10px}
+#tut{bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 32px));padding:9px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4;border-color:var(--teal);box-shadow:3px 3px 0 var(--teal)}
+#tut b.step{font-family:var(--f-display);color:var(--teal);white-space:nowrap}#tut span{flex:1}#tut kbd{font-family:var(--f-data);font-size:11px;border:1.5px solid var(--line);border-radius:4px;padding:0 4px;background:#fff}
+.tipcard{max-width:440px}.tipcard h3{font-size:20px}
+.briefcard{max-width:520px}.briefcard h3{font-size:16px}
+.wtest{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:12.5px}.wtest .bar{height:9px}.wtest .bar i{background:var(--sky)}.wtest .w{font-family:var(--f-data);font-size:11px;color:var(--dim)}
+.envrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--f-data);font-size:9px;color:var(--dim);text-align:center}.envrow .bar{height:5px;border-width:1px;margin-top:1px}.envrow .bar i{background:var(--sky)}.envrow .lowo i{background:var(--coral)}
+.pausecard{max-width:380px;text-align:center}.menu{display:grid;gap:8px}.menu button{font-size:14px;padding:8px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap}.setrow input[type=range]{width:180px;accent-color:var(--teal)}.setrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}.seg{display:flex;gap:4px}
+#scale{bottom:calc(52px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));padding:4px 8px;font-family:var(--f-data);font-size:10.5px;display:grid;gap:2px;justify-items:end}
+#scaleBar{height:6px;border:2px solid var(--line);border-top:0;width:60px}#scaleSub{color:var(--dim);font-size:9.5px}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap}.gtabs button.sel{background:var(--teal);color:#fff}
+.glist{display:grid;gap:8px}.gitem{border:1.5px solid rgba(34,52,60,.25);border-radius:10px;padding:8px 10px;background:#fff;font-size:13px;line-height:1.45;display:grid;gap:3px}.gitem b{font-family:var(--f-display);font-weight:600;font-size:14px}.gitem .m{font-family:var(--f-data);font-size:11px;color:var(--dim)}.gitem.locked{opacity:.5}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+:root.cb{--leaf:#3f8fe0;--berry:#e69f00;--coral:#d55e00}
+@media (max-width:820px){#tut{bottom:auto;top:calc(186px + env(safe-area-inset-top,0px))}#evo{gap:4px;padding:4px}#evo button{padding:5px 7px;font-size:11.5px}#evoBtn{font-size:13px!important}#evoBtn kbd{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -150,6 +169,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   <div class="mrow" title="Membrane health"><span class="lbl">HP</span><div class="bar" id="hpbar"><i></i></div><span id="sHp">100</span></div>
   <div class="mrow" id="pmfRow" title="Energy"><span class="lbl" id="pmfLbl">PMF</span><div class="bar" id="pmfbar"><i></i></div><span id="sPmf">100</span></div>
   <div class="mrow" id="goalRow" title="Nutrients until the boss appears"><span class="lbl" id="goalLbl">Food</span><div class="bar" id="goalbar"><i></i></div><span id="sGoal">0</span></div>
+  <div class="envrow" id="envRow" title="Water test for this pond: light, oxygen, dissolved carbon, nitrogen and phosphorus"><div>☀<div class="bar"><i id="ev0"></i></div></div><div>O₂<div class="bar" id="evO"><i id="ev1"></i></div></div><div>C<div class="bar"><i id="ev2"></i></div></div><div>N<div class="bar"><i id="ev3"></i></div></div><div>P<div class="bar"><i id="ev4"></i></div></div></div>
   <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats">M0 · W0 · D0</span><button class="ghost" id="lvlBadge" hidden style="padding:0 6px;font-size:10.5px">Level up!</button></div>
   <div id="motor" hidden><canvas id="motorc" width="112" height="112"></canvas><div id="motortxt"><b id="sRpm"></b><span id="sDir"></span><span id="sStat"></span></div></div>
   <div class="sec" id="charges" hidden><div id="chgList" style="display:grid;gap:3px"></div></div>
@@ -160,7 +180,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 <div id="clock" class="panel"><canvas id="clockc" width="56" height="56"></canvas><span id="clockTxt">Morning</span></div>
 <div id="boss" class="panel" hidden><div class="t"><span id="bossName">Boss</span><span id="bossPct">100%</span></div><div class="bar"><i id="bossFill" style="width:100%"></i></div></div>
 
-<div id="evo" class="panel"><button id="evoBtn" title="Open upgrades (V)">Evolve <kbd>V</kbd><span id="evoBadge" hidden>0</span></button><button class="ghost" id="codexBtn" title="Real structures (C)">Codex</button><button class="ghost" id="keysBtn" title="Controls (Esc)">Controls</button></div>
+<div id="evo" class="panel"><button id="evoBtn" title="Open upgrades (V)">Evolve <kbd>V</kbd><span id="evoBadge" hidden>0</span></button><button class="ghost" id="codexBtn" title="Field Guide (C)">Guide</button><button class="ghost" id="keysBtn" title="Menu (Esc)">Menu</button></div>
 <div id="lvlPop" class="overlay" hidden><div class="card lvlcard" role="dialog" aria-label="Level up">
   <h1 id="lvlTitle">Level 2!</h1><p class="sub" id="lvlSub"></p><div id="lvlCards"></div><p class="sub" id="lvlWin"></p>
   <p class="sub" style="font-size:12.5px">Combos: three Weapon picks in a row gives a weapon advancement (spear bursts up to 3 in a row, then piercing). Three Defence picks thickens your cell wall to the next material. Three Movement picks gives a speed advancement. Mixed picks unlock perks like Hit and run, Spiked wall or Adaptive.</p>
@@ -176,25 +196,42 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 <button id="sound" class="ghost panel" title="Music (M)">♪ Music on</button>
 <div id="toast"></div>
 <div id="dmgLayer"></div>
+<div id="tut" class="panel" hidden><b class="step" id="tutStep">1/5</b><span id="tutTxt"></span><button class="ghost" id="tutSkip">Skip</button></div>
+<div id="scale" class="panel" title="Scale bar: real-world size"><div id="scaleBar"></div><span id="scaleTxt">10 µm</span><span id="scaleSub"></span></div>
 
 <div id="start" class="overlay">
-  <div class="card">
+  <div class="card startcard">
     <h1>Proton Drive</h1>
-    <p>You start as a small bacterium in a sunny pond. Eat copepods and other cells, grow, and evolve real molecular machines. You can go on to become a eukaryote, a colony, a multicellular animal and finally a stinging Hydra. Clear ten ponds by beating each pond's boss.</p>
-    <div class="levels" id="levelCards"></div>
-    <div class="keys">
-      <kbd>Move</kbd><span>WASD by default, and the mouse aims. <kbd>Shift</kbd> sprints, <kbd>Space</kbd> dodge-rolls through attacks, <kbd>X</kbd> tumbles while you're a bacterium.</span>
-      <kbd id="abKeys">E Q F R G</kbd><span>Spear (or left-click; hold to keep firing), pilus (or right-click), toxin cloud, engulfing lunge and cnidocyte volley, once evolved.</span>
-      <kbd>1 2 3 4</kbd><span>Organelle specials when charged. <kbd>V</kbd> evolve, <kbd>C</kbd> codex, <kbd>M</kbd> music, <kbd>Esc</kbd> controls. Every key can be changed.</span>
-      <kbd>Controller</kbd><span>Any USB or Bluetooth gamepad: left stick moves, right stick aims, RB shoots, A dodges, RT sprints, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials, Start evolves. The d-pad and A work the menus.</span>
-      <kbd>Energy</kbd><span>Attacks and dodges spend energy. Enemies glow before they shoot. If you die, you wake up as you entered the pond, and your remains hold everything since.</span>
-    </div>
-    <div class="seedrow"><span class="lbl">Players</span><button class="ghost sel" data-pl="1">1 player</button><button class="ghost" data-pl="2">2 players, split screen</button><button class="ghost" id="keysBtn2">Controls…</button></div>
-    <p class="note">Two players: player 2 uses a controller (or the arrow keys, Enter to shoot, / to dodge). With two controllers, each player gets one. You share evolutions and nucleotides; each of you has your own health.</p>
-    <div class="seedrow"><span class="lbl">Graphics</span><button class="ghost sel" data-q="auto">Auto</button><button class="ghost" data-q="2">High</button><button class="ghost" data-q="1">Medium</button><button class="ghost" data-q="0">Low</button></div>
-    <div class="seedrow"><label for="seed" class="lbl">Seed</label><input id="seed" inputmode="numeric"><button class="ghost" id="regen">New pond</button><button id="go">Start ♪</button></div>
+    <p>Begin as one microbe in a pond. Eat, evolve real molecular machines, and grow into a Hydra across ten real freshwater habitats.</p>
+    <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button></div>
+    <p class="note" id="contInfo" hidden></p>
+    <div class="seedrow"><button class="ghost" id="keysBtn2">Controls</button><button class="ghost" id="setBtn1">Settings</button><button class="ghost" id="guideBtn1">Field Guide</button></div>
+    <details id="opts"><summary>More options (players, graphics, pond seed)</summary>
+      <div class="seedrow"><span class="lbl">Players</span><button class="ghost sel" data-pl="1">1 player</button><button class="ghost" data-pl="2">2 players, split screen</button></div>
+      <p class="note">Player 2 uses a controller, or the arrow keys with Enter to shoot and / to dodge. You share evolutions and nucleotides.</p>
+      <div class="seedrow"><span class="lbl">Graphics</span><button class="ghost sel" data-q="auto">Auto</button><button class="ghost" data-q="2">High</button><button class="ghost" data-q="1">Medium</button><button class="ghost" data-q="0">Low</button></div>
+      <div class="seedrow"><label for="seed" class="lbl">Seed</label><input id="seed" inputmode="numeric"><button class="ghost" id="regen">New pond layout</button></div>
+    </details>
   </div>
 </div>
+
+<div id="brief" class="overlay" hidden><div class="card briefcard" role="dialog" aria-label="Pond briefing">
+  <span class="lbl" id="brNum">Pond 1 of 10</span><h1 id="brName" style="font-size:32px">Pond</h1><h3 id="brEnv"></h3><p id="brDesc"></p>
+  <div class="wtest" id="brTest"></div>
+  <p class="sub" id="brGoal"></p><p class="note" id="brFact"></p>
+  <button id="brGo">Dive in</button>
+</div></div>
+<div id="tipCard" class="overlay" hidden><div class="card tipcard" role="dialog" aria-label="Tip"><h3 id="tcTitle"></h3><p id="tcText"></p><p class="note">Saved to your Field Guide.</p><button id="tcOk">Got it</button></div></div>
+<div id="pause" class="overlay" hidden><div class="card pausecard" role="dialog" aria-label="Paused"><h1 style="font-size:30px">Paused</h1>
+  <div class="menu"><button id="pResume">Resume</button><button class="ghost" id="pGuide">Field Guide</button><button class="ghost" id="pKeys">Controls</button><button class="ghost" id="pSet">Settings</button><button class="ghost" id="pQuit">Quit to title</button></div>
+  <p class="note">The game saves when you enter a pond and when a boss appears. Quitting takes you back to that point.</p></div></div>
+<div id="settings" class="overlay" hidden><div class="card" role="dialog" aria-label="Settings" style="max-width:480px"><h1 style="font-size:28px">Settings</h1>
+  <label class="setrow"><span>Music volume</span><input type="range" id="setMusic" min="0" max="100"></label>
+  <label class="setrow"><span>Sound effects</span><input type="range" id="setSfx" min="0" max="100"></label>
+  <div class="setrow"><span>Text and panel size</span><div class="seg"><button class="ghost" data-ui="0.85">Small</button><button class="ghost" data-ui="1">Normal</button><button class="ghost" data-ui="1.15">Large</button><button class="ghost" data-ui="1.3">Huge</button></div></div>
+  <label class="setrow"><span>Colourblind-friendly colours</span><input type="checkbox" id="setCb"></label>
+  <div class="setrow"><span>Tutorial and tips</span><button class="ghost" id="setTips">Show them again</button></div>
+  <button id="setClose">Done</button></div></div>
 
 <div id="keysPop" class="overlay" hidden><div class="card" role="dialog" aria-label="Controls">
   <h1 style="font-size:28px">Controls</h1><p class="sub">Click a button, then press the key you want. Esc cancels. Controller buttons are fixed: left stick move, right stick aim, RB shoot, A dodge, RT sprint, LT tumble, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials, Start evolve, Back codex.</p>
@@ -210,12 +247,10 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 </div>
 
 <div id="codex" class="overlay" hidden>
-  <div class="card">
-    <h1 style="font-size:26px">Codex</h1>
-    <p class="sub">These are real machines and real organisms. The PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) come from memory and still need checking on RCSB.</p>
-    <div class="tw"><table><thead><tr><th>Thing</th><th>In real life</th><th>PDB</th></tr></thead><tbody id="codexBody"></tbody></table></div>
-    <p class="note">Game liberties: copepods, rotifers, tardigrades and Hydra are all far bigger than a bacterium. Bacteria can't grow cilia or a phagocytic cup. In real life the ripples on the pond surface would be far above a microbe.</p>
-    <button id="codexClose">Close</button>
+  <div class="card" style="max-width:820px">
+    <div class="evohead"><h2>Field Guide</h2><span class="lbl" id="gCount"></span><button class="ghost" id="codexClose">Close</button></div>
+    <div class="gtabs" id="gTabs"></div>
+    <div id="gBody"></div>
   </div>
 </div>
 
@@ -233,6 +268,11 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const angDiff=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const turnToward=(a,b,m)=>a+clamp(angDiff(a,b),-m,m);
 const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SET=Object.assign({music:0.8,sfx:0.8,ui:1,cb:false},LS.get('pd-set1',{}));
+function applySettings(){document.documentElement.style.setProperty('--ui',SET.ui);document.documentElement.classList.toggle('cb',!!SET.cb);
+  let mu=null;try{mu=Music}catch(e){}if(mu&&mu.ctx){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.1);Music.sfx.gain.value=0.5*SET.sfx}}
+applySettings();
 
 /* ================= levels ================= */
 const LEVELS=[
@@ -247,10 +287,26 @@ const LEVELS=[
   {name:'Eelgrass Channel',tiles:['#d8dcb0','#8a7a52','#5aa070','#b0bca0'],water:'#6cb8c0',goal:560,boss:'argulus',sub:'sb8',style:8,design:'creek',flora:'eelgrass',weights:[5,1.2,3.4,1.3],blurb:'Long eelgrass ribbons and fish parasites. New: Ich, Lernaea, Legionella, Ceratium. Boss: Argulus, the fish louse.'},
   {name:'Crayfish Burrow',tiles:['#c8bc98','#6a5a3a','#6a8a5a','#9a9a8a'],water:'#5f9fb4',goal:680,boss:'crayfish',sub:'sb9',style:9,design:'marsh',flora:'roots',night:true,weights:[4.5,1.8,2.6,1.6],blurb:'A dark root-lined burrow. New: grass shrimp, Naegleria, comammox Nitrospira. Boss: the crayfish.'},
 ];
+const ENV=[
+ {env:'Clear, nutrient-poor shallows',light:.95,o2:.85,c:.3,n:.3,p:.3,desc:'Bright, clear water with little dissolved food. Every glowing speck counts, so sweep through the clouds near the springs.',fact:'Lakes low in nutrients are called oligotrophic. The water is clear because few algae can grow.'},
+ {env:'Shaded lily pond',light:.45,o2:.45,c:.6,n:.5,p:.45,desc:'Lily pads shade the water, so fewer algae make oxygen. Rotting stems add dissolved carbon, which feeds bacteria.',fact:'Floating leaves block light and slow gas exchange with the air, so shaded ponds often run low on oxygen.'},
+ {env:'Flowing stream with biofilms',light:.7,o2:.95,c:.45,n:.45,p:.4,desc:'The current carries food past you and keeps oxygen high. Bacteria glue themselves to stones in slimy biofilms.',fact:'Most stream bacteria live in biofilms, not floating free. The current delivers their food.'},
+ {env:'Wetland at night',light:.15,o2:.5,c:.7,n:.55,p:.5,desc:'No sunlight means no photosynthesis, so algae stop making oxygen until morning. The marsh mud is rich in organic matter.',fact:'Wetlands clean water. Their microbes strip out nitrogen and trap sediment, which is why they are called the kidneys of the landscape.'},
+ {env:'Fertilizer runoff bloom',light:.8,o2:.7,c:.7,n:.95,p:.95,bloom:true,desc:'Runoff from farm fields poured in nitrogen and phosphorus, and algae exploded. By day they make oxygen. At night they use it up and oxygen crashes.',fact:'This is eutrophication. When a bloom dies, decomposers use up the oxygen and can leave dead zones where fish suffocate.'},
+ {env:'Leaf-litter decomposition pond',light:.35,o2:.4,c:.95,n:.5,p:.45,desc:'Fallen leaves rot on the bottom. Decomposers break cellulose into sugars and release ammonium, which feeds everything else.',fact:'Decomposers recycle nutrients. Without them, nitrogen and phosphorus would stay locked in dead leaves.'},
+ {env:'Iron spring',light:.6,o2:.55,c:.3,n:.35,p:.3,desc:'Groundwater full of dissolved iron seeps up. Iron bacteria get their energy by rusting it, with no need for light.',fact:'This is chemosynthesis. Gallionella and Leptothrix turn iron(II) into iron(III) for energy, and the orange rust is their waste.'},
+ {env:'Hard-water lake, short on phosphorus',light:.95,o2:.85,c:.4,n:.6,p:.12,desc:'Limestone makes the water hard and locks phosphorus into minerals, so algae are starved of it even though nitrogen is plentiful.',fact:'Growth is limited by the scarcest nutrient, not the total. Ecologists call this the limiting nutrient, and here it is phosphorus.'},
+ {env:'Weedy channel with fish parasites',light:.7,o2:.75,c:.55,n:.5,p:.5,desc:'Dense weeds shelter fish, and where there are fish there are parasites waiting for a host.',fact:'Many parasites, like Ich and the fish louse, have a free-swimming stage that has to find a host within hours or die.'},
+ {env:'Low-oxygen crayfish burrow',light:.1,o2:.25,c:.8,n:.9,p:.5,desc:'A dark burrow full of waste. Ammonium is high, and nitrifiers and denitrifiers race to process it.',fact:'The nitrogen cycle: nitrifiers turn ammonium into nitrite and then nitrate using oxygen. Denitrifiers turn nitrate into nitrogen gas where oxygen is missing.'},
+];
+const ENV_SUB={env:'Anoxic sediment',light:0,o2:.05,c:.9,n:.6,p:.55,desc:'Below the mud surface there is no oxygen at all. Microbes here breathe nitrate or sulphate instead, or ferment.',fact:'A Winogradsky column shows this layering: oxygen-lovers at the top, sulphur bacteria at the bottom, purple and green bands in between.'};
 let level=0;const netLv=()=>level*2+(S.sub?1:0);
 const SUBL={};function SUBLV(){const L=LEVELS[level%LEVELS.length];return SUBL[level]||(SUBL[level]={name:L.name+' substratum',tiles:['#5a5040','#2f2a20','#6a6640','#6a6458'],water:'#4a5a4c',goal:1e9,boss:L.sub,style:L.style,design:'open',flora:'mats',night:true,weights:[6,3.4,1.4,1.3],blurb:'',sub:true})}
 const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[level%LEVELS.length];
 const loopMul=()=>1+Math.floor(level/LEVELS.length)*0.5;
+const GOALX=6;
+const ENVL=()=>(typeof S!=='undefined'&&S.sub)?ENV_SUB:ENV[level%LEVELS.length];
+function o2Now(){const E=ENVL();let o=E.o2;if(E.bloom)o*=0.3+0.85*daylight;else if(E.light>0.3)o*=0.85+0.25*daylight;return clamp(o,0,1)}
 
 /* ================= wave function collapse ================= */
 const ADJ=[(1<<W)|(1<<NU)|(1<<B),(1<<W)|(1<<NU),(1<<W)|(1<<B)|(1<<R),(1<<B)|(1<<R)];
@@ -605,6 +661,31 @@ function updateCopes(dt,t){
     dummy.scale.set(s*1.1,s*1.1,s*1.1*flick);dummy.updateMatrix();copeOut.setMatrixAt(i,dummy.matrix)}
   copeMesh.instanceMatrix.needsUpdate=true;copeOut.instanceMatrix.needsUpdate=true}
 
+/* ================= food: dissolved nutrients, free bacteria, algal cells ================= */
+const FT=[{k:'nut',name:'Dissolved nutrients',s:0.19,v:1},{k:'bac',name:'Free bacteria',s:0.2,v:2},{k:'alg',name:'Algal cells',s:0.22,v:3}];
+const FM=420;
+const FP=FT.map((T,ti)=>{let geo,mat;if(ti===0){geo=new THREE.SphereGeometry(1,8,6);mat=new THREE.MeshBasicMaterial({color:'#ffd93a'})}
+  else if(ti===1){geo=capsuleGeo(0.45,0.55,8);geo.rotateZ(Math.PI/2);mat=toon('#8fcdf5')}else{geo=new THREE.SphereGeometry(1,10,7);mat=toon('#6fcf5f')}
+  const m=new THREE.InstancedMesh(geo,mat,FM);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.count=0;scene.add(m);
+  return {m,x:new Float32Array(FM),z:new Float32Array(FM),a:new Float32Array(FM),ph:new Float32Array(FM),n:0}});
+function addFood(t,x,z){const p=FP[t];if(p.n>=FM||pointInRock(x,z))return;const i=p.n++;p.x[i]=x;p.z[i]=z;p.a[i]=rand()*6.28;p.ph[i]=rand()*6.28}
+function killFood(t,i){const p=FP[t],j=--p.n;p.x[i]=p.x[j];p.z[i]=p.z[j];p.a[i]=p.a[j];p.ph[i]=p.ph[j]}
+function clearFood(){for(const p of FP)p.n=0}
+function foodMix(){const E=ENVL();return [0.45+E.c*0.5+E.n*0.35+E.p*0.35+(E===ENV[6]?0.3:0),0.2+E.c*0.9,0.08+E.light*Math.min(E.n,E.p)*1.6]}
+function foodCluster(x,z,k,only){const w=foodMix(),tot=w[0]+w[1]+w[2];for(let q=0;q<k;q++){let t=only;if(t==null){let r=rand()*tot;t=r<w[0]?0:r<w[0]+w[1]?1:2}const a=rand()*6.28,d=Math.sqrt(rand())*2.6;addFood(t,x+Math.cos(a)*d,z+Math.sin(a)*d)}}
+function foodCount(){return FP[0].n+FP[1].n+FP[2].n}
+function foodWant(){const E=ENVL();return Math.round((240+seepTiles.length*4)*(0.85+0.5*(E.c+E.n+E.p)/3))}
+function updateFood(dt,t){for(let ti=0;ti<3;ti++){const p=FP[ti],T=FT[ti];
+  for(let i=0;i<p.n;i++){if(dt>0){let mx=0,mz=0;if(ti===1){p.a[i]+=(rand()-.5)*dt*4;mx=Math.cos(p.a[i])*0.7;mz=Math.sin(p.a[i])*0.7}
+      for(const v of pulls){const dx=v.x-p.x[i],dz=v.z-p.z[i],d=Math.hypot(dx,dz);if(d<v.r&&d>0.01){mx+=dx/d*v.s;mz+=dz/d*v.s}}
+      const fl=flowAt(p.x[i],p.z[i]);if(fl){mx+=fl[0]*0.6;mz+=fl[1]*0.6}
+      if(mx||mz){const nx=p.x[i]+mx*dt,nz=p.z[i]+mz*dt;if(!pointInRock(nx,nz)){p.x[i]=nx;p.z[i]=nz}else p.a[i]+=Math.PI}}
+    const s=T.s*(ti===0?(0.85+0.25*Math.sin(t*3+p.ph[i])):1);dummy.position.set(p.x[i],0.12+0.05*Math.sin(t*1.7+p.ph[i]),p.z[i]);dummy.rotation.set(0,ti===1?-p.a[i]:p.ph[i],0);dummy.scale.set(s,s,s);dummy.updateMatrix();p.m.setMatrixAt(i,dummy.matrix)}
+  p.m.count=p.n;p.m.instanceMatrix.needsUpdate=true}}
+// what each body plan can eat: bacteria absorb dissolved nutrients, protists swallow bacteria and algae, animals catch copepods
+function dietOf(st){return {nut:st===0?1:st<=2?0.5:0,bac:st>=1&&st<=3?1:0,alg:st>=1?1:0,cope:st>=4?4:st===3?2:0}}
+const DIET_TXT=['dissolved nutrients and dead-cell debris','free bacteria and algal cells (plus some dissolved nutrients)','free bacteria and algal cells','algal cells, bacteria and baby copepods','copepods of every size and algae'];
+
 /* ================= debris ================= */
 const DMAX=320,dx_=new Float32Array(DMAX),dz_=new Float32Array(DMAX),dOn=new Uint8Array(DMAX),dT=new Float32Array(DMAX);const dFree=[];for(let i=DMAX-1;i>=0;i--)dFree.push(i);
 const debMesh=new THREE.InstancedMesh(GEO.debris,toon('#f6e27a'),DMAX);debMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);debMesh.frustumCulled=false;scene.add(debMesh);
@@ -926,7 +1007,7 @@ const geneM=(k,per)=>1+per*((PL.genes&&PL.genes[k])||0);
 const GENEOF={runner:'spd',denitrifier:'regen',swarm:'spd',hunter:'dmg',shooter:'dmg',charger:'dmg',toxic:'dmg',armored:'def',sessile:'def',parasite:'def',filter:'regen',detritivore:'food',nitrifier:'regen',drift:'food'};
 const GENE_OLD={ecoli:'spd',vibrio:'dmg',diph:'dmg',cyano:'food',euglena:'food',diatomC:'def',diatomP:'def',amoeba:'def',paramecium:'spd',didinium:'dmg',cyclops:'dmg'};
 const GENENAME={spd:'4% speed',dmg:'5% damage',def:'5% defence',regen:'5% energy regen',food:'6% food from copepods'};
-function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;
+function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;tipLater('gene');
   toast('Gene absorbed from '+sp.name.split(' (')[0]+': +'+GENENAME[g]+'. You have '+Object.keys(PL.gk).length+' genes.',3.2);sfx('evolve');floatText(player.x,player.z,'GENE!',true)}
 const needXP=L=>3+Math.floor(L/3);
 const WALLS=['Peptidoglycan wall','Cellulose wall','Chitin wall','Silica frustule','Calcite lorica','Sporopollenin armour'];
@@ -953,7 +1034,7 @@ const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint(
   burst:()=>Math.min(3,1+PL.adv.w),
   cd:()=>1+0.02*PL.wp};
 function gainXP(v){if(PL.lvl>=MAXLV||!player)return;PL.xp+=v;let up=0;while(PL.lvl+PL.pend<MAXLV&&PL.xp>=needXP(PL.lvl+PL.pend)){PL.xp-=needXP(PL.lvl+PL.pend);PL.pend++;up++}if(up){sfx('evolve');floatText(player.x,player.z,'LEVEL UP!',true);S.lvlT=0.5}}
-function maybeOpenLvl(){if(!PL.pend||!$('keysPop').hidden||!$('lvlPop').hidden||!$('evoPop').hidden||!$('codex').hidden||!$('levelDone').hidden||S.dead||!S.started)return;openLvl()}
+function maybeOpenLvl(){if(!PL.pend||!$('pause').hidden||!$('brief').hidden||!$('tipCard').hidden||!$('settings').hidden||!$('keysPop').hidden||!$('lvlPop').hidden||!$('evoPop').hidden||!$('codex').hidden||!$('levelDone').hidden||S.dead||!S.started)return;openLvl()}
 function openLvl(){const L=PL.lvl+1;$('lvlTitle').textContent='Level '+L+'!';$('lvlSub').textContent=PL.pend>1?PL.pend+' level-ups to spend. Pick one path.':'Pick one path. Three picks in a row make a combo.';
   const cards=[{k:'m',key:'1',name:'Movement',ic:'➶',now:PL.mv,eff:'+speed, faster stamina'},{k:'w',key:'2',name:'Weapon',ic:'✦',now:PL.wp,eff:'+5% damage, faster cooldowns'},{k:'d',key:'3',name:'Defence',ic:'⬢',now:PL.df,eff:'Thicker cell wall, less damage'}];
   const el=$('lvlCards');el.innerHTML='';for(const c of cards){const b=document.createElement('button');b.className='lvcard lv-'+c.k;b.innerHTML=`<span class="ic">${c.ic}</span><b>${c.name}</b><span class="lv">${c.now} → ${c.now+1}</span><span class="ef">${c.eff}</span><span class="cb"></span><kbd>${c.key}</kbd>`;b.querySelector('.cb').textContent=comboPreview(c.k);b.addEventListener('click',()=>pickLvl(c.k));el.appendChild(b)}
@@ -969,7 +1050,8 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
   const col={m:'#5ad1ff',w:'#ff7f5c',d:'#ffd36b'}[k];launchWave(player,6+player.r*3,0,col,14);waves[waves.length-1].ghost=true;if(banner){screenFlash();launchWave(player,10+player.r*4,0,'#ffffff',18);waves[waves.length-1].ghost=true}
   S.pop=0.45;sfx(banner?'evolve':'gulp');floatText(player.x,player.z,'+'+({m:'MOVEMENT',w:'WEAPON',d:'DEFENCE'})[k],true);toast(banner||('Level '+PL.lvl+': '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' '+PL[{m:'mv',w:'wp',d:'df'}[k]]),banner?4:1.8);
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
-function syncPause(){const pop=!$('evoPop').hidden||!$('lvlPop').hidden;paused=pop||!$('codex').hidden||!$('levelDone').hidden||!$('keysPop').hidden}
+const OVS=['keysPop','settings','tipCard','codex','pause','brief','lvlPop','evoPop','levelDone','start'];
+function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden)}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
   const st='Move '+PL.mv+' · Wpn '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st;$('lvlBadge').hidden=!PL.pend}
 
@@ -991,7 +1073,7 @@ const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spe
 function spawnPlayer(b,parts){let x=WORLD/2,z=WORLD/2;for(let k=0;k<200;k++){const t=openTiles[(rand()*openTiles.length)|0];[x,z]=tileCenterRandom(t);if(!pointInRock(x,z)&&tileAt(x,z)===W)break}player=makeCell('player',x,z,b,parts);player.hp=100}
 const keys={};let ptrSX=innerWidth/2,ptrSY=innerHeight/2,rmb=false,ptrActive=false;const hold={tumble:false,sprint:false};
 const ptr={x:0,z:0};
-const ACTIONS=[['up','Swim up','w'],['down','Swim down','s'],['left','Swim left','a'],['right','Swim right','d'],['spear','Type VI spear (also left-click)','e'],['pilus','Pilus grapple (also right-click)','q'],['toxin','Toxin cloud','f'],['engulf','Engulfing lunge','r'],['cnido','Cnidocyte volley','g'],['dodge','Dodge roll',' '],['sprint','Sprint (hold)','shift'],['tumble','Tumble (hold, bacteria only)','x'],['sp1','Special 1: enzyme burst','1'],['sp2','Special 2: ATP overdrive','2'],['sp3','Special 3: photon flare','3'],['sp4','Special 4: water jet','4'],['evolve','Evolve menu','v'],['codex','Codex','c'],['music','Music on or off','m'],
+const ACTIONS=[['up','Swim up','w'],['down','Swim down','s'],['left','Swim left','a'],['right','Swim right','d'],['spear','Type VI spear (also left-click)','e'],['pilus','Pilus grapple (also right-click)','q'],['toxin','Toxin cloud','f'],['engulf','Engulfing lunge','r'],['cnido','Cnidocyte volley','g'],['dodge','Dodge roll',' '],['sprint','Sprint (hold)','shift'],['tumble','Tumble (hold, bacteria only)','x'],['sp1','Special 1: enzyme burst','1'],['sp2','Special 2: ATP overdrive','2'],['sp3','Special 3: photon flare','3'],['sp4','Special 4: water jet','4'],['evolve','Evolve menu','v'],['codex','Field guide','c'],['music','Music on or off','m'],
   ['p2up','Player 2: swim up','arrowup'],['p2down','Player 2: swim down','arrowdown'],['p2left','Player 2: swim left','arrowleft'],['p2right','Player 2: swim right','arrowright'],['p2spear','Player 2: spear','enter'],['p2dodge','Player 2: dodge','/'],['p2sprint','Player 2: sprint (hold)','.']];
 const BIND={};function resetBinds(){for(const a of ACTIONS)BIND[a[0]]=a[2]}resetBinds();
 try{const v=JSON.parse(localStorage.getItem('pd-bind1')||'null');if(v)for(const a of ACTIONS)if(typeof v[a[0]]==='string')BIND[a[0]]=v[a[0]]}catch(e){}
@@ -1007,6 +1089,11 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   keys[k]=true;if(k===' '||k.startsWith('arrow')||k==='/'||k==='tab')e.preventDefault();lastInput='kb';
   const A=actOf(k);
   if(!$('keysPop').hidden){if(k==='escape')openKeys(false);return}
+  if(!$('settings').hidden){if(k==='escape')openSettings(false);return}
+  if(!$('tipCard').hidden){if(k==='escape'||k==='enter'||k===' '){e.preventDefault();closeTip()}return}
+  if(!$('codex').hidden){if(A==='codex'||k==='escape')openCodex(false);return}
+  if(!$('brief').hidden){if(k==='enter'||k===' '||k==='escape'){e.preventDefault();closeBrief()}return}
+  if(!$('pause').hidden){if(k==='escape')openPause(false);return}
   if(A==='music')toggleMusic();if(!S.started||S.levelDone)return;
   if(!$('lvlPop').hidden){if(k==='1')pickLvl('m');else if(k==='2')pickLvl('w');else if(k==='3')pickLvl('d');return}
   if(!$('evoPop').hidden){if(A==='evolve'||k==='escape')openEvo(false);return}
@@ -1014,7 +1101,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   if(e.repeat)return;
   if(A==='dodge')doDodge();if(FIRE[A])FIRE[A]();if(SPK[A])special(SPK[A]);
   if(A==='p2spear')p2Fire();if(A==='p2dodge')p2Dodge();
-  if(A==='evolve')openEvo(true);if(A==='codex')openCodex(true);if(k==='escape')openKeys(true)});
+  if(A==='evolve')openEvo(true);if(A==='codex')openCodex(true);if(k==='escape')openPause(true)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 canvas.addEventListener('pointermove',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)lastInput='kb'});
@@ -1040,7 +1127,7 @@ function readPad(gp){const b=i=>{const q=gp.buttons[i];return !!q&&(q.pressed||q
   const st={lx:dz(gp.axes[0]||0),ly:dz(gp.axes[1]||0),rx:dz(gp.axes[2]||0),ry:dz(gp.axes[3]||0),held:now,hit:{}};for(const k in PB)st.hit[k]=now[k]&&!pr[k];
   const sy=st.ly<-0.6?'UP':st.ly>0.6?'DOWN':st.lx<-0.6?'LEFT':st.lx>0.6?'RIGHT':'';st.nav=['UP','DOWN','LEFT','RIGHT'].find(k=>st.hit[k])||(sy&&sy!==pr._sy?sy:'');now._sy=sy;PADS.prev[gp.index]=now;
   if(Object.values(st.hit).some(Boolean)||Math.abs(st.lx)+Math.abs(st.ly)+Math.abs(st.rx)+Math.abs(st.ry)>0.5)st.active=true;return st}
-function topOverlay(){for(const id of ['keysPop','lvlPop','evoPop','codex','levelDone','start'])if(!$(id).hidden)return $(id);return null}
+function topOverlay(){for(const id of OVS)if(!$(id).hidden)return $(id);return null}
 function padNav(dir){const ov=topOverlay();if(!ov)return;const els=[...ov.querySelectorAll('button:not([disabled]),input')].filter(e=>e.offsetParent);if(!els.length)return;const cur=els.includes(document.activeElement)?document.activeElement:null;
   if(!cur){els[0].focus();return}const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
   for(const e of els){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy;const ok=dir==='UP'?y<-4:dir==='DOWN'?y>4:dir==='LEFT'?x<-4:x>4;if(!ok)continue;const d=(dir==='UP'||dir==='DOWN')?Math.abs(y)+Math.abs(x)*2.5:Math.abs(x)+Math.abs(y)*2.5;if(d<bd){bd=d;best=e}}
@@ -1048,14 +1135,14 @@ function padNav(dir){const ov=topOverlay();if(!ov)return;const els=[...ov.queryS
 let padToastShown=false;
 function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(g=>g&&g.connected);
   const sts=list.map(readPad);PADS.p1=null;PADS.p2=null;if(coop){if(sts.length>=2){PADS.p1=sts[0];PADS.p2=sts[1]}else if(sts.length===1)PADS.p2=sts[0]}else if(sts.length)PADS.p1=sts[0];
-  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected. Press A to dodge, RB to shoot, Start for the Evolve menu.',3)}
+  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected. A dodges, RB shoots, Start opens Evolve, Back opens the menu.',3)}
   const ov=topOverlay();
   for(const st of sts){if(!ov)continue;if(st.nav)padNav(st.nav);if(st.hit.A&&document.activeElement&&ov.contains(document.activeElement))document.activeElement.click();
-    if(st.hit.B||(st.hit.START&&ov.id==='evoPop')||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false)}
-    if(st.hit.START&&ov.id==='start')$('go').click()}
+    if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='tipCard')closeTip();else if(ov.id==='brief')closeBrief()}
+    if(st.hit.START&&ov.id==='start')($('contBtn').hidden?$('go'):$('contBtn')).click()}
   if(ov||!S.started)return;const p=PADS.p1;
   if(p&&p.active)lastInput='pad';
-  if(p&&!S.levelDone){const h=p.hit;if(h.A)doDodge();if(h.LB)firePilus();if(h.X)fireToxin();if(h.Y)fireEngulf();if(h.B)fireCnido();if(h.UP)special('protein');if(h.RIGHT)special('atp');if(h.DOWN)special('photon');if(h.LEFT)special('vac');if(h.START)openEvo(true);if(h.BACK)openCodex(true);
+  if(p&&!S.levelDone){const h=p.hit;if(h.A)doDodge();if(h.LB)firePilus();if(h.X)fireToxin();if(h.Y)fireEngulf();if(h.B)fireCnido();if(h.UP)special('protein');if(h.RIGHT)special('atp');if(h.DOWN)special('photon');if(h.LEFT)special('vac');if(h.START)openEvo(true);if(h.BACK)openPause(true);
     if(p.held.RB&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10&&!paused)fireSpear()}
   const q=PADS.p2;if(q&&P2&&!S.levelDone){if(q.hit.A)p2Dodge();if(q.held.RB||q.held.X)p2Fire()}}
 
@@ -1101,12 +1188,12 @@ function damage(o,amt,att){
   o.hp-=amt;o.flash=1;o.hpShow=3;if(amt>0.8)floatText(o.x,o.z,'-'+Math.max(1,Math.round(amt)));
   if(o.kind==='paramecium'&&att&&att!==o&&o.cool<=0){for(let k=0;k<8;k++)launch(o,k/8*Math.PI*2,{col:'#ffd6e6',dmg:8,speed:12,range:3+o.r,size:0.6});o.cool=2.5}
   if(o.hp<=0)lyse(o,att)}
-function lyse(o,att){const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
+function lyse(o,att){if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b*0.08)),0);const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
   for(let k=0;k<Math.min(10,n/2);k++)spawnBubble(o.x+(rand()-.5)*o.r*2,o.z+(rand()-.5)*o.r*2,0.6+rand()*0.8);
   if(o.boss){gainXP(8);bossDefeated(o);disposeCell(o);return}
   if(att===player||(att&&att.ally)){toast(SP[o.kind].name+' burst open. Eat the pieces!',1.6);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
   disposeCell(o)}
-function killPlayer(msg){if(S.dead)return;S.dead=2.8;S.deaths++;toast(msg+' You will wake up as you were when you entered this pond. Your remains hold everything since.',3.6);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
+function killPlayer(msg){if(S.dead)return;tipLater('death');S.dead=2.8;S.deaths++;toast(msg+' You will wake up as you were when you entered this pond. Your remains hold everything since.',3.6);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
 function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));scene.add(l);return l}
 function setLine(l,x1,z1,x2,z2){const a=l.geometry.attributes.position.array;a[0]=x1;a[1]=0.1;a[2]=z1;a[3]=x2;a[4]=0.1;a[5]=z2;l.geometry.attributes.position.needsUpdate=true}
 const flashes=[];function lineFlash(x1,z1,x2,z2,col,life){const l=makeLine(col);setLine(l,x1,z1,x2,z2);flashes.push({l,life})}
@@ -1120,7 +1207,7 @@ function dropRemains(x,z,st){const lost=remains;clearRemains();if(lost)toast('Yo
 function updateRemains(t){if(!remains||!player||S.dead)return;remains.m.position.y=0.8+Math.sin(t*3)*0.2;remains.ring.scale.setScalar(1.3+0.25*Math.sin(t*4));
   if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){const st=remains.st,base=S.snap?S.snap.nt:0;if(st.pl.lvl>=PL.lvl)Object.assign(PL,JSON.parse(JSON.stringify(st.pl)));S.nt=st.nt+Math.max(0,S.nt-base);for(const k in st.parts)player.parts[k]=Math.max(+player.parts[k]||0,+st.parts[k]||0);player.b=Math.max(player.b,st.b);player.r=radiusOf(player.b);rebuildPlayer();renderEvo();renderAbil();renderCharges();floatText(player.x,player.z,'RESTORED',true);toast('You got your remains back: level '+PL.lvl+', '+Math.floor(S.nt)+' nt and every evolution.',3);sfx('evolve');clearRemains()}}
 function canAct(){return player&&!S.dead&&!S.levelDone}
-function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}S.pmf-=20*(PL.adv.m>=3?0.6:1);S.rd=0.8*(PL.adv.m>=2?0.5:1);S.cd.dodge=0.75*(PL.adv.m>=2?0.6:1);S.roll=0.26;S.iframe=0.42+0.12*pk('dmm');if(pk('mww')){S.cd.spear=0;S.cd.pilus=0}if(PL.adv.m>=4)launchWave(player,4+player.r*2,6,'#5ad1ff',16);S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
+function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}S.pmf-=20*(PL.adv.m>=3?0.6:1);S.rd=0.8*(PL.adv.m>=2?0.5:1);S.cd.dodge=0.75*(PL.adv.m>=2?0.6:1);S.tutDodge=1;S.roll=0.26;S.iframe=0.42+0.12*pk('dmm');if(pk('mww')){S.cd.spear=0;S.cd.pilus=0}if(PL.adv.m>=4)launchWave(player,4+player.r*2,6,'#5ad1ff',16);S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
 function firePilus(){const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=1.0;
   const a=ptrAng(),dx=Math.cos(a),dz=Math.sin(a),L=5+p.r*5;let best=null,bt=L;
   for(const o of cells){if(o===p||o.eater)continue;const ox=o.x-p.x,oz=o.z-p.z,t=ox*dx+oz*dz;if(t<0||t>bt)continue;if(Math.abs(ox*dz-oz*dx)<o.r+0.25){bt=t;best=o}}
@@ -1146,10 +1233,10 @@ function special(kind){const p=player;if(!canAct())return;const need={protein:'r
 /* ================= bosses & levels ================= */
 function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++){const a=rand()*6.28,d=16+p.r*4;x=p.x+Math.cos(a)*d;z=p.z+Math.sin(a)*d;if(!pointInRock(x,z)&&x>8&&z>8&&x<WORLD-8&&z<WORLD-8)break}
   const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:1+PL.lvl*0.02,dmgMul:1+PL.lvl*0.015});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
-  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;toast(BOSS[L.boss].name+' has appeared!',3.5);sfx('die');Water.drop(x,z,8,0.3)}
+  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast(BOSS[L.boss].name+' has appeared! Checkpoint saved.',3.5)}else toast(BOSS[L.boss].name+' has appeared!',3.5);tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
 function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const nx=LEVELS[(level+1)%LEVELS.length];$('ldTitle').textContent=LV().name+' cleared!';
-  $('ldText').textContent=(level+1)%LEVELS.length===0?'You cleared every pond. The ponds start again, tougher, with all your evolutions kept.':'Next: '+nx.name+'. '+nx.blurb+' The music changes too: '+STYLES[nx.style].name+'. You keep everything you evolved.';
+  $('ldText').textContent=(level+1)%LEVELS.length===0?'You cleared every pond. The ponds start again, tougher, with all your evolutions kept.':'Next: '+nx.name+', a '+ENV[(level+1)%LEVELS.length].env.toLowerCase()+'. You keep everything you evolved.';
   $('levelDone').hidden=false;paused=true}
 $('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts),b=player.b,nt=S.nt;startLevel(seed+level*101,keep,b,nt)});
 function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
@@ -1182,13 +1269,13 @@ const PARTS=[
   {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>level<3?'Unlocks in pond 4':!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
   {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>level<5?'Unlocks in pond 6':!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
   {grp:'Organelles',id:'ribo',name:'Ribosomes & rough ER',protein:'80S ribosome on the endoplasmic reticulum, plus Golgi',pdb:'4V6X',cost:()=>35,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Digested food becomes protein: ribosomes flash, and Golgi vesicles carry it out. A full charge unlocks 1: enzyme burst.'},
-  {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Energy refills twice as fast and they glow as they make ATP. A full charge unlocks 2: ATP overdrive.'},
-  {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Photosynthesis grows you in daylight, and they glow when lit. A full charge unlocks 3: photon flare.'},
+  {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'About 1.5 to 2 billion years ago a host cell swallowed an oxygen-breathing bacterium and kept it. Its descendants are mitochondria. Energy refills twice as fast, more so where oxygen is high. A full charge unlocks 2: ATP overdrive.'},
+  {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Chloroplasts were once free-living cyanobacteria taken in the same way. Photosynthesis grows you in daylight, faster in bright ponds. A full charge unlocks 3: photon flare.'},
   {grp:'Organelles',id:'vacuole',name:'Contractile vacuole',protein:'Water-pumping vacuole with V-ATPase',pdb:'3J9T',cost:()=>30,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Fills with water you can see as it swells. A full charge unlocks 4: water jet. Food vacuoles digest whatever you eat.'},
   {grp:'Motility',id:'stator',name:'Stator unit',protein:'MotA₅B₂ proton channel',pdb:'6YKM',max:11,cost:n=>3+n*2,req:p=>stageOf(p)?'Bacteria only':'',effect:'More torque, so more speed and rpm. Salmonella runs about 11 of these.'},
   {grp:'Motility',id:'flagella',name:'Extra flagellum',protein:'FliC filament on a FlgE hook',pdb:'1UCU',max:6,cost:n=>n*14,req:p=>stageOf(p)?'Bacteria only':'',effect:'More thrust. The filaments bundle when the motor turns counterclockwise.'},
   {grp:'Motility',id:'pilus',name:'Type IV pilus',protein:'PilA pilin, PilT retraction motor',pdb:'2HI2',cost:()=>22,effect:'Pilus key: grapple. It reels in a smaller cell or pulls you to a rock, and algae mats no longer slow you down.'},
-  {grp:'Motility',id:'cilia',name:'Cilia',protein:'9+2 axoneme, dynein arms',pdb:'6U42',cost:()=>45,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'A feeding current that sucks in copepods and debris around you (the teal ring). Also faster, with sharp turns.'},
+  {grp:'Motility',id:'cilia',name:'Cilia',protein:'9+2 axoneme, dynein arms',pdb:'6U42',cost:()=>45,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'A feeding current that sucks in food and debris around you (the teal ring). Also faster, with sharp turns.'},
   {grp:'Weapons',id:'t6ss',name:'Type VI spear',protein:'VipA/VipB contractile sheath',pdb:'3J9G',cost:()=>28,effect:'Spear key: fire a toxin-tipped spike at the pointer.'},
   {grp:'Weapons',id:'toxin',name:'AB toxin gland',protein:'Diphtheria-type toxin',pdb:'1DDT',cost:()=>35,effect:'Toxin key: release a cloud that poisons every other cell inside it for 3 seconds.'},
   {grp:'Weapons',id:'cup',name:'Phagocytic cup',protein:'Actin network, Arp2/3 branching',pdb:'1K8K',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Engulf key: lunge forward with pseudopods and swallow a cell up to your own size, even a diatom in its glass shell.'},
@@ -1196,7 +1283,7 @@ const PARTS=[
   {grp:'Defence',id:'wall',name:'Cell wall',protein:'Peptidoglycan mesh made by penicillin-binding proteins',pdb:'3PBO',cost:()=>30,effect:'A rigid wall around your membrane: 20% less damage. Defence level-ups thicken it and turn it into tougher materials.'},
   {grp:'Defence',id:'capsule',name:'Capsule',protein:'Polysaccharide coat, Wza exporter',pdb:'2J58',cost:()=>25,effect:'A slimy outer coat. You take 35% less damage.'},
 ];
-for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*1.6)}
+for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*1.2)}
 const evolist=$('evolist');
 const GRPS=[...new Set(PARTS.map(P=>P.grp))];let evoTab=null;
 const canBuy=P=>{const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
@@ -1214,7 +1301,7 @@ function renderEvo(){if(!evoTab)evoTab=GRPS[0];renderTabs();evolist.innerHTML=''
   refreshEvo()}
 let evoReady=-1;function refreshBadge(){const n=PARTS.filter(canBuy).length;if(n!==evoReady){if(n>evoReady&&evoReady>=0&&S.started)toast('New upgrade ready: press V',2);evoReady=n;const bd=$('evoBadge');bd.hidden=!n;bd.textContent=n}}
 function buy(P){const p=player,have=p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;
-  S.nt-=c;p.parts[P.id]=have+1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
+  S.nt-=c;p.parts[P.id]=have+1;S.tutBuy=1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
   if(P.grp==='Body')toast('You evolved: '+STAGES[stageOf(p)]+'!'+(stageOf(p)>=2?' Your organelles came with you and work 35% harder.':''),3);else toast(P.name+' evolved')}
 function refreshEvo(){refreshBadge();if(!$('evoPop').hidden){const t=Math.floor(S.nt)+' nt to spend';if($('evoNt').textContent!==t)$('evoNt').textContent=t}for(const P of PARTS){const b=$('buy-'+P.id);if(!b)continue;const have=player.parts[P.id]||0,full=have>=(P.max||1),why=full?'':(P.req?P.req(player):'');b.disabled=full||!!why||S.nt<P.cost(have);const w=$('why-'+P.id);if(w.textContent!==why)w.textContent=why}}
 $('evoBtn').addEventListener('click',()=>openEvo(true));$('lvlBadge').addEventListener('click',()=>maybeOpenLvl());$('evoClose').addEventListener('click',()=>openEvo(false));$('evoPop').addEventListener('pointerdown',e=>{if(e.target.id==='evoPop')openEvo(false)});
@@ -1260,13 +1347,12 @@ const CODEX=[
   ['Tardigrade','The water bear. It can curl into a dry "tun" and survive almost anything.','—'],
   ['Hydra','A freshwater polyp whose tentacles carry cnidocytes, cells that fire nematocyst harpoons. Green hydras carry algae.','—'],
   ['Ribosome and rough ER','Ribosomes build proteins on the endoplasmic reticulum. The Golgi then packages them into vesicles.','4V6X'],
-  ['Mitochondria and chloroplasts','Former bacteria living inside eukaryotic cells. They make ATP and capture light.','5ARA · 3WU2'],
+  ['Mitochondria and chloroplasts','Former bacteria living inside eukaryotic cells. A host cell swallowed them and, instead of digesting them, kept them. This is endosymbiosis. They still have their own small DNA.','5ARA · 3WU2'],
   ['Contractile vacuole','Pumps out water that seeps into freshwater cells. It swells, then squeezes empty.','3J9T'],
   ['Archaellum','The archaeal propeller.','5O4U'],['Type IV pilus','A grappling hook.','2HI2'],['Type III injectisome','A molecular syringe.','2LPZ'],
 ];
 const ROLE={drift:'Drifts and photosynthesises or grazes',runner:'Runs and tumbles, flees bigger cells',denitrifier:'Turns nitrate back into nitrogen gas (bubbles)',swarm:'Hunts in a flock and nibbles you',hunter:'Chases and bites',shooter:'Shoots toxin darts',toxic:'Releases a toxin cloud',detritivore:'Eats debris, releases ammonium and food',nitrifier:'Turns ammonium into nitrate that feeds algae and your chloroplasts',sessile:'Anchored; some sting, some suck in food',filter:'Hops and filter-feeds',charger:'Dashes and bites',parasite:'Latches on and drains you; dodge to shake it off',armored:'Slow and heavily armoured'};for(const k in SP){const q=SP[k];if(q.ai&&q.w)CODEX.push([q.name,'Pond '+(q.lvl+1)+(q.u?' substratum':'')+'. '+ROLE[q.ai]+'.','—'])}
-$('codexBody').innerHTML=CODEX.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]==='—'?'—':r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')}</td></tr>`).join('');
-let paused=false;function openCodex(on){$('codex').hidden=!on;syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
+let paused=false;function openCodex(on){$('codex').hidden=!on;if(on)renderGuide();syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
 $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addEventListener('click',()=>openCodex(false));
 
 /* ================= population ================= */
@@ -1285,18 +1371,26 @@ function maintain(){
   let n=cells.length-1-(S.boss?1:0)-(P2?1:0);while(n<TARGET_POP){n+=spawnNPC()||1}
   if(rand()<0.6){const src=seepTiles.length?seepTiles:openTiles;const [x,z]=tileCenterRandom(src[(rand()*src.length)|0]);if(Math.hypot(x-player.x,z-player.z)<60)for(let k=0;k<3;k++)spawnDebris(x+(rand()-.5)*2,z+(rand()-.5)*2)}
   for(let i=0;i<CMAX;i++)if(cpOn[i]&&Math.hypot(cpx[i]-player.x,cpz[i]-player.z)>85+player.r*10)killCope(i);
-  const want=Math.min(CMAX-10,150+seepTiles.length*3);
+  {const fw=foodWant();for(let ti=0;ti<3;ti++){const p=FP[ti];for(let i=p.n-1;i>=0;i--)if(Math.hypot(p.x[i]-player.x,p.z[i]-player.z)>80+player.r*10)killFood(ti,i)}
+   for(let k=0;k<4&&foodCount()<fw;k++){let x,z;const r=rand();if(seepTiles.length&&r<.45)[x,z]=tileCenterRandom(seepTiles[(rand()*seepTiles.length)|0]);else{const a=rand()*6.28,d=14+rand()*56;x=player.x+Math.cos(a)*d;z=player.z+Math.sin(a)*d}
+     if(Math.hypot(x-player.x,z-player.z)<75&&x>2&&z>2&&x<WORLD-2&&z<WORLD-2)foodCluster(x,z,8+((rand()*8)|0))}}
+  if(S.started)guideTick();
+  const want=Math.min(CMAX-10,(stageOf(player)>=3?150:70)+seepTiles.length*(stageOf(player)>=3?3:1));
   for(let k=0;k<10&&cpCount<want;k++){let x,z;if(seepTiles.length&&rand()<.6)[x,z]=tileCenterRandom(seepTiles[(rand()*seepTiles.length)|0]);else[x,z]=tileCenterRandom(openTiles[(rand()*openTiles.length)|0]);if(Math.hypot(x-player.x,z-player.z)<80+player.r*10)spawnCope(x,z,pickCopeClass())}
   if(seepTiles.length&&rand()<0.7){const [x,z]=tileCenterRandom(seepTiles[(rand()*seepTiles.length)|0]);if(Math.hypot(x-player.x,z-player.z)<40)spawnBubble(x,z,0.4+rand()*0.6)}
 }
 
 /* ================= simulation ================= */
-function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player||c.ally)S.nt+=db*0.35}
+function grow(c,db){c.b+=db;c.r=radiusOf(c.b);if(c===player||c.ally)S.nt+=db*0.55}
 function nutrient(v,x,z){const p=player;S.food+=v;v*=1+0.35*Math.max(0,stageOf(p)-1);if(stageOf(p)>=1&&stageOf(p)<=3&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
-function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;
-  for(let i=0;i<CMAX;i++){if(!cpOn[i]||c.r<=cps[i]*1.15)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,m=rr+cps[i]*0.5;if(dx*dx+dz*dz<m*m){
-    if(c.kind==='euglena'&&daylight>0.3)continue;if(c.boss)continue;
+function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;if(c.boss)return;
+  const D=isP?dietOf(stageOf(player)):{nut:rr<1?1:0,bac:rr>=0.5?1:0,alg:rr>=0.5&&c.kind!=='euglena'?1:0,cope:rr>=1.4?4:0};
+  for(let ti=0;ti<3;ti++){const mul=D[FT[ti].k];if(!mul)continue;const p=FP[ti],m=rr+FT[ti].s;
+    for(let i=p.n-1;i>=0;i--){const dx=p.x[i]-c.x,dz=p.z[i]-c.z;if(dx*dx+dz*dz<m*m){const v=FT[ti].v*mul;
+      if(isP){grow(c,v*0.8*geneM('food',0.06));S.pmf=Math.min(100,S.pmf+1+v*0.5);if(rand()<0.35)floatText(p.x[i],p.z[i],'+'+(Math.round(v*10)/10),true);sfx('eat',v);nutrient(v,p.x[i],p.z[i]);S.tutAte=(S.tutAte||0)+1}else grow(c,v*0.4);killFood(ti,i)}}}
+  if(D.cope)for(let i=0;i<CMAX;i++){if(!cpOn[i]||c.r<=cps[i]*1.15)continue;if(isP&&(D.cope===2&&cps[i]>0.45))continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,m=rr+cps[i]*0.5;if(dx*dx+dz*dz<m*m){
+    if(c.kind==='euglena'&&daylight>0.3)continue;
     grow(c,cpVal[i]*(isP?geneM('food',0.06):0.4));if(isP){S.pmf=Math.min(100,S.pmf+2+cpVal[i]);floatText(cpx[i],cpz[i],'+'+cpVal[i],true);sfx('eat',cpVal[i]);nutrient(cpVal[i],cpx[i],cpz[i])}killCope(i)}}
   if(isP)for(let i=0;i<DMAX;i++){if(!dOn[i])continue;const dx=dx_[i]-c.x,dz=dz_[i]-c.z;if(dx*dx+dz*dz<(rr+.15)*(rr+.15)){grow(c,1);S.pmf=Math.min(100,S.pmf+2);nutrient(1,dx_[i],dz_[i]);killDebris(i)}}}
 function nearestCope(c,range,maxS){let bi=-1,bd=range*range;for(let i=0;i<CMAX;i+=2){if(!cpOn[i]||cps[i]*1.15>=maxS)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return bi}
@@ -1391,7 +1485,7 @@ function updatePlayer(dt){
   const turn=tumbling?10:p.parts.cilia?7:st===0?3.4:5.2;
   if(dist>0.3&&S.jet<=0)p.a=turnToward(p.a,Math.atan2(dz,dx),turn*dt);
   let thrust=dist>p.r*1.2?1:0;if(tumbling)thrust*=0.1;
-  const regen=p.parts.mito?10:5,pmfF=S.pmf>4?1:0.35;
+  const o2=o2Now(),regen=(p.parts.mito?10:5)*(st>=1?0.45+0.75*o2:1),pmfF=S.pmf>4?1:0.35;
   let speed=ST2.spd()*(1.8+4.4*p.parts.stator/11)*(1+0.16*(p.parts.flagella-1))*(p.parts.cilia?1.25:1)*ST.speed[st]*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04);
   if(st>0)speed=Math.max(speed,ST2.spd()*3.6*ST.speed[st]*(p.parts.cilia?1.25:1)*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04));
   if(tileAt(p.x,p.z)===B&&!p.parts.pilus)speed*=LV().design==='marsh'?0.42:0.55;
@@ -1401,7 +1495,7 @@ function updatePlayer(dt){
   if(S.slow>0){S.slow-=dt;speed*=0.5}
   if(thrust&&!tumbling&&st===0&&S.overdrive<=0)S.pmf-=dt*0.5*p.parts.stator;
   if(S.rd>0)S.rd-=dt;else S.pmf=clamp(S.pmf+dt*regen*ST2.regen(),0,100);if(S.iframe>0)S.iframe-=dt;
-  if(p.parts.chloro&&daylight>0.2)grow(p,dt*0.45*daylight);
+  if(p.parts.chloro&&daylight>0.2)grow(p,dt*0.45*daylight*(0.3+ENVL().light));
   const ob=1+0.35*Math.max(0,st-1);
   if(p.parts.mito)S.charge.atp=Math.min(100,S.charge.atp+dt*4*ob);
   if(p.parts.chloro)S.charge.photon=Math.min(100,S.charge.photon+dt*6*daylight*ob);
@@ -1509,7 +1603,7 @@ function audioInit(){const AC=window.AudioContext||window.webkitAudioContext;if(
   const verb=ctx.createConvolver();const len=ctx.sampleRate*2.4,ir=ctx.createBuffer(2,len,ctx.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}verb.buffer=ir;
   const vg=ctx.createGain();vg.gain.value=0.28;Music.vg=vg;verb.connect(vg);vg.connect(master);Music.verb=verb;
   const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;Music.noise=nb;
-  const sfxG=ctx.createGain();sfxG.gain.value=0.5;sfxG.connect(comp);Music.sfx=sfxG;return true}
+  const sfxG=ctx.createGain();sfxG.gain.value=0.5*SET.sfx;sfxG.connect(comp);Music.sfx=sfxG;return true}
 function aout(node,send=0.3){node.connect(Music.master);if(send){const g=Music.ctx.createGain();g.gain.value=send;node.connect(g);g.connect(Music.verb)}}
 function ep(m,t,dur,vel,pluck){const ctx=Music.ctx,f=mtof(m);const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+(pluck?0.004:0.012));g.gain.exponentialRampToValueAtTime(0.0008,t+dur+(pluck?0.35:0.9));
   const o1=ctx.createOscillator();o1.type=pluck?'triangle':'sine';o1.frequency.value=f;const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=f*2;const g2=ctx.createGain();g2.gain.setValueAtTime(vel*0.6,t);g2.gain.exponentialRampToValueAtTime(0.0005,t+0.25);
@@ -1542,8 +1636,8 @@ function schedule(){const ctx=Music.ctx;while(Music.next<ctx.currentTime+0.2){if
   const Y=Music.style,beat=60/(Y.bpm*Music.tempo);playStep(Music.step,Music.next);Music.next+=(Music.step%2===0?beat*Y.swing:beat*(1-Y.swing));Music.step++}}
 function setStyle(i){const s=STYLES[i%STYLES.length];if(!Music.style)Music.style=s;else if(Music.style!==s)Music.pending=s}
 function startMusic(){if(!Music.ctx&&!audioInit())return;const ctx=Music.ctx;ctx.resume();if(!Music.style)setStyle(LV().style);musicSub(!!S.sub);if(!Music.started){Music.started=true;Music.step=0;Music.next=ctx.currentTime+0.15;Music.timer=setInterval(schedule,30)}
-  Music.master.gain.cancelScheduledValues(ctx.currentTime);Music.master.gain.setTargetAtTime(Music.on?0.55:0,ctx.currentTime,0.4)}
-function toggleMusic(){Music.on=!Music.on;$('sound').textContent=Music.on?'♪ Music on':'♪ Music off';if(Music.ctx)Music.master.gain.setTargetAtTime(Music.on?0.55:0,Music.ctx.currentTime,0.3);else if(Music.on)startMusic()}
+  Music.master.gain.cancelScheduledValues(ctx.currentTime);Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,ctx.currentTime,0.4)}
+function toggleMusic(){Music.on=!Music.on;$('sound').textContent=Music.on?'♪ Music on':'♪ Music off';if(Music.ctx)Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.3);else if(Music.on)startMusic()}
 $('sound').addEventListener('click',()=>{if(!Music.ctx){Music.on=true;startMusic();$('sound').textContent='♪ Music on';return}toggleMusic()});
 function sfx(kind,v=1){const ctx=Music.ctx;if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();g.connect(Music.sfx);o.connect(g);
   const env=(a,len)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(a,t+0.01);g.gain.exponentialRampToValueAtTime(0.0003,t+len)};
@@ -1579,12 +1673,19 @@ const miniCtx=$('minic').getContext('2d');
 function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);if(gate){ctx.fillStyle=gate.open?'#9ff7ff':'#a7744a';ctx.fillRect(gate.x*s-6,0,12,5)}if(siphon){ctx.strokeStyle=siphon.open?(S.sub?'#9ff7ff':'#6a4aa0'):'#555';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(siphon.x*s,siphon.z*s,5,0,7);ctx.stroke()}if(remains){ctx.fillStyle='#2bd9ff';ctx.beginPath();ctx.arc(remains.x*s,remains.z*s,4,0,7);ctx.fill()}
   for(const c of cells){if(c===player)continue;ctx.fillStyle=c.boss?'#c6487a':(c.remote||c.ally)?c.colHex:SP[c.kind].col;ctx.beginPath();ctx.arc(c.x*s,c.z*s,c.boss?6:Math.max(1.8,c.r*s*1.3),0,7);ctx.fill();if(c.boss){ctx.strokeStyle='#22343c';ctx.lineWidth=2;ctx.stroke()}}
   if(!S.dead){ctx.fillStyle=PLAYER_COL;ctx.strokeStyle='#22343c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x*s,player.z*s,3.5,0,7);ctx.fill();ctx.stroke()}}
+const REALUM=[2,30,200,1000,10000];
+function drawScale(){const st=stageOf(player),umPerU=REALUM[st]/(2*Math.max(0.2,player.r)),h=13+player.r*9,pxPerU=(P2?innerHeight:innerHeight)/(2*1.118*h*Math.tan(25*Math.PI/180));
+  const umPerPx=umPerU/pxPerU,target=umPerPx*70;const p10=Math.pow(10,Math.floor(Math.log10(target)));let nice=p10;for(const m of [1,2,5,10])if(m*p10<=target)nice=m*p10;
+  const px=Math.round(nice/umPerPx),lab=nice>=10000?(nice/10000)+' cm':nice>=1000?(nice/1000)+' mm':nice+' µm';$('scaleBar').style.width=px+'px';if($('scaleTxt').textContent!==lab)$('scaleTxt').textContent=lab;
+  const you='you ≈ '+(REALUM[st]>=1000?REALUM[st]/1000+' mm':REALUM[st]+' µm');if($('scaleSub').textContent!==you)$('scaleSub').textContent=you}
 function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';$('sNt').textContent=Math.floor(S.nt)+' nt';
   $('sHp').textContent=Math.max(0,Math.round(player.hp));$('hpbar').firstElementChild.style.width=Math.max(0,player.hp)+'%';
   $('sPmf').textContent=Math.round(S.pmf);$('pmfbar').firstElementChild.style.width=S.pmf+'%';
-  const goal=Math.round(L.goal*loopMul());$('goalLbl').textContent=S.bossSpawned?'Boss':'Food';$('sGoal').textContent=S.bossSpawned?'!':Math.floor(Math.min(100,S.food/goal*100))+'%';$('goalbar').firstElementChild.style.width=(S.bossSpawned?100:Math.min(100,S.food/goal*100))+'%';
+  const goal=Math.round(L.goal*loopMul()*GOALX);$('goalLbl').textContent=S.bossSpawned?'Boss':'Food';$('sGoal').textContent=S.bossSpawned?'!':Math.floor(Math.min(100,S.food/goal*100))+'%';$('goalbar').firstElementChild.style.width=(S.bossSpawned?100:Math.min(100,S.food/goal*100))+'%';
   $('pmfLbl').textContent=st===0?'PMF':'ATP';$('stageName').textContent=STAGES[st];$('lvlName').textContent='Pond '+(level+1);
   $('p2hud').hidden=!P2;$('splitLine').hidden=!P2;if(P2){$('p2hp').firstElementChild.style.width=Math.max(0,P2.hp)+'%';$('p2hpT').textContent=Math.max(0,Math.round(P2.hp));$('p2State').textContent=P2.dead>0?'back in '+Math.ceil(P2.dead):Math.round(P2.b)+' fg'}
+  {const E=ENVL(),o=o2Now(),v=[E.light*(0.25+0.75*daylight),o,E.c,E.n,E.p];for(let k=0;k<5;k++)$('ev'+k).style.width=Math.round(v[k]*100)+'%';$('evO').classList.toggle('lowo',o<0.35)}
+  drawScale();
   if(S.boss){$('bossFill').style.width=Math.max(0,S.boss.hp)+'%';$('bossPct').textContent=Math.max(0,Math.round(S.boss.hp))+'%'}refreshCharges()}
 
 
@@ -1633,9 +1734,9 @@ function frame(now){requestAnimationFrame(frame);
     pollPads();updateP2(dt);for(const c of cells){if(c!==player&&!c.eater&&!c.remote&&!c.ally)updateNPC(c,dt,t)}
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
     interactions(dt);updateProjectiles(dt);updateClouds(dt,t);updateWaves(dt);updateFlashes(dt);
-    updateCopes(dt,t);updateDebris(dt,t);updateBubbles(dt,t);
+    updateCopes(dt,t);updateFood(dt,t);updateDebris(dt,t);updateBubbles(dt,t);tutTick();
     if((popT-=dt)<=0){popT=0.5;maintain()}
-    if(!S.bossSpawned&&S.food>=LV().goal*loopMul())spawnBoss();
+    if(!S.bossSpawned&&S.food>=LV().goal*loopMul()*GOALX)spawnBoss();
     if(S.sub&&!S.bossSpawned&&(S.subT+=dt)>10)spawnBoss();
     updatePuffs(dt,t);updateSymbionts(dt,t);updateSiphon(dt,t);
     if(S.levelDone>0){S.levelDone-=dt;if(S.levelDone<=0){S.levelDone=0;showLevelDone()}}
@@ -1643,7 +1744,7 @@ function frame(now){requestAnimationFrame(frame);
     for(const pd of pads){pd.m.position.x+=pd.vx*dt;pd.m.position.z+=pd.vz*dt;if(pd.m.position.x<0||pd.m.position.x>WORLD)pd.vx*=-1;if(pd.m.position.z<0||pd.m.position.z>WORLD)pd.vz*=-1}
     // auto graphics: step down if frames are slow
     if(qualityAuto&&quality>0){perfAcc+=dt;perfN++;perfT+=dt;if(perfT>4){if(perfAcc/perfN>0.03){setQuality(quality-1,true);toast('Graphics lowered to keep things smooth',1.8)}perfT=perfAcc=perfN=0}}
-  }else{pollPads();if(!S.started)updateCopes(0,t)}
+  }else{pollPads();if(!S.started){updateCopes(0,t);updateFood(0,t)}}
   if(floorMat)floorMat.uniforms.uT.value=t;
   for(const c of cells)animateCell(c,t,dt);
   updateFloatText(dt);
@@ -1665,44 +1766,126 @@ function frame(now){requestAnimationFrame(frame);
 function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
-  if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs()}
-function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();const L=LV();
-  if(S.started)toast('Pond '+(level+1)+': '+L.name+', home of '+(FLORA[L.flora]||FLORA.open).name+'. Beat the boss to open the grate at the north edge. A siphon somewhere leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':''),5.5)}
+  if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs();clearFood()}
+function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
+  if(S.started){saveGame(S.snap);showBrief()}}
 function snapState(){return {pl:JSON.parse(JSON.stringify(PL)),parts:Object.assign({},player.parts),b:player.b,nt:S.nt}}
 function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.nt,hp=player.hp;
   if(down){S.surfFood=S.food;S.sub=true}else S.sub=false;
   buildArea(down?(S.seedNow^0x5f17):S.seedNow,keep,b,nt,down?0:(S.surfFood||0));player.hp=hp;
-  if(down){if(siphon){player.x=siphon.x+4;player.z=siphon.z+4;rockPush(player)}toast('You sink into the '+LV().name+'. The music goes murky down here. The only way back up is past the sub-boss.',4.5)}
+  if(down){if(siphon){player.x=siphon.x+4;player.z=siphon.z+4;rockPush(player)}toast('You sink into the '+LV().name+'. The only way back up is past the sub-boss.',4.5);tipLater('sub')}
   else{if(siphon){player.x=siphon.x;player.z=siphon.z+5;rockPush(player);siphon.cd=6}if(S.surfBeaten){S.bossSpawned=true;if(gate){gate.open=true;gate.t=10}}toast('Back up in '+LV().name+'.',3)}
   sfx('evolve')}
 function buildArea(sd,parts,b,nt,food){const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
   Object.assign(S,{nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
   dayClock=DAY_LEN*(L.night?0.55:0.12);dayCount=1;updateDay(0);
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
-  for(let k=0;k<70;k++){const a=rand()*6.28,d=3+rand()*20;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
+  for(let k=0;k<30;k++){const a=rand()*6.28,d=6+rand()*24;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
+  for(let k=0;k<26;k++){const a=rand()*6.28,d=3+rand()*26;foodCluster(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,8+((rand()*6)|0))}
   renderEvo();renderAbil();renderCharges();setStyle(L.style);musicSub(!!S.sub);buildSymbionts();if(coop)spawnP2(p2b);
   Net.onLevel()}
 Water.init();resize();buildSnow();
-$('levelCards').innerHTML=LEVELS.map((L,i)=>`<div class="lv"><b>${i+1}. ${L.name}</b>${L.blurb}<br><span class="note">${STYLES[L.style].name}</span></div>`).join('');
 const seedEl=$('seed');let seed=(()=>{const d=new Date();let h=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();h=Math.imul(h^0x9e3779b9,2654435761)>>>0;return h%900000+100000})();try{const m=/^#p(\d{1,9})$/.exec(location.hash);if(m)seed=+m[1]}catch(e){}seedEl.value=seed;
 function setHash(){try{location.hash='p'+seed}catch(e){}}setHash();
 startLevel(seed,null,10,8);
 $('regen').addEventListener('click',()=>{seed=(Math.random()*1e6)|0;seedEl.value=seed;setHash();startLevel(seed,null,10,8)});
 seedEl.addEventListener('change',()=>{const v=parseInt(seedEl.value,10);if(!isNaN(v)){seed=Math.abs(v)%1e9;setHash();startLevel(seed,null,10,8)}});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-q]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(b.dataset.q==='auto'){qualityAuto=true;setQuality(canSim?2:0,true)}else setQuality(+b.dataset.q,false)}));
-$('go').addEventListener('click',()=>{$('start').hidden=true;S.started=true;if(coop&&!P2)spawnP2();if(!coop&&P2){disposeCell(P2);P2=null}if(Music.on)startMusic();toast('Pond 1: '+LV().name+'. Eat copepods. Bigger ones are worth more.',3.5)});
-function applyKeys(){$('abKeys').textContent=['spear','pilus','toxin','engulf','cnido'].map(a=>keyName(BIND[a])).join(' ');if(player){renderAbil();renderCharges()}}
+function beginPlay(){$('start').hidden=true;S.started=true;if(coop&&!P2)spawnP2();if(!coop&&P2){disposeCell(P2);P2=null}if(Music.on)startMusic();syncPause()}
+$('go').addEventListener('click',()=>{level=0;S.food=0;startLevel(seed,null,10,8);beginPlay();saveGame(S.snap);tut.on=!LS.get('pd-tut1',false);tut.i=0;showBrief()});
+$('contBtn').addEventListener('click',()=>{const sv=LS.get('pd-save1',null);if(!sv)return;level=sv.level|0;seed=sv.seed|0;seedEl.value=seed;setHash();Object.assign(PL,JSON.parse(JSON.stringify(sv.snap.pl)));
+  startLevel(level?seed+level*101:seed,Object.assign({},sv.snap.parts),sv.snap.b,sv.snap.nt);S.food=sv.snap.food||0;if(sv.snap.food)S.snap.food=sv.snap.food;beginPlay();tut.on=false;showBrief()});
+/* ---------- save ---------- */
+function saveGame(snap){LS.set('pd-save1',{v:1,level,seed,snap,t:Date.now()})}
+function refreshContinue(){const sv=LS.get('pd-save1',null);const ok=!!(sv&&sv.snap&&sv.snap.pl);$('contBtn').hidden=!ok;$('contInfo').hidden=!ok;
+  if(ok){const st=STAGES[Math.min(4,(sv.snap.parts.stage4?4:sv.snap.parts.stage3?3:sv.snap.parts.stage2?2:sv.snap.parts.stage1?1:0))];$('contInfo').textContent='Saved: pond '+(sv.level+1)+', '+LEVELS[sv.level%LEVELS.length].name+', as a '+st.toLowerCase()+(sv.snap.food?' (at the boss)':'')+'. A new game replaces this save.'}}
+refreshContinue();
+/* ---------- pond briefing ---------- */
+const LVW=v=>v<0.34?'Low':v<0.67?'Medium':'High';
+function waterTestHTML(E){return [['Light',E.light],['Oxygen',E.o2],['Carbon',E.c],['Nitrogen',E.n],['Phosphorus',E.p]].map(([n,v])=>`<span>${n}</span><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div><span class="w">${LVW(v)}</span>`).join('')}
+function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent='Pond '+(level+1)+' of '+LEVELS.length;$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
+  const st=stageOf(player);$('brGoal').textContent='As a '+STAGES[st].toLowerCase()+' you eat '+DIET_TXT[st]+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'');
+  $('brFact').textContent='Real world: '+E.fact;$('brief').hidden=false;syncPause();setTimeout(()=>$('brGo').focus(),50)}
+function closeBrief(){$('brief').hidden=true;syncPause();if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
+$('brGo').addEventListener('click',closeBrief);
+/* ---------- tutorial ---------- */
+const kn=a=>'<kbd>'+keyName(BIND[a])+'</kbd>';
+const tut={on:false,i:0,mv:0,lx:0,lz:0,ate0:0};
+const TUT=[
+ {h:()=>'Swim with '+kn('up')+kn('left')+kn('down')+kn('right')+' or the left stick. The mouse or right stick aims.',start(){tut.mv=0;tut.lx=player.x;tut.lz=player.z},done(){tut.mv+=Math.hypot(player.x-tut.lx,player.z-tut.lz);tut.lx=player.x;tut.lz=player.z;return tut.mv>8}},
+ {h:()=>'You are a bacterium, so you absorb dissolved nutrients: the glowing yellow specks. Swim through a cloud of them.',start(){tut.ate0=S.tutAte||0},done(){return (S.tutAte||0)-tut.ate0>=10}},
+ {h:()=>'Press '+kn('dodge')+' (or A) to dodge-roll through danger. Dodging costs energy, the PMF bar.',start(){S.tutDodge=0},done(){return S.tutDodge}},
+ {h:()=>'Eating earns nucleotides (nt). Press '+kn('evolve')+' (or Start) to open Evolve. On the Weapons tab, buy the Type VI spear.',start(){S.tutBuy=0;evoTab='Weapons';const c=PARTS.find(P=>P.id==='t6ss').cost(0);if(!player.parts.t6ss&&S.nt<c){const g=Math.ceil(c-S.nt);S.nt=c;toast('+'+g+' nt to get you started',2)}},done(){return S.tutBuy}},
+ {h:()=>'Eating also fills the Food bar. When it is full, the pond boss appears. Keep eating and growing!',start(){},done(){const g=LV().goal*loopMul()*GOALX;return S.food>=g*0.25}},
+];
+function tutShow(){if(!tut.on){$('tut').hidden=true;return}const T=TUT[tut.i];$('tutStep').textContent=(tut.i+1)+'/'+TUT.length;$('tutTxt').innerHTML=T.h();$('tut').hidden=false;T.start()}
+function tutEnd(msg){tut.on=false;$('tut').hidden=true;LS.set('pd-tut1',true);if(msg)toast(msg,3.5)}
+function tutTick(){if(tut.on&&level>0){tutEnd();return}if(!tut.on||$('tut').hidden||S.dead)return;if(TUT[tut.i].done()){sfx('evolve');tut.i++;if(tut.i>=TUT.length)tutEnd('Tutorial done! Press Esc any time for the menu and the Field Guide.');else tutShow()}}
+$('tutSkip').addEventListener('click',()=>tutEnd('Tutorial skipped. Press Esc any time for the menu.'));
+/* ---------- one-time tips ---------- */
+const TIPS={
+ swarm:['Swarm!','Some bacteria hunt in flocks, like real myxobacteria and Aeromonas. One is weak, but a swarm can strip you fast. Dodge out, or spear them from range.'],
+ parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites need a host within hours or they die.'],
+ siphon:['The siphon','That swirling ring is a siphon down into the substratum, the oxygen-free mud under the pond. It is dangerous, but rich.'],
+ gene:['Gene absorbed','Eating four of a species can give you one of its genes. Bacteria really do this. It is called horizontal gene transfer, and it is how antibiotic resistance spreads.'],
+ symbiont:['Symbionts','Some microbes now follow you and help, by eating waste or making nutrients. Partnerships like this, called symbiosis, are everywhere in nature.'],
+ boss:['Boss fight','The boss is scaled to your size. Watch for it to glow before it attacks, and dodge. If you die, you restart from this checkpoint.'],
+ death:['You died','You will wake up at your last checkpoint. Your remains stay behind, so swim back to them to recover what you had grown.'],
+ nitrate:['The nitrogen cycle','Green puffs are nitrate made by nitrifying bacteria from ammonium. Algae and chloroplasts use it to grow. You are watching the nitrogen cycle happen.'],
+ lowo2:['Low oxygen','This water is low in oxygen. Your energy refills more slowly, because mitochondria need oxygen to make ATP. Many bacteria get by without it.'],
+ euk:['Ready to become a eukaryote','You have enough biomass and nt to become a eukaryote. In real history this took about 2 billion years: a host cell swallowed a bacterium and kept it, which gave rise to mitochondria. Open Evolve.'],
+ sub:['The substratum','No oxygen down here. Microbes in the mud breathe nitrate or sulphate instead, or ferment. Beat the sub-boss to open a vent back up.'],
+};
+const tipQ=[];let tipsSeen=LS.get('pd-tips',[]);
+function tipLater(k){if(tipsSeen.includes(k)||tipQ.includes(k)||!TIPS[k])return;tipQ.push(k)}
+function tipPump(){if(!tipQ.length||!S.started||S.dead>0||topOverlay()||(tut.on&&!$('tut').hidden))return;const k=tipQ.shift();if(tipsSeen.includes(k))return;tipsSeen.push(k);LS.set('pd-tips',tipsSeen);$('tcTitle').textContent=TIPS[k][0];$('tcText').textContent=TIPS[k][1];$('tipCard').hidden=false;syncPause();setTimeout(()=>$('tcOk').focus(),50)}
+function closeTip(){$('tipCard').hidden=true;syncPause();setTimeout(maybeOpenLvl,200)}
+$('tcOk').addEventListener('click',closeTip);setInterval(tipPump,700);
+/* ---------- field guide ---------- */
+let guideSeen=LS.get('pd-guide',[]),guideDirty=false;
+const REAL={rod:'2 µm',coccus:'1 µm',spiral:'5 µm',filament:'0.1 mm long',colony:'0.1 mm',chain:'20 µm',cluster:'10 µm',sunburst:'0.2 mm',sheath:'50 µm',ostracod:'1 mm',isopod:'1 cm',copepod:'1 mm',amphipod:'1 cm',ciliate:'0.15 mm',amoeba:'0.3 mm',worm:'1 mm',wheel:'0.3 mm',urn:'0.15 mm',star:'60 µm',stalk:'0.1 mm',shrimp:'3 cm',shell:'0.1 mm',ribbon:'1 mm',louse:'7 mm',lobes:'50 µm',grid:'0.1 mm',flagellate:'30 µm',flagellate2:'30 µm',desmid:'0.1 mm',crescent:'0.3 mm',crayfish:'8 cm',dino:'50 µm',boat:'50 µm',bell:'0.1 mm',flea:'2 mm'};
+function guideTick(){if(!player)return;for(const c of cells){if(c===player||c.remote||c.ally||!SP[c.kind])continue;const k=c.boss?null:c.kind;if(!k||guideSeen.includes(k))continue;if(Math.hypot(c.x-player.x,c.z-player.z)<16+player.r*3){guideSeen.push(k);guideDirty=true;if(SP[k].ai==='swarm')tipLater('swarm');if(SP[k].ai==='parasite')tipLater('parasite')}}
+  if(guideDirty){guideDirty=false;LS.set('pd-guide',guideSeen)}
+  for(const c of cells)if(c!==player&&SP[c.kind]&&(SP[c.kind].ai==='swarm'||SP[c.kind].ai==='parasite')&&Math.hypot(c.x-player.x,c.z-player.z)<12)tipLater(SP[c.kind].ai);
+  if(siphon&&!S.sub&&Math.hypot(siphon.x-player.x,siphon.z-player.z)<20)tipLater('siphon');
+  if(S.sub)tipLater('sub');
+  if(PUFF.some(q=>q.k==='n'&&Math.hypot(q.m.position.x-player.x,q.m.position.z-player.z)<14))tipLater('nitrate');
+  if(!stageOf(player)&&player.b>=45&&S.nt>=PARTS[0].cost(0))tipLater('euk')}
+const GTABS=[['ponds','Ponds'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='ponds';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderGuide(){$('gTabs').innerHTML=GTABS.map(([k,n])=>`<button class="ghost${k===gTab?' sel':''}" data-g="${k}">${n}</button>`).join('');$('gTabs').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gTab=b.dataset.g;renderGuide()}));
+  const sp=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w);$('gCount').textContent=guideSeen.filter(k=>sp.includes(k)).length+' of '+sp.length+' species found';let h='';
+  if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i+1}. ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span><div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i+1}. ???</b><span class="m">Reach this pond to read about it.</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
+  else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">Pond ${q.lvl+1} · about ${REAL[q.shape]||'?'}</span><span>${esc(ROLE[q.ai]||'')}</span></div>`:`<div class="gitem locked"><b>???</b><span class="m">Pond ${q.lvl+1}</span></div>`}).join('')+'</div>';
+  else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) still need checking on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
+  else if(gTab==='tips'){const seen=Object.keys(TIPS).filter(k=>tipsSeen.includes(k));h='<div class="glist">'+(seen.length?seen.map(k=>`<div class="gitem"><b>${TIPS[k][0]}</b><span>${TIPS[k][1]}</span></div>`).join(''):'<p class="note">Tips you meet in the game collect here.</p>')+'</div>'}
+  else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
+  $('gBody').innerHTML=h}
+$('guideBtn1').addEventListener('click',()=>openCodex(true));
+/* ---------- pause and settings ---------- */
+function openPause(on){if(on&&(!S.started||topOverlay()))return;$('pause').hidden=!on;syncPause();if(on)setTimeout(()=>$('pResume').focus(),50);else setTimeout(maybeOpenLvl,200)}
+$('pResume').addEventListener('click',()=>openPause(false));$('pGuide').addEventListener('click',()=>openCodex(true));$('pKeys').addEventListener('click',()=>openKeys(true));$('pSet').addEventListener('click',()=>openSettings(true));
+$('pQuit').addEventListener('click',()=>{try{location.reload()}catch(e){}});
+function renderSettings(){$('setMusic').value=Math.round(SET.music*100);$('setSfx').value=Math.round(SET.sfx*100);$('setCb').checked=!!SET.cb;document.querySelectorAll('[data-ui]').forEach(b=>b.classList.toggle('sel',+b.dataset.ui===SET.ui))}
+function openSettings(on){$('settings').hidden=!on;if(on)renderSettings();syncPause()}
+function saveSet(){LS.set('pd-set1',SET);applySettings()}
+$('setMusic').addEventListener('input',e=>{SET.music=e.target.value/100;saveSet()});$('setSfx').addEventListener('input',e=>{SET.sfx=e.target.value/100;saveSet();sfx('eat',2)});
+$('setCb').addEventListener('change',e=>{SET.cb=e.target.checked;saveSet()});
+document.querySelectorAll('[data-ui]').forEach(b=>b.addEventListener('click',()=>{SET.ui=+b.dataset.ui;saveSet();renderSettings()}));
+$('setTips').addEventListener('click',()=>{tipsSeen=[];LS.set('pd-tips',[]);LS.set('pd-tut1',false);toast('The tutorial will run on your next new game, and tips will show again.',3)});
+$('setClose').addEventListener('click',()=>openSettings(false));$('setBtn1').addEventListener('click',()=>openSettings(true));
+function applyKeys(){if(player){renderAbil();renderCharges()}}
 function renderKeys(){const rows=ACTIONS.filter(a=>coop||!a[0].startsWith('p2'));$('keysList').innerHTML=rows.map(a=>`<div class="krow"><span>${a[1]}</span><button class="ghost${rebinding===a[0]?' sel':''}" data-bind="${a[0]}">${rebinding===a[0]?'Press a key…':keyName(BIND[a[0]])}</button></div>`).join('');
   $('keysList').querySelectorAll('[data-bind]').forEach(b=>b.addEventListener('click',()=>{rebinding=b.dataset.bind;renderKeys()}));applyKeys()}
 function openKeys(on){$('keysPop').hidden=!on;rebinding=null;if(on)renderKeys();syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
-$('keysBtn').addEventListener('click',()=>openKeys(true));$('keysBtn2').addEventListener('click',()=>openKeys(true));$('keysClose').addEventListener('click',()=>openKeys(false));$('keysReset').addEventListener('click',()=>{resetBinds();saveBinds();renderKeys()});
+$('keysBtn').addEventListener('click',()=>{if(S.started)openPause(true);else openKeys(true)});$('keysBtn2').addEventListener('click',()=>openKeys(true));$('keysClose').addEventListener('click',()=>openKeys(false));$('keysReset').addEventListener('click',()=>{resetBinds();saveBinds();renderKeys()});
 document.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-pl]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');coop=b.dataset.pl==='2'}));
 applyKeys();
 Net.init();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
 window.__game={S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
-  get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100}};
+  get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>
 
