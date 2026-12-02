@@ -71,7 +71,7 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 .lvcard{display:grid;gap:6px;justify-items:center;padding:16px 10px;border-radius:16px;font-size:14px;position:relative;background:var(--paper-solid)}.lvcard:hover{transform:translateY(-3px)}.lvcard .ic{font-size:34px;line-height:1}.lvcard b{font-family:var(--f-display);font-size:20px}.lvcard .lv{font-family:var(--f-mono,monospace);font-size:13px}.lvcard .ef{font-size:12.5px;color:var(--dim)}.lvcard .cb{font-size:12px;font-weight:700;color:var(--teal);min-height:2.4em}.lvcard kbd{position:absolute;top:8px;right:10px;font-size:11px;opacity:.6}
 .lv-m{box-shadow:4px 4px 0 #2a8fb5}.lv-w{box-shadow:4px 4px 0 #d9573a}.lv-d{box-shadow:4px 4px 0 #c99a1e}
 @media (max-width:640px){#lvlCards{grid-template-columns:1fr}.lvlcard h1{font-size:32px}}
-.evocard{max-width:880px;gap:10px}.evohead{display:flex;align-items:center;gap:12px}.evohead h2{font-family:var(--f-display);font-size:24px;margin:0;color:var(--coral);flex:1}
+.evocard{max-width:880px;gap:10px}.branchcard{max-width:760px;gap:8px}.clado{width:100%;height:auto}.clado .br{fill:none;stroke:var(--ink);stroke-width:3}.clado .node{fill:var(--ink)}.clado .nl{font:600 12px var(--f-body);fill:var(--dim)}.clado .you{font:700 13px var(--f-body);fill:var(--teal)}.clado .leaf{cursor:pointer}.clado .leaf rect{fill:var(--paper-solid);stroke:var(--ink);stroke-width:2}.clado .leaf.sel rect,.clado .leaf:hover rect,.clado .leaf:focus rect{fill:#ffe7b0}.clado text{text-anchor:middle}.clado .leaf .cn{font:700 14px var(--f-display);fill:var(--coral)}.clado .leaf .tg{font:600 12px var(--f-body);fill:var(--ink)}.clado .leaf .sc{font:italic 11px var(--f-body);fill:var(--dim)}.clado text.nl,.clado text.you{text-anchor:start}.steps{margin:4px 0 0;padding-left:20px;font-size:13px;display:grid;gap:6px}.steps li.done b{color:var(--teal)}.steps span{color:var(--dim)}.evohead{display:flex;align-items:center;gap:12px}.evohead h2{font-family:var(--f-display);font-size:24px;margin:0;color:var(--coral);flex:1}
 #evoTabs{display:flex;gap:6px;flex-wrap:wrap}#evoTabs button{position:relative}#evoTabs button.sel{background:var(--teal);color:#fff}#evoTabs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-left:6px;vertical-align:middle}
 #evo header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 12px;border-bottom:2px solid var(--line);gap:8px}
 #evo h2{font-family:var(--f-display);font-size:16px;margin:0;font-weight:600}
@@ -189,7 +189,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <p class="sub" style="font-size:12.5px">Combos: three Weapon picks in a row gives a weapon advancement (spear bursts up to 3 in a row, then piercing). Three Defence picks thickens your cell wall to the next material. Three Movement picks gives a speed advancement. Mixed picks unlock perks like Hit and run, Spiked wall or Adaptive.</p>
 </div></div>
 <div id="evoPop" class="overlay" hidden><div class="card evocard" role="dialog" aria-label="Evolve">
-  <div class="evohead"><h2>Evolve</h2><span id="evoNt" class="lbl"></span><button class="ghost" id="evoClose" title="Close (V or Esc)">Close</button></div>
+  <div class="evohead"><h2>Evolve</h2><span id="evoNt" class="lbl"></span><button class="ghost" id="cladoBtn" hidden>Cladogram</button><button class="ghost" id="evoClose" title="Close (V or Esc)">Close</button></div>
   <div id="evoTabs" role="tablist"></div>
   <div id="evolist"></div>
 </div></div>
@@ -207,7 +207,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
     <h1>Grocel</h1>
     <p>Begin as one microbe in a pond. Eat, evolve real molecular machines, and grow into a Hydra across ten real freshwater habitats.</p>
     <div class="seedrow namerow"><label for="cNameIn" class="lbl">Name</label><input id="cNameIn" maxlength="25" autocomplete="off" spellcheck="false" placeholder="Name your microbe"><button class="ghost" id="nameRand" title="Random name">🎲 Random</button></div>
-    <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button></div>
+    <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button><button class="ghost" id="ngBtn" hidden>Ocean · New Game+</button></div>
     <p class="note" id="contInfo" hidden></p>
     <div class="seedrow"><button class="ghost" id="keysBtn2">Controls</button><button class="ghost" id="setBtn1">Settings</button><button class="ghost" id="guideBtn1">Field Guide</button></div>
     <details id="opts"><summary>More options (players, graphics, pond seed)</summary>
@@ -242,6 +242,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div id="keysList" class="klist"></div>
   <div class="seedrow"><button class="ghost" id="keysReset">Reset to defaults</button><button id="keysClose">Done</button></div>
 </div></div>
+<div id="branchPop" class="overlay" hidden><div class="card branchcard" role="dialog" aria-label="Pick a branch"><div class="evohead"><h2>Pick your branch</h2><button class="ghost" id="branchClose">Close</button></div><p class="sub">A cladogram shows who shares an ancestor with whom. Pick a target. Each upgrade in Evolve moves you one clade closer to it.</p><div id="brBody"></div></div></div>
 <div id="levelDone" class="overlay" hidden>
   <div class="card">
     <h1 id="ldTitle" style="font-size:30px">Pond cleared!</h1>
@@ -305,11 +306,11 @@ const ENV=[
 ];
 const ENV_SUB={env:'Anoxic sediment',light:0,o2:.05,c:.9,n:.6,p:.55,desc:'Below the mud surface there is no oxygen at all. Microbes here breathe nitrate or sulphate instead, or ferment.',fact:'A Winogradsky column shows this layering: oxygen-lovers at the top, sulphur bacteria at the bottom, purple and green bands in between.'};
 let level=0;const netLv=()=>level*2+(S.sub?1:0);
-const SUBL={};function SUBLV(){const L=LEVELS[level%LEVELS.length];return SUBL[level]||(SUBL[level]={name:L.name+' substratum',tiles:['#5a5040','#2f2a20','#6a6640','#6a6458'],water:'#4a5a4c',goal:1e9,boss:L.sub,style:L.style,design:'open',flora:'mats',night:true,weights:[6,3.4,1.4,1.3],blurb:'',sub:true})}
-const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[level%LEVELS.length];
-const loopMul=()=>1+Math.floor(level/LEVELS.length)*0.5;
+const SUBL={};function SUBLV(){const L=LEVELS[LI()];return SUBL[level]||(SUBL[level]={name:L.name+(L.ocean?' seafloor':' substratum'),tiles:['#5a5040','#2f2a20','#6a6640','#6a6458'],water:'#4a5a4c',goal:1e9,boss:L.sub,style:L.style,design:'open',flora:'mats',night:true,weights:[6,3.4,1.4,1.3],blurb:'',sub:true})}
+const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[LI()];
+const loopMul=()=>level<PONDS?1:1.5+oceanRound()*0.5;
 const GOALX=6;
-const ENVL=()=>(typeof S!=='undefined'&&S.sub)?ENV_SUB:ENV[level%LEVELS.length];
+const ENVL=()=>(typeof S!=='undefined'&&S.sub)?(isOcean()?ENV_SUB_O:ENV_SUB):ENV[LI()];
 function o2Now(){const E=ENVL();let o=E.o2;if(E.bloom)o*=0.3+0.85*daylight;else if(E.light>0.3)o*=0.85+0.25*daylight;return clamp(o,0,1)}
 
 /* ================= wave function collapse ================= */
@@ -538,7 +539,7 @@ function springGeo(){const g=new THREE.ConeGeometry(0.25,1.4,5);g.translate(0,0.
 const FLORA={springs:{geo:springGeo,col:'#3f8f52',name:'green springs'},ferns:{geo:fernGeo,col:'#4f9a3e',name:'ferns'},duckweed:{geo:springGeo,col:'#3f8f52',name:'duckweed',duck:true},hornwort:{geo:hornGeo,col:'#3e7d4a',name:'hornwort'},spirogyra:{geo:spiroGeo,col:'#5fcf55',name:'Spirogyra filaments'},elodea:{geo:elodeaGeo,col:'#4a9a40',name:'waterweed (Elodea)'},moss:{geo:mossGeo,col:'#4f7a3a',name:'water moss (Fontinalis)'},chara:{geo:charaGeo,col:'#7aa88a',name:'stoneworts (Chara)'},eelgrass:{geo:eelGeo,col:'#4f9a50',name:'eelgrass (Vallisneria)'},roots:{geo:rootGeo,col:'#7a5a3a',name:'tangled roots'},mats:{geo:matGeo,col:'#ecebe2',name:'white Beggiatoa mats'}};
 FLORA.open=FLORA.springs;
 function buildWorld(seed){
-  N=Math.min(128,Math.round(80*Math.pow(1.055,level%LEVELS.length)));if(S.sub)N=Math.round(N*0.62);WORLD=TILE*N;const AF=N*N/1600;
+  N=Math.min(128,Math.round(80*Math.pow(1.055,LI())));if(S.sub)N=Math.round(N*0.62);WORLD=TILE*N;const AF=N*N/1600;
   const L=LV();let forced=null;creekPh=(seed%628)/100;
   if(L.design==='creek'){forced=new Map();for(let x=1;x<N-1;x++){const cy=Math.round(N/2+Math.sin(x*0.25+creekPh)*6);for(let y=cy-1;y<=cy+1;y++)forced.set(y*N+x,(x===1||x===N-2)?B:W)}}
   {const vr=mulberry32(seed^0x5bd1e995);const w=L.weights.map(x=>x*(0.7+vr()*0.6));forced=forced||new Map();
@@ -567,7 +568,7 @@ function buildWorld(seed){
     if(t===W||t===NU)openTiles.push(i);
   }
   const d=new THREE.Object3D(),col=new THREE.Color();
-  const rockCols=['#7f9690','#9c8f78','#7d909a','#94826f'];
+  const rockCols=L.rocks||['#7f9690','#9c8f78','#7d909a','#94826f'];
   const rg=new THREE.IcosahedronGeometry(1,1);
   const rm=new THREE.InstancedMesh(rg,new THREE.MeshToonMaterial({gradientMap:grad,color:0xffffff}),rocks.length);
   const ro=new THREE.InstancedMesh(rg,OUT,rocks.length);
@@ -579,11 +580,11 @@ function buildWorld(seed){
   const lg=new THREE.SphereGeometry(1,8,4);lg.scale(1,0.05,0.45);
   const lm=new THREE.InstancedMesh(lg,toon('#9a6a3a'),Math.max(1,leaves.length));
   leaves.forEach((f,i)=>{d.position.set(f[0],-0.62,f[1]);d.rotation.set(0,f[3],0);d.scale.setScalar(f[2]);d.updateMatrix();lm.setMatrixAt(i,d.matrix)});lm.count=leaves.length;scene.add(lm);worldObjs.push(lm);
-  if(L.design==='lily'||L.design==='marsh'){const stems=[];const isL=L.design==='lily';
+  if(L.design==='lily'||L.design==='marsh'||L.design==='kelp'){const stems=[];const isL=L.design==='lily',isK=L.design==='kelp';
     for(let i=0;i<N*N;i++){const t=tiles[i],tx=i%N,ty=(i/N)|0;if(!tx||!ty||tx===N-1||ty===N-1)continue;const pr=isL?(t===W?0.05:0):(t===B?0.16:t===W?0.015:0);
       if(rnd()<pr){const n=isL?1:1+(rnd()*2|0);for(let k=0;k<n;k++){const x=(tx+.2+rnd()*.6)*TILE,z=(ty+.2+rnd()*.6)*TILE,r=isL?0.45+rnd()*0.15:0.22+rnd()*0.12;stems.push([x,z,r]);rockGrid[i].push([x,z,r])}}}
     const sg=new THREE.CylinderGeometry(1,1,1,isL?10:6);sg.translate(0,0.5,0);
-    const sm=new THREE.InstancedMesh(sg,toon(isL?'#5f9e48':'#4c6b3a'),Math.max(1,stems.length)),so=new THREE.InstancedMesh(sg,OUT,Math.max(1,stems.length));const h=SURF_Y+0.7;
+    const sm=new THREE.InstancedMesh(sg,toon(isL?'#5f9e48':isK?'#7a5a24':'#4c6b3a'),Math.max(1,stems.length)),so=new THREE.InstancedMesh(sg,OUT,Math.max(1,stems.length));const h=SURF_Y+0.7;
     stems.forEach((q,i)=>{d.position.set(q[0],-0.7,q[1]);d.rotation.set((rnd()-.5)*0.12,0,(rnd()-.5)*0.12);d.scale.set(q[2],h,q[2]);d.updateMatrix();sm.setMatrixAt(i,d.matrix);d.scale.set(q[2]*1.3,h,q[2]*1.3);d.updateMatrix();so.setMatrixAt(i,d.matrix)});
     sm.count=so.count=stems.length;scene.add(so,sm);worldObjs.push(so,sm)}
   if(FLR.duck){const dw=[];const np=10+((N*N)/250|0);for(let k=0;k<np;k++){const cx=rnd()*WORLD,cz=rnd()*WORLD,n=6+(rnd()*10|0);for(let j=0;j<n;j++)dw.push([cx+(rnd()-.5)*7,cz+(rnd()-.5)*7,0.7+rnd()*0.6,rnd()*6])}
@@ -591,7 +592,7 @@ function buildWorld(seed){
     const dm=new THREE.InstancedMesh(dg,dmat,dw.length);dw.forEach((q,i)=>{d.position.set(q[0],SURF_Y-0.9,q[1]);d.rotation.set(0,q[3],0);d.scale.setScalar(q[2]);d.updateMatrix();dm.setMatrixAt(i,d.matrix)});dm.renderOrder=8;scene.add(dm);worldObjs.push(dm);
     const sh=new THREE.InstancedMesh(dg,softMat(0x0d3a3a,0.1),dw.length);dw.forEach((q,i)=>{d.position.set(q[0]+0.8,-0.66,q[1]+0.5);d.rotation.set(0,q[3],0);d.scale.setScalar(q[2]*1.1);d.updateMatrix();sh.setMatrixAt(i,d.matrix)});scene.add(sh);worldObjs.push(sh)}
   if(!S.sub)buildGate(L,rnd);buildSiphon(L,rnd);
-  const nPads=Math.round((L.design==='lily'?16:L.design==='marsh'?3:7)*AF*0.6);
+  const nPads=Math.round((L.design==='lily'?16:L.design==='marsh'?3:L.design==='kelp'?12:7)*AF*0.6);
   for(let k=0;k<nPads;k++){const m=new THREE.Mesh(GEO.cloud,softMat(0x0d3a3a,L.design==='lily'?0.2:0.12));m.scale.setScalar(L.design==='lily'?6+rnd()*5:5+rnd()*6);m.position.set(rnd()*WORLD,-0.66,rnd()*WORLD);scene.add(m);worldObjs.push(m);pads.push({m,vx:(rnd()-.5)*0.4,vz:(rnd()-.5)*0.4})}
 }
 function rockPush(c){const tx=(c.x/TILE)|0,ty=(c.z/TILE)|0;let hit=false;
@@ -873,7 +874,7 @@ function genBody(c,g,shape){const body=(geo,s)=>bodyOf(c,geo,s);const add=(o,x=0
     case 'louse':{g.add(body(ell(1,0.3,0.9)));for(const sd of [1,-1]){const r=new THREE.Mesh(GEO.fatRing,lineMat(dk));r.scale.setScalar(0.22);r.position.set(0.45,0.3,sd*0.38);g.add(r)}addDecal(g,GEO.dot,'#1a1a1a',0.7,0.28,0.15,1.1,1.1);addDecal(g,GEO.dot,'#1a1a1a',0.7,0.28,-0.15,1.1,1.1);break}
     case 'stalk':{g.add(body(GEO.comma));const pts=[];for(let i=0;i<=10;i++){const t=i/10;pts.push([-0.6-t*2,0,Math.sin(t*12)*0.25])}g.add(new THREE.Mesh(tubeG(pts,0.06),toon('#b8602a')));break}
     case 'amoeba':{amoebaBody(c,g,'#6d8f69');break}
-    default:{g.add(body(ell(1,0.7,0.85)))}
+    default:{if(!oceanBody(c,g,shape))g.add(body(ell(1,0.7,0.85)))}
   }}
 const PLAYER_COL='#ff7f5c';
 const cells=[];let player=null;
@@ -931,8 +932,11 @@ function buildBoss(c,g){const body=(geo,s)=>bodyOf(c,geo,s);
 
 /* ---------- player bodies ---------- */
 const STAGES=['Bacterium','Eukaryote','Colony','Multicellular','Hydra'];
-const stageOf=p=>p.parts.stage4?4:p.parts.stage3?3:p.parts.stage2?2:p.parts.stage1?1:0;
-const ST={hp:[1,1.5,2.4,3.6,5],ratio:[1.22,1.15,1.12,1.02,1.0],speed:[1,1.05,1.2,1.32,1.12],grind:[0,0,10,24,0]};
+const stageOfParts=q=>q.form>0&&q.br>0?4+Math.min(4,q.form):q.stage4?4:q.stage3?3:q.stage2?2:q.stage1?1:0;
+const stageOf=p=>stageOfParts(p.parts);
+const stName=q=>(typeof formName==='function'&&formName(q))||STAGES[Math.min(4,stageOfParts(q))];
+const ST={hp:[1,1.5,2.4,3.6,5,6,6,6,6],ratio:[1.22,1.15,1.12,1.02,1.0,1.2,1.2,1.2,1.2],speed:[1,1.05,1.2,1.32,1.12,1,1,1,1],grind:[0,0,10,24,0,0,0,0,0]};
+function syncFormStats(p){if(!p||!brOf(p))return;const b=BRS[BRANCH[brOf(p)].k];for(let t=1;t<=4;t++){ST.hp[4+t]=b.hp[t-1];ST.ratio[4+t]=b.ratio;ST.speed[4+t]=b.speed[t-1];ST.grind[4+t]=b.grind;REALUM[4+t]=b.um[t-1];BCAP[4+t]=FBCAP[t-1]}}
 function eukInterior(c,g,p,memMat,memGeo){
   // visible, working organelles inside a translucent membrane
   const org={};c.org=org;
@@ -958,9 +962,9 @@ function organelleDecals(g,p,s=1){addDecal(g,flat(0.3*s,0.5),'#8f5bb5',-0.05*s,0
   if(p.parts.mito)for(let k=0;k<3;k++)addDecal(g,flat(0.11*s,0.5,8),'#ff9a3c',(0.45-k*0.4)*s,0.4*s,(k%2?0.4:-0.4)*s,1.9,1,k);
   if(p.parts.chloro)for(let k=0;k<4;k++)addDecal(g,flat(0.13*s,0.4,8),'#3c9a3c',(0.55-k*0.35)*s,0.4*s,(k%2?-0.5:0.5)*s*0.8,1.5,1)}
 function buildPlayer(c){
-  const g=new THREE.Group(),p=c,st=stageOf(p);
-  Object.assign(c,{flag:null,cilia:null,pili:null,sheath:null,arms:null,whip:null,whips:null,spinner:null,org:null,tent:null});
-  c.mat=toonU(st===4&&p.parts.chloro?'#7cc46a':st===4?'#e8b48f':PLAYER_COL,st===1||st===3?{transparent:true,opacity:st===3?0.5:0.38,depthWrite:false}:undefined);
+  const g=new THREE.Group(),p=c,st=stageOf(p);syncFormStats(p);
+  Object.assign(c,{flag:null,cilia:null,pili:null,sheath:null,arms:null,whip:null,whips:null,spinner:null,org:null,tent:null,bell:null,eyes:null,tubes:null,siph:null,fin:null,ftent:null,bands:null,cEyes:null,wobble:null});
+  if(st>=5){const fs=formStep(p),B=BRANCH[brOf(p)].k;c.mat=toonU(fs.col,B==='cnid'?{transparent:true,opacity:0.45,depthWrite:false}:B==='tuni'&&tierOf(p)>1?{transparent:true,opacity:0.72,depthWrite:false}:B==='moll'?{transparent:true,opacity:1}:undefined)}else c.mat=toonU(st===4&&p.parts.chloro?'#7cc46a':st===4?'#e8b48f':PLAYER_COL,st===1||st===3?{transparent:true,opacity:st===3?0.5:0.38,depthWrite:false}:undefined);
   const out=(geo,s)=>bodyOf(c,geo,s);
   if(st===0){g.add(out(GEO.rod));addDecal(g,GEO.dot,'#c4502f',0.1,0.5,0,3.2,1.4);
     const nf=p.parts.flagella;for(let k=0;k<nf;k++)addFlag(c,g,-0.98,(k-(nf-1)/2)*0.16,0,1,'#2c4650');
@@ -978,6 +982,7 @@ function buildPlayer(c){
     const cols=['#ffb08f','#ffd36b','#ff9a7a'];let k=0;
     for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++){const x=q*0.36+(r%2?0.18:0),z=r*0.31;const e=x*x/1.1+z*z;if(e>0.8||e<0.5)continue;const m=new THREE.Mesh(flat(0.15,0.6,8),toon(cols[(k++)%3]));m.position.set(x,0.36,z);g.add(m)}
     addDecal(g,flat(0.22,0.5),'#5b2333',0.92,0.3,0,0.8,1.6).scale.y=1;addDecal(g,GEO.dot,'#22343c',0.7,0.42,0.3,1.4,1.4);addDecal(g,GEO.dot,'#22343c',0.7,0.42,-0.3,1.4,1.4);
+  }else if(st>=5){formBody(c,g,p,out)
   }else{ // Hydra, seen from above: oral disc, hypostome and stinging tentacles
     g.add(out(new THREE.CylinderGeometry(0.72,0.82,0.5,22),1.07));
     const hyp=withOut(new THREE.ConeGeometry(0.3,0.4,10).translate(0,0.4,0),toon(p.parts.chloro?'#5aa84e':'#d99a78'),1.1);g.add(hyp);addDecal(g,GEO.dot,'#5b2333',0,0.62,0,1.6,1.6);
@@ -987,10 +992,10 @@ function buildPlayer(c){
     c.tent={tm,to,tc,TN,SG,aim:new Array(TN).fill(null),sting:new Array(TN).fill(0)};
   }
   if(p.parts.cilia&&st>=1&&st<4)addCilia(c,g,st===2?34:28,(st===3?1.15:st===1?1.1:1)*1.0,st===3?1.02:0.97);
-  {const tier=PL.adv.d,thick=PL.df+(p.parts.wall?4:0);if(thick>0||tier>0){const rr=st===4?1.0:st===2?1.1:1.12;const wg=new THREE.TorusGeometry(rr,Math.min(0.2,0.035+thick*0.004+tier*0.03),6,40).rotateX(Math.PI/2);const wm=new THREE.Mesh(wg,toon(WALLCOL[Math.min(WALLCOL.length-1,tier)]));wm.position.y=0.12;wm.scale.set(st===0?1.15:1,1,st===0?0.62:st===1?0.9:1);g.add(wm);c.wallGeo=wg}}
-  if(p.parts.capsule){const h=new THREE.Mesh(ell(1.18*(st===0?1.15:1.1),0.65,1.18*(st===0?0.75:1),20,12),softMat(0xffffff,0.2));g.add(h)}
+  {const tier=PL.adv.d,thick=PL.df+(p.parts.wall?4:0);if(st<5&&(thick>0||tier>0)){const rr=st===4?1.0:st===2?1.1:1.12;const wg=new THREE.TorusGeometry(rr,Math.min(0.2,0.035+thick*0.004+tier*0.03),6,40).rotateX(Math.PI/2);const wm=new THREE.Mesh(wg,toon(WALLCOL[Math.min(WALLCOL.length-1,tier)]));wm.position.y=0.12;wm.scale.set(st===0?1.15:1,1,st===0?0.62:st===1?0.9:1);g.add(wm);c.wallGeo=wg}}
+  if(p.parts.capsule&&st<5){const h=new THREE.Mesh(ell(1.18*(st===0?1.15:1.1),0.65,1.18*(st===0?0.75:1),20,12),softMat(0xffffff,0.2));g.add(h)}
   if(p.parts.cup&&st<4){c.arms=[];for(const sgn of [1,-1]){const a=new THREE.Mesh(GEO.arm,toon(PLAYER_COL));a.position.set(0.55,0,0);a.scale.set(1,1,sgn);a.visible=false;g.add(a);c.arms.push(a)}}
-  if(p.parts.cilia){const v=new THREE.Mesh(GEO.ring,softMat(0x1f9e8f,0.35));scene.add(v);c.vortex=v}
+  if((p.parts.cilia&&st<5)||(st>=5&&['pori','tuni'].includes(BRANCH[brOf(p)].k))){const v=new THREE.Mesh(GEO.ring,softMat(0x1f9e8f,0.35));scene.add(v);c.vortex=v}
   hpBar(c,g);c.hpWrap.visible=false;return g}
 function makeCell(kind,x,z,b,parts,extra){
   const c=Object.assign({kind,x,z,vx:0,vz:0,a:rand()*Math.PI*2,b,b0:b,r:radiusOf(b),hp:100,eater:null,eatT:0,flash:0,cool:1+rand()*2,runT:0,tumbleT:0,stun:0,slow:0,hpShow:0,
@@ -1031,14 +1036,14 @@ function comboPreview(k){const w=PL.win.concat(k);if(w.length<3)return w.length=
   if(ck==='www')return 'Advancement: '+(ADV.w[PL.adv.w]||'Weapon mastery '+(PL.adv.w+1));if(ck==='mmm')return 'Advancement: '+(ADV.m[PL.adv.m]||'Speed mastery '+(PL.adv.m+1));if(ck==='ddd')return 'Advancement: '+(ADV.d[PL.adv.d]||'Wall mastery '+(PL.adv.d+1));
   const P=PERKS[ck];return 'Combo: '+P.name+' '+roman((PL.perk[ck]||0)+1)}
 const pk=k=>PL.perk[k]||0;
-const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint()?1+0.12*pk('mmw'):1),
+const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint()?1+0.12*pk('mmw'):1)*(S.camoStrike>0?1.8:1),
   spd:()=>(1+0.6*(1-Math.exp(-PL.mv/40)))*(1+0.08*PL.adv.m),
   regen:()=>(1+0.02*PL.mv+(PL.adv.m>=2?0.3:0))*geneM('regen',0.05),
   def:()=>1/((1+0.04*PL.df)*(1+0.1*PL.adv.d)*geneM('def',0.05)),
   burst:()=>Math.min(3,1+PL.adv.w),
   cd:()=>1+0.02*PL.wp};
 function gainXP(v){if(PL.lvl>=MAXLV||!player)return;PL.xp+=v;let up=0;while(PL.lvl+PL.pend<MAXLV&&PL.xp>=needXP(PL.lvl+PL.pend)){PL.xp-=needXP(PL.lvl+PL.pend);PL.pend++;up++}if(up){sfx('evolve');floatText(player.x,player.z,'LEVEL UP!',true);S.lvlT=0.5}}
-function maybeOpenLvl(){if(!PL.pend||!$('pause').hidden||!$('brief').hidden||!$('tipCard').hidden||!$('settings').hidden||!$('keysPop').hidden||!$('lvlPop').hidden||!$('evoPop').hidden||!$('codex').hidden||!$('levelDone').hidden||S.dead||!S.started)return;openLvl()}
+function maybeOpenLvl(){if(!PL.pend||!$('pause').hidden||!$('brief').hidden||!$('tipCard').hidden||!$('settings').hidden||!$('keysPop').hidden||!$('lvlPop').hidden||!$('evoPop').hidden||!$('branchPop').hidden||!$('codex').hidden||!$('levelDone').hidden||S.dead||!S.started)return;openLvl()}
 function openLvl(){const L=PL.lvl+1;$('lvlTitle').textContent='Level '+L+'!';$('lvlSub').textContent=PL.pend>1?PL.pend+' level-ups to spend. Pick one path.':'Pick one path. Three picks in a row make a combo.';
   const cards=[{k:'m',key:'1',name:'Movement',ic:'➶',now:PL.mv,eff:'+speed, faster stamina'},{k:'w',key:'2',name:'Weapon',ic:'✦',now:PL.wp,eff:'+5% damage, faster cooldowns'},{k:'d',key:'3',name:'Defence',ic:'⬢',now:PL.df,eff:'Thicker cell wall, less damage'}];
   const el=$('lvlCards');el.innerHTML='';for(const c of cards){const b=document.createElement('button');b.className='lvcard lv-'+c.k;b.innerHTML=`<span class="ic">${c.ic}</span><b>${c.name}</b><span class="lv">${c.now} → ${c.now+1}</span><span class="ef">${c.eff}</span><span class="cb"></span><kbd>${c.key}</kbd>`;b.querySelector('.cb').textContent=comboPreview(c.k);b.addEventListener('click',()=>pickLvl(c.k));el.appendChild(b)}
@@ -1054,7 +1059,7 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
   const col={m:'#5ad1ff',w:'#ff7f5c',d:'#ffd36b'}[k];launchWave(player,6+player.r*3,0,col,14);waves[waves.length-1].ghost=true;if(banner){screenFlash();launchWave(player,10+player.r*4,0,'#ffffff',18);waves[waves.length-1].ghost=true}
   S.pop=0.45;sfx(banner?'evolve':'gulp');floatText(player.x,player.z,'+'+({m:'MOVEMENT',w:'WEAPON',d:'DEFENCE'})[k],true);toast(banner||('Level '+PL.lvl+': '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' '+PL[{m:'mv',w:'wp',d:'df'}[k]]),banner?4:1.8);
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
-const OVS=['keysPop','settings','tipCard','codex','pause','brief','lvlPop','evoPop','levelDone','start'];
+const OVS=['keysPop','settings','tipCard','codex','pause','brief','branchPop','lvlPop','evoPop','levelDone','start'];
 function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden)}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
   const st='Move '+PL.mv+' · Wpn '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st;$('lvlBadge').hidden=!PL.pend}
@@ -1097,6 +1102,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   if(!$('tipCard').hidden){if(k==='escape'||k==='enter'||k===' '){e.preventDefault();closeTip()}return}
   if(!$('codex').hidden){if(A==='codex'||k==='escape')openCodex(false);return}
   if(!$('brief').hidden){if(k==='enter'||k===' '||k==='escape'){e.preventDefault();closeBrief()}return}
+  if(!$('branchPop').hidden){if(k==='escape')openBranch(false);return}
   if(!$('pause').hidden){if(k==='escape')openPause(false);return}
   if(A==='music')toggleMusic();if(!S.started||S.levelDone)return;
   if(!$('lvlPop').hidden){if(k==='1')pickLvl('m');else if(k==='2')pickLvl('w');else if(k==='3')pickLvl('d');return}
@@ -1110,7 +1116,7 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 canvas.addEventListener('pointermove',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)lastInput='kb'});
 canvas.addEventListener('pointerdown',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;lastInput='kb';lastTouch=e.pointerType==='touch';if(lastTouch)return;if(e.button===2)rmb=true;if(e.button===0)lmb=true;
-  if(S.started&&!S.levelDone&&player&&!paused){if(e.button===0&&player.parts.t6ss)fireSpear();if(e.button===2&&player.parts.pilus)firePilus()}});
+  if(S.started&&!S.levelDone&&player&&!paused){if(e.button===0&&canShoot())fireSpear();if(e.button===2&&player.parts.pilus&&stageOf(player)<5)firePilus()}});
 addEventListener('pointerup',e=>{if(e.button===2)rmb=false;if(e.button===0)lmb=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v2=new THREE.Vector2(),hitP=new THREE.Vector3();
@@ -1142,12 +1148,12 @@ function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
   if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected. A dodges, RB shoots, Start opens Evolve, Back opens the menu.',3)}
   const ov=topOverlay();
   for(const st of sts){if(!ov)continue;if(st.nav)padNav(st.nav);if(st.hit.A&&document.activeElement&&ov.contains(document.activeElement))document.activeElement.click();
-    if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='tipCard')closeTip();else if(ov.id==='brief')closeBrief()}
+    if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='tipCard')closeTip();else if(ov.id==='brief')closeBrief();else if(ov.id==='branchPop')openBranch(false)}
     if(st.hit.START&&ov.id==='start')($('contBtn').hidden?$('go'):$('contBtn')).click()}
   if(ov||!S.started)return;const p=PADS.p1;
   if(p&&p.active)lastInput='pad';
   if(p&&!S.levelDone){const h=p.hit;if(h.A)doDodge();if(h.LB)firePilus();if(h.X)fireToxin();if(h.Y)fireEngulf();if(h.B)fireCnido();if(h.UP)special('protein');if(h.RIGHT)special('atp');if(h.DOWN)special('photon');if(h.LEFT)special('vac');if(h.START)openEvo(true);if(h.BACK)openPause(true);
-    if(p.held.RB&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10&&!paused)fireSpear()}
+    if(p.held.RB&&canShoot()&&S.cd.spear<=0&&S.pmf>=10&&!paused)fireSpear()}
   const q=PADS.p2;if(q&&P2&&!S.levelDone){if(q.hit.A)p2Dodge();if(q.held.RB||q.held.X)p2Fire()}}
 
 /* ================= feedback ================= */
@@ -1163,19 +1169,19 @@ const projectiles=[],projPool={};
 const HOT=new THREE.MeshBasicMaterial({color:'#e8124f',side:THREE.BackSide});
 const HALO=new THREE.MeshBasicMaterial({color:'#ff2d6f',transparent:true,opacity:0.45,depthWrite:false});
 function projMesh(col,big){const key=col+(big?'b':'');let m=(projPool[key]||(projPool[key]=[])).pop();if(!m){m=withOut(GEO.spear,toon(col),1.25);if(big){const h=new THREE.Mesh(GEO.cloud,HALO);h.scale.set(0.42,1,0.22);h.position.y=-0.05;m.add(h);const o=m.children[0];o.material=HOT;o.scale.setScalar(1.45)}m.userData.key=key}scene.add(m);return m}
-function launch(att,a,o){const foe=att!==player&&!att.remote&&!att.ally;if(att===player)Net.fx({k:'p',a:Math.round(a*100)/100,c:o.col,s:o.speed||18,g:Math.round(o.range||(8+att.r*3)),z:Math.round((o.size||(1+att.r*0.4))*100)/100});const m=projMesh(o.col,foe);const sp=o.speed||18;projectiles.push({x:att.x+Math.cos(a)*att.r,z:att.z+Math.sin(a)*att.r,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,life:(o.range||(8+att.r*3))/sp,owner:att,dmg:o.dmg,slow:o.slow||0,m,a,foe,wind:foe&&!o.instant?0.45:0,size:(o.size||(1+att.r*0.4))*(foe?1.7:1)})}
+function launch(att,a,o){const foe=att!==player&&!att.remote&&!att.ally;if(att===player)Net.fx({k:'p',a:Math.round(a*100)/100,c:o.col,s:o.speed||18,g:Math.round(o.range||(8+att.r*3)),z:Math.round((o.size||(1+att.r*0.4))*100)/100});const m=projMesh(o.col,foe);const sp=o.speed||18;projectiles.push({x:att.x+Math.cos(a)*att.r,z:att.z+Math.sin(a)*att.r,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,life:(o.range||(8+att.r*3))/sp,owner:att,dmg:o.dmg,slow:o.slow||0,m,a,foe,venom:o.venom||0,wind:foe&&!o.instant?0.45:0,size:(o.size||(1+att.r*0.4))*(foe?1.7:1)})}
 function updateProjectiles(dt){for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];
   if(p.wind>0){p.wind-=dt;const ow=p.owner;if(!cells.includes(ow)){p.wind=0;p.life=0}else{p.x=ow.x+Math.cos(p.a)*ow.r;p.z=ow.z+Math.sin(p.a)*ow.r}p.m.position.set(p.x,1.0,p.z);p.m.rotation.y=-p.a;p.m.scale.setScalar(p.size*(0.35+0.65*(1-p.wind/0.45))*(1+0.15*Math.sin(p.wind*60)));if(p.life>0)continue}
   p.life-=dt;let done=p.life<=0;
   for(let s=0;s<3&&!done;s++){p.x+=p.vx*dt/3;p.z+=p.vz*dt/3;if(pointInRock(p.x,p.z)){done=true;break}
-    for(const o of cells){if(p.ghost)break;if(o===p.owner||o.eater)continue;if((p.owner===player||p.owner.ally)&&(o===player||o.ally))continue;if(o.ally&&o.dead>0)continue;if(o.remote&&(o.dead||!(p.owner===player&&Net.pvpWith(o))))continue;if(o===player&&S.dead)continue;if(p.owner.kind===o.kind&&o!==player)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<o.r+0.15){if(p.hitSet&&p.hitSet.has(o))continue;damage(o,p.dmg*clamp(p.owner.r/o.r,0.5,2),p.owner);if(p.slow){if(o===player)S.slow=p.slow;else o.slow=p.slow}if(p.pierce>0){p.pierce--;(p.hitSet||(p.hitSet=new Set())).add(o);continue}done=true;break}}}
+    for(const o of cells){if(p.ghost)break;if(o===p.owner||o.eater)continue;if((p.owner===player||p.owner.ally)&&(o===player||o.ally))continue;if(o.ally&&o.dead>0)continue;if(o.remote&&(o.dead||!(p.owner===player&&Net.pvpWith(o))))continue;if(o===player&&S.dead)continue;if(p.owner.kind===o.kind&&o!==player)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<o.r+0.15){if(p.hitSet&&p.hitSet.has(o))continue;damage(o,p.dmg*clamp(p.owner.r/o.r,0.5,2),p.owner);if(p.venom&&o!==player&&!o.ally&&cells.includes(o)){o._venT=1.2;o._venD=(o._venD||0)+p.venom}if(p.slow){if(o===player)S.slow=p.slow;else o.slow=p.slow}if(p.pierce>0){p.pierce--;(p.hitSet||(p.hitSet=new Set())).add(o);continue}done=true;break}}}
   p.m.position.set(p.x,p.foe?1.0:0.2,p.z);p.m.rotation.y=-p.a;p.m.scale.setScalar(p.size);
   if(done){scene.remove(p.m);projPool[p.m.userData.key].push(p.m);projectiles.splice(i,1)}}}
 const clouds=[];
-function launchToxin(att,col){if(att===player)Net.fx({k:'c',c:col});const m=new THREE.Mesh(GEO.cloud,softMat(col,0.32));const ring=new THREE.Mesh(GEO.ring,new THREE.MeshBasicMaterial({color:0x22343c,transparent:true,opacity:.5}));m.add(ring);ring.position.y=0.01;scene.add(m);clouds.push({x:att.x,z:att.z,r:0.5,max:(2.2+att.r*2.4)*(att===player?[1,1.15,1.35,1.7,2.3][stageOf(att)]:1),life:3.2,owner:att,dps:14+att.r*4,m});Water.drop(att.x,att.z,2+att.r,0.06)}
-function updateClouds(dt,t){for(let i=clouds.length-1;i>=0;i--){const c=clouds[i];c.life-=dt;c.r=Math.min(c.max,c.r+dt*c.max*1.6);c.m.position.set(c.x,c.owner===player?0.9:0.05,c.z);c.m.scale.setScalar(c.r*(1+0.04*Math.sin(t*6)));c.m.material.opacity=0.32*Math.min(1,c.life);
-  for(const o of cells){if(c.ghost)break;if(o===c.owner||o.eater||(c.owner.kind===o.kind&&o!==player))continue;if(o===player&&S.dead)continue;if(Math.hypot(o.x-c.x,o.z-c.z)<c.r+o.r*0.5){o._tox=(o._tox||0)+c.dps*dt;if(o._tox>=4){damage(o,o._tox,c.owner);o._tox=0}}}
-  if(c.life<=0){scene.remove(c.m);c.m.material.dispose();c.m.children[0].material.dispose();clouds.splice(i,1)}}}
+function launchToxin(att,col){if(att===player)Net.fx({k:'c',c:col});const m=new THREE.Mesh(GEO.cloud,softMat(col,0.32));const ring=new THREE.Mesh(GEO.ring,new THREE.MeshBasicMaterial({color:0x22343c,transparent:true,opacity:.5}));m.add(ring);ring.position.y=0.01;scene.add(m);clouds.push({x:att.x,z:att.z,r:0.5,max:(2.2+att.r*2.4)*(att===player?[1,1.15,1.35,1.7,2.3,2.5,2.5,2.5,2.5][stageOf(att)]:1),life:3.2,owner:att,dps:14+att.r*4,m});Water.drop(att.x,att.z,2+att.r,0.06)}
+function updateClouds(dt,t){for(let i=clouds.length-1;i>=0;i--){const c=clouds[i];c.life-=dt;c.r=Math.min(c.max,c.r+dt*c.max*1.6);c.m.position.set(c.x,c.owner===player?0.9:0.05,c.z);c.m.scale.setScalar(c.r*(1+0.04*Math.sin(t*6)));c.m.material.opacity=(c.ink?0.65:0.32)*Math.min(1,c.life);
+  for(const o of cells){if(c.ghost)break;if(o===c.owner||o.eater||(c.owner.kind===o.kind&&o!==player))continue;if(o===player&&S.dead)continue;if(c.ink){if(o!==player&&!o.ally&&Math.hypot(o.x-c.x,o.z-c.z)<c.r+o.r*0.5)o.blind=3;continue}if(Math.hypot(o.x-c.x,o.z-c.z)<c.r+o.r*0.5){o._tox=(o._tox||0)+c.dps*dt;if(o._tox>=4){damage(o,o._tox,c.owner);o._tox=0}}}
+  if(c.life<=0){scene.remove(c.m);c.m.material.dispose();if(c.m.children[0])c.m.children[0].material.dispose();clouds.splice(i,1)}}}
 const waves=[];// expanding shockwave rings
 function launchWave(att,max,dmg,col,speed=9){if(att===player)Net.fx({k:'w',m:Math.round(max*10)/10,c:col,s:speed});const m=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.8,depthWrite:false}));scene.add(m);waves.push({x:att.x,z:att.z,r:att.r*0.8,max,dmg,owner:att,m,hit:new Set(),speed});Water.drop(att.x,att.z,3+att.r,0.12)}
 function updateWaves(dt){for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r+=w.speed*dt;w.m.position.set(w.x,0.1,w.z);w.m.scale.setScalar(w.r);w.m.material.opacity=0.8*(1-w.r/w.max);
@@ -1186,11 +1192,12 @@ function damage(o,amt,att){
   if((att===player||(att&&att.ally))&&o!==player)amt*=ST2.dmg();if(att&&att!==player&&att.dmgMul&&(o===player||o.ally))amt*=att.dmgMul;
   if(o.ally){if(o.dead>0||o.iframe>0)return;amt=amt*(player.parts.capsule?0.65:1)*(player.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(player)];o.hp-=amt;o.flash=1;if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));if(o.hp<=0){o.dead=5;o.hp=0;toast('Player 2 popped! Back in 5 seconds.',2);sfx('die')}return}if(o!==player&&o.hpMul)amt/=o.hpMul;
   if(o.remote){if(att===player&&Net.pvpWith(o)&&!o.dead){Net.hit(o,amt,false);o.flash=1;if(amt>0.8)floatText(o.x,o.z,'-'+Math.round(amt))}return}
-  if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}amt=amt*(o.parts.capsule?0.65:1)*(o.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(o)];if(att&&att!==o&&cells.includes(att)&&!att.remote){if(pk('dww')&&amt>0.3)setTimeout(()=>{if(cells.includes(att))damage(att,amt*0.6*pk('dww'),player)},0);if(pk('ddw')&&S.counterCd<=0&&p_has_spear()){S.counterCd=1.5/pk('ddw');launch(o,Math.atan2(att.z-o.z,att.x-o.x),{col:'#ffd36b',dmg:22*clamp(o.r/0.9,0.6,2.5)})}}o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
+  if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}if(S.clamp>0)amt*=0.3;if(S.acid>0&&att&&att!==o&&cells.includes(att)&&!att.remote&&!att.boss){const aa=att;setTimeout(()=>{if(cells.includes(aa))damage(aa,amt*1.2+4,player)},0)}amt=amt*(o.parts.capsule&&stageOf(o)<5?0.65:1)*(o.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(o)];if(att&&att!==o&&cells.includes(att)&&!att.remote){if(pk('dww')&&amt>0.3)setTimeout(()=>{if(cells.includes(att))damage(att,amt*0.6*pk('dww'),player)},0);if(pk('ddw')&&S.counterCd<=0&&p_has_spear()){S.counterCd=1.5/pk('ddw');launch(o,Math.atan2(att.z-o.z,att.x-o.x),{col:'#ffd36b',dmg:22*clamp(o.r/0.9,0.6,2.5)})}}o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
     if(o.hp<=0)killPlayer(att&&att.remote?'Beaten by '+(att.nm||'another player')+'.':att&&att.boss?'Beaten by '+BOSS[att.boss].name.split(',')[0]+'.':att&&att.kind==='vibrio'?'Speared by Vibrio cholerae.':att&&att.kind==='diph'?'Poisoned by diphtheria toxin.':att&&att.kind?'Taken down by '+SP[att.kind].name+'.':'Your membrane burst.');return}
   if(o.boss){if(o.tun>0){floatText(o.x,o.z,'tun!',true);return}amt*=o.armor}
   if(att&&(att===player||att.ally)&&!o.boss&&!(o.alertT>0)){o.alertT=2;packAlert(o)}
   o.hp-=amt;o.flash=1;o.hpShow=3;if(amt>0.8)floatText(o.x,o.z,'-'+Math.max(1,Math.round(amt)));
+  if(o.hp>0&&(o.boss?BOSS[o.boss].fl:SP[o.kind]&&SP[o.kind].fl))oceanDefend(o,att);
   if(o.kind==='paramecium'&&att&&att!==o&&o.cool<=0){for(let k=0;k<8;k++)launch(o,k/8*Math.PI*2,{col:'#ffd6e6',dmg:8,speed:12,range:3+o.r,size:0.6});o.cool=2.5}
   if(o.hp<=0)lyse(o,att)}
 function lyse(o,att){if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b*0.08)),0);const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
@@ -1213,18 +1220,18 @@ function updateRemains(t){if(!remains||!player||S.dead)return;remains.m.position
   if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){const st=remains.st,base=S.snap?S.snap.nt:0;if(st.pl.lvl>=PL.lvl)Object.assign(PL,JSON.parse(JSON.stringify(st.pl)));S.nt=st.nt+Math.max(0,S.nt-base);for(const k in st.parts)player.parts[k]=Math.max(+player.parts[k]||0,+st.parts[k]||0);player.b=Math.max(player.b,st.b);player.r=radiusOf(player.b);rebuildPlayer();renderEvo();renderAbil();renderCharges();floatText(player.x,player.z,'RESTORED',true);toast('You got your remains back: level '+PL.lvl+', '+Math.floor(S.nt)+' nt and every evolution.',3);sfx('evolve');clearRemains()}}
 function canAct(){return player&&!S.dead&&!S.levelDone}
 function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}S.pmf-=20*(PL.adv.m>=3?0.6:1);S.rd=0.8*(PL.adv.m>=2?0.5:1);S.cd.dodge=0.75*(PL.adv.m>=2?0.6:1);S.tutDodge=1;S.roll=0.26;S.iframe=0.42+0.12*pk('dmm');if(pk('mww')){S.cd.spear=0;S.cd.pilus=0}if(PL.adv.m>=4)launchWave(player,4+player.r*2,6,'#5ad1ff',16);S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
-function firePilus(){const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=1.0;
+function firePilus(){if(formFire('pilus'))return;const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=1.0;
   const a=ptrAng(),dx=Math.cos(a),dz=Math.sin(a),L=5+p.r*5;let best=null,bt=L;
   for(const o of cells){if(o===p||o.eater)continue;const ox=o.x-p.x,oz=o.z-p.z,t=ox*dx+oz*dz;if(t<0||t>bt)continue;if(Math.abs(ox*dz-oz*dx)<o.r+0.25){bt=t;best=o}}
   let rockT=null;for(let t=p.r;t<bt;t+=0.4){if(pointInRock(p.x+dx*t,p.z+dz*t)){rockT=t;break}}if(rockT!==null){best=null;bt=rockT}
   S.pil={t:0,target:best,tx:p.x+dx*bt,tz:p.z+dz*bt,hit:!!best||rockT!==null,line:makeLine()};sfx('pilus')}
-function fireSpear(){const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
+function fireSpear(){if(formFire('spear'))return;const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
   const shoot=()=>{if(!player||S.dead)return;launch(player,ptrAng(),{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
   const n=ST2.burst();for(let k=0;k<n;k++)setTimeout(shoot,k*90);Water.drop(p.x,p.z,1.2,0.05)}
-function fireToxin(){const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.rd=0.8;S.cd.toxin=6;launchToxin(p,0x9bdc5a);sfx('toxin')}
-function fireEngulf(){const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
-function fireCnido(){const p=player;if(!canAct())return;if(!p.parts.cnido){toast('Evolve cnidocytes first');return}if(S.cd.cnido>0||S.pmf<20)return;S.pmf-=20;S.rd=0.8;S.cd.cnido=3;
-  const n=stageOf(p)===4?14:10;for(let k=0;k<n;k++)launch(p,p.a+k/n*Math.PI*2,{col:'#ffffff',dmg:24*clamp(p.r/1.5,0.7,2.5),speed:16,range:6+p.r*2.5,size:0.7+p.r*0.2});Water.drop(p.x,p.z,2+p.r,0.07);sfx('cnido')}
+function fireToxin(){if(formFire('toxin'))return;const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.rd=0.8;S.cd.toxin=6;launchToxin(p,0x9bdc5a);sfx('toxin')}
+function fireEngulf(){if(formFire('engulf'))return;const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
+function fireCnido(){if(formFire('cnido'))return;const p=player;if(!canAct())return;if(!p.parts.cnido&&!isCnidarian(p)){toast('Evolve cnidocytes first');return}if(S.cd.cnido>0||S.pmf<20)return;S.pmf-=20;S.rd=0.8;S.cd.cnido=3;
+  const n=stageOf(p)>=5?16:stageOf(p)===4?14:10;for(let k=0;k<n;k++)launch(p,p.a+k/n*Math.PI*2,{col:'#ffffff',dmg:24*clamp(p.r/1.5,0.7,2.5),speed:16,range:6+p.r*2.5,size:0.7+p.r*0.2});Water.drop(p.x,p.z,2+p.r,0.07);sfx('cnido')}
 function special(kind){const p=player;if(!canAct())return;const need={protein:'ribo',atp:'mito',photon:'chloro',vac:'vacuole'}[kind];
   const label={protein:'Ribosomes and ER',atp:'Mitochondria',photon:'Chloroplasts',vac:'Contractile vacuole'}[kind];
   if(!p.parts[need]){toast('Evolve '+label.toLowerCase()+' first');return}if(S.charge[kind]<100){toast(label+' still charging ('+Math.floor(S.charge[kind])+'%)');return}
@@ -1240,10 +1247,12 @@ function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++)
   const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:(1+PL.lvl*0.02)*DIFF.boss[pondI()]*adapt()*(1+0.5*loopN()),dmgMul:(1+PL.lvl*0.015)*Math.sqrt(dDmg())});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
   $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast(BOSS[L.boss].name+' has appeared! Checkpoint saved.',3.5)}else toast(BOSS[L.boss].name+' has appeared!',3.5);tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
 function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
-function showLevelDone(){const nx=LEVELS[(level+1)%LEVELS.length];$('ldTitle').textContent=LV().name+' cleared!';
-  $('ldText').textContent=(level+1)%LEVELS.length===0?'You cleared every pond. The ponds start again, tougher, with all your evolutions kept.':'Next: '+nx.name+', a '+ENV[(level+1)%LEVELS.length].env.toLowerCase()+'. You keep everything you evolved.';
+function showLevelDone(){const ni=LIof(level+1),nx=LEVELS[ni];$('ldTitle').textContent=LV().name+' cleared!';let btn=level+1<PONDS?'Swim to the next pond':'Swim to the next reef';
+  if(level===PONDS-1){$('ldText').textContent='You cleared all ten ponds! New Game+ unlocked: the ocean. A flood carries you out to sea as a Hydra. Five real marine habitats wait. In the ocean you pick a branch of the animal tree and a target organism, and each upgrade takes you one clade closer to it. You keep every evolution and level.';btn='Swim out to sea'}
+  else if(LI()===PONDS+OCEANS-1){$('ldText').textContent='You cleared the ocean! It starts again from the tide pool, tougher, and you keep your form.';btn='Start the next ocean round'}
+  else $('ldText').textContent='Next: '+nx.name+' ('+ENV[ni].env.toLowerCase()+'). You keep everything you evolved.';$('ldNext').textContent=btn;
   $('levelDone').hidden=false;paused=true}
-$('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts),b=player.b,nt=S.nt;startLevel(seed+level*101,keep,b,nt)});
+$('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts);let b=player.b,nt=S.nt;if(level===PONDS){for(const k of ['stage1','stage2','stage3','stage4'])keep[k]=1;b=Math.max(b,300);nt+=150;LS.set('pd-ng1',1)}startLevel(seed+level*101,keep,b,nt)});
 function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
   const alive=!S.dead;
   switch(BOSS[c.boss].as||c.boss){
@@ -1260,6 +1269,9 @@ function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx
       if(c.cool<=0&&d<12&&!(c.tun>0)){launchWave(c,6+c.r*1.4,24,0xd9b8a0,8);c.cool=4.8}break}
     case 'volvox':{speed=1.0;turn=0.8;if(c.cool<=0&&d<20){for(let k=0;k<3;k++){const a=rand()*6.28;const dd=makeCell('volvoxd',c.x+Math.cos(a)*c.r,c.z+Math.sin(a)*c.r,Math.max(4,p.b*0.5),{},{lvl:1,hpMul:1,dmgMul:1,spdMul:1});dd.a=a}launchWave(c,6+c.r,20,0x4fc060,7);c.cool=7}break}
     case 'shrimp':{if(c.dash>0){c.dash-=dt;speed=-11;turn=0}else{speed=d>8?2.2:0.6;if(c.cool<=0&&d<11){c.dash=0.3;c.cool=3.6;setTimeout(()=>{if(cells.includes(c)&&!S.dead){const a0=Math.atan2(player.z-c.z,player.x-c.x);for(const o of [-0.25,0,0.25])launch(c,a0+o,{col:'#e8f0e0',dmg:22,speed:16})}},350)}}break}
+    case 'seastar':{speed=d>c.r*1.2?1.1:0.4;turn=0.9;if(alive&&d<c.r+p.r+0.4){damage(p,26*dt,c);S.slow=Math.max(S.slow,0.4)}if(c.cool<=0&&d<14){launchWave(c,6+c.r*1.4,20,0xd06a2a,7);c.cool=5.5}break}
+    case 'dasher':{if(c.dash>0){c.dash-=dt;speed=15;turn=0.6;if(alive&&d<c.r+p.r+0.3&&!c.bit){damage(p,30,c);c.bit=true;sfx('lunge')}}else{want=d>12?toP:d<7?toP+Math.PI*0.8:toP+Math.PI/2;speed=2.6;turn=1.8;if(c.cool<=0&&d<14){want=toP;if(Math.abs(angDiff(c.a,toP))<0.35){c.dash=0.45;c.bit=false;c.cool=3.4}}if((c.wv=(c.wv||6)-dt)<=0&&d<12){c.wv=7;launchWave(c,6+c.r,18,0xe8f0ff,8)}}break}
+    case 'nudiboss':{speed=1.4;turn=1.4;if(alive&&d<c.r+p.r+0.4)damage(p,22*dt,c);if(c.cool<=0&&d<16){launchToxin(c,0x3fbf5a);c.cool=6}break}
     case 'crayfish':{speed=d>c.r*2?1.8:0.5;turn=1.4;c.pinchA=(c.pinchA||0)-dt;const fr=Math.abs(angDiff(c.a,toP))<0.6;if(alive&&fr&&d<c.r*1.7+p.r&&c.pinchA<=-0.9){c.pinchA=0.35;damage(p,34,c);S.slow=Math.max(S.slow,1);sfx('lunge')}if(c.cool<=0&&d<16){launchWave(c,7+c.r,22,0xb8603a,8);c.cool=6}break}
   }
   if(c.stun>0){c.stun-=dt;speed=0;turn=0}
@@ -1291,25 +1303,25 @@ const PARTS=[
 for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*1.2)}
 const evolist=$('evolist');
 const GRPS=[...new Set(PARTS.map(P=>P.grp))];let evoTab=null;
-const canBuy=P=>{const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
+const canBuy=P=>{if(P.show&&!P.show())return false;if(P.tier)return tierOf(player)<P.tier&&!(P.req&&P.req(player))&&S.nt>=P.cost(0);const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
 function renderTabs(){const el=$('evoTabs');el.innerHTML='';for(const g of GRPS){const b=document.createElement('button');b.className='ghost'+(g===evoTab?' sel':'');b.setAttribute('role','tab');b.textContent=g;b.dataset.g=g;
     const dot=document.createElement('span');dot.className='dot';dot.hidden=!PARTS.some(P=>P.grp===g&&canBuy(P));b.appendChild(dot);b.addEventListener('click',()=>{evoTab=g;renderEvo()});el.appendChild(b)}}
 function openEvo(on){if(!on)setTimeout(maybeOpenLvl,200);if(on&&(!S.started||S.levelDone))return;const pop=$('evoPop');if(on){if(!evoTab||!PARTS.some(P=>P.grp===evoTab&&canBuy(P))){const g=GRPS.find(g=>PARTS.some(P=>P.grp===g&&canBuy(P)));evoTab=g||evoTab||GRPS[0]}renderEvo()}
   pop.hidden=!on;syncPause()}
-function renderEvo(){if(!evoTab)evoTab=GRPS[0];renderTabs();evolist.innerHTML='';$('evoNt').textContent=Math.floor(S.nt)+' nt to spend';
-  const list=PARTS.filter(P=>P.grp===evoTab).sort((a,b)=>{const fa=(player.parts[a.id]||0)>=(a.max||1),fb=(player.parts[b.id]||0)>=(b.max||1);return fa-fb});
+function renderEvo(){if(!evoTab)evoTab=GRPS[0];renderTabs();$('cladoBtn').hidden=!isOcean();evolist.innerHTML='';$('evoNt').textContent=Math.floor(S.nt)+' nt to spend';
+  const list=PARTS.filter(P=>P.grp===evoTab&&(!P.show||P.show())).sort((a,b)=>{const fa=(player.parts[a.id]||0)>=(a.max||1),fb=(player.parts[b.id]||0)>=(b.max||1);return fa-fb});
   for(const P of list){
-    const have=player.parts[P.id]||0,max=P.max||1,full=have>=max;const d=document.createElement('div');d.className='part'+(full?' have':'');
+    const have=P.tier?(tierOf(player)>=P.tier?1:0):player.parts[P.id]||0,max=P.max||1,full=have>=max;const d=document.createElement('div');d.className='part'+(full?' have':'');
     const link=P.pdb?`<a class="pdb" href="https://www.rcsb.org/structure/${P.pdb}" target="_blank" rel="noopener">PDB ${P.pdb}</a>`:'<span class="pdb" style="color:var(--dim)">no PDB</span>';
     d.innerHTML=`<div class="t"><span class="n">${P.name}${max>1?` <span class="pdb" style="color:var(--dim)">${have}/${max}</span>`:(full?' ✓':'')}</span>${link}</div><div class="pr">${P.protein}</div><div class="ef">${P.effect}</div><div class="why" id="why-${P.id}"></div>`;
     const b=document.createElement('button');b.id='buy-'+P.id;b.textContent=full?'Done':`Evolve · ${P.cost(have)} nt`;b.addEventListener('click',()=>buy(P));d.appendChild(b);evolist.appendChild(d)}
   refreshEvo()}
 let evoReady=-1;function refreshBadge(){const n=PARTS.filter(canBuy).length;if(n!==evoReady){if(n>evoReady&&evoReady>=0&&S.started)toast('New upgrade ready: press V',2);evoReady=n;const bd=$('evoBadge');bd.hidden=!n;bd.textContent=n}}
-function buy(P){const p=player,have=p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;
-  S.nt-=c;p.parts[P.id]=have+1;S.tutBuy=1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
-  if(P.grp==='Body')toast('You evolved: '+STAGES[stageOf(p)]+'!'+(stageOf(p)>=2?' Your organelles came with you and work 35% harder.':''),3);else toast(P.name+' evolved')}
-function refreshEvo(){refreshBadge();if(!$('evoPop').hidden){const t=Math.floor(S.nt)+' nt to spend';if($('evoNt').textContent!==t)$('evoNt').textContent=t}for(const P of PARTS){const b=$('buy-'+P.id);if(!b)continue;const have=player.parts[P.id]||0,full=have>=(P.max||1),why=full?'':(P.req?P.req(player):'');b.disabled=full||!!why||S.nt<P.cost(have);const w=$('why-'+P.id);if(w.textContent!==why)w.textContent=why}}
-$('evoBtn').addEventListener('click',()=>openEvo(true));$('lvlBadge').addEventListener('click',()=>maybeOpenLvl());$('evoClose').addEventListener('click',()=>openEvo(false));$('evoPop').addEventListener('pointerdown',e=>{if(e.target.id==='evoPop')openEvo(false)});
+function buy(P){const p=player,have=P.tier?(tierOf(p)>=P.tier?1:0):p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.tier&&tierOf(p)!==P.tier-1)return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;
+  S.nt-=c;if(!P.tier)p.parts[P.id]=have+1;S.tutBuy=1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
+  if(P.tier){p.parts.form=P.tier;rebuildPlayer();renderAbil();renderEvo();toast('You became a '+formStep(p).form+' ('+formStep(p).name+')!'+(P.tier===4?' You reached your target.':''),3.5)}else if(P.grp==='Body')toast('You evolved: '+stName(p.parts)+'!'+(stageOf(p)>=2&&stageOf(p)<5?' Your organelles came with you and work 35% harder.':''),3);else toast(P.name+' evolved')}
+function refreshEvo(){refreshBadge();if(!$('evoPop').hidden){const t=Math.floor(S.nt)+' nt to spend';if($('evoNt').textContent!==t)$('evoNt').textContent=t}for(const P of PARTS){const b=$('buy-'+P.id);if(!b)continue;const have=P.tier?(tierOf(player)>=P.tier?1:0):player.parts[P.id]||0,full=have>=(P.max||1),why=full?'':(P.req?P.req(player):'');b.disabled=full||!!why||S.nt<P.cost(have);const w=$('why-'+P.id);if(w.textContent!==why)w.textContent=why}}
+$('evoBtn').addEventListener('click',()=>openEvo(true));$('cladoBtn').addEventListener('click',()=>{openEvo(false);openBranch(true)});$('branchClose').addEventListener('click',()=>openBranch(false));$('lvlBadge').addEventListener('click',()=>maybeOpenLvl());$('evoClose').addEventListener('click',()=>openEvo(false));$('evoPop').addEventListener('pointerdown',e=>{if(e.target.id==='evoPop')openEvo(false)});
 
 /* ================= ability bar & charges ================= */
 const CHG=[{k:'protein',n:1,key:'1',part:'ribo',name:'Ribosomes · ER',sp:'Enzyme burst'},{k:'atp',n:2,key:'2',part:'mito',name:'Mitochondria',sp:'ATP overdrive'},{k:'photon',n:3,key:'3',part:'chloro',name:'Chloroplasts',sp:'Photon flare'},{k:'vac',n:4,key:'4',part:'vacuole',name:'Contractile vacuole',sp:'Water jet'}];
@@ -1317,11 +1329,11 @@ const ABIL=[
   {id:'sprint',get key(){return keyName(BIND.sprint)},name:'Sprint',has:()=>true,hold:'sprint'},
   {id:'dodge',get key(){return keyName(BIND.dodge)},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
   {id:'tumble',get key(){return keyName(BIND.tumble)},name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
-  {id:'pilus',get key(){return keyName(BIND.pilus)},name:'Pilus',has:()=>player.parts.pilus,fire:firePilus,cd:()=>S.cd.pilus/1.0},
-  {id:'spear',get key(){return keyName(BIND.spear)},name:'Spear',has:()=>player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/0.7},
-  {id:'toxin',get key(){return keyName(BIND.toxin)},name:'Toxin',has:()=>player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/6},
-  {id:'engulf',get key(){return keyName(BIND.engulf)},name:'Engulf',has:()=>player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/2.6},
-  {id:'cnido',get key(){return keyName(BIND.cnido)},name:'Cnido­cytes',has:()=>player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
+  {id:'pilus',get key(){return keyName(BIND.pilus)},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
+  {id:'spear',get key(){return keyName(BIND.spear)},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
+  {id:'toxin',get key(){return keyName(BIND.toxin)},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
+  {id:'engulf',get key(){return keyName(BIND.engulf)},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
+  {id:'cnido',get key(){return keyName(BIND.cnido)},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
   ...CHG.map(c=>({id:'sp-'+c.k,get key(){return keyName(BIND['sp'+c.n])},name:c.sp,has:()=>player.parts[c.part],fire:()=>special(c.k),cd:()=>1-S.charge[c.k]/100,special:c.k})),
 ];
 function renderAbil(){const el=$('abil');el.innerHTML='';for(const A of ABIL){if(!A.has())continue;const d=document.createElement('div');d.className='slot'+(A.special?' special':'');d.id='ab-'+A.id;d.innerHTML=`<span class="k">${A.key}</span><span class="nm">${A.name}</span><span class="cd"></span>`;
@@ -1364,14 +1376,18 @@ $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addE
 const TARGET_POP=44;let spawnNear=false;
 /* ---- pond difficulty: gentle early, steep from pond 6, hard at ponds 8-10 even for a big weapon build ----
    hp/dmg: multipliers on enemy toughness and damage. aggr: faster attacks, longer sight and chase range, braver.
-   grip: a big cell must be wounded below this share of its health before you can engulf it. boss: boss toughness. */
-const DIFF={hp:[1,1.15,1.35,1.6,2,2.5,3.3,5.5,7.5,9.5],dmg:[1,1.05,1.15,1.3,1.45,1.65,1.9,2.5,3,3.6],aggr:[0,0.05,0.1,0.18,0.26,0.35,0.45,0.6,0.75,0.9],
-  grip:[1,1,1,1,1,0.8,0.65,0.5,0.4,0.33],boss:[1,1.3,1.7,2.2,2.8,3.5,4.5,6,7.5,9],pack:[0,0,6,7,8,9,11,13,15,17],floor:[0,2,5,9,13,18,24,30,36,42]};
-const pondI=()=>level%LEVELS.length,loopN=()=>Math.floor(level/LEVELS.length);
+   grip: a big cell must be wounded below this share of its health before you can engulf it. boss: boss toughness.
+   Entries 0-9 are the ponds, 10-14 the ocean (New Game+): the ocean restarts near pond 8 (a new body and new prey)
+   and climbs past pond 10 by Ocean 5. After Ocean 5 the ocean loops, and each round is tougher (loopN). */
+const DIFF={hp:[1,1.15,1.35,1.6,2,2.5,3.3,5.5,7.5,9.5, 6.5,8,9.5,11,12.5],dmg:[1,1.05,1.15,1.3,1.45,1.65,1.9,2.5,3,3.6, 2.7,3,3.4,3.8,4.2],
+  aggr:[0,0.05,0.1,0.18,0.26,0.35,0.45,0.6,0.75,0.9, 0.7,0.8,0.9,1,1.1],grip:[1,1,1,1,1,0.8,0.65,0.5,0.4,0.33, 0.5,0.45,0.4,0.33,0.3],
+  boss:[1,1.3,1.7,2.2,2.8,3.5,4.5,6,7.5,9, 7,8,9.5,11,12.5],pack:[0,0,6,7,8,9,11,13,15,17, 13,14,15,17,19],floor:[0,2,5,9,13,18,24,30,36,42, 30,34,38,44,50]};
+const pondI=()=>LI(),loopN=()=>oceanRound();
+const DANGER=['calm','calm','mild','moderate','moderate','high','high','severe','severe','extreme', 'severe','severe','extreme','extreme','extreme'];
 /* weapon adaptation: if your spear damage is ahead of what a typical build has by this pond, cells grow tougher to
    take back part of that lead (more so in later ponds), so a pure weapon build still has to work for ponds 8-10 */
-const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4];const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05);
-const adapt=()=>Math.pow(Math.max(1,offence()/PAR_OFF[pondI()]),0.25+0.06*pondI());
+const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4, 3.8,4.2,4.6,5,5.4];const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05);
+const adapt=()=>Math.pow(Math.max(1,offence()/PAR_OFF[pondI()]),Math.min(0.85,0.25+0.06*pondI()));
 const dHp=()=>DIFF.hp[pondI()]*(1+0.5*loopN()),dDmg=()=>DIFF.dmg[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
 const ATTACKERS=new Set(['hunter','shooter','swarm','charger','parasite','armored']);const isAttacker=c=>!!SP[c.kind]&&(ATTACKERS.has(SP[c.kind].ai)||c.kind==='vibrio'||c.kind==='didinium'||c.kind==='diph');
 /* a hit cell calls its neighbours: attackers nearby turn on you for a while and stop running from you */
@@ -1380,13 +1396,13 @@ function packAlert(o){const R=DIFF.pack[pondI()]+(loopN()?4:0);if(!R||o.boss)ret
 function leadAim(c,foe,sp){const base=Math.atan2(foe.z-c.z,foe.x-c.x);const k=clamp((dAg()-0.3)*1.4,0,0.9);if(!k)return base;const t=Math.hypot(foe.x-c.x,foe.z-c.z)/(sp||18)*k;return Math.atan2(foe.z+(foe.vz||0)*t-c.z,foe.x+(foe.vx||0)*t-c.x)}
 let gripTipT=0;function canGrip(big,small){if(!(big===player||big.ally)||small.boss||small.remote||!SP[small.kind])return true;const g=DIFF.grip[pondI()];if(g>=1||small.b<player.b*0.35||small.hp<=100*g)return true;
   if(big===player&&gripTipT<=0){gripTipT=6;floatText(small.x,small.z,'too strong!',true);toast(SP[small.kind].name.split(' (')[0]+' is too strong to engulf whole. Wound it first.',2)}return false}
-function speciesPool(){const lv=level%LEVELS.length,out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>lv)continue;if(S.sub){if(!s.u&&!s.both)continue}else if(s.u)continue;let w=s.w;if(!S.sub){if(s.lvl===lv)w*=2.2;else if(s.lvl<lv-3)w*=0.3}out.push([k,w])}return out}
+function speciesPool(){const lv=LI(),oc=isOcean(),out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>lv)continue;if(S.sub){if(!s.u&&!s.both)continue}else if(s.u||oc!==!!s.o)continue;let w=s.w;if(!S.sub){if(s.lvl===lv)w*=2.2;else if(s.lvl<lv-3)w*=0.3}out.push([k,w])}return out}
 function addEliteWall(c){const t=Math.min(WALLS.length-1,Math.floor(c.lvl/30));const m=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.09,6,36).rotateX(Math.PI/2),toon(WALLCOL[t]));m.position.y=0.15;c.g.add(m);c.wallMesh=m}
 function spawnNPC(){const pool=speciesPool();let tot=0;for(const q of pool)tot+=q[1];let r=rand()*tot,kind=pool[0][0];for(const q of pool){r-=q[1];if(r<=0){kind=q[0];break}}
-  const m=SP[kind].mult;const b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));const pf=level%LEVELS.length;
+  const m=SP[kind].mult;const b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));const pf=LI();
   for(let k=0;k<30;k++){const t=openTiles[(rand()*openTiles.length)|0];const [x,z]=tileCenterRandom(t);const d=Math.hypot(x-player.x,z-player.z);
     if(d>(spawnNear?9:20)+player.r*6&&d<(spawnNear?24:55)+player.r*8&&!pointInRock(x,z)){const lv=Math.max(1+DIFF.floor[pf],Math.round(PL.lvl*(0.7+rand()*0.5)));const elite=lv>=Math.max(4,12-pf)&&rand()<0.12+lv/500+0.03*pf;
-      const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.06)*(elite?1.8:1)*dHp()*adapt()*(SP[kind].ai==='armored'?2:1),dmgMul:(1+lv*0.04)*(elite?1.3:1)*dDmg(),spdMul:1+Math.min(0.4,lv*0.004)+0.25*dAg()});
+      const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.06)*(elite?1.8:1)*dHp()*adapt()*(SP[kind].ai==='armored'||SP[kind].tough?2:1),dmgMul:(1+lv*0.04)*(elite?1.3:1)*dDmg(),spdMul:1+Math.min(0.4,lv*0.004)+0.25*dAg()});
       if(SP[kind].ai==='swarm'){const fl={m:[]};const n=6+(rand()*6|0);for(let j=0;j<n;j++){const a=rand()*6.28,r=rand()*2.5;const c=makeCell(kind,x+Math.cos(a)*r,z+Math.sin(a)*r,b*(0.8+rand()*0.4),{},Object.assign(ex(),{elite:false,flock:fl}));fl.m.push(c)}return n}
       const c=makeCell(kind,x,z,b,{},ex());if(elite)addEliteWall(c);return 1}}return 1}
 function maintain(){
@@ -1404,12 +1420,12 @@ function maintain(){
 }
 
 /* ================= simulation ================= */
-const BCAP=[80,200,360,560,900],BIO_MAX=1200;const capFor=st=>Math.min(BIO_MAX,BCAP[st]*(1+Math.floor(level/LEVELS.length)*0.25));const bcap=()=>capFor(stageOf(player));
-function grow(c,db){const me=c===player||c.ally;if(me){S.nt+=db*0.55;const cap=bcap();if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+STAGES[stageOf(player)].toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;if(me)c.b=Math.min(c.b,BIO_MAX);c.r=radiusOf(c.b)}
+const BCAP=[80,200,360,560,900,1000,1080,1140,1200],BIO_MAX=1200;const capFor=st=>Math.min(BIO_MAX,BCAP[st]*capLoop());const bcap=()=>capFor(stageOf(player));
+function grow(c,db){const me=c===player||c.ally;if(me){S.nt+=db*0.55;const cap=bcap();if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+stName(player.parts).toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;if(me)c.b=Math.min(c.b,BIO_MAX);c.r=radiusOf(c.b)}
 function nutrient(v,x,z){const p=player;S.food+=v;v*=1+0.35*Math.max(0,stageOf(p)-1);if(stageOf(p)>=1&&stageOf(p)<=3&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
 function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;if(c.boss)return;
-  const D=isP?dietOf(stageOf(player)):{nut:rr<1?1:0,bac:rr>=0.5?1:0,alg:rr>=0.5&&c.kind!=='euglena'?1:0,cope:rr>=1.4?4:0};
+  const D=isP?(stageOf(player)>=5?formDiet(player):dietOf(stageOf(player))):{nut:rr<1?1:0,bac:rr>=0.5?1:0,alg:rr>=0.5&&c.kind!=='euglena'?1:0,cope:rr>=1.4?4:0};
   for(let ti=0;ti<3;ti++){const mul=D[FT[ti].k];if(!mul)continue;const p=FP[ti],m=rr+FT[ti].s;
     for(let i=p.n-1;i>=0;i--){const dx=p.x[i]-c.x,dz=p.z[i]-c.z;if(dx*dx+dz*dz<m*m){const v=FT[ti].v*mul;
       if(isP){grow(c,v*0.8*geneM('food',0.06));S.pmf=Math.min(100,S.pmf+1+v*0.5);if(rand()<0.35)floatText(p.x[i],p.z[i],'+'+(Math.round(v*10)/10),true);sfx('eat',v);nutrient(v,p.x[i],p.z[i]);S.tutAte=(S.tutAte||0)+1}else grow(c,v*0.4);killFood(ti,i)}}}
@@ -1454,6 +1470,7 @@ function AI(c,sp,dt,t,threat,foe,fd){const p=player;let speed=1,want=c.a,turn=2;
     case 'parasite':{if(c.attached){if(S.dead||S.roll>0||(c.attT-=dt)<=0||c.hp<c.attHp){c.attached=false;c.cool=3;c.stun=0.6;if(S.roll>0)floatText(c.x,c.z,'shaken off',true);break}const a=p.a+c.attOff;c.x=p.x+Math.cos(a)*(p.r+c.r*0.95);c.z=p.z+Math.sin(a)*(p.r+c.r*0.95);c.a=a+Math.PI;damage(p,4*dt,c);return [0,c.a,0]}
       speed=2.8*sz;turn=3.5;if(pd<12*c.reach&&c.cool<=0){want=Math.atan2(p.z-c.z,p.x-c.x);if(pd<p.r+c.r+0.3){c.attached=true;c.attT=6;c.attHp=c.hp-25;c.attOff=Math.atan2(c.z-p.z,c.x-p.x)-p.a;toast(sp.name.split(' (')[0]+' latched on! Dodge (Space) to shake it off.',2)}}else want=wander(2.5);break}
     case 'armored':{speed=0.8;turn=1;want=foe&&fd<6?toF:wander(4);if(foe&&fd<c.r+foe.r+0.2&&c.cool<=0){damage(foe,8,c);c.cool=1.5}break}
+    default:{const r=oceanAI(c,sp,dt,threat,flee,pd,wander);if(r)return r}
   }
   return [speed,want,turn]}
 
@@ -1466,14 +1483,14 @@ function updateSymbionts(dt,t){const p=player;if(!p)return;for(const q of syms){
   if(q.k==='n'&&q.t<=0){q.t=7;addPuff('n',q.x+(rand()-.5)*4,q.z+(rand()-.5)*4)}
   if(q.k==='d'&&q.t<=0){const di=nearDebris(q,6);if(di>=0){q.t=0.6;killDebris(di);grow(p,0.5);nutrient(1,q.x,q.z)}else q.t=0.3}
   if(q.k==='g'&&q.t<=0){let best=null,bd=10;for(const o of cells){if(o===p||o.remote||o.ally||o.eater)continue;const d=Math.hypot(o.x-q.x,o.z-q.z);if(d<bd){bd=d;best=o}}if(best){q.t=2.5;launch(p,Math.atan2(best.z-p.z,best.x-p.x),{col:'#ffd6e6',dmg:10,speed:16,range:12})}else q.t=0.5}}}
-function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;
+function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;oceanTick(c,dt);if(!cells.includes(c))return;
   if(c.boss){updateBoss(c,dt,t);return}
   const sp=SP[c.kind];
   if(sp.photo){if(daylight>0.3)c.b=Math.min(c.b0*2.2,c.b+dt*0.035*c.b*daylight);else c.b=Math.max(c.b0,c.b-dt*0.008*c.b);c.r=radiusOf(c.b);if(c.beads){const n=clamp(Math.round(12+28*(c.b/c.b0-1)/1.2),12,c.beadMax);c.beads[0].count=c.beads[1].count=n}}
   if(c.stun>0){c.stun-=dt;c.vx=c.vz=0;return}
   const ag=dAg();if(c.aggro>0)c.aggro-=dt;if(c.alertT>0)c.alertT-=dt;c.reach=(1+0.6*ag)*(c.aggro>0?2:1);
   const sense=(6+c.r*4)*(isAttacker(c)?c.reach:1);let threat=null,td=1e9,prey=null,pd=1e9,foe=null,fd=1e9;
-  for(const o of cells){if(o===c||o.eater)continue;if(o===player&&S.dead)continue;if(o.ally&&o.dead>0)continue;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d>sense)continue;
+  for(const o of cells){if(o===c||o.eater)continue;if(o===player&&S.dead)continue;if(o.ally&&o.dead>0)continue;if((o===player||o.ally)&&(S.camo>0||c.blind>0))continue;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d>sense)continue;
     if(canEngulfCells(o)&&o.r>c.r*eatRatio(o,c)&&d<td){td=d;threat=o}
     if(canEngulfCells(c)&&c.r>o.r*eatRatio(c,o)&&d<pd){pd=d;prey=o}
     if(o.kind!==c.kind&&!o.boss&&d<fd&&(o===player||o.ally||(c.kind==='didinium'&&o.kind==='paramecium')||rand()<0.02)){fd=d;foe=o}}
@@ -1533,15 +1550,17 @@ function updatePlayer(dt){
   const k=Math.min(1,dt*18);p.vx+=(tvx-p.vx)*k;p.vz+=(tvz-p.vz)*k;
   p.hp=Math.min(100,p.hp+dt*2.5);
   const spd=Math.hypot(p.vx,p.vz);if(spd>0.5&&rand()<dt*10)Water.drop(p.x-Math.cos(p.a)*p.r,p.z-Math.sin(p.a)*p.r,0.6+p.r*0.5,0.004*spd);
-  if(p.parts.cilia)pulls.push({x:p.x,z:p.z,r:p.r*3.2+1.8,s:4.5+p.r});
+  if(p.parts.cilia||p.vortex)pulls.push({x:p.x,z:p.z,r:p.r*3.2+1.8,s:4.5+p.r});
+  for(const kk of ['camo','camoStrike','clamp','strike'])if(S[kk]>0)S[kk]-=dt;
+  if(S.acid>0){S.acid-=dt;for(const o of cells){if(o===p||o.eater||o.ally||o.remote)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<o.r+p.r+0.35)damage(o,(S.acidDps||30)*dt,p)}}
   if(S.pil){const P=S.pil;P.t+=dt;const alive=P.target&&cells.includes(P.target)&&!P.target.eater;let tx=alive?P.target.x:P.tx,tz=alive?P.target.z:P.tz;
     const ext=Math.min(1,P.t/0.12);setLine(P.line,p.x,p.z,lerp(p.x,tx,ext),lerp(p.z,tz,ext));
     if(P.t>0.12&&P.hit){if(alive&&P.target.r<p.r&&!P.target.boss){const o=P.target,ox=p.x-o.x,oz=p.z-o.z,d=Math.hypot(ox,oz);if(d>0.01){o.x+=ox/d*15*dt;o.z+=oz/d*15*dt}}
       else{const ox=tx-p.x,oz=tz-p.z,d=Math.hypot(ox,oz);if(d>p.r+0.3){p.vx=ox/d*12;p.vz=oz/d*12}}}
     if(P.t>0.65||(P.t>0.12&&!P.hit)){scene.remove(P.line);P.line.geometry.dispose();P.line.material.dispose();S.pil=null}}
-  if(st===4){S.tentT-=dt;if(S.tentT<=0){S.tentT=0.35;const T=p.tent,reach=2.9*p.r;T.aim.fill(null);let used=0;
+  if(p.tent){S.tentT-=dt;if(S.tentT<=0){S.tentT=0.35;const T=p.tent,reach=(T.reach||2.9)*p.r;T.aim.fill(null);let used=0;
     for(const o of cells){if(o===p||o.eater||used>=T.TN)continue;if(o.ally||(o.remote&&(o.dead||!Net.pvpWith(o))))continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<reach+o.r&&d>p.r*0.6){const ang=Math.atan2(o.z-p.z,o.x-p.x);
-      const ti=used++;T.aim[ti]=ang;T.sting[ti]=0.3;damage(o,10*clamp(p.r/o.r,0.6,2.5)*(p.parts.cnido?1.4:1),p);lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12);if(!o.boss&&!o.remote&&o.r<p.r*0.8&&cells.includes(o)){o.x+=(p.x-o.x)*0.25;o.z+=(p.z-o.z)*0.25}}}}}
+      const ti=used++;T.aim[ti]=ang;T.sting[ti]=0.3;damage(o,10*clamp(p.r/o.r,0.6,2.5)*(p.parts.cnido||st>=5?1.4:1),p);if(st>=5&&tierOf(p)===4&&rand()<0.35&&cells.includes(o)&&!o.remote){o._venT=1.4;o._venD=(o._venD||0)+10}lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12);if(!o.boss&&!o.remote&&o.r<p.r*0.8&&cells.includes(o)){o.x+=(p.x-o.x)*0.25;o.z+=(p.z-o.z)*0.25}}}}}
   {const cm=ST2.cd();for(const kk in S.cd)S.cd[kk]-=dt*cm;}if(S.counterCd>0)S.counterCd-=dt;if(pk('ddm')&&!S.dead&&player.hp<100)player.hp=Math.min(100,player.hp+dt*1.5*pk('ddm'));S.stabAnim-=dt}
 function interactions(dt){const p=player,pst=stageOf(p);
   for(let i=0;i<cells.length;i++){const a=cells[i];if(a.eater||a.dead||(a===p&&S.dead))continue;
@@ -1572,9 +1591,9 @@ function animateOrganelles(c,t,dt){const o=c.org;if(!o)return;
   for(const f of o.food){if(!f.on)continue;f.t+=dt/3;const k=f.t;f.m.position.set(lerp(f.x,0.05,k),0.33,lerp(f.z,0,k));const s=(0.6+f.v*0.08)*(1-k*0.85);f.m.scale.set(s,s,s);
     if(f.t>=1){f.on=false;f.m.visible=false;if(c.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+f.v*2.2);S.ribFlash=1}}}
 function animateTentacles(c,t,dt){const T=c.tent;if(!T)return;
-  for(let k=0;k<T.TN;k++){T.sting[k]=Math.max(0,T.sting[k]-dt);const base=k/T.TN*Math.PI*2;let aim=null;if(T.aim[k]!==null)aim=angDiff(-c.a,0)+T.aim[k];
+  for(let k=0;k<T.TN;k++){T.sting[k]=Math.max(0,T.sting[k]-dt);const base=T.trail?Math.PI+(k-(T.TN-1)/2)*0.45:k/T.TN*Math.PI*2;let aim=null;if(T.aim[k]!==null)aim=angDiff(-c.a,0)+T.aim[k];
     const target=aim!==null?angDiff(base,aim):0;T['b'+k]=lerp(T['b'+k]||0,clamp(target,-1.2,1.2)*(T.sting[k]>0?1:0),Math.min(1,dt*10));
-    for(let j=0;j<T.SG;j++){const f=j/(T.SG-1);const ang=base+T['b'+k]*f+0.28*Math.sin(t*2.2+k*1.3+j*0.5)*f;const rr=0.78+f*(2.1+(T.sting[k]>0?0.3:0));
+    for(let j=0;j<T.SG;j++){const f=j/(T.SG-1);const ang=base+T['b'+k]*f+0.28*Math.sin(t*2.2+k*1.3+j*0.5)*f;const rr=(T.r0||0.78)+f*((T.len||2.1)+(T.sting[k]>0?0.3:0));
       dummy.position.set(Math.cos(ang)*rr,0.15+0.1*Math.sin(t*1.7+j),Math.sin(ang)*rr);dummy.rotation.set(0,0,0);const s=1.15-f*0.55;dummy.scale.setScalar(s);dummy.updateMatrix();const idx=k*T.SG+j;T.tm.setMatrixAt(idx,dummy.matrix);
       dummy.scale.setScalar(s*1.18);dummy.updateMatrix();T.to.setMatrixAt(idx,dummy.matrix);dummy.position.y+=0.12;dummy.scale.setScalar(T.sting[k]>0?1.6:1);dummy.updateMatrix();T.tc.setMatrixAt(idx,dummy.matrix)}}
   T.tm.instanceMatrix.needsUpdate=T.to.instanceMatrix.needsUpdate=T.tc.instanceMatrix.needsUpdate=true}
@@ -1602,7 +1621,8 @@ function animateCell(c,t,dt){const g=c.g;g.position.set(c.x,0,c.z);g.rotation.y=
     const L=c.lobes.map((l,k)=>{const a=k===0?0.2*Math.sin(t*.7):l.a+0.3*Math.sin(t*.4+l.ph);return[Math.cos(a),Math.sin(a),0.35+0.3*Math.sin(t*1.3+l.ph)]});
     for(let i=0;i<pos.length;i+=3){const x=b[i],y=b[i+1],z=b[i+2];let s=1;for(const l of L){const d=x*l[0]+z*l[1];if(d>0){const d2=d*d;s+=l[2]*d2*d2*d2}}pos[i]=x*s;pos[i+1]=y*0.55;pos[i+2]=z*s}
     c.geo.attributes.position.needsUpdate=true;if(((t*30)|0)%2===0)c.geo.computeVertexNormals()}
-  if(isP){animateOrganelles(c,t,dt);animateTentacles(c,t,dt)}}
+  oceanAnim(c,t,dt);
+  if(isP){animateOrganelles(c,t,dt);animateTentacles(c,t,dt);if(stageOf(c)>=5)formAnim(c,t,dt)}}
 
 /* ================= jazz: one generated style per pond ================= */
 const Music={ctx:null,on:true,started:false,timer:0,style:null,pending:null,tr:0,tempo:1,sub:false};
@@ -1699,16 +1719,16 @@ const miniCtx=$('minic').getContext('2d');
 function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,160,160);if(gate){ctx.fillStyle=gate.open?'#9ff7ff':'#a7744a';ctx.fillRect(gate.x*s-6,0,12,5)}if(siphon){ctx.strokeStyle=siphon.open?(S.sub?'#9ff7ff':'#6a4aa0'):'#555';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(siphon.x*s,siphon.z*s,5,0,7);ctx.stroke()}if(remains){ctx.fillStyle='#2bd9ff';ctx.beginPath();ctx.arc(remains.x*s,remains.z*s,4,0,7);ctx.fill()}
   for(const c of cells){if(c===player)continue;ctx.fillStyle=c.boss?'#c6487a':(c.remote||c.ally)?c.colHex:SP[c.kind].col;ctx.beginPath();ctx.arc(c.x*s,c.z*s,c.boss?6:Math.max(1.8,c.r*s*1.3),0,7);ctx.fill();if(c.boss){ctx.strokeStyle='#22343c';ctx.lineWidth=2;ctx.stroke()}}
   if(!S.dead){ctx.fillStyle=PLAYER_COL;ctx.strokeStyle='#22343c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x*s,player.z*s,3.5,0,7);ctx.fill();ctx.stroke()}}
-const REALUM=[2,30,200,1000,10000];
+const REALUM=[2,30,200,1000,10000,10000,10000,10000,10000];
 function drawScale(){const st=stageOf(player),umPerU=REALUM[st]/(2*Math.max(0.2,player.r)),h=13+player.r*9,pxPerU=(P2?innerHeight:innerHeight)/(2*1.118*h*Math.tan(25*Math.PI/180));
   const umPerPx=umPerU/pxPerU,target=umPerPx*70;const p10=Math.pow(10,Math.floor(Math.log10(target)));let nice=p10;for(const m of [1,2,5,10])if(m*p10<=target)nice=m*p10;
   const px=Math.round(nice/umPerPx),lab=nice>=10000?(nice/10000)+' cm':nice>=1000?(nice/1000)+' mm':nice+' µm';$('scaleBar').style.width=px+'px';if($('scaleTxt').textContent!==lab)$('scaleTxt').textContent=lab;
-  const you='you ≈ '+(REALUM[st]>=1000?REALUM[st]/1000+' mm':REALUM[st]+' µm');if($('scaleSub').textContent!==you)$('scaleSub').textContent=you}
+  const you='you ≈ '+(REALUM[st]>=1e6?REALUM[st]/1e6+' m':REALUM[st]>=10000?REALUM[st]/10000+' cm':REALUM[st]>=1000?REALUM[st]/1000+' mm':REALUM[st]+' µm');if($('scaleSub').textContent!==you)$('scaleSub').textContent=you}
 function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';$('sNt').textContent=Math.floor(S.nt)+' nt';
   $('sHp').textContent=Math.max(0,Math.round(player.hp));$('hpbar').firstElementChild.style.width=Math.max(0,player.hp)+'%';
   $('sPmf').textContent=Math.round(S.pmf);$('pmfbar').firstElementChild.style.width=S.pmf+'%';
   const goal=Math.round(L.goal*loopMul()*GOALX);$('goalLbl').textContent=S.bossSpawned?'Boss':'Food';$('sGoal').textContent=S.bossSpawned?'!':Math.floor(Math.min(100,S.food/goal*100))+'%';$('goalbar').firstElementChild.style.width=(S.bossSpawned?100:Math.min(100,S.food/goal*100))+'%';
-  $('pmfLbl').textContent=st===0?'PMF':'ATP';$('stageName').textContent=STAGES[st];$('lvlName').textContent='Pond '+(level+1);
+  $('pmfLbl').textContent=st===0?'PMF':'ATP';$('stageName').textContent=stName(player.parts);$('lvlName').textContent=placeName();
   $('p2hud').hidden=!P2;$('splitLine').hidden=!P2;if(P2){$('p2hp').firstElementChild.style.width=Math.max(0,P2.hp)+'%';$('p2hpT').textContent=Math.max(0,Math.round(P2.hp));$('p2State').textContent=P2.dead>0?'back in '+Math.ceil(P2.dead):Math.round(P2.b)+' fg'}
   {const E=ENVL(),o=o2Now(),v=[E.light*(0.25+0.75*daylight),o,E.c,E.n,E.p];for(let k=0;k<5;k++)$('ev'+k).style.width=Math.round(v[k]*100)+'%';$('evO').classList.toggle('lowo',o<0.35)}
   drawScale();
@@ -1720,6 +1740,7 @@ function buildRemote(c){const g=new THREE.Group();c.colHex='#'+new THREE.Color()
   else if(c.st===1){g.add(body(GEO.oval));addDecal(g,flat(0.27,0.45,14),'#a873cf',-0.1,0.42,0)}
   else if(c.st===2){c.spinner=new THREE.Group();g.add(c.spinner);const pos=[[0,0]];for(let k=0;k<6;k++){const a=k/6*Math.PI*2;pos.push([Math.cos(a)*0.66,Math.sin(a)*0.66])}for(const q of pos){const s=body(GEO.cell);s.position.set(q[0],0,q[1]);s.scale.setScalar(0.38);c.spinner.add(s)}}
   else if(c.st===3){g.add(body(ell(1.15,0.42,1,24,14),1.06));addDecal(g,flat(0.22,0.5),'#5b2333',0.92,0.3,0,0.8,1.6)}
+  else if(c.st>=5){g.add(body(ell(1.2,0.5,0.9),1.06));addDecal(g,flat(0.3,0.5),'#ffffff',0.6,0.5,0)}
   else{g.add(body(new THREE.CylinderGeometry(0.72,0.82,0.5,22),1.07));for(let k=0;k<6;k++){const a=k/6*Math.PI*2;for(let j=0;j<8;j++){const rr=0.8+j*0.26;const m=new THREE.Mesh(GEO.seg,c.mat);m.position.set(Math.cos(a)*rr,0.15,Math.sin(a)*rr);m.scale.setScalar(1.1-j*0.07);g.add(m)}}}
   const ring=new THREE.Mesh(GEO.ring,lineMat(c.colHex));ring.scale.setScalar(1.4);g.add(ring);
   hpBar(c,g);return g}
@@ -1749,6 +1770,346 @@ function p2Dodge(){const c=P2;if(!c||c.dead>0||paused||c.cdD>0||c.pmf<20)return;
 function renderViews(){if(!P2){Water.render();return}const w=innerWidth,h=innerHeight;renderer.setScissorTest(true);
   for(const [cam,x,cp] of [[camera,0,player],[camera2,w/2,P2]]){renderer.setViewport(x,0,w/2,h);renderer.setScissor(x,0,w/2,h);if(snow){const hh=13+cp.r*9;snow.material.uniforms.uC.value.set(cam.position.x,0,cam.position.z-hh*0.5)}renderer.render(scene,cam)}
   renderer.setScissorTest(false);renderer.setViewport(0,0,w,h)}
+/* ================= ocean New Game+: habitats, species, bosses, branches ================= */
+// After pond 10 the game moves to five real marine habitats. You arrive as a Hydra (really a marine
+// hydroid: true Hydra only live in fresh water), pick a branch and a target organism on a cladogram,
+// and each upgrade moves you one real clade closer to that target. Species rows carry real taxonomy,
+// diet and a short blurb, so first-kill cards and the Field Guide can read them (SP[k].tax, .sci, ...).
+const PONDS=10,OCEANS=5;
+const LIof=lv=>lv<PONDS?lv:PONDS+(lv-PONDS)%OCEANS;
+const LI=()=>LIof(level);
+const isOcean=()=>level>=PONDS;
+const oceanRound=()=>level<PONDS?0:Math.floor((level-PONDS)/OCEANS);
+const capLoop=()=>1+oceanRound()*0.25;
+const placeName=(lv=level)=>lv<PONDS?'Pond '+(lv+1):'Ocean '+((lv-PONDS)%OCEANS+1)+(lv>=PONDS+OCEANS?' (round '+(Math.floor((lv-PONDS)/OCEANS)+1)+')':'');
+LEVELS.push(
+ {name:'Rocky Tide Pool',ocean:1,tiles:['#d9cfae','#8c735a','#5f9a62','#8d8a84'],rocks:['#6f747c','#857e74','#68737a','#958a7e'],water:'#5ab4c6',goal:520,boss:'pisaster',sub:'sb0',style:10,design:'creek',flora:'surfgrass',weights:[4.5,1.2,2.6,2.6],blurb:'A pool the tide leaves behind on a Pacific rocky shore. Surfgrass, purple urchins and hydroid-eating sea slugs. Boss: the ochre sea star.'},
+ {name:'Sponge Garden Reef',ocean:1,tiles:['#f1e8cc','#b9966b','#d9a5c4','#d6b9a2'],rocks:['#e29d8e','#d9c2a2','#c98fb3','#bdb3a2'],water:'#46c2da',goal:580,boss:'angelfish',sub:'sb3',style:11,design:'open',flora:'tubesponge',weights:[6,1.1,2.4,1.7],blurb:'A clear Caribbean reef covered in tube and barrel sponges. Sea goddesses, lettuce slugs and long-spined urchins. Boss: the queen angelfish.'},
+ {name:'Coral Lagoon',ocean:1,tiles:['#f3ecd2','#c2a172','#e48c7c','#d2c4a8'],rocks:['#f0a08a','#e6c27a','#c9a0d8','#a8c8b8'],water:'#3fc6cf',goal:640,boss:'nembrotha',sub:'sb7',style:12,design:'open',flora:'coral',weights:[5.5,1.2,3,1.8],blurb:'An Indo-Pacific lagoon full of coral, sea squirts and the brightest sea slugs on Earth. Watch for crown-of-thorns. Boss: a giant Nembrotha.'},
+ {name:'Irukandji Shallows',ocean:1,tiles:['#e9dfbf','#a68a60','#6aa860','#c4b89a'],rocks:['#9a9488','#b0a48c','#8c9a94','#a89c8a'],water:'#4cb8c4',goal:700,boss:'loggerhead',sub:'sb4',style:13,design:'creek',flora:'seagrass',weights:[5,1.4,3.2,1.2],blurb:'Warm coastal water off north Queensland, home of the tiny Irukandji box jelly. Bluebottles, blue dragons and sea cucumbers. Boss: the loggerhead turtle.'},
+ {name:'Cuttlefish Reef',ocean:1,tiles:['#d8d0b4','#7d6a4e','#8a7a3a','#8e8a80'],rocks:['#7c7a78','#8e8270','#6e7678','#9a8c7a'],water:'#4a9fb4',goal:760,boss:'portjackson',sub:'sb1',style:14,design:'kelp',flora:'kelp',weights:[4.5,1.3,2.8,2.4],blurb:'Rocky reef in Upper Spencer Gulf, South Australia, where giant cuttlefish gather every winter. Kelp, prawns and swimmer crabs. Boss: the Port Jackson shark.'});
+ENV.push(
+ {env:'Rocky shore tide pool, Pacific coast',light:.85,o2:.9,c:.4,n:.5,p:.45,desc:'Twice a day the tide drops and this pool is cut off from the sea. When the tide is in, waves bring oxygen and plankton. The water is about 3.5% salt, so freshwater cells would swell and burst here.',fact:'In the 1960s ecologist Robert Paine removed ochre sea stars from a Washington shore, and mussels crowded out most other species. He called the sea star a keystone species.'},
+ {env:'Caribbean coral reef with sponge gardens',light:.95,o2:.8,c:.25,n:.15,p:.12,desc:'Warm, crystal-clear water that is very poor in nutrients. Sponges thrive by filtering bacteria and dissolved organic matter that most animals cannot use.',fact:'The sponge loop: sponges soak up dissolved organic carbon and shed cells that other reef animals eat, recycling food in nutrient-poor water.'},
+ {env:'Indo-Pacific coral lagoon',light:.9,o2:.75,c:.35,n:.25,p:.2,desc:'A sheltered lagoon behind the reef crest. Sea squirts and sponges coat every hard surface, and colourful sea slugs hunt them.',fact:'Corals get most of their food from algae (zooxanthellae) living inside their cells. When the water gets too hot they expel them and bleach white.'},
+ {env:'Tropical coastal shallows, north Queensland',light:.9,o2:.7,c:.45,n:.4,p:.35,desc:'Warm, calm water near the Great Barrier Reef where the Irukandji jellyfish drifts in summer. Rivers bring nutrients that feed plankton blooms.',fact:'Carukia barnesi has a bell about 2 cm wide, yet its sting causes Irukandji syndrome: severe pain, vomiting and dangerously high blood pressure, starting 20 to 40 minutes later.'},
+ {env:'Temperate rocky reef, Upper Spencer Gulf, South Australia',light:.75,o2:.85,c:.4,n:.35,p:.3,desc:'Every winter huge numbers of giant Australian cuttlefish gather on these rocky reefs to breed. Golden kelp shades the rocks.',fact:'Cuttlefish are thought to be colour-blind, yet they match their background in under a second with millions of chromatophores, tiny pigment sacs that muscles pull open.'});
+const ENV_SUB_O={env:'Anoxic marine sediment',light:0,o2:.05,c:.85,n:.5,p:.5,desc:'A few millimetres under the sand the oxygen is gone. Seawater is full of sulphate, so sulphate-reducing bacteria take over and make the black, rotten-egg layer.',fact:'In ocean sediments sulphate reduction breaks down a large share of all buried organic matter. In fresh water there is little sulphate, so methane-makers do more of that job.'};
+STYLES.push(trStyle(1,'island bossa in A minor',7,104,{vibe:0.12}),trStyle(2,'reef waltz in F',2,104),trStyle(3,'lagoon ballad in E minor',7,60,{vibe:0.26}),trStyle(0,'calypso swing in C',-5,118,{vibe:0.1}),trStyle(3,'deep-water ballad in F minor',-4,54,{vibe:0.3}));
+Object.assign(FLORA,{surfgrass:{geo:eelGeo,col:'#3f9a5a',name:'surfgrass (Phyllospadix)'},seagrass:{geo:eelGeo,col:'#5aa050',name:'seagrass (Zostera)'},kelp:{geo:eelGeo,col:'#8a6a24',name:'golden kelp (Ecklonia radiata)'},
+  tubesponge:{geo:()=>{const L=[];for(const q of [[0,0,1.3],[0.45,0.2,0.9],[-0.3,0.4,1.1]]){const c=new THREE.CylinderGeometry(0.22,0.18,q[2],10,1,true);c.translate(q[0],q[2]/2,q[1]);L.push(c)}return mergeG(L)},col:'#a35ad0',name:'tube sponges'},
+  coral:{geo:()=>{const L=[];for(let k=0;k<5;k++){const a=k*1.26,t=0.5+(k%2)*0.25;const b=new THREE.CylinderGeometry(0.06,0.1,1.3,5);b.translate(0,0.65,0);b.rotateZ(t);b.rotateY(a);L.push(b);const s=new THREE.CylinderGeometry(0.04,0.06,0.6,5);s.translate(0,0.3,0);s.rotateZ(-0.5);s.translate(Math.sin(t)*0.9,Math.cos(t)*0.9,0);s.rotateY(a);L.push(s)}return mergeG(L)},col:'#ee8f78',name:'staghorn coral (Acropora)'}});
+
+const T_=(...a)=>a; // taxonomy rows: Domain, Kingdom, Phylum, Class, Order, Family, Genus, species
+const ANI=['Eukaryota','Animalia'],NUD=[...ANI,'Mollusca','Gastropoda','Nudibranchia'],ECH=[...ANI,'Echinodermata'],FISH=[...ANI,'Chordata','Actinopterygii'],DEC=[...ANI,'Arthropoda','Malacostraca','Decapoda'];
+// k, common name, scientific name, colours, shape, ai, ocean (1-5), weight, size range, flags, form stages it hunts, real size, taxonomy, diet, blurb, extra
+// flags: p photosynthesis, s hard test or shell, k stolen stinging cells, c chemical defence, t Cuvierian tubules, e evisceration, v venomous spines or bristles
+const OCEAN_SP=[
+ ['hermissenda','Opalescent nudibranch','Hermissenda opalescens',['#eef4f2','#ff9a3c','#ffffff','#4fb8ff'],'aeolid','nudi',1,7,.4,.9,'k',[4],'5 cm',[...NUD,'Myrrhinidae','Hermissenda','opalescens'],'Hydroids, plus small anemones, sea squirts and dead animals','A common sea slug of the Pacific coast from northern California to Mexico. It eats hydroids and keeps their unfired stinging cells in the tips of its orange cerata, then uses them on anything that bites it. Neuroscientists have used Hermissenda to study how simple memories form.'],
+ ['spanishshawl','Spanish shawl','Flabellinopsis iodinea',['#8a3ac8','#ff7a2a','#ffb05a','#d0302a'],'aeolid','nudi',1,6,.4,.9,'k',[4],'7 cm',[...NUD,'Flabellinidae','Flabellinopsis','iodinea'],'The hydroid Eudendrium','A purple sea slug with orange cerata found from British Columbia to the Galápagos. Its purple comes from astaxanthin, a pigment it gets from the hydroids it eats. Unlike most sea slugs, it can swim by flexing its body from side to side.'],
+ ['purpleurchin','Purple sea urchin','Strongylocentrotus purpuratus',['#7a3a9a','#5a2878','#9a5ac0'],'urchin','urchin',1,6,.6,1.2,'s',[],'10 cm',[...ECH,'Echinoidea','Camarodonta','Strongylocentrotidae','Strongylocentrotus','purpuratus'],'Kelp and other algae','It grinds pockets into solid rock with its spines and teeth and lives inside them. Where sea otters vanished, purple urchins exploded and ate whole kelp forests down to bare "urchin barrens".'],
+ ['batstar','Bat star','Patiria miniata',['#e8703a','#c85a2a','#ffb06a'],'seastar','star',1,5,.6,1.2,'s',[],'15 cm',[...ECH,'Asteroidea','Valvatida','Asterinidae','Patiria','miniata'],'Almost anything: algae, dead animals and small invertebrates','Named for the webbing between its short arms. It pushes its stomach out through its mouth and digests food outside its body. Bat stars come in red, orange, purple, yellow and mottled colours.',{arm:[0.85,0.42]}],
+ ['cucumaria','Orange sea cucumber','Cucumaria miniata',['#ff7a3a','#ffb07a','#ffd0a0'],'cucumber','cucumber',1,5,.8,1.6,'e',[],'25 cm',[...ECH,'Holothuroidea','Dendrochirotida','Cucumariidae','Cucumaria','miniata'],'Plankton and detritus caught on its branching tentacles','It wedges itself into rock cracks and spreads ten bushy orange tentacles into the current, then licks the food off them one at a time. Like many sea cucumbers it can throw out its internal organs when attacked and grow them back.'],
+ ['sculpin','Tidepool sculpin','Oligocottus maculosus',['#8a9a6a','#5a6a42','#c8b88a'],'fish','runner',1,6,.4,.8,'',[],'9 cm',[...FISH,'Perciformes','Cottidae','Oligocottus','maculosus'],'Small crustaceans like amphipods and copepods','Moved to another pool, it finds its way back to its own, probably by smell. When a warm tide pool runs low on oxygen, it can climb out and gulp air.'],
+ ['mysid','Kelp mysid','Holmesimysis costata',['#efe6d0','#c8b890','#3a3a3a'],'shrimp','runner',1,6,.2,.45,'',[],'1.5 cm',[...ANI,'Arthropoda','Malacostraca','Mysida','Mysidae','Holmesimysis','costata'],'Plankton and detritus','Mysids are called opossum shrimp because females carry their young in a pouch under the body. Swarms of them hide in kelp and feed young fish.'],
+ ['noctiluca','Sea sparkle','Noctiluca scintillans',['#ffd6c8','#ff9a8a','#9ad8ff'],'coccus','drift',1,6,.3,.7,'',[],'1 mm',['Eukaryota','Chromista','Myzozoa','Dinophyceae','Noctilucales','Noctilucaceae','Noctiluca','scintillans'],'Phytoplankton, bacteria and fish eggs','A giant single-celled dinoflagellate, up to 2 mm across. When waves disturb it, it flashes blue light, which makes breaking waves glow at night. Big blooms turn the sea pink by day.'],
+ ['skeletonema','Chain diatom','Skeletonema costatum',['#d8b860','#a8883a'],'chain','drift',1,5,.3,.8,'p',[],'0.1 mm',['Eukaryota','Chromista','Bacillariophyta','Mediophyceae','Thalassiosirales','Skeletonemataceae','Skeletonema','costatum'],'Makes its own food by photosynthesis','Its glass cells link into chains with tiny struts, like beads on a string. It is one of the commonest diatoms in coastal water and often starts the spring bloom.'],
+ ['reggoddess','Regal sea goddess','Felimare picta',['#1f3aa0','#f2d23c','#f2d23c','#2a4ac0'],'nudi','nudi',2,7,.5,1,'c',[5],'15 cm',[...NUD,'Chromodorididae','Felimare','picta'],'Sponges','A big sea slug of the Atlantic, Caribbean and Mediterranean, deep blue with yellow lines. It eats sponges and keeps their chemical defences in glands in its skin. The bright colours warn fish that it tastes terrible.',{pat:'lines'}],
+ ['lettuceslug','Lettuce sea slug','Elysia crispata',['#6fcf8a','#4fa8e0','#ffffff','#2f8a4a'],'nudi','drift',2,6,.5,1,'p',[],'5 cm',[...ANI,'Mollusca','Gastropoda','Sacoglossa','Plakobranchidae','Elysia','crispata'],'Algae. It keeps their chloroplasts and photosynthesises with them','Not a true nudibranch but a sap-sucking sea slug. It pierces algae cells, sucks out the contents and keeps the chloroplasts working inside its own cells, so it can live partly on sunlight. The frilly sides give it more surface to catch light.',{pat:'frill'}],
+ ['diadema','Long-spined sea urchin','Diadema antillarum',['#1c1c2a','#2a2a40','#7a8ad8'],'urchinlong','urchin',2,6,.5,1.1,'sv',[],'50 cm with spines',[...ECH,'Echinoidea','Diadematoida','Diadematidae','Diadema','antillarum'],'Algae','Its spines can be 30 cm long and break off in skin. In 1983 a disease killed almost all of them across the Caribbean. Without these grazers, seaweed smothered many coral reefs.'],
+ ['threerowed','Three-rowed sea cucumber','Isostichopus badionotus',['#c8904a','#6a3a1a','#e8c88a'],'cucumber','cucumber',2,5,.9,1.7,'e',[],'40 cm',[...ECH,'Holothuroidea','Synallactida','Stichopodidae','Isostichopus','badionotus'],'Organic matter on sand grains','It swallows sand all day and digests the bacteria, algae and detritus coating the grains, leaving clean sand behind. Overfishing has made it scarce in parts of the Caribbean.'],
+ ['fireworm','Bearded fireworm','Hermodice carunculata',['#e8603a','#ffffff','#ff9a7a'],'bristleworm','nudi',2,5,.5,1.1,'v',[4,5,6],'15 cm',[...ANI,'Annelida','Polychaeta','Amphinomida','Amphinomidae','Hermodice','carunculata'],'Corals, anemones, hydroids and other soft animals','A bristle worm whose white bristles are hollow, brittle and full of venom. Touch it and they snap off in your skin and burn for hours. It eats corals by sucking the tips off their branches.'],
+ ['chromis','Blue chromis','Chromis cyanea',['#3a7ae0','#1a3a8a','#9ac8ff'],'fish','runner',2,6,.35,.7,'',[],'10 cm',[...FISH,'Perciformes','Pomacentridae','Chromis','cyanea'],'Zooplankton such as copepods','Schools of blue chromis hover above the reef and pick copepods out of the water. When danger comes they all dive into the coral at once.'],
+ ['pederson','Pederson cleaner shrimp','Ancylomenes pedersoni',['#eef4fa','#9a5ac8','#ffffff'],'shrimp','runner',2,5,.2,.45,'',[],'2.5 cm',[...DEC,'Palaemonidae','Ancylomenes','pedersoni'],'Parasites and dead skin picked off fish','It lives among the tentacles of a sea anemone, safe from the stings, and waves its antennae to advertise a cleaning station. Fish hold still while it picks parasites off them, even inside their mouths.'],
+ ['trichodesmium','Sea sawdust','Trichodesmium erythraeum',['#c8603a','#e8906a'],'filament','drift',2,5,.4,1,'p',[],'1 mm tufts',['Bacteria','Bacillati','Cyanobacteriota','Cyanophyceae','Oscillatoriales','Microcoleaceae','Trichodesmium','erythraeum'],'Photosynthesis. It also fixes nitrogen gas from the air','A cyanobacterium that grows in floating tufts and slicks. It turns nitrogen gas into ammonium, fertilising nutrient-poor tropical seas. Its red blooms may be how the Red Sea got its name.'],
+ ['foram','Reef foraminiferan','Amphistegina gibbosa',['#e8dcb0','#b89a6a'],'shell','drift',2,4,.3,.7,'ps',[],'2 mm',['Eukaryota','Chromista','Foraminifera','Globothalamea','Rotaliida','Amphisteginidae','Amphistegina','gibbosa'],'Sugars from diatoms living inside its shell, plus food it catches','A single cell that builds a chalky shell with many chambers. Diatoms living inside it photosynthesise and share their food. Shells of forams like this make up much of the white sand on tropical beaches.'],
+ ['annae','Anna\'s chromodoris','Chromodoris annae',['#2f6ae8','#ffffff','#141414','#ff9a3c'],'nudi','nudi',3,7,.5,1,'c',[5],'5 cm',[...NUD,'Chromodorididae','Chromodoris','annae'],'Sponges','Electric blue with black lines and a white edge, it is one of the most photographed sea slugs in the Indo-Pacific. It eats sponges and stores their toxic chemicals in glands around its mantle edge.',{pat:'lines'}],
+ ['nembrothak','Kubary\'s nembrotha','Nembrotha kubaryana',['#16241a','#3fbf5a','#3fbf5a','#ff4a2a'],'nudi','nudi',3,6,.5,1.1,'c',[6],'12 cm',[...NUD,'Polyceridae','Nembrotha','kubaryana'],'Colonial sea squirts','A big black sea slug striped with green and tipped with red. It hunts colonial sea squirts and takes in their toxic compounds to defend itself. If you are a sea squirt, this is your predator.',{pat:'lines'}],
+ ['phyllidia','Varicose phyllidia','Phyllidia varicosa',['#2a2a36','#9ab0c8','#f2c83c','#2a2a36'],'nudi','nudi',3,6,.5,1,'c',[5],'8 cm',[...NUD,'Phyllidiidae','Phyllidia','varicosa'],'Sponges','Knobbly blue-grey ridges tipped with yellow. It has no gill plume on its back and breathes with gills hidden under its mantle. It keeps isocyanide toxins from the sponges it eats, and fish that bite it spit it out.',{pat:'ridges'}],
+ ['seabunny','Sea bunny','Jorunna parva',['#f6f2e4','#f2d86a','#141414','#f6f2e4'],'nudi','nudi',3,5,.4,.8,'',[5],'1.5 cm',[...NUD,'Discodorididae','Jorunna','parva'],'Sponges','Only about a centimetre long. The "fur" is a coat of tiny rods, and the "ears" are rhinophores, chemical sensors that smell the water. Colours range from white to yellow and orange.',{pat:'fuzzy'}],
+ ['leopardcuc','Leopard sea cucumber','Bohadschia argus',['#e6d6a6','#7a5a2a','#2a1a0a'],'cucumber','cucumber',3,5,.9,1.8,'t',[],'40 cm',[...ECH,'Holothuroidea','Holothuriida','Holothuriidae','Bohadschia','argus'],'Organic matter in sand','Covered in dark eye-spots. When attacked it squirts out Cuvierian tubules: sticky white threads laced with a toxin called holothurin that tangle and poison the attacker. A small pearlfish sometimes lives inside its body.',{pat:'eyes'}],
+ ['flowerurchin','Flower urchin','Toxopneustes pileolus',['#e8a8c8','#c86a9a','#ffffff'],'urchinflower','urchin',3,4,.6,1.2,'sv',[],'15 cm',[...ECH,'Echinoidea','Camarodonta','Toxopneustidae','Toxopneustes','pileolus'],'Algae','The "flowers" are pedicellariae, tiny venomous jaws on stalks, among the most venomous of any sea urchin. It often covers itself with bits of shell and rubble as shade.'],
+ ['cots','Crown-of-thorns starfish','Acanthaster planci',['#a85a7a','#ffd06a','#c87aa0'],'cots','star',3,5,.9,1.6,'sv',[4,7],'35 cm',[...ECH,'Asteroidea','Valvatida','Acanthasteridae','Acanthaster','planci'],'Coral polyps','Up to 21 arms covered in venomous spines. It climbs onto corals, pushes its stomach out over them and digests the living polyps, leaving white skeletons. Pacific populations are now often called Acanthaster solaris.'],
+ ['bluestar','Blue sea star','Linckia laevigata',['#2a6ae0','#1a4ab0','#6a9aff'],'seastar','star',3,5,.7,1.3,'s',[],'30 cm',[...ECH,'Asteroidea','Valvatida','Ophidiasteridae','Linckia','laevigata'],'Biofilm and detritus on rocks','Bright blue with long tube-shaped arms. If it loses an arm it grows a new one, and a lost arm can sometimes grow a whole new sea star.',{arm:[1.35,0.2]}],
+ ['anthias','Sea goldie','Pseudanthias squamipinnis',['#ff8a3a','#ff5aa0','#ffd06a'],'fish','runner',3,6,.35,.7,'',[],'15 cm',[...FISH,'Perciformes','Serranidae','Pseudanthias','squamipinnis'],'Zooplankton','They live in groups of many females and a few males. If the male dies, the biggest female changes sex and becomes the new male.'],
+ ['zoox','Zooxanthella','Symbiodinium microadriaticum',['#c8a050','#8a6a2a'],'dino','drift',3,5,.2,.5,'p',[],'10 µm',['Eukaryota','Chromista','Myzozoa','Dinophyceae','Suessiales','Symbiodiniaceae','Symbiodinium','microadriaticum'],'Photosynthesis','Free-swimming relatives of the algae that live inside coral cells and feed them sugars. When water gets too hot, corals expel them and turn white. This is coral bleaching.'],
+ ['glaucus','Blue dragon','Glaucus atlanticus',['#2f5ae8','#9ac8ff','#14246a','#ffffff'],'glaucus','nudi',4,5,.4,.9,'k',[4,5],'3 cm',[...NUD,'Glaucidae','Glaucus','atlanticus'],'Bluebottles, by-the-wind sailors and other floating hydrozoans','It floats upside down at the surface, held up by a bubble of air in its stomach. It eats bluebottles and stores their strongest stinging cells in its cerata, so its sting can be worse than the bluebottle\'s.'],
+ ['pteraeolidia','Blue dragon nudibranch','Pteraeolidia ianthina',['#c8b07a','#4a8ae8','#f4f4f4','#8a6a3a'],'aeolid','nudi',4,5,.4,.9,'kp',[4,5],'10 cm',[...NUD,'Facelinidae','Pteraeolidia','ianthina'],'Hydroids, plus sugar from algae it farms in its body','Solar powered: it keeps zooxanthellae from the hydroids it eats and lets them photosynthesise in its cerata. Young ones are almost see-through; adults turn brown as their algae multiply.'],
+ ['lollyfish','Lollyfish','Holothuria atra',['#161414','#3a2a2a','#d83a2a'],'cucumber','cucumber',4,5,.9,1.7,'c',[],'40 cm',[...ECH,'Holothuroidea','Holothuriida','Holothuriidae','Holothuria','atra'],'Organic matter in sand','Often dusted with sand. Rub it and a red fluid oozes out: holothurin, a toxin strong enough that islanders used it to stun fish in rock pools. It has no Cuvierian tubules.'],
+ ['blackcuc','Black sea cucumber','Holothuria leucospilota',['#241a14','#4a3426','#ffffff'],'cucumber','cucumber',4,5,.9,1.8,'t',[],'40 cm',[...ECH,'Holothuroidea','Holothuriida','Holothuriidae','Holothuria','leucospilota'],'Organic matter in sand','It anchors its back end under a rock and stretches its long front out over the sand to feed. Touch it and it shoots out sticky Cuvierian tubules that swell in the water and glue down whatever they hit.'],
+ ['greenfish','Greenfish','Stichopus chloronotus',['#1c3a28','#ff8a3a','#2a5a3a'],'cucumber','cucumber',4,4,.8,1.5,'e',[],'30 cm',[...ECH,'Holothuroidea','Synallactida','Stichopodidae','Stichopus','chloronotus'],'Organic matter in sand','Dark green with orange-tipped bumps in rows. Instead of sticky threads it can throw out its guts to distract a predator, then crawl away and regrow them. It can also reproduce by splitting in two.'],
+ ['slatepencil','Slate pencil urchin','Heterocentrotus mamillatus',['#a83a2a','#c85a3a','#e8b8a0'],'urchinthick','urchin',4,4,.7,1.3,'s',[],'25 cm',[...ECH,'Echinoidea','Camarodonta','Echinometridae','Heterocentrotus','mamillatus'],'Algae','Its spines are thick as chalk and were once used to write on school slates. It wedges itself into reef cracks by day and comes out at night to graze.'],
+ ['bluebottle','Bluebottle','Physalia utriculus',['#7ab8ff','#ff8ad8','#2a4ac0'],'physalia','stinger',4,5,.6,1.2,'',[],'10 cm float',[...ANI,'Cnidaria','Hydrozoa','Siphonophorae','Physaliidae','Physalia','utriculus'],'Small fish and fish larvae','Not one animal but a colony of zooids, each with its own job: floating, stinging, digesting or breeding. Its gas-filled float works as a sail, and its stinging tentacles trail behind. It stings thousands of swimmers on Australian beaches each summer.'],
+ ['batfish','Teira batfish','Platax teira',['#c8c0a0','#3a3a3a','#ffd06a'],'tallfish','predator',4,4,.6,1.1,'',[5,6,7,8],'60 cm',[...FISH,'Perciformes','Ephippidae','Platax','teira'],'Jellyfish, algae and small invertebrates','One of the few fish that eats jellyfish. Young batfish are tall and drift like dead leaves to hide. Schools of adults visit cleaning stations on the reef.'],
+ ['acetes','Paste shrimp','Acetes australis',['#f2e6d6','#d89a8a','#3a3a3a'],'shrimp','runner',4,6,.15,.35,'',[],'2.5 cm',[...DEC,'Sergestidae','Acetes','australis'],'Plankton and detritus','A tiny shrimp that swarms in coastal shallows. It is a staple food for fish and jellyfish, and people dry it to make shrimp paste.'],
+ ['ceratosoma','Short-tailed ceratosoma','Ceratosoma brevicaudatum',['#ff8aa8','#ffd0dc','#8a2aa8','#ff6a8a'],'nudi','nudi',5,6,.5,1,'c',[5],'12 cm',[...NUD,'Chromodorididae','Ceratosoma','brevicaudatum'],'Sponges','A big pink sea slug of southern Australia, dotted with purple. The horn behind its gills is packed with defensive glands, and it swings it toward attackers.'],
+ ['tambja','Verco\'s tambja','Tambja verconis',['#1f4ad0','#c8f040','#1a1a3a','#1f4ad0'],'nudi','nudi',5,5,.4,.9,'c',[],'5 cm',[...NUD,'Polyceridae','Tambja','verconis'],'Bryozoans','Deep blue with a bright green-yellow edge. It eats bryozoans, tiny colonial filter feeders, and gets bitter compounds called tambjamines from them that make it taste bad.'],
+ ['heliocidaris','Australian purple urchin','Heliocidaris erythrogramma',['#6a2a5a','#8a3a7a','#c87aa0'],'urchin','urchin',5,5,.6,1.2,'s',[],'9 cm',[...ECH,'Echinoidea','Camarodonta','Echinometridae','Heliocidaris','erythrogramma'],'Drift kelp and algae','Common on southern Australian reefs. Its larvae never need to eat: the eggs are packed with fat, so a larva becomes a small urchin within days.'],
+ ['mosaicstar','Mosaic sea star','Plectaster decanus',['#e8603a','#ffd23c','#c84a2a'],'seastar','star',5,4,.8,1.5,'s',[5],'20 cm',[...ECH,'Asteroidea','Spinulosida','Echinasteridae','Plectaster','decanus'],'Sponges','Its red and orange net pattern looks like tiled mosaic. It is a sponge specialist that slowly digests the sponges it climbs over.'],
+ ['mollis','Australasian sea cucumber','Australostichopus mollis',['#8a6a4a','#5a4030','#c8a080'],'cucumber','cucumber',5,5,.9,1.7,'e',[],'20 cm',[...ECH,'Holothuroidea','Synallactida','Stichopodidae','Australostichopus','mollis'],'Organic matter in sediment','Common in southern Australia and New Zealand. It cleans the sediment under mussel and fish farms, so farmers now raise it alongside them.'],
+ ['kingprawn','Western king prawn','Melicertus latisulcatus',['#e8d8b0','#4a8ac8','#3a3a3a'],'shrimp','runner',5,6,.3,.6,'',[],'20 cm',[...DEC,'Penaeidae','Melicertus','latisulcatus'],'Small invertebrates and detritus','Spencer Gulf has one of Australia\'s biggest prawn fisheries. Prawns bury in the sand by day and feed at night.'],
+ ['swimmer','Blue swimmer crab','Portunus armatus',['#4a7ac8','#e8f0ff','#2a4a8a'],'crab','charger',5,5,.5,1,'s',[],'20 cm',[...DEC,'Portunidae','Portunus','armatus'],'Clams, snails, worms and dead fish','Its last pair of legs are flat paddles, so it can swim fast. Crabs are a favourite food of giant cuttlefish, which pounce from above to avoid the claws.'],
+ ['leatherjacket','Six-spined leatherjacket','Meuschenia freycineti',['#4a8ac8','#ffd23c','#2a4a6a'],'fish','runner',5,5,.4,.8,'',[],'50 cm',[...FISH,'Tetraodontiformes','Monacanthidae','Meuschenia','freycineti'],'Sponges, algae and small invertebrates','Leatherjackets have rough skin instead of scales and a locking spine on their back. Males are bright blue with yellow lines; females are duller.'],
+];
+for(const r of OCEAN_SP){const [k,name,sci,cols,shape,ai,oc,w,lo,hi,fl,eats,len,tax,diet,blurb,ex]=r;
+  SP[k]=Object.assign({name,sci,cols,col:cols[0],shape,ai,lvl:PONDS+oc-1,w,mult:[lo,hi],fl,eats,len,tax,diet,blurb,wiki:sci.replace(/ /g,'_'),o:true,photo:fl.includes('p'),shell:fl.includes('s'),v:fl.includes('v'),tough:/urchin|star|crab/.test(ai+shape),u:false,both:false},ex||{})}
+Object.assign(BOSS,{
+  pisaster:{name:'Pisaster, the ochre sea star',sci:'Pisaster ochraceus',col:'#c8642a',cols:['#c8642a','#f4e8d8','#7a3a1a'],shape:'seastar',arm:[1.25,0.3],as:'seastar',tax:[...ECH,'Asteroidea','Forcipulatida','Asteriidae','Pisaster','ochraceus'],diet:'Mussels, barnacles, snails and limpets',blurb:'It pulls mussels open with hundreds of tube feet, then slips its stomach inside the shell. When ecologist Robert Paine removed it from a stretch of shore, mussels took over and most other species vanished. He called it a keystone species.'},
+  angelfish:{name:'Queen angelfish, the sponge eater',sci:'Holacanthus ciliaris',col:'#3a8fd0',cols:['#3a8fd0','#f2d23c','#1a3a8a'],shape:'tallfish',as:'dasher',tax:[...FISH,'Perciformes','Pomacanthidae','Holacanthus','ciliaris'],diet:'Mostly sponges, plus algae and small invertebrates',blurb:'A spot on its forehead looks like a blue crown. Sponges make up most of its diet, a food few fish can manage because of the glass spicules and toxins.'},
+  nembrotha:{name:'Nembrotha, the sea squirt hunter',sci:'Nembrotha kubaryana',col:'#16241a',cols:['#16241a','#3fbf5a','#3fbf5a','#ff4a2a'],shape:'nudi',pat:'lines',as:'nudiboss',fl:'c',tax:[...NUD,'Polyceridae','Nembrotha','kubaryana'],diet:'Colonial sea squirts',blurb:'A giant version of a real sea slug that hunts sea squirts. The real one is about 12 cm long.'},
+  loggerhead:{name:'Loggerhead turtle, the jelly eater',sci:'Caretta caretta',col:'#a8703a',cols:['#a8703a','#7a4a1a','#d8a070'],shape:'turtle',as:'crayfish',tax:[...ANI,'Chordata','Reptilia','Testudines','Cheloniidae','Caretta','caretta'],diet:'Jellyfish, crabs, sea urchins, snails and clams',blurb:'Named for its big head and powerful jaws, which crush shells. Loggerheads eat jellyfish too, stings and all. The biggest loggerhead nesting beach in the South Pacific is Mon Repos in Queensland.'},
+  portjackson:{name:'The Port Jackson shark',sci:'Heterodontus portusjacksoni',col:'#b8a07a',cols:['#b8a07a','#3a2a1a','#e8d8b8'],shape:'shark',as:'dasher',tax:[...ANI,'Chordata','Chondrichthyes','Heterodontiformes','Heterodontidae','Heterodontus','portusjacksoni'],diet:'Sea urchins, crabs, molluscs and small fish',blurb:'A slow bottom shark with a harness of dark bands. Its front teeth grip and its back teeth are flat plates for crushing sea urchin shells. It comes back to the same reefs to breed year after year.'}});
+Object.assign(GENEOF,{nudi:'def',urchin:'def',star:'def',cucumber:'food',stinger:'dmg',predator:'spd'});
+Object.assign(ROLE,{nudi:'A slow sea slug that hunts one kind of prey and defends itself with stolen stingers or toxins',urchin:'Grazes algae behind a forest of spines. Touching it hurts',star:'A sea star. It pushes its stomach out of its mouth to digest prey',cucumber:'Hoovers up sand for food. Defends with sticky threads, toxins or by throwing out its guts',stinger:'Drifts with wind and current, trailing stinging tentacles',predator:'A fast predator that hunts only certain prey'});
+
+/* ---------- branches: pick a target on the cladogram, then step one clade closer each upgrade ---------- */
+// Each path starts where it splits from your Hydra on the animal tree, so the first step of every
+// branch except Cnidaria is the shared ancestor's side of the split. The last step is the target itself.
+const BRANCH=[null,
+ {k:'cnid',name:'Cnidaria',target:'Irukandji jellyfish',sci:'Carukia barnesi',col:'#ff6ab0',
+  why:'Your Hydra is already a cnidarian, so this path stays in your own phylum. Hydra and box jellies share an ancestor in Medusozoa, the cnidarians with a swimming medusa stage.',
+  steps:[{name:'Medusozoa',form:'medusa',col:'#d6ecff',note:'A free-swimming medusa, the bell-shaped stage that hydrozoans, true jellies and box jellies share.'},
+    {name:'Cubozoa',form:'box jelly',col:'#d6ecff',note:'Box jellies: a square bell and 24 eyes on four sensory clubs called rhopalia. Some eyes have lenses.'},
+    {name:'Carybdeida',form:'carybdeid box jelly',col:'#e0f0ff',note:'Box jellies with a single tentacle at each corner of the bell, on a flat blade called a pedalium.'},
+    {name:'Carukia barnesi',form:'Irukandji',col:'#e8f4ff',note:'Your target: the Irukandji. A bell about 2 cm wide whose sting causes Irukandji syndrome 20 to 40 minutes later.'}]},
+ {k:'pori',name:'Porifera',target:'Giant barrel sponge',sci:'Xestospongia muta',col:'#c0702a',
+  why:'Sponges split from all other animals at the very base of the animal tree, so your Hydra and a sponge share only the first animal ancestor. Sponges have no tissues, organs or nerves.',
+  steps:[{name:'Porifera',form:'simple sponge',col:'#f2c84a',note:'A simple tube sponge: water enters through tiny pores, collar cells catch the food, and water leaves through the osculum at the top.'},
+    {name:'Demospongiae',form:'demosponge',col:'#f2b33c',note:'Demosponges, over 80% of all sponges. Their skeleton is spongin fibre and glassy silica spicules.'},
+    {name:'Haplosclerida',form:'haplosclerid sponge',col:'#d8803a',note:'An order of demosponges with simple, rod-shaped silica spicules in a neat mesh.'},
+    {name:'Xestospongia muta',form:'giant barrel sponge',col:'#b8603a',note:'Your target: the giant barrel sponge, the redwood of the reef. It can grow taller than a person and may live for over 2,000 years.'}]},
+ {k:'tuni',name:'Tunicata',target:'Bluebell tunicate',sci:'Clavelina moluccensis',col:'#7a6af0',
+  why:'Sea squirts are chordates, like you. They split from the Hydra line at the base of the bilaterian animals, long before vertebrates. They have no stinging cells.',
+  steps:[{name:'Chordata',form:'early chordate',col:'#e8d0b0',note:'An early chordate shaped like a lancelet: a stiff rod (notochord) down the back, a nerve cord above it and gill slits for filter feeding.'},
+    {name:'Tunicata',form:'young tunicate',col:'#9a8ff0',note:'Tunicates wrap themselves in a tunic made of cellulose, the only animals that make it. Their larvae still swim like tadpoles.'},
+    {name:'Ascidiacea',form:'sea squirt',col:'#8f7ff0',note:'Sea squirts settle head-first, absorb the tail and grow two siphons. Some store vanadium in their blood cells and acid in their tunic.'},
+    {name:'Clavelina moluccensis',form:'bluebell tunicate',col:'#6a7aff',note:'Your target: the bluebell tunicate, little clusters of see-through blue bells on Indo-Pacific reefs.'}]},
+ {k:'moll',name:'Mollusca',target:'Giant Australian cuttlefish',sci:'Sepia apama',col:'#c8956a',
+  why:'Molluscs are bilaterians too. Your Hydra and a cuttlefish share an ancestor at the split between cnidarians and bilaterians.',
+  steps:[{name:'Mollusca',form:'early mollusc',col:'#b8a088',note:'An early mollusc like a chiton: eight shell plates, a muscular foot and a radula, a tongue covered in teeth for scraping.'},
+    {name:'Cephalopoda',form:'cephalopod',col:'#c87a5a',note:'Cephalopods turned the foot into arms around the head and the mantle into a water jet. They also make ink.'},
+    {name:'Decapodiformes',form:'ten-armed cephalopod',col:'#d08a6a',note:'Squid and cuttlefish: eight arms plus two long feeding tentacles that shoot out to grab prey.'},
+    {name:'Sepia apama',form:'giant Australian cuttlefish',col:'#c8956a',note:'Your target: the giant Australian cuttlefish, up to half a metre long, the biggest cuttlefish on Earth.'}]}];
+const brOf=p=>(p&&p.parts&&p.parts.br)|0;
+const tierOf=p=>(p&&p.parts&&p.parts.form)|0;
+const formStep=p=>{const b=BRANCH[brOf(p)];return b&&tierOf(p)?b.steps[tierOf(p)-1]:null};
+const formName=parts=>{const b=BRANCH[parts.br|0];return b&&parts.form?b.steps[parts.form-1].form.replace(/^./,c=>c.toUpperCase()):null};
+// per-branch body numbers: hp, eat ratio, speed, grind (contact damage), real size in µm by tier
+const BRS={cnid:{hp:[5.5,6,6.5,7],ratio:1.25,speed:[1.2,1.3,1.35,1.4],grind:0,um:[5000,20000,25000,25000]},
+  pori:{hp:[6.5,7.5,8.5,10],ratio:2.4,speed:[0.55,0.6,0.62,0.66],grind:12,um:[10000,50000,200000,1500000]},
+  tuni:{hp:[5,6.5,7,7.5],ratio:1.8,speed:[1.45,0.8,0.75,0.75],grind:0,um:[30000,10000,40000,20000]},
+  moll:{hp:[7,6,6.5,7.5],ratio:1.15,speed:[0.7,1.35,1.5,1.6],grind:0,um:[30000,100000,300000,500000]}};
+const BRD={cnid:'copepods, shrimp larvae and small fish caught on your tentacles',pori:'bacteria, dissolved organic matter and tiny algae pumped in through your pores',tuni:'algae cells and bacteria strained by a mucus net, plus the smallest copepods',moll:['algae and biofilm scraped with your radula','copepods, shrimp and small fish','shrimp, prawns, crabs and small fish','shrimp, prawns, crabs and small fish']};
+function formDiet(p){const b=BRANCH[brOf(p)].k,t=tierOf(p);if(b==='pori')return {nut:1,bac:1,alg:1,cope:0};if(b==='tuni')return {nut:0,bac:1,alg:1,cope:2};if(b==='moll'&&t===1)return {nut:0,bac:1,alg:1,cope:0};return {nut:0,bac:0,alg:0,cope:4}}
+function formDietTxt(p){const b=BRANCH[brOf(p)].k,d=BRD[b];return Array.isArray(d)?d[tierOf(p)-1]:d}
+const FBCAP=[1000,1080,1140,1200],FNEED=[600,760,860,960],FCOST=[300,360,420,500];
+// add the four branch steps to the Evolve menu's Body tab (shown only in the ocean)
+PARTS.splice(4,0,...[1,2,3,4].map(t=>({grp:'Body',id:'form'+t,tier:t,show:()=>isOcean(),get name(){const b=BRANCH[brOf(player)];return b?'Step '+t+': '+b.steps[t-1].name:'Step '+t+' on your branch'},
+  get protein(){const b=BRANCH[brOf(player)];return b?'Become a '+b.steps[t-1].form+(t===4?' (your target, '+b.sci+')':''):'Pick a branch first'},pdb:null,cost:()=>Math.round(FCOST[t-1]*1.2),
+  req:p=>!brOf(p)?'Pick a branch on the cladogram first':LI()<PONDS+t-1?'Unlocks in Ocean '+t:(t>1&&tierOf(p)<t-1)?'Take step '+(t-1)+' first':!p.parts.stage4?'Become a Hydra first':p.b<FNEED[t-1]?'Needs '+FNEED[t-1]+' fg biomass':'',
+  get effect(){const b=BRANCH[brOf(player)];return b?b.steps[t-1].note+' '+FORMTXT[b.k][t-1]:'Open the cladogram (button above) and pick a branch and a target.'}})));
+const FORMTXT={cnid:['Stinging tentacles all round your bell sting anything close. E fires a stinging dart, F pulses your bell forward with a shockwave, G fires a ring of cnidocytes.','Your tentacles now trail behind you, and four rhopalia with real eyes track your target.','Longer tentacles with more reach, and stronger stings.','E becomes a venom dart: it hits again, hard, a moment later (Irukandji syndrome). Tentacle stings can carry venom too.'],
+  pori:['Slow, but a strong feeding current pulls food in, and glass spicules prick anything that touches you. E fires a spread of spicules.','More tubes and more spicules. F releases the toxic chemicals demosponges use to keep predators off.','Extra spicules per volley, and they pierce.','One huge barrel. R pumps a shockwave of water out of your osculum.'],
+  tuni:['A fast, slim filter feeder. E is a darting lunge. You have no stinging cells.','A tough cellulose tunic. E blasts water from your siphon.','F turns your tunic acid for 5 seconds: anything touching or biting you burns.','A cluster of blue zooids. Your siphon jet and acid hit much harder.'],
+  moll:['Tough shell plates and a slow crawl. E rasps with your radula. F clamps you down: 70% less damage for 3 seconds.','Faster jet swimming. E strikes with your arms, F squirts ink that blinds everything nearby.','E shoots your two feeding tentacles out to grab and pull prey from far away.','R camouflages you with your chromatophores: enemies lose you, and your next strike hits much harder.']};
+// what each key does in each form: [name, cooldown, energy] or null
+const FACT={cnid:[{spear:['Sting dart',0.8,10],toxin:['Bell pulse',2.4,18]},{spear:['Sting dart',0.75,10],toxin:['Bell pulse',2.2,18]},{spear:['Sting dart',0.7,10],toxin:['Bell pulse',2,16]},{spear:['Venom dart',0.8,12],toxin:['Bell pulse',2,16]}],
+  pori:[{spear:['Spicules',1,12]},{spear:['Spicules',0.95,12],toxin:['Sponge toxin',7,25]},{spear:['Spicules',0.9,12],toxin:['Sponge toxin',7,25]},{spear:['Spicules',0.85,12],toxin:['Sponge toxin',6,25],engulf:['Pump blast',5,22]}],
+  tuni:[{spear:['Dart lunge',1.4,14]},{spear:['Siphon jet',1.4,16]},{spear:['Siphon jet',1.3,16],toxin:['Acid tunic',9,28]},{spear:['Siphon jet',1.2,16],toxin:['Acid tunic',8,28]}],
+  moll:[{spear:['Radula',0.6,8],toxin:['Clamp down',6,20]},{spear:['Arm strike',0.8,12],toxin:['Ink',8,25]},{spear:['Tentacles',1,14],toxin:['Ink',8,25]},{spear:['Tentacles',0.9,14],toxin:['Ink',7,25],engulf:['Camouflage',10,20]}]};
+const formAct=(k)=>{if(!player||tierOf(player)<1||!brOf(player))return undefined;return FACT[BRANCH[brOf(player)].k][tierOf(player)-1][k]||null};
+const fName=(k,d)=>{const f=formAct(k);return f===undefined?d:f?f[0]:d};
+const fCd=(k,d)=>{const f=formAct(k);return f?f[1]:d};
+const canShoot=()=>!!player&&(tierOf(player)>0||player.parts.t6ss);
+const isCnidarian=p=>stageOf(p)>=3&&stageOf(p)<=4||(tierOf(p)>0&&BRANCH[brOf(p)].k==='cnid');
+const DEFSEEN={};function defTip(k,msg){if(DEFSEEN[k])return;DEFSEEN[k]=1;toast(msg,3.8)}
+// returns true when a form handled (or refused) the key
+function formFire(k){const p=player;if(!p||tierOf(p)<1)return false;const B=BRANCH[brOf(p)].k,t=tierOf(p),F=formAct(k);
+  if(!F){if(k==='cnido'&&B==='cnid')return false;if(!canAct())return true;
+    toast(k==='pilus'?'Pili belong to bacteria. Your '+formStep(p).form+' has none.':k==='cnido'?'Only cnidarians, like Hydra and jellyfish, have stinging cells.':k==='engulf'?'This form has no lunge. Its food comes to it.':'Nothing on this key yet. Take the next step on your branch.',1.8);return true}
+  if(!canAct()||S.cd[k]>0||S.pmf<F[2])return true;S.pmf-=F[2];S.rd=0.8;S.cd[k]=F[1];
+  if(S.camo>0&&k!=='engulf'){S.camo=0;S.camoStrike=0.5}
+  const a=ptrAng(),r=p.r,sc=clamp(r/1.5,0.8,1.8);
+  const cone=(range,dmg,push)=>{for(const o of cells){if(o===p||o.eater||o.ally||o.remote)continue;const dx=o.x-p.x,dz=o.z-p.z,d=Math.hypot(dx,dz);if(d<range+o.r&&(dx*Math.cos(a)+dz*Math.sin(a))/(d||1)>0.45){damage(o,dmg,p);if(!o.boss){o.x+=dx/(d||1)*push;o.z+=dz/(d||1)*push}}}};
+  const reach=(L)=>{const dx=Math.cos(a),dz=Math.sin(a);let best=null,bt=L;for(const o of cells){if(o===p||o.eater||o.ally||o.remote)continue;const ox=o.x-p.x,oz=o.z-p.z,tt=ox*dx+oz*dz;if(tt<0||tt>bt+o.r)continue;if(Math.abs(ox*dz-oz*dx)<o.r+0.3){bt=tt;best=o}}for(let tt=r;tt<bt;tt+=0.4)if(pointInRock(p.x+dx*tt,p.z+dz*tt)){best=null;bt=tt;break}return [best,bt]};
+  if(B==='cnid'){
+    if(k==='spear'){const ven=t===4;launch(p,a,{col:ven?'#ff4a9a':'#ffffff',dmg:(ven?14:20)*sc,speed:22,range:12+r*2,size:0.7+r*0.12,venom:ven?34*sc:0});sfx('cnido')}
+    if(k==='toxin'){S.jet=0.3;S.pulse=0.5;launchWave(p,4+r*1.8,16*sc,0xbfe8ff,14);sfx('lunge')}}
+  else if(B==='pori'){
+    if(k==='spear'){const n=t+2;for(let i=0;i<n;i++){launch(p,a+(i-(n-1)/2)*0.13,{col:'#f2fbff',dmg:16*sc,speed:20,range:9+r*2,size:0.7+r*0.12});if(t>=3)projectiles[projectiles.length-1].pierce=1}sfx('spear')}
+    if(k==='toxin'){launchToxin(p,0xe8d24a);sfx('toxin')}
+    if(k==='engulf'){launchWave(p,6+r*2.4,40*sc,0x9ad8ff,12);for(let i=0;i<16;i++)spawnBubble(p.x+(rand()-.5)*r,p.z+(rand()-.5)*r,0.5+rand()*0.6);sfx('burst')}}
+  else if(B==='tuni'){
+    if(k==='spear'){if(t===1){S.lunge=0.4;S.jet=0.25;cone(2+r*1.2,26*sc,1.5)}else{cone(4+r*1.6,(t===4?44:32)*sc,4);for(let i=0;i<12;i++)spawnBubble(p.x+Math.cos(a)*r*(1+rand()*2),p.z+Math.sin(a)*r*(1+rand()*2),0.4+rand()*0.6);p.vx-=Math.cos(a)*5;p.vz-=Math.sin(a)*5}sfx('spear')}
+    if(k==='toxin'){S.acid=5;S.acidDps=t===4?44:30;defTip('acid','Acid tunic! Some sea squirts keep sulphuric acid and vanadium in their tunic cells, which makes them nasty to bite.');sfx('toxin')}}
+  else if(B==='moll'){
+    if(k==='spear'){if(t===1){const[o]=reach(r+2);if(o){damage(o,26*sc,p);lineFlash(p.x,p.z,o.x,o.z,0xffe0b0,0.12)}}
+      else{const L=t===2?r+3+r*0.5:r+5+r*3;const[o,bt]=reach(L);S.strike=0.3;S.strikeL=bt;if(o){damage(o,(t===2?30:46)*sc,p);if(!o.boss&&o.r<r*0.9&&cells.includes(o)){o.x+=(p.x-o.x)*0.6;o.z+=(p.z-o.z)*0.6}}}sfx('pilus')}
+    if(k==='toxin'){if(t===1){S.clamp=3;toast('Clamped down! Like a chiton gripping a rock, you take 70% less damage.',1.6)}else{launchInk(p);S.jet=0.3;sfx('toxin')}}
+    if(k==='engulf'){S.camo=6;toast('Camouflaged. Enemies lose track of you until you strike.',2);sfx('evolve')}}
+  return true}
+function launchInk(att){const m=new THREE.Mesh(GEO.cloud,softMat(0x14121c,0.65));scene.add(m);clouds.push({x:att.x,z:att.z,r:0.5,max:3+att.r*2.2,life:4,owner:att,dps:0,ink:true,m});
+  defTip('ink','Ink! Cephalopod ink is melanin, the same pigment as in your skin. It hides the escape and can dull a predator\'s sense of smell.')}
+
+/* ---------- branch picker: a small cladogram of the animals ---------- */
+function openBranch(on){$('branchPop').hidden=!on;if(on)renderBranch();syncPause()}
+function renderBranch(){const cur=brOf(player);const leaf=(i,x,y)=>{const B=BRANCH[i];return `<g class="leaf${cur===i?' sel':''}" data-b="${i}" tabindex="0"><rect x="${x-92}" y="${y-30}" width="184" height="60" rx="10"/><text x="${x}" y="${y-8}" class="cn">${B.name}</text><text x="${x}" y="${y+10}" class="tg">${B.target}</text><text x="${x}" y="${y+24}" class="sc">${B.sci}</text></g>`};
+  const svg=`<svg viewBox="0 0 700 330" class="clado" role="img" aria-label="Cladogram of the animals">
+   <path d="M40 270 H120 M120 270 V40 M120 40 H134 M120 270 V270 M120 180 H210 M210 180 V110 M210 110 H300 M210 180 V250 M210 250 H300 M300 110 V70 M300 70 H430 M300 110 V150 M300 150 H430 M300 250 V215 M300 215 H430 M300 250 V290 M300 290 H430" class="br"/>
+   <circle cx="120" cy="180" r="5" class="node"/><circle cx="210" cy="180" r="5" class="node"/><circle cx="300" cy="110" r="5" class="node"/><circle cx="300" cy="250" r="5" class="node"/>
+   <text x="44" y="262" class="nl">first animals</text><text x="216" y="174" class="nl">cnidarians + bilaterians</text><text x="306" y="104" class="nl">Medusozoa</text><text x="306" y="244" class="nl">Bilateria</text>
+   <text x="436" y="152" class="you">your Hydra (Hydrozoa)</text>
+   ${leaf(2,226,40)}${leaf(1,530,70)}${leaf(4,530,215)}${leaf(3,530,290)}</svg>`;
+  $('brBody').innerHTML=svg+(cur?`<p class="sub"><b>${BRANCH[cur].name}</b>: ${esc(BRANCH[cur].why)}</p>`:'<p class="sub">Click a target. Each upgrade in Evolve (Body tab) moves you one clade closer to it. Your Hydra stays as you are until you take the first step.</p>')+
+   (cur?'<ol class="steps">'+BRANCH[cur].steps.map((s,i)=>`<li class="${tierOf(player)>i?'done':''}"><b>${s.name}</b> · ${esc(s.form)}${i<3?'':' (target)'}<br><span>${esc(s.note)}</span></li>`).join('')+'</ol>':'');
+  $('brBody').querySelectorAll('[data-b]').forEach(el=>{const pick=()=>{const i=+el.dataset.b;if(tierOf(player)>0&&brOf(player)!==i){toast('You already took a step down the '+BRANCH[brOf(player)].name+' branch.',2.4);return}player.parts.br=i;renderBranch();renderEvo();refreshEvo()};el.addEventListener('click',pick);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')pick()})})}
+
+/* ---------- ocean creature AI ---------- */
+function oceanAI(c,sp,dt,threat,flee,pd,wander){const p=player;let speed=0,want=c.a,turn=1.5;const sz=Math.pow(0.6/Math.max(0.3,c.r),0.2);
+  const hunts=sp.eats&&sp.eats.length&&p&&!S.dead&&sp.eats.includes(stageOf(p))&&!(S.camo>0)&&!(c.blind>0);
+  const touch=pd<c.r+p.r+0.3&&!S.dead;
+  switch(sp.ai){
+    case 'nudi':{speed=0.9*sz;turn=1.6;if(hunts&&pd<16+c.r*2){want=Math.atan2(p.z-c.z,p.x-c.x);speed=2.2*sz;if(touch&&c.cool<=0){damage(p,14*clamp(c.r/p.r,.5,2),c);c.cool=0.9}}
+      else if(flee!=null&&threat.r>c.r*1.6){want=flee;speed=1.3*sz}else want=wander(4);
+      if(sp.v&&touch)damage(p,10*dt,c);break}
+    case 'predator':{speed=2.2*sz;turn=2.4;if(hunts&&pd<14+c.r*2){want=Math.atan2(p.z-c.z,p.x-c.x);speed*=1.4;if(touch&&c.cool<=0){damage(p,16*clamp(c.r/p.r,.5,2),c);c.cool=1.2}}
+      else if(flee!=null&&threat.r>c.r*1.3)want=flee;else{const fi=nearestCope(c,8,c.r);want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x):wander(2.5)}break}
+    case 'urchin':{speed=0.3;turn=0.5;want=wander(6);if(touch){damage(p,(sp.v?16:10)*dt*clamp(c.r/p.r,.5,2),c);if(sp.v)S.slow=Math.max(S.slow,0.4)}break}
+    case 'star':{turn=0.8;if(hunts&&pd<12+c.r*2){want=Math.atan2(p.z-c.z,p.x-c.x);speed=0.9*sz;if(touch){damage(p,16*dt*clamp(c.r/p.r,.5,2),c);S.slow=Math.max(S.slow,0.3)}}
+      else{speed=0.5*sz;const di=nearDebris(c,10);if(di>=0){want=Math.atan2(dz_[di]-c.z,dx_[di]-c.x);if(Math.hypot(dx_[di]-c.x,dz_[di]-c.z)<c.r+0.4)killDebris(di)}else want=wander(5)}
+      if(sp.v&&touch)damage(p,12*dt,c);break}
+    case 'cucumber':{turn=0.9;if(c.fleeT>0){c.fleeT-=dt;speed=2.4*sz;want=flee!=null?flee:Math.atan2(c.z-p.z,c.x-p.x)}else{speed=0.45*sz;const di=nearDebris(c,9);if(di>=0){want=Math.atan2(dz_[di]-c.z,dx_[di]-c.x);if(Math.hypot(dx_[di]-c.x,dz_[di]-c.z)<c.r+0.4)killDebris(di)}else want=wander(5)}break}
+    case 'stinger':{speed=0.35;turn=0.3;want=wander(8);if(touch&&!(S.camo>0)){damage(p,14*dt*clamp(c.r/p.r,.5,2),c);S.slow=Math.max(S.slow,0.6)}break}
+    default:return null}
+  return [speed,want,turn]}
+function oceanDefend(o,att){const D=o.boss?BOSS[o.boss]:SP[o.kind];if(!D||!D.fl||!att||att===o||!cells.includes(att)||o.hp<=0)return;const fl=D.fl,d=Math.hypot(att.x-o.x,att.z-o.z);
+  if(fl.includes('k')&&!(o.kc>0)&&d<o.r+att.r+3){o.kc=1.1;damage(att,9*clamp(o.r/att.r,.5,2),o);lineFlash(o.x,o.z,att.x,att.z,0xffffff,0.15);defTip('k','Stolen stingers! Aeolid sea slugs keep the unfired stinging cells of the hydroids they eat and fire them at you.')}
+  if(fl.includes('c')&&!(o.cc>0)){o.cc=6;launchToxin(o,new THREE.Color(D.col).getHex());defTip('c','Chemical defence! Bright sea slugs and sea cucumbers carry toxins. The colours are a warning to predators.')}
+  if(fl.includes('t')&&!o.tub&&o.hp<75){o.tub=1;const a0=Math.atan2(att.z-o.z,att.x-o.x);for(let k=0;k<7;k++)launch(o,a0+(k-3)*0.16,{col:'#fffaf0',dmg:8,speed:10,slow:3,range:6+o.r*2,instant:true});launchToxin(o,0xf4f0e0);defTip('t','Cuvierian tubules! The sea cucumber squirts sticky white threads laced with holothurin toxin. They glue you down and poison you.')}
+  if(fl.includes('e')&&!o.evis&&o.hp<45){o.evis=1;o.fleeT=4;launchToxin(o,0xb08a5a);o.hp=Math.min(100,o.hp+15);defTip('e','Evisceration! The sea cucumber threw out its guts as a sticky decoy and is crawling away. It will grow them back in a few weeks.')}}
+function oceanTick(c,dt){if(c.kc>0)c.kc-=dt;if(c.cc>0)c.cc-=dt;if(c.blind>0)c.blind-=dt;
+  if(c._venT>0){c._venT-=dt;if(c._venT<=0&&cells.includes(c)){const v=c._venD||0;c._venD=0;floatText(c.x,c.z,'venom!',true);damage(c,v,player);defTip('ven','Delayed venom! Irukandji stings feel mild at first. The real damage hits later.')}}}
+
+/* ---------- ocean bodies ---------- */
+const OGEO={};
+function spineGeo(key,n,len,w,hemi){if(OGEO[key])return OGEO[key];const L=[],up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion(),m=new THREE.Matrix4();
+  for(let i=0;i<n;i++){const y=hemi?0.95-1.05*(i/n):1-2*(i+0.5)/n,rr=Math.sqrt(Math.max(0,1-y*y)),a=i*2.39996;const dir=new THREE.Vector3(Math.cos(a)*rr,y,Math.sin(a)*rr).normalize();
+    const g=new THREE.ConeGeometry(w,len,4);g.translate(0,len/2,0);q.setFromUnitVectors(up,dir);m.makeRotationFromQuaternion(q);g.applyMatrix4(m);g.translate(dir.x*0.7,dir.y*0.45,dir.z*0.7);L.push(g)}
+  return OGEO[key]=mergeG(L)}
+function oceanBody(c,g,shape){const D=c.boss?BOSS[c.boss]:SP[c.kind];if(!D)return false;const body=(geo,s)=>bodyOf(c,geo,s);const C=D.cols||[D.col,'#ffffff','#22343c','#ffffff'];const M=col=>toon(col);const dk='#22343c';
+  const put=(m,x,y,z)=>{m.position.set(x,y,z);g.add(m);return m};
+  switch(shape){
+    case 'nudi':{const pat=D.pat||'spots';g.add(body(ell(1.25,0.36,0.6,22,12)));
+      if(pat==='frill'){for(let k=0;k<16;k++){const a=k/16*Math.PI*2;const m=put(new THREE.Mesh(ell(0.34,0.12,0.22,10,6),M(k%2?C[1]:C[0])),Math.cos(a)*1.08,0.04+0.06*Math.sin(k*1.7),Math.sin(a)*0.56);m.rotation.y=-a}for(let k=0;k<8;k++)put(new THREE.Mesh(GEO.tiny,M(C[2])),(rand()-.5)*1.6,0.36,(rand()-.5)*0.5).scale.setScalar(2)}
+      else{put(new THREE.Mesh(ell(1.34,0.14,0.71,22,8),M(C[1])),0,-0.04,0)}
+      if(pat==='lines'){for(const z of [-0.28,0,0.28])put(new THREE.Mesh(new THREE.BoxGeometry(1.8,0.04,0.06),M(C[2])),-0.05,0.36-Math.abs(z)*0.3,z)}
+      else if(pat==='ridges'){for(const z of [-0.34,0,0.34])put(new THREE.Mesh(new THREE.BoxGeometry(1.9,0.06,0.08),M('#141420')),0,0.32-Math.abs(z)*0.2,z);for(let k=0;k<12;k++)put(new THREE.Mesh(new THREE.SphereGeometry(0.09,8,6),M(C[2])),-0.9+(k%6)*0.36,0.36,k<6?-0.17:0.17)}
+      else if(pat==='fuzzy'){for(let k=0;k<40;k++){const a=rand()*6.28,rr=Math.sqrt(rand());put(new THREE.Mesh(GEO.tiny,M(k%7?C[0]:C[2])),Math.cos(a)*rr*1.1,0.36,Math.sin(a)*rr*0.5).scale.setScalar(1.6)}}
+      else if(pat==='eyes'){}
+      else if(pat!=='frill'){for(let k=0;k<9;k++)put(new THREE.Mesh(new THREE.SphereGeometry(0.08,8,6),M(C[2])),-0.85+(k%5)*0.42,0.34,k<5?-0.16:0.18)}
+      for(const sd of [1,-1]){const rh=put(withOut(new THREE.ConeGeometry(0.07,0.42,8).translate(0,0.21,0),M(pat==='fuzzy'?C[2]:C[3]),1.15),0.95,0.28,sd*0.2);rh.rotation.z=-0.5}
+      if(pat!=='frill'&&pat!=='ridges'){const gl=new THREE.Group();gl.position.set(-0.82,0.32,0);for(let k=0;k<7;k++){const cg=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.4,5).translate(0,0.2,0),M(C[3]));cg.rotation.set(0,k/7*Math.PI*2,0.7);const h=new THREE.Group();h.rotation.y=k/7*Math.PI*2;cg.rotation.set(0,0,-0.8);h.add(cg);gl.add(h)}g.add(gl);c.gills=gl}
+      if(c.kind==='ceratosoma'){put(withOut(new THREE.ConeGeometry(0.12,0.6,8).rotateZ(Math.PI/2+0.6),M(C[0]),1.1),-1.15,0.4,0)}
+      break}
+    case 'aeolid':{g.add(body(ell(1.3,0.24,0.32,20,10)));put(new THREE.Mesh(new THREE.BoxGeometry(1.9,0.04,0.06),M(C[3])),0,0.25,0);c.cerata=[];
+      for(const sd of [1,-1])for(let k=0;k<7;k++){const h=new THREE.Group();h.position.set(0.75-k*0.24,0.12,sd*0.2);const ce=new THREE.Mesh(new THREE.ConeGeometry(0.075,0.5,6).translate(0,0.25,0),M(C[1]));ce.rotation.x=sd*0.7;h.add(ce);const tip=new THREE.Mesh(new THREE.SphereGeometry(0.05,6,4),M(C[2]));tip.position.set(0,Math.cos(0.7)*0.5,sd*Math.sin(0.7)*0.5);h.add(tip);g.add(h);c.cerata.push(h)}
+      for(const sd of [1,-1]){const ot=put(new THREE.Mesh(new THREE.ConeGeometry(0.04,0.6,5).rotateZ(-Math.PI/2).translate(0.3,0,0),M(C[0])),1.25,0.05,sd*0.12);ot.rotation.y=-sd*0.5;const rh=put(new THREE.Mesh(new THREE.ConeGeometry(0.05,0.35,6).translate(0,0.17,0),M(C[3]||C[1])),1.0,0.2,sd*0.1);rh.rotation.z=-0.4}break}
+    case 'glaucus':{g.add(body(ell(1.15,0.14,0.32,20,8)));put(new THREE.Mesh(new THREE.BoxGeometry(1.8,0.03,0.1),M(C[2])),0,0.15,0);c.cerata=[];
+      for(const x of [0.55,0.05,-0.45])for(const sd of [1,-1]){const h=new THREE.Group();h.position.set(x,0.05,sd*0.3);for(let k=0;k<5;k++){const ce=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.55,5).rotateX(sd*Math.PI/2).translate(0,0,sd*0.27),M(k%2?C[1]:C[0]));ce.rotation.y=(k-2)*0.28;h.add(ce)}g.add(h);c.cerata.push(h)}break}
+    case 'bristleworm':{c.segs2=[];for(let k=0;k<9;k++){const sg=body(ell(0.26,0.2,0.24));sg.position.x=1.1-k*0.27;g.add(sg);c.segs2.push(sg);for(const sd of [1,-1]){const b=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.32,4).rotateX(sd*Math.PI/2).translate(0,0,sd*0.16),M(C[1]));b.position.set(1.1-k*0.27,0.02,sd*0.18);g.add(b)}}addDecal(g,GEO.dot,'#c83a2a',1.25,0.18,0,1.4,1.4);break}
+    case 'urchin':case 'urchinlong':case 'urchinflower':case 'urchinthick':{g.add(body(ell(0.75,0.5,0.75,18,10)));const lg=shape==='urchinlong',th=shape==='urchinthick',fw=shape==='urchinflower';
+      g.add(new THREE.Mesh(spineGeo(shape,lg?36:th?14:fw?40:52,lg?1.7:th?0.9:fw?0.35:0.75,th?0.11:lg?0.03:0.045,true),M(C[1])));
+      if(fw)for(let k=0;k<16;k++){const a=k*2.4,rr=0.15+0.5*Math.sqrt(k/16);const f=put(new THREE.Mesh(new THREE.SphereGeometry(0.09,8,6),M(C[2])),Math.cos(a)*rr,0.5-rr*0.3,Math.sin(a)*rr);f.scale.y=0.5;put(new THREE.Mesh(GEO.tiny,M(C[1])),Math.cos(a)*rr,0.55-rr*0.3,Math.sin(a)*rr).scale.setScalar(1.5)}
+      if(lg)put(new THREE.Mesh(new THREE.SphereGeometry(0.12,8,6),M(C[2])),0,0.5,0);break}
+    case 'seastar':case 'cots':{const cots=shape==='cots',n=cots?14:5,ar=D.arm||(cots?[1.0,0.22]:[1.15,0.24]);g.add(body(ell(cots?0.6:0.45,0.25,cots?0.6:0.45,16,8)));
+      for(let k=0;k<n;k++){const a=k/n*Math.PI*2;const arm=body(ell(ar[0]*0.55,0.17,ar[1],12,6).translate(ar[0]*0.5,0,0));arm.rotation.y=-a;g.add(arm);
+        if(cots)for(let j=0;j<3;j++){const s=new THREE.Mesh(new THREE.ConeGeometry(0.04,0.35,4).translate(0,0.17,0),M(C[1]));const r0=0.4+j*0.25;s.position.set(Math.cos(a)*r0,0.12,Math.sin(a)*r0);s.rotation.set((rand()-.5)*0.6,0,(rand()-.5)*0.6);g.add(s)}
+        else for(let j=0;j<3;j++)addDecal(g,GEO.dot,C[1],Math.cos(a)*(0.3+j*0.28),0.16,Math.sin(a)*(0.3+j*0.28),1.1,1.1)}
+      if(c.boss)for(let k=0;k<14;k++){const a=rand()*6.28,rr=rand()*0.4;addDecal(g,GEO.dot,'#f4e8d8',Math.cos(a)*rr,0.24,Math.sin(a)*rr,1,1)}break}
+    case 'cucumber':{const b=body(ell(1.5,0.42,0.55,22,10));g.add(b);c.wobble=b;
+      for(let k=0;k<14;k++){const x=-1.2+(k%7)*0.4,z=k<7?-0.2:0.2;put(new THREE.Mesh(new THREE.ConeGeometry(0.06,0.22,5).translate(0,0.11,0),M(C[1])),x,0.34,z)}
+      if(D.pat==='eyes')for(let k=0;k<8;k++){const x=-1+(k%4)*0.6,z=k<4?-0.28:0.28;addDecal(g,flat(0.11,0.5,10),C[1],x,0.33,z,1,1);addDecal(g,GEO.dot,C[2],x,0.37,z,0.8,0.8)}
+      for(let k=0;k<8;k++){const a=k/8*Math.PI*2;put(new THREE.Mesh(new THREE.SphereGeometry(0.08,6,4),M(C[2]||C[1])),1.5+Math.cos(a)*0.05,Math.sin(a)*0.15,Math.cos(a+1)*0.22)}break}
+    case 'fish':case 'tallfish':{const tall=shape==='tallfish';g.add(body(ell(1.05,tall?0.95:0.42,0.26,20,12)));
+      const tl=new THREE.Group();tl.position.set(-1.0,0,0);tl.add(withOut(new THREE.ConeGeometry(tall?0.5:0.38,0.6,3).rotateZ(Math.PI/2).translate(-0.25,0,0).scale(1,1,0.25),M(C[1]),1.1));g.add(tl);c.tail=tl;
+      put(withOut(ell(0.55,tall?0.6:0.25,0.05,12,6),M(C[1]),1.1),-0.1,tall?0.8:0.38,0);if(tall)put(withOut(ell(0.5,0.55,0.05,12,6),M(C[1]),1.1),-0.15,-0.75,0);
+      for(const x of [0.2,-0.45])put(new THREE.Mesh(new THREE.BoxGeometry(0.1,tall?1.4:0.7,0.28),M(C[2])),x,0,0);
+      for(const sd of [1,-1]){put(new THREE.Mesh(new THREE.SphereGeometry(0.1,8,6),M('#ffffff')),0.72,0.12,sd*0.2);put(new THREE.Mesh(GEO.tiny,M('#141414')),0.76,0.14,sd*0.27).scale.setScalar(1.8)}
+      if(c.boss){put(new THREE.Mesh(new THREE.SphereGeometry(0.14,10,6),M('#2f6ae8')),0.75,0.55,0)}break}
+    case 'crab':{const cb=body(ell(0.85,0.3,1.2,18,8));g.add(cb);c.claws=[];
+      for(const sd of [1,-1]){const arm=new THREE.Group();arm.position.set(0.6,0,sd*0.55);arm.add(body(new THREE.CylinderGeometry(0.08,0.1,0.8,6).rotateZ(-Math.PI/2).translate(0.4,0,0)));const cl=body(ell(0.4,0.18,0.22));cl.position.set(0.95,0,sd*0.05);arm.add(cl);arm.rotation.y=-sd*0.6;g.add(arm);c.claws.push({arm,sd})
+        for(let k=0;k<4;k++){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.7,4).rotateX(Math.PI/2).translate(0,0,sd*0.35),k===3?M(C[1]):lineMat(dk));l.position.set(0.3-k*0.25,-0.05,sd*0.9);l.rotation.y=sd*(k-1.5)*0.25;g.add(l)}
+        put(new THREE.Mesh(GEO.tiny,M('#141414')),0.8,0.3,sd*0.15).scale.setScalar(2)}
+      for(let k=0;k<10;k++)addDecal(g,GEO.dot,C[1],(rand()-.5)*1.2,0.3,(rand()-.5)*1.6,0.9,0.9);break}
+    case 'physalia':{const fm=toonU(C[0],{transparent:true,opacity:0.75});c.sheathMat=fm;put(withOut(ell(1.2,0.55,0.5,20,12),fm,1.05),0,0.2,0);put(new THREE.Mesh(ell(1.0,0.25,0.06,16,6),M(C[1])),0,0.7,0);
+      c.ptent=[];for(let k=0;k<5;k++){const pts=[];for(let i=0;i<=8;i++)pts.push([-i*0.45,-0.1,Math.sin(i*0.9+k)*0.15]);const tt=new THREE.Mesh(tubeG(pts,0.04),M(C[2]));const h=new THREE.Group();h.position.set(-0.4,0,(k-2)*0.12);h.add(tt);g.add(h);c.ptent.push(h)}break}
+    case 'turtle':{g.add(body(ell(1.3,0.5,1.05,22,12)));for(let k=0;k<11;k++){const a=k/5*Math.PI*2,rr=k<5?0.65:k<10?0.3:0;addDecal(g,flat(0.2,0.5,6),C[1],Math.cos(a)*rr,0.47,Math.sin(a)*rr*0.8,1.2,1)}
+      put(body(ell(0.42,0.32,0.36)),1.5,0,0);for(const sd of [1,-1])put(new THREE.Mesh(GEO.tiny,M('#141414')),1.7,0.2,sd*0.18).scale.setScalar(2);
+      c.flips=[];for(const q of [[0.6,1,1],[0.6,-1,1],[-0.85,1,0],[-0.85,-1,0]]){const h=new THREE.Group();h.position.set(q[0],0,q[1]*0.85);const f=body(ell(q[2]?0.75:0.45,0.08,0.22).translate(0,0,q[1]*0.4));f.rotation.y=q[1]*(q[2]?0.6:-0.4);h.add(f);g.add(h);c.flips.push({m:h,sd:q[1],front:q[2]})}break}
+    case 'shark':{g.add(body(ell(1.9,0.45,0.55,24,12)));put(body(ell(0.5,0.4,0.5)),1.55,0,0);for(const x of [0.5,-0.65])put(withOut(new THREE.ConeGeometry(0.22,0.6,4).translate(0,0.3,0).scale(1,1,0.25),M(C[0]),1.1),x,0.35,0);
+      for(const sd of [1,-1]){const pf=put(body(ell(0.5,0.06,0.3).translate(0,0,sd*0.3)),0.7,-0.1,sd*0.4);pf.rotation.y=sd*0.4;put(new THREE.Mesh(GEO.tiny,M('#141414')),1.75,0.22,sd*0.3).scale.setScalar(2)}
+      for(const x of [1.0,0.15,-0.7])put(new THREE.Mesh(new THREE.BoxGeometry(0.16,0.05,1.0),M(C[1])),x,0.42,0);
+      const tl=new THREE.Group();tl.position.set(-1.85,0,0);tl.add(withOut(new THREE.ConeGeometry(0.45,0.8,3).rotateZ(Math.PI/2).translate(-0.35,0,0).scale(1,1,0.25),M(C[0]),1.1));g.add(tl);c.tail=tl;break}
+    default:return false}
+  return true}
+function oceanAnim(c,t,dt){if(c.gills)c.gills.rotation.y=0.3*Math.sin(t*1.5+c.x);if(c.cerata)c.cerata.forEach((m,k)=>{m.rotation.z=0.22*Math.sin(t*2.2+k*0.7)});
+  if(c.tail)c.tail.rotation.y=0.45*Math.sin(t*(c.dash>0?18:7)+c.x);if(c.flips)c.flips.forEach(f=>{f.m.rotation.y=f.sd*0.45*Math.sin(t*2.4+(f.front?0:1.2))});
+  if(c.ptent)c.ptent.forEach((m,k)=>{m.rotation.y=0.25*Math.sin(t*0.9+k*1.3)})}
+
+/* ---------- player bodies for each branch step ---------- */
+function formBody(c,g,p,out){const B=BRANCH[brOf(p)].k,t=tierOf(p),dk='#22343c';
+  if(B==='cnid'){const bell=new THREE.Group();g.add(bell);c.bell=bell;
+    const bg=t===1?new THREE.SphereGeometry(0.9,20,12,0,Math.PI*2,0,Math.PI/2).scale(1,0.8,1):new THREE.CylinderGeometry(0.72,0.95,1.0,4,1).rotateY(Math.PI/4);bell.add(out(bg,1.05));
+    bell.add(new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.2,0.6,8),toon('#ffc0d4')));for(let k=0;k<4;k++){const a=k/4*Math.PI*2+Math.PI/4;addDecal(bell,flat(0.12,0.5,8),'#ffb0c8',Math.cos(a)*0.35,t===1?0.62:0.52,Math.sin(a)*0.35,1.2,0.6,-a)}
+    c.eyes=[];if(t>=2)for(let k=0;k<4;k++){const a=k/4*Math.PI*2;const e=new THREE.Group();e.position.set(Math.cos(a)*0.9,0.3,Math.sin(a)*0.9);e.add(withOut(new THREE.SphereGeometry(0.15,12,8),toon('#fff6dc'),1.15));
+      const pu=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,6),toon('#141414'));pu.position.y=0.1;e.add(pu);const e2=new THREE.Mesh(new THREE.SphereGeometry(0.08,8,6),toon('#fff6dc'));e2.position.set(Math.cos(a)*0.12,-0.05,Math.sin(a)*0.12);e.add(e2);const pu2=new THREE.Mesh(GEO.tiny,toon('#141414'));pu2.scale.setScalar(1.4);e2.add(pu2);pu2.position.y=0.05;
+      for(const s of [1,-1]){const d=new THREE.Mesh(GEO.tiny,toon('#3a2a1a'));d.position.set(-Math.sin(a)*0.13*s,0.02,Math.cos(a)*0.13*s);e.add(d)}bell.add(e);c.eyes.push({pu,pu2})}
+    const TN=t===1?8:4,SG=t===1?9:t===2?13:16;const tm=new THREE.InstancedMesh(GEO.seg,toon(t===4?'#f6d6e2':'#e4f0fa'),TN*SG),to=new THREE.InstancedMesh(GEO.seg,OUT,TN*SG),tc=new THREE.InstancedMesh(GEO.tiny,lineMat(t===4?'#ff4a7a':'#ffffff'),TN*SG);
+    [tm,to,tc].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;g.add(m)});
+    c.tent={tm,to,tc,TN,SG,aim:new Array(TN).fill(null),sting:new Array(TN).fill(0),trail:t>1,reach:[2.6,3.2,3.8,4][t-1],len:[1.6,2.6,3.2,3.4][t-1],r0:0.9}}
+  else if(B==='pori'){const tubes=t===1?[[0,0,1,0.9]]:t===2?[[0,0,1,0.9],[0.78,0.5,0.62,0.7],[-0.62,0.62,0.56,0.6]]:t===3?[[0,0,1,0.9],[0.78,0.5,0.62,0.7],[-0.62,0.62,0.56,0.6],[0.15,-0.85,0.5,0.55]]:[[0,0,1.25,1.1]];c.tubes=[];
+    for(const q of tubes){const tb=new THREE.Group();tb.position.set(q[0],0,q[1]);tb.scale.setScalar(q[2]);const h=q[3]+0.3;tb.add(out(new THREE.CylinderGeometry(t===4?0.78:0.62,t===4?0.55:0.5,h,t===4?14:18),1.06));
+      const osc=new THREE.Mesh(new THREE.CircleGeometry(t===4?0.6:0.44,18).rotateX(-Math.PI/2),toon('#5a3410'));osc.position.y=h/2+0.01;tb.add(osc);
+      for(let k=0;k<(t===4?14:9);k++){const a=k/(t===4?14:9)*Math.PI*2;if(t===4){const rb=new THREE.Mesh(new THREE.BoxGeometry(0.1,h*0.9,0.12),toon('#9a4a2a'));rb.position.set(Math.cos(a)*0.72,0,Math.sin(a)*0.72);rb.rotation.y=-a;tb.add(rb)}else addDecal(tb,GEO.dot,'#c98a1f',Math.cos(a)*0.53,h/2+0.005,Math.sin(a)*0.53,0.8,0.8)}
+      g.add(tb);c.tubes.push(tb)}
+    if(t<4){const sp=[],n=12+t*10;for(let k=0;k<n;k++){const a=k/n*Math.PI*2+rand()*0.1,r=0.9+rand()*0.5;const cg=new THREE.ConeGeometry(0.03,0.4+rand()*0.3,4);cg.rotateZ(-Math.PI/2);cg.translate(r,0.1+rand()*0.3,0);cg.rotateY(-a);sp.push(cg)}g.add(new THREE.Mesh(mergeG(sp),toon('#eaf6ff')))}}
+  else if(B==='tuni'){if(t===1){const b=out(ell(1.4,0.26,0.32,22,10),1.06);g.add(b);c.wobble=b;for(let k=0;k<9;k++){const ch=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.015,3,8,Math.PI*0.6).rotateX(Math.PI/2).rotateY(Math.PI*0.7),lineMat('#a87a5a'));ch.position.set(0.9-k*0.24,0.27,0);g.add(ch)}
+      const nc=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.03,0.05),toon('#f4e8c8'));nc.position.y=0.27;g.add(nc);for(let k=0;k<8;k++){const m=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.25,3).rotateZ(-Math.PI/2),lineMat(dk));m.position.set(1.45,0,(k-3.5)*0.05);m.rotation.y=(k-3.5)*0.15;g.add(m)}
+      const fin=new THREE.Mesh(ell(0.5,0.05,0.2),toonU('#f4e8d8',{transparent:true,opacity:0.7}));fin.position.x=-1.3;g.add(fin)}
+    else if(t===4){c.siph=[];for(const q of [[0.3,0.2,0.8],[-0.55,0.35,0.7],[0.1,-0.6,0.75],[0.8,-0.35,0.6]]){const z=new THREE.Group();z.position.set(q[0],0,q[1]);z.scale.setScalar(q[2]);z.add(out(new THREE.CylinderGeometry(0.5,0.32,1.0,16),1.06));
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.04,5,20).rotateX(Math.PI/2),toon('#ffffff'));rim.position.y=0.5;z.add(rim);const hole=new THREE.Mesh(new THREE.CircleGeometry(0.2,12).rotateX(-Math.PI/2),toon('#2a1f6a'));hole.position.y=0.51;z.add(hole);
+      const in2=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.12,0.7,8),toon('#ffd86a'));z.add(in2);g.add(z);c.siph.push(z)}}
+    else{g.add(out(ell(1.05,0.7,0.82,22,14),1.05));const bask=new THREE.Mesh(ell(0.75,0.3,0.55,16,8),toonU('#d8ccff',{transparent:true,opacity:0.8}));bask.position.y=0.25;g.add(bask);
+      for(let i=0;i<5;i++)for(let j=0;j<4;j++){const m=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.02,0.04),toon('#5a4aa8'));m.position.set(-0.5+i*0.25,0.56,-0.33+j*0.22);g.add(m)}
+      if(t===3)for(let k=0;k<6;k++){const a=k*1.05;addDecal(g,GEO.dot,'#9ad84a',Math.cos(a)*0.7,0.5,Math.sin(a)*0.55,1,1)}
+      c.siph=[];for(const q of [[0.55,0,0.62],[-0.45,0.25,0.52]]){const s=new THREE.Group();s.position.set(q[0],0.45,q[1]);s.add(withOut(new THREE.CylinderGeometry(q[2]*0.38,q[2]*0.46,0.55,14).translate(0,0.27,0),c.mat,1.08));const hole=new THREE.Mesh(new THREE.CircleGeometry(q[2]*0.28,14).rotateX(-Math.PI/2),toon('#2a1f4a'));hole.position.y=0.56;s.add(hole);g.add(s);c.siph.push(s)}}}
+  else if(B==='moll'){if(t===1){g.add(out(ell(1.2,0.35,0.75,22,10),1.05));const gird=new THREE.Mesh(ell(1.3,0.12,0.86,22,6),toon('#8a6a4a'));gird.position.y=-0.05;g.add(gird);
+      for(let k=0;k<8;k++){const pl=new THREE.Mesh(ell(0.15,0.14,0.62,8,6),toon(k%2?'#6a5a4a':'#7a6a58'));pl.position.set(0.95-k*0.27,0.25,0);g.add(pl);const o=new THREE.Mesh(ell(0.15,0.14,0.62,8,6),OUT);o.scale.setScalar(1.08);o.position.copy(pl.position);g.add(o)}}
+    else{const mantL=t===2?0.85:1.25;g.add(out(ell(mantL,0.42,t===2?0.8:0.62,24,14),1.05));
+      if(t>=3){const fin=new THREE.Mesh(ell(mantL+0.08,0.05,t===4?0.82:0.72,24,6),toonU('#f0dcc0',{transparent:true,opacity:0.85}));fin.position.y=-0.06;g.add(fin);c.fin=fin}
+      const hx=mantL*0.95;g.add(out(ell(0.42,0.36,0.5),1.06).translateX(hx));
+      c.cEyes=[];for(const sd of [1,-1]){const e=new THREE.Group();e.position.set(hx+0.05,0.2,sd*0.42);e.add(withOut(new THREE.SphereGeometry(0.17,12,8),toon('#efe2b8'),1.12));
+        const w=new THREE.Mesh(t===4?tubeG([[-0.1,0.17,0.05],[-0.05,0.17,-0.04],[0,0.17,0.03],[0.05,0.17,-0.04],[0.1,0.17,0.05]],0.022):new THREE.SphereGeometry(0.07,8,6),toon('#141414'));if(t<4)w.position.y=0.13;e.add(w);g.add(e);c.cEyes.push(e)}
+      const na=8;for(let k=0;k<na;k++){const z=(k-(na-1)/2)*0.08;const arm=new THREE.Mesh(new THREE.ConeGeometry(0.07,t===2?0.9:0.65,5).rotateZ(-Math.PI/2).translate(t===2?0.45:0.32,0,0),c.mat);arm.position.set(hx+0.35,0,z);arm.rotation.y=-(k-(na-1)/2)*0.16;g.add(arm)}
+      c.ftent=[];if(t>=3)for(const sd of [1,-1]){const h=new THREE.Group();h.position.set(hx+0.35,0.05,sd*0.08);const st=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,1,5).rotateZ(-Math.PI/2).translate(0.5,0,0),toon('#e8b8a0'));h.add(st);const club=new THREE.Mesh(ell(0.16,0.07,0.09),toon('#e8a090'));club.position.x=1;h.add(club);h.scale.x=0.01;h.visible=false;g.add(h);c.ftent.push({h,club})}
+      if(t===4){c.bands=[];for(let k=0;k<7;k++){const bm=new THREE.MeshBasicMaterial({color:'#3a2414',transparent:true,opacity:0.5,depthWrite:false});const b=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.02,1.0),bm);b.position.set(0.9-k*0.3,0.43,0);b.scale.z=Math.sqrt(Math.max(0.1,1-((0.9-k*0.3)/1.25)**2));g.add(b);c.bands.push(b)}
+        for(let k=0;k<8;k++)addDecal(g,GEO.dot,'#fff6e0',-0.8+(k%4)*0.45,0.42,k<4?-0.32:0.32,0.9,0.9)}}}}
+function formAnim(c,t,dt){const B=BRANCH[brOf(c)].k,tt=tierOf(c);
+  if(c.bell){const s=Math.sin(t*5),k=S.pulse>0?2.2:1;c.bell.scale.set(1+0.06*s*k,1-0.1*s*k,1+0.06*s*k);if(S.pulse>0)S.pulse-=dt;
+    if(c.eyes.length){let wa=ptrAng();let best=null,bd=14+c.r*2;for(const o of cells){if(o===c||o.ally||o.remote||o.eater)continue;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d<bd){bd=d;best=o}}if(best)wa=Math.atan2(best.z-c.z,best.x-c.x);
+      const l=wa-c.a;for(const e of c.eyes){e.pu.position.set(Math.cos(l)*0.08,0.1,Math.sin(l)*0.08);e.pu2.position.set(Math.cos(l)*0.04,0.05,Math.sin(l)*0.04)}}}
+  if(c.tubes&&rand()<dt*2.5){const tb=c.tubes[(rand()*c.tubes.length)|0];const a=-c.a;const x=tb.position.x*Math.cos(a)+tb.position.z*Math.sin(a),z=-tb.position.x*Math.sin(a)+tb.position.z*Math.cos(a);spawnBubble(c.x+x*c.r,c.z+z*c.r,0.3+rand()*0.3)}
+  if(c.siph)c.siph.forEach((s,k)=>{s.scale.y=(tt===4?s.scale.x:1)*(1+0.2*Math.sin(t*2+k*Math.PI))});
+  if(S.acid>0&&c.mat)c.mat.emissive.setRGB(0.3,0.42,0.02);
+  if(S.clamp>0&&c.mat)c.mat.emissive.setRGB(0.25,0.18,0.05);
+  if(c.fin){c.fin.scale.y=1+0.4*Math.sin(t*8);c.fin.position.y=-0.06+0.02*Math.sin(t*8)}
+  if(c.ftent&&c.ftent.length){const on=S.strike>0;const ext=on?Math.sin((0.3-S.strike)/0.3*Math.PI)*Math.max(0.5,(S.strikeL||4)/Math.max(0.3,c.r)-0.8):0.01;for(const f of c.ftent){f.h.visible=on;f.h.scale.x=Math.max(0.01,ext)}}
+  if(B==='moll'&&tt===4){const cam=S.camo>0,L=LV();const base=new THREE.Color('#c8956a'),dark=new THREE.Color('#7a4a2a'),pale=new THREE.Color('#e8d4b0');
+    const w=0.5+0.5*Math.sin(t*1.3);c.mat.color.copy(base).lerp(w>0.5?pale:dark,Math.abs(w-0.5)*1.2);if(cam)c.mat.color.lerp(new THREE.Color(L.tiles[0]),0.8);
+    c.mat.opacity+=((cam?0.3:1)-c.mat.opacity)*Math.min(1,dt*5);if(c.bands)c.bands.forEach((b,k)=>{b.material.opacity=cam?0.05:0.15+0.6*Math.max(0,Math.sin(t*4-k*0.9))})}}
+
+function oceanHint(){const i=LI()-PONDS;const H=['Real Hydra live only in fresh water, so out here you are a hydroid, its marine cousin. Pick a branch on the cladogram (Evolve, Cladogram button), then grow to 600 fg to take step 1.','Step 2 on your branch unlocks here.','Step 3 on your branch unlocks here.','Step 4, your target, unlocks here.','The last ocean habitat. Beat the shark to finish the round.'];return H[i]||''}
+$('ngBtn').addEventListener('click',()=>{level=PONDS;S.food=0;resetPL();PL.pend=15;const kit={stage1:1,stage2:1,stage3:1,stage4:1,ribo:1,mito:1,cilia:1,t6ss:1,cnido:1,capsule:1,wall:1,stator:3,flagella:1};startLevel(seed+level*101,kit,420,260);beginPlay();saveGame(S.snap);tut.on=false;showBrief();toast('New Game+: you start with 15 level-ups to spend.',3)});
 /* ================= loop ================= */
 let last=performance.now(),hudT=0,miniT=0,popT=0,perfT=0,perfN=0,perfAcc=0;const camPos=new THREE.Vector3();
 function frame(now){requestAnimationFrame(frame);
@@ -1783,7 +2144,7 @@ function frame(now){requestAnimationFrame(frame);
   const h=13+player.r*9;camPos.set(player.x,h,player.z+h*0.5);camera.position.lerp(camPos,Math.min(1,dt*4));camera.lookAt(camera.position.x,0,camera.position.z-h*0.5);
   if(P2){const h2=13+P2.r*9;camPos2.set(P2.x,h2,P2.z+h2*0.5);camera2.position.lerp(camPos2,Math.min(1,dt*4));camera2.lookAt(camera2.position.x,0,camera2.position.z-h2*0.5)}
   if(snow){snow.material.uniforms.uT.value=t;snow.material.uniforms.uC.value.set(camera.position.x,0,camera.position.z-h*0.5)}
-  if(S.started&&!paused&&lmb&&player&&player.parts.t6ss&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
+  if(S.started&&!paused&&lmb&&player&&canShoot()&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   renderViews()}
@@ -1802,8 +2163,8 @@ function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.n
   if(down){if(siphon){player.x=siphon.x+4;player.z=siphon.z+4;rockPush(player)}toast('You sink into the '+LV().name+'. The only way back up is past the sub-boss.',4.5);tipLater('sub')}
   else{if(siphon){player.x=siphon.x;player.z=siphon.z+5;rockPush(player);siphon.cd=6}if(S.surfBeaten){S.bossSpawned=true;if(gate){gate.open=true;gate.t=10}}toast('Back up in '+LV().name+'.',3)}
   sfx('evolve')}
-function buildArea(sd,parts,b,nt,food){if(player&&parts){const st=parts.stage4?4:parts.stage3?3:parts.stage2?2:parts.stage1?1:0;b=Math.min(b,capFor(st))}const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
-  Object.assign(S,{nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
+function buildArea(sd,parts,b,nt,food){if(player&&parts){const st=stageOfParts(parts);b=Math.min(b,capFor(st))}const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
+  Object.assign(S,{acid:0,camo:0,camoStrike:0,clamp:0,strike:0,pulse:0,nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
   dayClock=DAY_LEN*(L.night?0.55:0.12);dayCount=1;updateDay(0);
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
   for(let k=0;k<30;k++){const a=rand()*6.28,d=6+rand()*24;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
@@ -1838,18 +2199,17 @@ function setName(n){cName=String(n||'').replace(/[\u0000-\u001f]/g,'').slice(0,2
 $('cNameIn').addEventListener('input',e=>setName(e.target.value));
 $('nameRand').addEventListener('click',()=>setName(randomName()));
 if(!cName)cName=randomName();setName(cName);
-function refreshContinue(){const sv=LS.get('pd-save1',null);const ok=!!(sv&&sv.snap&&sv.snap.pl);$('contBtn').hidden=!ok;$('contInfo').hidden=!ok;
+function refreshContinue(){const sv=LS.get('pd-save1',null);const ok=!!(sv&&sv.snap&&sv.snap.pl);$('contBtn').hidden=!ok;$('contInfo').hidden=!ok;$('ngBtn').hidden=!LS.get('pd-ng1',0);
   if(ok&&sv.name)setName(sv.name);
-  if(ok){const st=STAGES[Math.min(4,(sv.snap.parts.stage4?4:sv.snap.parts.stage3?3:sv.snap.parts.stage2?2:sv.snap.parts.stage1?1:0))];$('contInfo').textContent='Saved: '+(sv.name?sv.name+', ':'')+'pond '+(sv.level+1)+', '+LEVELS[sv.level%LEVELS.length].name+', as a '+st.toLowerCase()+(sv.snap.food?' (at the boss)':'')+'. A new game replaces this save.'}}
+  if(ok){const st=stName(sv.snap.parts);$('contInfo').textContent='Saved: '+(sv.name?sv.name+', ':'')+placeName(sv.level).toLowerCase()+', '+LEVELS[LIof(sv.level)].name+', as a '+st.toLowerCase()+(sv.snap.food?' (at the boss)':'')+'. A new game replaces this save.'}}
 refreshContinue();
 /* ---------- pond briefing ---------- */
 const LVW=v=>v<0.34?'Low':v<0.67?'Medium':'High';
 function waterTestHTML(E){return [['Light',E.light],['Oxygen',E.o2],['Carbon',E.c],['Nitrogen',E.n],['Phosphorus',E.p]].map(([n,v])=>`<span>${n}</span><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div><span class="w">${LVW(v)}</span>`).join('')}
-function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent='Pond '+(level+1)+' of '+LEVELS.length;$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
-  const st=stageOf(player);$('brGoal').textContent='As a '+STAGES[st].toLowerCase()+' you eat '+DIET_TXT[st]+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'')+' Danger: '+DANGER[pondI()]+(loopN()?' (tougher second round)':'')+'.'+(pondI()>=5?' Big cells here must be wounded before you can engulf them, and an attack calls their neighbours.':pondI()>=2?' Hitting a hunter calls the hunters around it.':'');
+function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent=level<PONDS?'Pond '+(level+1)+' of '+PONDS:'Ocean '+(LI()-PONDS+1)+' of '+OCEANS+' · New Game+'+(oceanRound()?' · round '+(oceanRound()+1):'');$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
+  const st=stageOf(player);$('brGoal').textContent=(isOcean()?oceanHint()+' ':'')+'As a '+stName(player.parts).toLowerCase()+' you eat '+(st>=5?formDietTxt(player):DIET_TXT[st])+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'')+' Danger: '+DANGER[pondI()]+(loopN()?' (tougher round '+(loopN()+1)+')':'')+'.'+(pondI()>=5?' Big cells here must be wounded before you can engulf them, and an attack calls their neighbours.':pondI()>=2?' Hitting a hunter calls the hunters around it.':'');
   $('brFact').textContent='Real world: '+E.fact;$('brief').hidden=false;syncPause();setTimeout(()=>$('brGo').focus(),50)}
-const DANGER=['calm','calm','mild','moderate','moderate','high','high','severe','severe','extreme'];
-function closeBrief(){$('brief').hidden=true;syncPause();if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
+function closeBrief(){$('brief').hidden=true;syncPause();if(isOcean()&&!brOf(player)&&!S.sub)setTimeout(()=>openBranch(true),250);if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
 $('brGo').addEventListener('click',closeBrief);
 /* ---------- tutorial ---------- */
 const kn=a=>'<kbd>'+keyName(BIND[a])+'</kbd>';
@@ -1894,15 +2254,15 @@ function guideTick(){if(!player)return;for(const c of cells){if(c===player||c.re
   if(S.sub)tipLater('sub');
   if(PUFF.some(q=>q.k==='n'&&Math.hypot(q.m.position.x-player.x,q.m.position.z-player.z)<14))tipLater('nitrate');
   if(!stageOf(player)&&player.b>=45&&S.nt>=PARTS[0].cost(0))tipLater('euk')}
-const GTABS=[['ponds','Ponds'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='ponds';
+const GTABS=[['ponds','Places'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='ponds';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderGuide(){$('gTabs').innerHTML=GTABS.map(([k,n])=>`<button class="ghost${k===gTab?' sel':''}" data-g="${k}">${n}</button>`).join('');$('gTabs').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gTab=b.dataset.g;renderGuide()}));
   const sp=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w);$('gCount').textContent=guideSeen.filter(k=>sp.includes(k)).length+' of '+sp.length+' species found';let h='';
-  if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i+1}. ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span><div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i+1}. ???</b><span class="m">Reach this pond to read about it.</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
-  else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">Pond ${q.lvl+1} · about ${REAL[q.shape]||'?'}</span><span>${esc(ROLE[q.ai]||'')}</span></div>`:`<div class="gitem locked"><b>???</b><span class="m">Pond ${q.lvl+1}</span></div>`}).join('')+'</div>';
+  if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span><div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
+  else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">${q.sci?'<i>'+esc(q.sci)+'</i> · ':''}${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)} · about ${q.len||REAL[q.shape]||'?'}</span><span>${esc(q.blurb||ROLE[q.ai]||'')}</span>${q.diet?'<span class="note">Eats: '+esc(q.diet)+'</span>':''}</div>`:`<div class="gitem locked"><b>???</b><span class="m">${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)}</span></div>`}).join('')+'</div>';
   else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) still need checking on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
   else if(gTab==='tips'){const seen=Object.keys(TIPS).filter(k=>tipsSeen.includes(k));h='<div class="glist">'+(seen.length?seen.map(k=>`<div class="gitem"><b>${TIPS[k][0]}</b><span>${TIPS[k][1]}</span></div>`).join(''):'<p class="note">Tips you meet in the game collect here.</p>')+'</div>'}
-  else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
+  else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.'],['Hydra in the sea','True Hydra live only in fresh water. In the ocean you are really playing a hydroid, a marine relative in the same class, Hydrozoa.'],['Branches, not a ladder','Sponges, jellyfish, sea squirts and cuttlefish are separate branches of the animal tree. None of them evolved from another. In the ocean you step down one branch to your chosen target.'],['Sea squirts are our cousins','Tunicates are chordates, so they are closer to you than to any jellyfish. They have no stinging cells.'],['Who eats whom','Sea slugs here hunt the real prey of their species: hydroids, sponges or sea squirts. They ignore forms they do not eat.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
   $('gBody').innerHTML=h}
 $('guideBtn1').addEventListener('click',()=>openCodex(true));
 /* ---------- pause and settings ---------- */
