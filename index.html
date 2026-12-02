@@ -652,7 +652,7 @@ const ENV=[
  {env:'Leaf-litter decomposition pond',light:.35,o2:.4,c:.95,n:.5,p:.45,desc:'Fallen leaves rot on the bottom. Decomposers break cellulose into sugars and release ammonium, which feeds everything else.',fact:'Decomposers recycle nutrients. Without them, nitrogen and phosphorus would stay locked in dead leaves.'},
  {env:'Iron spring',light:.6,o2:.55,c:.3,n:.35,p:.3,desc:'Groundwater full of dissolved iron seeps up. Iron bacteria get their energy by rusting it, with no need for light.',fact:'This is chemosynthesis. Gallionella and Leptothrix turn iron(II) into iron(III) for energy, and the orange rust is their waste.'},
  {env:'Hard-water lake, short on phosphorus',light:.95,o2:.85,c:.4,n:.6,p:.12,desc:'Limestone makes the water hard and locks phosphorus into minerals, so algae are starved of it even though nitrogen is plentiful.',fact:'Growth is limited by the scarcest nutrient, not the total. Ecologists call this the limiting nutrient, and here it is phosphorus.'},
- {env:'Weedy channel with fish parasites',light:.7,o2:.75,c:.55,n:.5,p:.5,desc:'Dense weeds shelter fish, and where there are fish there are parasites waiting for a host.',fact:'Many parasites, like Ich and the fish louse, have a free-swimming stage that has to find a host within hours or die.'},
+ {env:'Weedy channel with fish parasites',light:.7,o2:.75,c:.55,n:.5,p:.5,desc:'Dense weeds shelter fish, and where there are fish there are parasites waiting for a host.',fact:'Many parasites, like Ich and the fish louse, have a free-swimming stage that has to find a host within a day or two or die.'},
  {env:'Low-oxygen crayfish burrow',light:.1,o2:.25,c:.8,n:.9,p:.5,desc:'A dark burrow full of waste. Ammonium is high, and nitrifiers and denitrifiers race to process it.',fact:'The nitrogen cycle: nitrifiers turn ammonium into nitrite and then nitrate using oxygen. Denitrifiers turn nitrate into nitrogen gas where oxygen is missing.'},
 ];
 const ENV_SUB={env:'Anoxic sediment',light:0,o2:.05,c:.9,n:.6,p:.55,desc:'Below the mud surface there is no oxygen at all. Microbes here breathe nitrate or sulphate instead, or ferment.',fact:'A Winogradsky column shows this layering: oxygen-lovers at the top, sulphur bacteria at the bottom, purple and green bands in between.'};
@@ -2142,7 +2142,7 @@ LEVELS.push(
  {name:'Irukandji Shallows',ocean:1,tiles:['#e9dfbf','#a68a60','#6aa860','#c4b89a'],rocks:['#9a9488','#b0a48c','#8c9a94','#a89c8a'],water:'#4cb8c4',goal:700,boss:'loggerhead',sub:'sb4',style:13,design:'creek',flora:'seagrass',weights:[5,1.4,3.2,1.2],blurb:'Warm coastal water off north Queensland, home of the tiny Irukandji box jelly. Bluebottles, blue dragons and sea cucumbers. Boss: the loggerhead turtle.'},
  {name:'Cuttlefish Reef',ocean:1,tiles:['#d8d0b4','#7d6a4e','#8a7a3a','#8e8a80'],rocks:['#7c7a78','#8e8270','#6e7678','#9a8c7a'],water:'#4a9fb4',goal:760,boss:'portjackson',sub:'sb1',style:14,design:'kelp',flora:'kelp',weights:[4.5,1.3,2.8,2.4],blurb:'Rocky reef in Upper Spencer Gulf, South Australia, where giant cuttlefish gather every winter. Kelp, prawns and swimmer crabs. Boss: the Port Jackson shark.'});
 ENV.push(
- {env:'Rocky shore tide pool, Pacific coast',light:.85,o2:.9,c:.4,n:.5,p:.45,desc:'Twice a day the tide drops and this pool is cut off from the sea. When the tide is in, waves bring oxygen and plankton. The water is about 3.5% salt, so freshwater cells would swell and burst here.',fact:'In the 1960s ecologist Robert Paine removed ochre sea stars from a Washington shore, and mussels crowded out most other species. He called the sea star a keystone species.'},
+ {env:'Rocky shore tide pool, Pacific coast',light:.85,o2:.9,c:.4,n:.5,p:.45,desc:'Twice a day the tide drops and this pool is cut off from the sea. When the tide is in, waves bring oxygen and plankton. The water is about 3.5% salt, so freshwater cells would lose water and shrivel here.',fact:'In the 1960s ecologist Robert Paine removed ochre sea stars from a Washington shore, and mussels crowded out most other species. He called the sea star a keystone species.'},
  {env:'Caribbean coral reef with sponge gardens',light:.95,o2:.8,c:.25,n:.15,p:.12,desc:'Warm, crystal-clear water that is very poor in nutrients. Sponges thrive by filtering bacteria and dissolved organic matter that most animals cannot use.',fact:'The sponge loop: sponges soak up dissolved organic carbon and shed cells that other reef animals eat, recycling food in nutrient-poor water.'},
  {env:'Indo-Pacific coral lagoon',light:.9,o2:.75,c:.35,n:.25,p:.2,desc:'A sheltered lagoon behind the reef crest. Sea squirts and sponges coat every hard surface, and colourful sea slugs hunt them.',fact:'Corals get most of their food from algae (zooxanthellae) living inside their cells. When the water gets too hot they expel them and bleach white.'},
  {env:'Tropical coastal shallows, north Queensland',light:.9,o2:.7,c:.45,n:.4,p:.35,desc:'Warm, calm water near the Great Barrier Reef where the Irukandji jellyfish drifts in summer. Rivers bring nutrients that feed plankton blooms.',fact:'Carukia barnesi has a bell about 2 cm wide, yet its sting causes Irukandji syndrome: severe pain, vomiting and dangerously high blood pressure, starting 20 to 40 minutes later.'},
@@ -2581,7 +2581,7 @@ $('tutSkip').addEventListener('click',()=>tutEnd('Tutorial skipped. Press Esc an
 /* ---------- one-time tips ---------- */
 const TIPS={
  swarm:['Swarm!','Some bacteria hunt in flocks, like real myxobacteria and Aeromonas. One is weak, but a swarm can strip you fast. Dodge out, or spear them from range.'],
- parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites need a host within hours or they die.'],
+ parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites must find a host within a day or two or they die.'],
  siphon:['The siphon','That swirling ring is a siphon down into the substratum, the oxygen-free mud under the pond. It is dangerous, but rich.'],
  gene:['Gene absorbed','Eating four of a species can give you one of its genes. Bacteria really do this. It is called horizontal gene transfer, and it is how antibiotic resistance spreads.'],
  symbiont:['Symbionts','Some microbes now follow you and help, by eating waste or making nutrients. Partnerships like this, called symbiosis, are everywhere in nature.'],
@@ -2671,6 +2671,212 @@ function renderCardsTab(){const keys=cardKeys().sort((a,b)=>(cardsKilled[a]?0:1)
   return `<p class="note">The first time you beat a new kind of creature, its field card is added here: real taxonomy, a real photo and what it does in a real pond. ${n} of ${keys.length} collected.</p><div class="cgrid">`+keys.map(k=>{const C=cardData(k),got=cardsKilled[k],P=(typeof GUIDE_PICS!=='undefined'&&GUIDE_PICS[k])||null;
     const where=SP[k]?'Pond '+(SP[k].lvl+1)+(SP[k].u?' mud':''):'Boss';
     return got?`<button class="ctile" data-card="${k}">${P?`<img src="${P.img}" alt="">`:'<span class="noimg"></span>'}<b>${esc(cardName(k,got))}</b><i>${esc(C.sci)}</i></button>`:`<div class="ctile locked"><b>???</b><span class="m">${where}</span></div>`}).join('')+'</div>'}
+
+/* ---------- classroom mode ----------
+   A teacher-facing mode, switched on from the start screen. It has no fail state: a cell that would die is healed and pushed clear instead,
+   so nothing is ever lost. Each new field card is followed by a short quiz question, and so is each place, about 20 seconds after its
+   briefing. A progress report can be printed (or saved as PDF) and downloaded as HTML or CSV for a teacher. Everything stays in this
+   browser under localStorage pd-class1: no accounts, nothing is sent anywhere. The hooks below wrap existing functions, so the rest
+   of the game does not need to know about classroom mode. */
+const CLS_KEY='pd-class1';
+const CLS=Object.assign({on:false,student:'',since:Date.now(),secs:0,rescues:0,asked:{},seen:{},log:[],places:[],maxLv:0,gen:0},LS.get(CLS_KEY,{}));
+function clsSave(){LS.set(CLS_KEY,CLS)}
+/* Hand-written questions for field cards: [question, right answer, wrong, wrong, why]. Facts match the card blurbs. */
+const QB_CARD={
+ ecoli:['Where do most strains of E. coli normally live?','In the guts of warm-blooded animals','Inside rocks deep underground','Only in hot springs','So finding E. coli in pond water is a sign of sewage or animal droppings nearby.'],
+ vibrio:['Where does Vibrio cholerae live naturally?','In brackish water, often stuck to copepod shells','In dry desert sand','Inside tree sap','Brackish water is a mix of fresh and salt water, such as river mouths. Cholera spreads where drinking water is not clean.'],
+ cyano:['What did cyanobacteria do that changed the Earth\'s air?','They were the first to make oxygen by photosynthesis','They removed all the carbon dioxide','They made the first methane','About 2.7 to 3 billion years ago cyanobacteria began releasing oxygen. Plant chloroplasts are descended from a cyanobacterium.'],
+ euglena:['How does Euglena find light?','A red eyespot shades a light sensor near its flagellum','It smells the sunshine','It follows the water current','As Euglena turns, the eyespot shades the sensor on and off, which tells it which way the light is.'],
+ diatomC:['What are diatom cell walls made of?','Glass (silica)','Wood (cellulose)','Bone (calcium phosphate)','Diatoms build two-part glass shells from silica dissolved in the water.'],
+ diatomP:['What does a diatom need from the water to build its shell?','Dissolved silica','Dissolved iron','Dissolved salt','Diatom shells are made of glass (silica). When silica runs out, diatoms stop growing.'],
+ amoeba:['How does an amoeba eat?','It wraps pseudopods around food and seals it in a food vacuole','It makes food from sunlight','It sucks food through a mouth tube','This swallowing is called phagocytosis. Your white blood cells use the same trick to eat germs.'],
+ paramecium:['What does Paramecium mostly eat?','Bacteria swept into its oral groove by cilia','Copepods','Nothing: it makes food from sunlight','Thousands of beating cilia sweep bacteria into the groove that leads to its "mouth".'],
+ didinium:['What does Didinium hunt?','Paramecium, almost only Paramecium','Small fish','Dissolved sugar','Didinium pins a Paramecium with poison darts and swallows it whole, even when the prey is bigger than itself.'],
+ cyclops:['What kind of animal is a Cyclops copepod?','A tiny crustacean','A tiny insect','A tiny worm','Copepods are crustaceans, relatives of crabs and shrimp. They are probably the most numerous animals on Earth.'],
+ nitrosomonas:['What does Nitrosomonas turn ammonium into?','Nitrite','Nitrogen gas','Sugar','This is the first step of nitrification. Nitrobacter then turns the nitrite into nitrate.'],
+ nitrobacter:['What does Nitrobacter turn nitrite into?','Nitrate','Ammonium','Oxygen','Nitrite is toxic to fish. Nitrate is used by plants and algae as fertiliser.'],
+ bsubtilis:['How does Bacillus subtilis survive when its food runs out?','It builds a tough spore inside itself','It grows a glass shell','It turns into an amoeba','Its spores can survive boiling, drying and radiation for years.'],
+ chlamy:['How does Chlamydomonas swim?','It does breaststroke with two flagella','It squirts water like a jet','It cannot swim at all','Its two flagella are built almost exactly like the cilia in your airways.'],
+ vorticella:['How does Vorticella catch its food?','Its cilia make a whirlpool that pulls bacteria into its mouth','It stings copepods','It photosynthesises','Vorticella stays on its stalk and lets the whirlpool bring bacteria to it.'],
+ daphnia:['What does the water flea Daphnia eat?','Algae and bacteria, sieved out with its legs','Fish eggs','Nothing: it photosynthesises','Daphnia are filter feeders. Lots of Daphnia can graze a pond clear of algae.'],
+ microcystis:['Why are Microcystis blooms dangerous?','Many strains make microcystin, a liver toxin','They eat fish','They make the water boil','In 2014 a Microcystis bloom in Lake Erie shut off the tap water of half a million people in Toledo, Ohio.'],
+ volvoxs:['What is a Volvox?','A ball of thousands of cells that split jobs between swimming and making new colonies','One giant single cell','A tiny shrimp','Most surface cells swim and never reproduce. A few big inside cells make the daughter colonies.'],
+ gallionella:['Where does Gallionella get its energy?','By oxidising (rusting) dissolved iron','From sunlight','By eating other bacteria','The orange rust it leaves behind is its waste. Making food from chemical energy is called chemosynthesis.'],
+ ich:['What does Ich (Ichthyophthirius) infect?','The skin and gills of fish','The roots of water plants','Human lungs','It causes white spot disease, one of the most common fish diseases in aquariums and fish farms.'],
+ naegleria:['What does Naegleria normally eat?','Bacteria','Algae, by photosynthesis','Fish','It eats bacteria in warm water and soil. Very rarely it infects people through the nose, so water for nose rinsing should be boiled first.'],
+ crayfishy:['What does the red swamp crayfish eat?','Almost anything: plants, snails and dead fish','Only algae','Only blood','An animal that eats both plants and animals is an omnivore.'],
+ pelomyxa:['How does Pelomyxa get energy in airless mud?','Partner bacteria living inside it help','Its mitochondria use oxygen','Its chloroplasts use sunlight','Pelomyxa has no working mitochondria, so it relies on bacteria that live inside it.'],
+ stentor:['What happens if a Stentor is cut into pieces?','Each piece with some nucleus regrows into a whole Stentor','All the pieces die','The pieces join into an amoeba','Its long bead-like nucleus spreads through the cell, so many pieces keep enough instructions to regrow.'],
+ rotifer:['What does a rotifer eat?','Bacteria, algae and bits of debris swept in by its crown of cilia','Copepods','Nothing: it photosynthesises','The crown of cilia looks like spinning wheels and pulls a current of food into its mouth.'],
+ tardigrade:['How does a water bear survive drying out?','It curls into a dry "tun" and almost stops its metabolism','It grows a hard shell','It swims to deeper water','A tun can survive for years and come back to life when it gets wet again.'],
+ beggiatoa:['What does Beggiatoa use for energy?','Sulfide from the mud','Sunlight','Dissolved iron','It oxidises sulfide where oxygen from above meets sulfide from below, and stores the sulfur as shiny droplets.'],
+ desulfovibrio:['What does Desulfovibrio breathe instead of oxygen?','Sulfate','Nitrogen gas','Nothing: it holds its breath','It releases hydrogen sulfide, the rotten-egg smell of black pond mud.'],
+ pisaster:['What does the ochre sea star eat?','Mussels, barnacles, snails and limpets','Kelp only','Nothing: it photosynthesises','It pulls mussels open with its tube feet. By eating mussels it keeps space free for many other species.'],
+ purpleurchin:['What happens to kelp forests where sea otters, which eat urchins, disappear?','Urchins multiply and eat the kelp down to bare "urchin barrens"','The kelp grows twice as tall','Nothing changes','Otters keep urchin numbers down. This chain of effects is called a trophic cascade.'],
+ hermissenda:['Hermissenda eats hydroids. What does it do with their stinging cells?','Stores the unfired ones in its back and uses them for defence','Digests them for energy','Spits them out','Sea slugs that steal stinging cells keep them in the tips of their cerata, the finger-like growths on their backs.'],
+ lettuceslug:['What does the lettuce sea slug do with the chloroplasts of the algae it eats?','Keeps them in its own cells and photosynthesises with them','Uses them to glow in the dark','Spits them back out','Stealing chloroplasts like this is called kleptoplasty.'],
+ trichodesmium:['Besides photosynthesis, what can Trichodesmium do?','Turn nitrogen gas from the air into food (fix nitrogen)','Make glass shells','Sting fish','Nitrogen fixers feed nitrogen into nutrient-poor tropical seas.'],
+ pederson:['What does a cleaner shrimp eat?','Parasites and dead skin picked off fish','Living coral','Sea urchins','Fish line up at cleaning stations and let the shrimp clean them. Both sides gain, which is called mutualism.'],
+ zoox:['What do zooxanthellae give the coral they live inside?','Sugars made by photosynthesis','Stinging cells','Venom','In return the coral gives them shelter, light and nutrients from its waste.'],
+ noctiluca:['Why can sea sparkle make breaking waves glow at night?','It makes its own light when the water is disturbed','It reflects moonlight','It is radioactive','Light made by living things is called bioluminescence.'],
+ cots:['Why are crown-of-thorns starfish outbreaks a problem for reefs?','They eat living coral and can strip large areas of reef','They squirt ink that blinds fish','They eat all the sharks','They push their stomach out over the coral and digest it. Outbreaks may be helped by nutrient runoff, which feeds their larvae.'],
+ glaucus:['What does the blue dragon sea slug eat?','Bluebottles and other floating hydrozoans','Kelp','Sand','It keeps the bluebottle\'s unfired stinging cells and uses them for its own defence.'],
+ bluebottle:['A bluebottle looks like one jellyfish. What is it really?','A colony of many specialised members working together','One giant single cell','A floating plant','Some members make the float, some sting and catch food, and others digest it.'],
+ loggerhead:['What does a loggerhead turtle eat?','Jellyfish, crabs, sea urchins, snails and clams','Only seagrass','Only plankton','Its big head holds strong jaw muscles that crush shells.'],
+ portjackson:['What does the Port Jackson shark eat?','Sea urchins, crabs, molluscs and small fish','Only plankton','Kelp','Its flat back teeth grind up shells.'],
+};
+/* One question per place, by LEVELS index (10 ponds, then 5 ocean habitats), plus the two muds. Facts match the briefing cards. */
+const QB_PLACE=[
+ ['Why is the water in a nutrient-poor (oligotrophic) lake so clear?','Few nutrients means few algae can grow','Fish drink the cloudy water','The water is too cold for any life','Algae make water green and cloudy. With little nitrogen and phosphorus, few algae grow.'],
+ ['Why are shaded lily ponds often low in oxygen?','Shade means fewer algae photosynthesise, and leaves slow gas exchange with the air','Lily pads breathe in all the oxygen','Shade makes the water salty','Algae make oxygen only in light. Floating leaves also cover the surface where air mixes in.'],
+ ['Where do most bacteria in a stream live?','In slimy biofilms stuck to stones','Floating freely in the water','In the air above the stream','In a biofilm, bacteria glue themselves down and let the current bring food past them.'],
+ ['Why do algae stop making oxygen at night?','Photosynthesis needs light','The algae fall asleep','The water gets too cold','At night algae still use oxygen to respire, but they cannot make any until morning.'],
+ ['In an algal bloom fed by fertiliser, what happens to oxygen at night?','It crashes, because algae and decomposers use it up','It rises, because algae keep photosynthesising','It stays exactly the same','This is eutrophication. It can leave dead zones where fish suffocate.'],
+ ['What do decomposers release when they break down dead leaves?','Nutrients such as ammonium that other life can use','Plastic','Pure oxygen','Decomposers recycle nutrients. Without them nitrogen and phosphorus would stay locked in dead leaves.'],
+ ['What is chemosynthesis?','Making food with energy from chemicals instead of light','Making food from sunlight','Eating other cells','Iron bacteria like Gallionella make food using energy from rusting dissolved iron.'],
+ ['This lake has plenty of nitrogen but very little phosphorus. What limits how much algae can grow?','Phosphorus, the limiting nutrient','Nitrogen','The total of all nutrients together','Growth is limited by the scarcest nutrient, not the total.'],
+ ['What is a parasite?','A living thing that lives on or in a host and harms it','A predator that kills and eats its prey at once','A plant that makes its own food','Ich and the fish louse are parasites of fish.'],
+ ['What do denitrifying bacteria turn nitrate into when oxygen is missing?','Nitrogen gas','Ammonium','Sugar','Nitrifiers make nitrate using oxygen. Denitrifiers turn it into nitrogen gas, which bubbles away into the air.'],
+ ['Ochre sea stars were removed from a rocky shore, and mussels crowded out most other species. What is the sea star called?','A keystone species','An invasive species','A producer','Robert Paine showed in the 1960s that one predator can hold a whole community together.'],
+ ['How do reef sponges feed?','By filtering bacteria and dissolved food out of the water','By photosynthesis only','By catching fish with tentacles','In nutrient-poor reef water, sponges turn dissolved food into cells other animals can eat.'],
+ ['Why do corals turn white (bleach) when the water gets too hot?','They push out the algae living in their cells','Salt crystals cover them','Their skeletons melt','Corals get most of their food from those algae, so bleached corals can starve.'],
+ ['How does the Irukandji jellyfish sting?','With stinging cells (cnidocytes) on its tentacles','With a stinger on its tail','With poison teeth','Hydra, corals and jellyfish all belong to the Cnidaria, the animals with stinging cells.'],
+ ['How do cuttlefish change colour so fast?','Muscles pull open millions of tiny pigment sacs called chromatophores','They swallow coloured food','Their blood changes colour','They can match their background in under a second, even though they are thought to be colour-blind.'],
+];
+const QB_SUB={sub:['Which microbes live in the oxygen-free mud under a pond?','Microbes that breathe nitrate or sulphate instead, or ferment','Only algae that need sunlight','None: nothing can live without oxygen','A Winogradsky column shows these layers: oxygen-lovers on top, sulphur bacteria at the bottom.'],
+ subO:['A few millimetres down in ocean mud the oxygen is gone. Which microbes take over?','Sulphate-reducing bacteria','Algae that photosynthesise','None: the mud is lifeless','Seawater is rich in sulphate. Its reduction makes the black, rotten-egg layer.']};
+const DOMAIN_WHY={Bacteria:'Bacteria are single cells with no nucleus.',Archaea:'Archaea are single cells with no nucleus, but their membranes and genes differ from bacteria.',Eukaryota:'Eukaryotes have a nucleus and organelles such as mitochondria. Protists, algae, plants, fungi and animals are all eukaryotes.'};
+const PHY_GLOSS={Pseudomonadota:'a huge, varied group of bacteria that was called Proteobacteria until 2021',Arthropoda:'animals with jointed legs and a hard outer skeleton, like insects, crabs and copepods',Ciliophora:'the ciliates, single cells covered in beating cilia',Chlorophyta:'green algae',Cyanobacteriota:'the cyanobacteria, bacteria that photosynthesise and make oxygen',Bacillariophyta:'the diatoms, algae in glass shells',Amoebozoa:'amoebas that crawl with blunt, lobe-shaped pseudopods',Charophyta:'the green algae most closely related to land plants',Bacillota:'mostly Gram-positive bacteria, many of them spore makers, once called Firmicutes',Euglenozoa:'flagellates such as Euglena and trypanosomes',Actinomycetota:'Gram-positive bacteria, once called Actinobacteria, that make most natural antibiotics',Ochrophyta:'golden and brown algae and their relatives',Dinoflagellata:'the dinoflagellates, algae with two flagella that make them spin as they swim',Nitrospirota:'bacteria that include important nitrite oxidisers',Bacteroidota:'bacteria that are experts at breaking down big molecules like cellulose',Tardigrada:'the water bears',Rotifera:'the rotifers, tiny animals with a crown of cilia',Percolozoa:'amoeboflagellates that can switch between a crawling amoeba and a swimming form',Thermodesulfobacteriota:'bacteria that include many sulphate breathers',Campylobacterota:'curved and spiral bacteria such as Campylobacter',Mollusca:'soft-bodied animals such as snails, sea slugs, clams and cuttlefish',Echinodermata:'spiny-skinned sea animals with five-part bodies, like sea stars and urchins',Chordata:'animals with a nerve cord along the back, including fish, turtles and sea squirts',Cnidaria:'animals with stinging cells, like Hydra, jellyfish and corals',Porifera:'the sponges',Annelida:'the segmented worms'};
+/* phyla that some systems nest inside each other, so neither may be a wrong answer for the other */
+const PHY_NEAR={Myzozoa:['Dinoflagellata'],Dinoflagellata:['Myzozoa'],Ochrophyta:['Bacillariophyta'],Bacillariophyta:['Ochrophyta']};
+const clsShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const clsTax=k=>{const C=cardData(k);return C?C.tax.split('|').map(v=>v.replace(/^~/,'')):null};
+function cardQuestion(key){const name=cardName(key,cardsKilled[key]);const H=QB_CARD[key];
+  if(H)return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:H[0],right:H[1],wrong:[H[2],H[3]],why:H[4]};
+  const t=clsTax(key);if(!t)return null;
+  const path=t[0]+' › '+t[1]+' › '+t[2];
+  if((CLS.gen++)%2===0){const D=t[0];return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:'Which domain of life does '+name+' belong to?',right:D,wrong:['Bacteria','Archaea','Eukaryota'].filter(x=>x!==D).slice(0,2),why:(DOMAIN_WHY[D]||'')+' Its classification: '+path+'.'}}
+  const P=t[2],near=PHY_NEAR[P]||[],taxa=cardKeys().map(clsTax).filter(x=>x&&x[2]!==P&&!near.includes(x[2])),phyla=f=>[...new Set(taxa.filter(f).map(x=>x[2]))];
+  let pool=phyla(x=>x[0]===t[0]&&x[1]===t[1]);if(pool.length<2)pool=phyla(x=>x[0]===t[0]);if(pool.length<2)pool=phyla(()=>true);
+  return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:'Which phylum does '+name+' belong to?',right:P,wrong:clsShuffle(pool).filter((x,i,a)=>!a.slice(0,i).some(y=>(PHY_NEAR[y]||[]).includes(x))).slice(0,2),why:name+' is in the phylum '+P+(PHY_GLOSS[P]?', '+PHY_GLOSS[P]:'')+'. Its classification: '+path+'.'}}
+function placeQuestion(id){const H=id[0]==='p'?QB_PLACE[+id.slice(1)]:QB_SUB[id];if(!H)return null;const i=id[0]==='p'?+id.slice(1):-1;
+  const nm=i>=0?LEVELS[i].name+' · '+ENV[i].env:(id==='subO'?ENV_SUB_O.env:ENV_SUB.env);return {id:'p:'+id,kind:'place',topic:'Place: '+nm,q:H[0],right:H[1],wrong:[H[2],H[3]],why:H[4]}}
+/* ----- the quiz card ----- */
+const clsCSS=document.createElement('style');clsCSS.textContent=`
+.quizcard{max-width:540px}.quizcard h2{font-family:var(--f-display);font-weight:600;font-size:21px;margin:0;line-height:1.25;color:var(--ink);text-wrap:balance}
+.qzopts{display:grid;gap:8px}.qzopts button{justify-self:stretch;text-align:left;background:#fff;font-size:14px;padding:9px 12px;line-height:1.35;display:flex;gap:10px;align-items:baseline}
+.qzopts button kbd{font-family:var(--f-data);font-size:11px;border:1.5px solid var(--line);border-radius:5px;padding:0 5px;background:var(--paper-solid)}
+.qzopts button.right{background:#c9f0d2;border-color:#1d7a4a;box-shadow:2px 2px 0 #1d7a4a}.qzopts button.wrong{background:#ffd9d0;border-color:#b23a2a;box-shadow:2px 2px 0 #b23a2a}
+.qzopts button[disabled]{cursor:default}.qzres{font-family:var(--f-display);font-weight:600;font-size:16px}.qzres.ok{color:#1d7a4a}.qzres.no{color:#b23a2a}
+.clsrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.clsrow input[type=text]{font:14px var(--f-body);background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:6px 9px;width:min(240px,100%)}
+.clsrow input[type=checkbox]{width:20px;height:20px}
+#clsBadge{font-weight:700;color:var(--teal)}
+.rpcard{max-width:820px}.rp{display:grid;gap:12px;font-size:13.5px}.rp h2{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0}
+.rp table{width:100%;border-collapse:collapse;font-size:12.5px}.rp th,.rp td{text-align:left;padding:5px 6px;border-bottom:1.5px solid rgba(34,52,60,.15);vertical-align:top}.rp th{color:var(--dim);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.rp .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.rp .stat{border:1.5px solid rgba(34,52,60,.3);border-radius:10px;padding:7px 9px;background:#fff}.rp .stat b{display:block;font-family:var(--f-display);font-size:20px}
+.rp .ok{color:#1d7a4a;font-weight:700}.rp .no{color:#b23a2a;font-weight:700}.rp .tw{overflow-x:auto}
+#clsPrint{display:none}
+@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}body.clsprinting>*{display:none!important}body.clsprinting>#clsPrint{display:block!important;padding:0 8mm;color:#000}
+  #clsPrint .rp{font-size:11pt}#clsPrint .stat{border-color:#999}#clsPrint tr{break-inside:avoid}}
+`;document.head.appendChild(clsCSS);
+function clsEl(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+document.body.appendChild(clsEl(`<div id="quizPop" class="overlay" hidden><div class="card quizcard" role="dialog" aria-label="Quiz question">
+  <span class="lbl" id="qzTag"></span><h2 id="qzQ"></h2><div class="qzopts" id="qzOpts"></div>
+  <p class="qzres" id="qzRes" hidden></p><p id="qzWhy" hidden></p><button id="qzGo" hidden>Keep playing</button></div></div>`));
+document.body.appendChild(clsEl(`<div id="classPop" class="overlay" hidden><div class="card" role="dialog" aria-label="Classroom mode" style="max-width:520px">
+  <h1 style="font-size:28px">Classroom mode</h1>
+  <p>For teachers and home-schoolers. There is no game over: a cell that would die is healed and pushed to safety instead, so nothing is lost. After each new field card, and a little while into each pond, the player answers one short question. Every answer goes into a progress report you can print or download.</p>
+  <label class="clsrow"><input type="checkbox" id="clsOn"><b>Classroom mode on</b></label>
+  <div class="clsrow"><label for="clsName" class="lbl">Student</label><input type="text" id="clsName" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Student name for the report"></div>
+  <div class="seedrow"><button id="clsReport">Progress report</button><button class="ghost" id="clsReset">Start a new student</button><button class="ghost" id="clsDone">Done</button></div>
+  <p class="note" id="clsResetNote" hidden></p>
+  <p class="note">Saved only on this device. Nothing is sent anywhere and no account is needed. For a new student on a shared device, press Start a new student and then New game.</p></div></div>`));
+document.body.appendChild(clsEl(`<div id="reportPop" class="overlay" hidden><div class="card rpcard" role="dialog" aria-label="Progress report">
+  <div class="evohead"><h2>Progress report</h2><button class="ghost" id="rpClose">Close</button></div>
+  <div id="rpBody"></div>
+  <div class="seedrow"><button id="rpPrint">Print or save as PDF</button><button class="ghost" id="rpHtml">Download report</button><button class="ghost" id="rpCsv">Download answers (CSV)</button></div></div></div>`));
+document.body.appendChild(clsEl('<div id="clsPrint"></div>'));
+OVS.unshift('reportPop','classPop','quizPop');
+let quizCur=null;const quizQ=[];let placePend=null;
+function quizShow(Q){quizCur=Object.assign({},Q,{opts:clsShuffle([{t:Q.right,ok:1},...Q.wrong.map(t=>({t,ok:0}))]),done:false});
+  $('qzTag').textContent='Quiz · '+Q.topic;$('qzQ').textContent=Q.q;$('qzRes').hidden=true;$('qzWhy').hidden=true;$('qzGo').hidden=true;
+  $('qzOpts').innerHTML=quizCur.opts.map((o,i)=>`<button data-qz="${i}"><kbd>${i+1}</kbd><span>${esc(o.t)}</span></button>`).join('');
+  $('qzOpts').querySelectorAll('[data-qz]').forEach(b=>b.addEventListener('click',()=>quizPick(+b.dataset.qz)));
+  $('quizPop').hidden=false;syncPause();setTimeout(()=>{const b=$('qzOpts').querySelector('button');if(b)b.focus()},50)}
+function quizPick(i){const Q=quizCur;if(!Q||Q.done||!Q.opts[i])return;Q.done=true;const ok=!!Q.opts[i].ok;
+  $('qzOpts').querySelectorAll('[data-qz]').forEach((b,k)=>{b.disabled=true;if(Q.opts[k].ok)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+  const bonus=ok?15:0;if(bonus){S.nt+=bonus;try{refreshEvo()}catch(e){}}
+  $('qzRes').textContent=ok?'Correct! +'+bonus+' nt':'Not quite. The answer is: '+Q.right;$('qzRes').className='qzres '+(ok?'ok':'no');$('qzRes').hidden=false;
+  $('qzWhy').textContent=Q.why;$('qzWhy').hidden=!Q.why;$('qzGo').hidden=false;setTimeout(()=>$('qzGo').focus(),50);sfx(ok?'evolve':'eat');
+  CLS.asked[Q.id]=1;CLS.log.push({t:Date.now(),kind:Q.kind,topic:Q.topic,q:Q.q,pick:Q.opts[i].t,ans:Q.right,ok:ok?1:0});clsSave()}
+function quizClose(){if(quizCur&&!quizCur.done)return;$('quizPop').hidden=true;quizCur=null;syncPause();setTimeout(maybeOpenLvl,200)}
+$('qzGo').addEventListener('click',quizClose);
+function quizReady(){return CLS.on&&S.started&&!S.dead&&!S.levelDone&&player&&!topOverlay()&&!(tut.on&&!$('tut').hidden)}
+function quizPump(){if(!CLS.on)return;if(S.started&&S.sub&&!placePend){const id=isOcean()?'subO':'sub';if(!CLS.asked['p:'+id])placePend={id,due:CLS.secs+15}}
+  if(placePend&&CLS.secs>=placePend.due){const Q=CLS.asked['p:'+placePend.id]?null:placeQuestion(placePend.id);placePend=null;if(Q&&!quizQ.some(q=>q.id===Q.id))quizQ.push(Q)}
+  if(quizQ.length&&quizReady()){const Q=quizQ.shift();if(!CLS.asked[Q.id])quizShow(Q)}}
+setInterval(quizPump,700);
+setInterval(()=>{if(CLS.on&&S.started&&!paused&&!document.hidden){CLS.secs++;if(CLS.secs%15===0)clsSave()}},1000);
+/* a field card that closes queues its question; shown at once if nothing else is open */
+let clsLastCard=null;
+new MutationObserver(()=>{if(!$('killCard').hidden||!clsLastCard)return;const c=clsLastCard;clsLastCard=null;if(!CLS.on||c.fromGuide||CLS.asked['c:'+c.key])return;
+  const Q=cardQuestion(c.key);if(!Q)return;if(quizReady())quizShow(Q);else if(!quizQ.some(q=>q.id===Q.id))quizQ.push(Q)}).observe($('killCard'),{attributes:true,attributeFilter:['hidden']});
+/* ----- hooks into the game ----- */
+{const orig=showCard;showCard=function(key,ref,fromGuide){clsLastCard={key,fromGuide:!!fromGuide};if(CLS.on&&!fromGuide){CLS.seen[key]=1;clsSave()}return orig(key,ref,fromGuide)}}
+/* a new student on a shared device still meets each card once, even if this device collected it before */
+{const orig=cardKill;cardKill=function(kind,boss){const key=cardKeyOf(kind,boss),had=!!(key&&cardsKilled[key]);orig(kind,boss);
+  if(CLS.on&&key&&had&&!CLS.seen[key]&&!cardQ.some(q=>q.key===key)){CLS.seen[key]=1;clsSave();cardQ.push({key,ref:cardsKilled[key]})}}}
+{const orig=showBrief;showBrief=function(){const r=orig.apply(this,arguments);if(CLS.on){const i=LI();if(!CLS.places.includes(i))CLS.places.push(i);CLS.maxLv=Math.max(CLS.maxLv||0,level);clsSave();
+  if(!CLS.asked['p:p'+i])placePend={id:'p'+i,due:CLS.secs+20}}return r}}
+{const orig=maybeOpenLvl;maybeOpenLvl=function(){if(!$('quizPop').hidden||!$('classPop').hidden||!$('reportPop').hidden)return;return orig()}}
+function clsRescue(msg,att){if(S.dead||!player)return;CLS.rescues++;clsSave();player.hp=100;player.eater=null;S.iframe=Math.max(S.iframe||0,2.5);player.flash=1;
+  if(att&&Number.isFinite(att.x)){const d=Math.hypot(player.x-att.x,player.z-att.z)||1,push=(att.r||1)+player.r+3;player.x=clamp(att.x+(player.x-att.x)/d*push,2,WORLD-2);player.z=clamp(att.z+(player.z-att.z)/d*push,2,WORLD-2)}
+  floatText(player.x,player.z,'SAVED',true);toast(msg+' Classroom mode has no game over, so you were healed and pushed clear.',3.2);sfx('lunge')}
+{const orig=killPlayer;killPlayer=function(msg){if(CLS.on)return clsRescue(msg);return orig(msg)}}
+{const orig=startEngulf;startEngulf=function(big,small){if(CLS.on&&small===player&&!big.remote&&!(S.iframe>0)&&!S.dead){clsRescue(big.kind==='amoeba'?'Nearly swallowed by an amoeba!':'Nearly swallowed by a bigger cell!',big);return}return orig(big,small)}}
+/* ----- teacher panel ----- */
+function clsRender(){$('clsOn').checked=!!CLS.on;if($('clsName').value!==CLS.student)$('clsName').value=CLS.student||'';$('clsBadge').hidden=!CLS.on;$('pReport').hidden=!CLS.on}
+function openClass(on){$('classPop').hidden=!on;$('clsResetNote').hidden=true;clsResetArm=0;if(on)clsRender();syncPause();if(on)setTimeout(()=>$('clsOn').focus(),50)}
+let clsResetArm=0;
+$('clsOn').addEventListener('change',e=>{CLS.on=e.target.checked;if(CLS.on&&!CLS.since)CLS.since=Date.now();clsSave();clsRender()});
+$('clsName').addEventListener('input',e=>{CLS.student=String(e.target.value).replace(/[\u0000-\u001f]/g,'').slice(0,40);clsSave()});
+$('clsReset').addEventListener('click',()=>{if(!clsResetArm){clsResetArm=1;$('clsResetNote').textContent='Press Start a new student again to clear '+(CLS.student?CLS.student+'\'s':'this')+' report. Download it first if you want to keep it.';$('clsResetNote').hidden=false;$('clsReset').textContent='Yes, clear the report';return}
+  Object.assign(CLS,{student:'',since:Date.now(),secs:0,rescues:0,asked:{},seen:{},log:[],places:[],maxLv:0,gen:0});clsSave();clsResetArm=0;$('clsReset').textContent='Start a new student';$('clsResetNote').textContent='Cleared. Type the new student\'s name, then start a New game.';clsRender();$('clsName').focus()});
+$('clsDone').addEventListener('click',()=>openClass(false));$('clsReport').addEventListener('click',()=>openReport(true));
+{const b=document.createElement('button');b.className='ghost';b.id='clsBtn';b.textContent='Classroom';b.addEventListener('click',()=>openClass(true));$('guideBtn1').insertAdjacentElement('afterend',b);
+  const n=document.createElement('p');n.className='note';n.id='clsBadge';n.textContent='Classroom mode is on: no game over, with quiz questions and a progress report.';b.parentNode.insertAdjacentElement('afterend',n);
+  const p=document.createElement('button');p.className='ghost';p.id='pReport';p.textContent='Progress report';p.addEventListener('click',()=>openReport(true));$('pGuide').insertAdjacentElement('afterend',p)}
+/* ----- progress report ----- */
+const fmtDate=t=>{try{return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch(e){return ''}};
+function clsStats(){const sv=LS.get('pd-save1',null);const lv=Math.max(CLS.maxLv||0,S.started?level:0);
+  const spAll=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w),keys=cardKeys();
+  const form=S.started&&player?stName(player.parts):sv&&sv.snap?stName(sv.snap.parts):'Not started';
+  const L=CLS.log,ok=L.filter(a=>a.ok).length,by=k=>{const a=L.filter(x=>x.kind===k);return [a.filter(x=>x.ok).length,a.length]};
+  return {lv,place:placeName(lv)+', '+LEVELS[LIof(lv)].name,form,species:guideSeen.filter(k=>spAll.includes(k)).length,spAll:spAll.length,cards:keys.filter(k=>cardsKilled[k]).length,seenCards:Object.keys(CLS.seen).length,cardAll:keys.length,ok,n:L.length,card:by('card'),place2:by('place')}}
+function reportHTML(){const s=clsStats(),pc=(a,b)=>b?Math.round(a/b*100)+'%':'–',mins=Math.round(CLS.secs/60);
+  const rows=CLS.log.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.topic)}</td><td>${esc(a.q)}</td><td>${esc(a.pick)}</td><td>${a.ok?'<span class="ok">✓ correct</span>':'<span class="no">✗</span> '+esc(a.ans)}</td></tr>`).join('');
+  const places=CLS.places.slice().sort((a,b)=>a-b).map(i=>`<li><b>${esc(LEVELS[i].name)}</b>: ${esc(ENV[i].env)}</li>`).join('');
+  return `<div class="rp"><div><h2>Grocel progress report</h2><p class="note">Student: <b>${esc(CLS.student||'(no name entered)')}</b> · Report made ${esc(fmtDate(Date.now()))} · Classroom mode since ${esc(fmtDate(CLS.since))}</p></div>
+  <div class="stats"><div class="stat"><b>${s.n?s.ok+' / '+s.n:'0'}</b>quiz questions right (${pc(s.ok,s.n)})</div><div class="stat"><b>${pc(s.card[0],s.card[1])}</b>living things and taxonomy (${s.card[0]} of ${s.card[1]})</div><div class="stat"><b>${pc(s.place2[0],s.place2[1])}</b>habitats and ecology (${s.place2[0]} of ${s.place2[1]})</div><div class="stat"><b>${mins} min</b>time played in classroom mode</div></div>
+  <div class="stats"><div class="stat"><b>${esc(s.place)}</b>furthest place reached</div><div class="stat"><b>${esc(s.form)}</b>current body plan</div><div class="stat"><b>${s.seenCards}</b>field cards read in classroom mode (${s.cards} of ${s.cardAll} collected on this device)</div><div class="stat"><b>${s.species} of ${s.spAll}</b>species found on this device</div></div>
+  ${places?`<div><h2 style="font-size:16px">Habitats visited</h2><ul style="margin:4px 0 0;padding-left:20px;line-height:1.5">${places}</ul></div>`:''}
+  <div><h2 style="font-size:16px">Answers</h2>${rows?`<div class="tw"><table><thead><tr><th>#</th><th>Topic</th><th>Question</th><th>Answer given</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">No questions answered yet. Questions appear after each new field card and about 20 seconds into each pond.</p>'}</div>
+  <p class="note">Each question is asked once, and the first answer counts. Times knocked out and rescued: ${CLS.rescues}. Made by Grocel on this device; nothing was sent anywhere.</p></div>`}
+function openReport(on){$('reportPop').hidden=!on;if(on)$('rpBody').innerHTML=reportHTML();syncPause();if(on)setTimeout(()=>$('rpClose').focus(),50)}
+$('rpClose').addEventListener('click',()=>openReport(false));
+const clsFile=()=>'grocel-report-'+(CLS.student||'student').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'-'+new Date().toISOString().slice(0,10);
+function clsDownload(name,type,text){try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){toast('This device could not save the file. Try Print instead.',3)}}
+$('rpPrint').addEventListener('click',()=>{$('clsPrint').innerHTML=reportHTML();document.body.classList.add('clsprinting');const done=()=>{document.body.classList.remove('clsprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  try{window.print()}catch(e){toast('Printing is not available here. Use Download report instead.',3)}setTimeout(done,60000)});
+$('rpHtml').addEventListener('click',()=>{const css=clsCSS.textContent.replace(/#clsPrint\{display:none\}/,'');clsDownload(clsFile()+'.html','text/html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grocel progress report</title><style>:root{--ink:#22343c;--dim:#5f7680;--line:#22343c;--teal:#1f9e8f;--f-display:system-ui,sans-serif;--f-body:system-ui,sans-serif;--f-data:ui-monospace,monospace}body{font-family:var(--f-body);color:var(--ink);background:#fff;max-width:900px;margin:24px auto;padding:0 16px}${css}</style></head><body>${reportHTML()}</body></html>`)});
+$('rpCsv').addEventListener('click',()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const head=['Student','Date','Topic','Question','Answer given','Correct answer','Correct'];
+  const lines=[head.map(q).join(',')].concat(CLS.log.map(a=>[CLS.student,new Date(a.t).toISOString(),a.topic,a.q,a.pick,a.ans,a.ok?'yes':'no'].map(q).join(',')));clsDownload(clsFile()+'.csv','text/csv','﻿'+lines.join('\r\n'))});
+/* keys: 1-3 answer, Enter or Esc continues, Esc closes the teacher panels. Runs before the game's own key handler. */
+addEventListener('keydown',e=>{const k=e.key;
+  if(!$('quizPop').hidden){if(/^[1-9]$/.test(k)){quizPick(+k-1)}else if((k==='Enter'||k===' '||k==='Escape')&&quizCur&&quizCur.done){quizClose()}else if(k==='Enter'||k===' '){return}e.preventDefault();e.stopImmediatePropagation();return}
+  if(!$('reportPop').hidden||!$('classPop').hidden){if(k==='Escape'){if(!$('reportPop').hidden)openReport(false);else openClass(false)}if(e.target.tagName!=='INPUT'&&k!=='Enter'&&k!==' '&&k!=='Tab'){e.preventDefault()}e.stopImmediatePropagation()}},true);
+clsRender();
+window.__class={CLS,cardKeys,cardQuestion,placeQuestion,quizShow,quizPick,quizClose,openClass,openReport,reportHTML,QB_CARD,QB_PLACE,get quizQ(){return quizQ},get placePend(){return placePend}};
 
 /* ---------- pause and settings ---------- */
 function openPause(on){if(on&&(!S.started||topOverlay()))return;$('pause').hidden=!on;syncPause();if(on)setTimeout(()=>$('pResume').focus(),50);else setTimeout(maybeOpenLvl,200)}
