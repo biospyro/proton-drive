@@ -33,6 +33,12 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 #stats{top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));padding:6px 9px;width:168px;display:grid;gap:3px;max-height:calc(100% - 170px);overflow-y:auto;border-radius:11px}
 .mrow{display:grid;grid-template-columns:30px 1fr 26px;gap:5px;align-items:center;font-family:var(--f-data);font-size:10.5px}.mrow .lbl{font-size:9.5px;letter-spacing:.04em}.mrow span:last-child{text-align:right}.mrow .bar{height:7px}
 .bar.thin{height:4px;border-width:1px}
+#idRow{grid-template-columns:30px 1fr 32px}#idbar i{background:var(--sky);transition:width .5s}#idRow.full #idbar i{background:#e2b129}#idRow.pulse #idbar{animation:idp .8s}
+@keyframes idp{0%{box-shadow:0 0 0 0 rgba(90,169,230,.9)}100%{box-shadow:0 0 0 8px rgba(90,169,230,0)}}
+#trophyPop{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 12px;border-radius:14px;background:rgba(20,30,36,.92);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateX(130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:300px}
+#trophyPop.show{transform:none}#trophyPop small{display:block;font-family:var(--f-data);font-size:11px;opacity:.75}#trophyPop b{font-family:var(--f-display);font-size:16px}#trCup svg{width:34px;height:34px}
+.cmp{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;font-family:var(--f-data);font-size:11px}.cmp .bar{height:8px}.cmp .bar i{background:var(--sky)}.cmp.full .bar i{background:#e2b129}
+.gitem.troph{grid-template-columns:auto 1fr;gap:10px;align-items:start}.gitem.troph>div{display:grid;gap:3px}.gitem.troph .cup svg{width:30px;height:30px}
 #p2hud{top:calc(64px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));padding:6px 9px;width:168px;display:grid;gap:3px;border-radius:11px}
 #splitLine{position:fixed;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--line);pointer-events:none}
 #stage{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--coral);line-height:1.1;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
@@ -170,6 +176,23 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 @media (max-width:640px){.kcgrid{grid-template-columns:1fr}.kcpics{grid-template-columns:1fr 1fr}.kcard{padding:14px}.kctext h2{font-size:20px}}
 @media (max-height:520px) and (min-width:641px){.kcgrid{grid-template-columns:minmax(0,220px) 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* daily challenge */
+#dailyHud{top:calc(106px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 12px;display:flex;gap:10px;align-items:center;font-family:var(--f-display);font-size:14px;white-space:nowrap;zoom:var(--ui,1)}
+#dailyHud .dclock{font-family:var(--f-data);font-weight:700;min-width:44px;text-align:right}
+#dailyHud.low .dclock{color:var(--berry)}
+#dailyHud .bar{width:70px}
+.dailycard{max-width:520px}
+.dailycard h1{font-size:32px;margin:0}.dailycard h3{margin:0}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.dstats div{border:2px solid var(--line);border-radius:10px;padding:6px 4px;background:#fff}
+.dstats b{display:block;font:700 20px var(--f-display)}
+.dhist{display:grid;gap:3px;font-size:12.5px}
+.dhist div{display:grid;grid-template-columns:72px 1fr auto;gap:8px;border-bottom:1px dashed rgba(34,52,60,.25);padding:2px 0}
+.dhist .w{font-family:var(--f-data);font-weight:700}
+.dscore{font:700 44px var(--f-display);text-align:center;margin:0}
+.dpb{color:var(--berry);font-weight:700;text-align:center}
+#dailyBtn{background:var(--sun)}
+@media (max-width:640px){#dailyHud{top:auto;bottom:calc(230px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <canvas id="gl"></canvas>
@@ -184,6 +207,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div class="mrow" title="Membrane health"><span class="lbl">HP</span><div class="bar" id="hpbar"><i></i></div><span id="sHp">100</span></div>
   <div class="mrow" id="pmfRow" title="Energy"><span class="lbl" id="pmfLbl">PMF</span><div class="bar" id="pmfbar"><i></i></div><span id="sPmf">100</span></div>
   <div class="mrow" id="goalRow" title="Nutrients until the boss appears"><span class="lbl" id="goalLbl">Food</span><div class="bar" id="goalbar"><i></i></div><span id="sGoal">0</span></div>
+  <div class="mrow" id="idRow" title="Species identified in this level"><span class="lbl">ID</span><div class="bar" id="idbar"><i></i></div><span id="sId">0%</span></div>
   <div class="envrow" id="envRow" title="Water test for this pond: light, oxygen, dissolved carbon, nitrogen and phosphorus"><div>☀<div class="bar"><i id="ev0"></i></div></div><div>O₂<div class="bar" id="evO"><i id="ev1"></i></div></div><div>C<div class="bar"><i id="ev2"></i></div></div><div>N<div class="bar"><i id="ev3"></i></div></div><div>P<div class="bar"><i id="ev4"></i></div></div></div>
   <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats">M0 · W0 · D0</span><button class="ghost" id="lvlBadge" hidden style="padding:0 6px;font-size:10.5px">Level up!</button></div>
   <div id="motor" hidden><canvas id="motorc" width="112" height="112"></canvas><div id="motortxt"><b id="sRpm"></b><span id="sDir"></span><span id="sStat"></span></div></div>
@@ -210,6 +234,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 <div id="abil" class="panel"></div>
 <button id="sound" class="ghost panel" title="Music (M)">♪ Music on</button>
 <div id="toast"></div>
+<div id="trophyPop" role="status" aria-live="polite"><span id="trCup"></span><div><small id="trTier">Trophy earned</small><b id="trName"></b></div></div>
 <div id="dmgLayer"></div>
 <div id="tut" class="panel" hidden><b class="step" id="tutStep">1/5</b><span id="tutTxt"></span><button class="ghost" id="tutSkip">Skip</button></div>
 <div id="scale" class="panel" title="Scale bar: real-world size"><div id="scaleBar"></div><span id="scaleTxt">10 µm</span><span id="scaleSub"></span></div>
@@ -652,7 +677,7 @@ const ENV=[
  {env:'Leaf-litter decomposition pond',light:.35,o2:.4,c:.95,n:.5,p:.45,desc:'Fallen leaves rot on the bottom. Decomposers break cellulose into sugars and release ammonium, which feeds everything else.',fact:'Decomposers recycle nutrients. Without them, nitrogen and phosphorus would stay locked in dead leaves.'},
  {env:'Iron spring',light:.6,o2:.55,c:.3,n:.35,p:.3,desc:'Groundwater full of dissolved iron seeps up. Iron bacteria get their energy by rusting it, with no need for light.',fact:'This is chemosynthesis. Gallionella and Leptothrix turn iron(II) into iron(III) for energy, and the orange rust is their waste.'},
  {env:'Hard-water lake, short on phosphorus',light:.95,o2:.85,c:.4,n:.6,p:.12,desc:'Limestone makes the water hard and locks phosphorus into minerals, so algae are starved of it even though nitrogen is plentiful.',fact:'Growth is limited by the scarcest nutrient, not the total. Ecologists call this the limiting nutrient, and here it is phosphorus.'},
- {env:'Weedy channel with fish parasites',light:.7,o2:.75,c:.55,n:.5,p:.5,desc:'Dense weeds shelter fish, and where there are fish there are parasites waiting for a host.',fact:'Many parasites, like Ich and the fish louse, have a free-swimming stage that has to find a host within hours or die.'},
+ {env:'Weedy channel with fish parasites',light:.7,o2:.75,c:.55,n:.5,p:.5,desc:'Dense weeds shelter fish, and where there are fish there are parasites waiting for a host.',fact:'Many parasites, like Ich and the fish louse, have a free-swimming stage that has to find a host within a day or two or die.'},
  {env:'Low-oxygen crayfish burrow',light:.1,o2:.25,c:.8,n:.9,p:.5,desc:'A dark burrow full of waste. Ammonium is high, and nitrifiers and denitrifiers race to process it.',fact:'The nitrogen cycle: nitrifiers turn ammonium into nitrite and then nitrate using oxygen. Denitrifiers turn nitrate into nitrogen gas where oxygen is missing.'},
 ];
 const ENV_SUB={env:'Anoxic sediment',light:0,o2:.05,c:.9,n:.6,p:.55,desc:'Below the mud surface there is no oxygen at all. Microbes here breathe nitrate or sulphate instead, or ferment.',fact:'A Winogradsky column shows this layering: oxygen-lovers at the top, sulphur bacteria at the bottom, purple and green bands in between.'};
@@ -1347,6 +1372,7 @@ function buildPlayer(c){
   if(p.parts.capsule&&st<5){const h=new THREE.Mesh(ell(1.18*(st===0?1.15:1.1),0.65,1.18*(st===0?0.75:1),20,12),softMat(0xffffff,0.2));g.add(h)}
   if(p.parts.cup&&st<4){c.arms=[];for(const sgn of [1,-1]){const a=new THREE.Mesh(GEO.arm,toon(PLAYER_COL));a.position.set(0.55,0,0);a.scale.set(1,1,sgn);a.visible=false;g.add(a);c.arms.push(a)}}
   if((p.parts.cilia&&st<5)||(st>=5&&['pori','tuni'].includes(BRANCH[brOf(p)].k))){const v=new THREE.Mesh(GEO.ring,softMat(0x1f9e8f,0.35));scene.add(v);c.vortex=v}
+  geneDeco(c,g,st);
   hpBar(c,g);c.hpWrap.visible=false;return g}
 function makeCell(kind,x,z,b,parts,extra){
   const c=Object.assign({kind,x,z,vx:0,vz:0,a:rand()*Math.PI*2,b,b0:b,r:radiusOf(b),hp:100,eater:null,eatT:0,flash:0,cool:1+rand()*2,runT:0,tumbleT:0,stun:0,slow:0,hpShow:0,
@@ -1367,8 +1393,8 @@ const geneM=(k,per)=>1+per*((PL.genes&&PL.genes[k])||0);
 const GENEOF={runner:'spd',denitrifier:'regen',swarm:'spd',hunter:'dmg',shooter:'dmg',charger:'dmg',toxic:'dmg',armored:'def',sessile:'def',parasite:'def',filter:'regen',detritivore:'food',nitrifier:'regen',drift:'food'};
 const GENE_OLD={ecoli:'spd',vibrio:'dmg',diph:'dmg',cyano:'food',euglena:'food',diatomC:'def',diatomP:'def',amoeba:'def',paramecium:'spd',didinium:'dmg',cyclops:'dmg'};
 const GENENAME={spd:'4% speed',dmg:'5% damage',def:'5% defence',regen:'5% energy regen',food:'6% food from copepods'};
-function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;tipLater('gene');
-  toast('Gene absorbed from '+sp.name.split(' (')[0]+': +'+GENENAME[g]+'. You have '+Object.keys(PL.gk).length+' genes.',3.2);sfx('evolve');floatText(player.x,player.z,'GENE!',true)}
+function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;tipLater('gene');rebuildPlayer();
+  toast('Gene absorbed from '+sp.name.split(' (')[0]+': +'+GENENAME[g]+(typeof geneTraitName==='function'?', '+geneTraitName(kind):'')+'. You have '+Object.keys(PL.gk).length+' genes.',3.2);sfx('evolve');floatText(player.x,player.z,'GENE!',true)}
 const needXP=L=>3+Math.floor(L/3);
 const WALLS=['Peptidoglycan wall','Cellulose wall','Chitin wall','Silica frustule','Calcite lorica','Sporopollenin armour'];
 const WALLCOL=['#d9c38a','#9fd18b','#c9a16b','#bfe9ff','#f2efe6','#e0b85a'];
@@ -1956,6 +1982,7 @@ function animateCell(c,t,dt){const g=c.g;g.position.set(c.x,0,c.z);g.rotation.y=
   const isP=c===player,run=isP?S.running:c.running!==false;
   if(c.stun>0)g.rotation.y+=Math.sin(t*20)*0.15;
   if(c.flag){const w=(run?1:-1)*(isP?(8+c.parts.stator*2.2):16);for(const f of c.flag){f.tilt.rotation.z+=((run?0.02:0.9)*(f===c.flag[0]?1:-1)-f.tilt.rotation.z)*Math.min(1,dt*8);f.spin.rotation.x+=w*dt}}
+  if(c.geneFx)geneAnim(c,t);
   if(c.whip)c.whip.rotation.y=(c.kind==='euglena'?0:Math.PI)+0.35*Math.sin(t*8);
   if(c.whips)c.whips.forEach((w,k)=>{w.rotation.x=0.4*Math.sin(t*9+k)});
   if(c.spinner)c.spinner.rotation.y+=dt*0.6;
@@ -2142,7 +2169,7 @@ LEVELS.push(
  {name:'Irukandji Shallows',ocean:1,tiles:['#e9dfbf','#a68a60','#6aa860','#c4b89a'],rocks:['#9a9488','#b0a48c','#8c9a94','#a89c8a'],water:'#4cb8c4',goal:700,boss:'loggerhead',sub:'sb4',style:13,design:'creek',flora:'seagrass',weights:[5,1.4,3.2,1.2],blurb:'Warm coastal water off north Queensland, home of the tiny Irukandji box jelly. Bluebottles, blue dragons and sea cucumbers. Boss: the loggerhead turtle.'},
  {name:'Cuttlefish Reef',ocean:1,tiles:['#d8d0b4','#7d6a4e','#8a7a3a','#8e8a80'],rocks:['#7c7a78','#8e8270','#6e7678','#9a8c7a'],water:'#4a9fb4',goal:760,boss:'portjackson',sub:'sb1',style:14,design:'kelp',flora:'kelp',weights:[4.5,1.3,2.8,2.4],blurb:'Rocky reef in Upper Spencer Gulf, South Australia, where giant cuttlefish gather every winter. Kelp, prawns and swimmer crabs. Boss: the Port Jackson shark.'});
 ENV.push(
- {env:'Rocky shore tide pool, Pacific coast',light:.85,o2:.9,c:.4,n:.5,p:.45,desc:'Twice a day the tide drops and this pool is cut off from the sea. When the tide is in, waves bring oxygen and plankton. The water is about 3.5% salt, so freshwater cells would swell and burst here.',fact:'In the 1960s ecologist Robert Paine removed ochre sea stars from a Washington shore, and mussels crowded out most other species. He called the sea star a keystone species.'},
+ {env:'Rocky shore tide pool, Pacific coast',light:.85,o2:.9,c:.4,n:.5,p:.45,desc:'Twice a day the tide drops and this pool is cut off from the sea. When the tide is in, waves bring oxygen and plankton. The water is about 3.5% salt, so freshwater cells would lose water and shrivel here.',fact:'In the 1960s ecologist Robert Paine removed ochre sea stars from a Washington shore, and mussels crowded out most other species. He called the sea star a keystone species.'},
  {env:'Caribbean coral reef with sponge gardens',light:.95,o2:.8,c:.25,n:.15,p:.12,desc:'Warm, crystal-clear water that is very poor in nutrients. Sponges thrive by filtering bacteria and dissolved organic matter that most animals cannot use.',fact:'The sponge loop: sponges soak up dissolved organic carbon and shed cells that other reef animals eat, recycling food in nutrient-poor water.'},
  {env:'Indo-Pacific coral lagoon',light:.9,o2:.75,c:.35,n:.25,p:.2,desc:'A sheltered lagoon behind the reef crest. Sea squirts and sponges coat every hard surface, and colourful sea slugs hunt them.',fact:'Corals get most of their food from algae (zooxanthellae) living inside their cells. When the water gets too hot they expel them and bleach white.'},
  {env:'Tropical coastal shallows, north Queensland',light:.9,o2:.7,c:.45,n:.4,p:.35,desc:'Warm, calm water near the Great Barrier Reef where the Irukandji jellyfish drifts in summer. Rivers bring nutrients that feed plankton blooms.',fact:'Carukia barnesi has a bell about 2 cm wide, yet its sting causes Irukandji syndrome: severe pain, vomiting and dangerously high blood pressure, starting 20 to 40 minutes later.'},
@@ -2581,7 +2608,7 @@ $('tutSkip').addEventListener('click',()=>tutEnd('Tutorial skipped. Press Esc an
 /* ---------- one-time tips ---------- */
 const TIPS={
  swarm:['Swarm!','Some bacteria hunt in flocks, like real myxobacteria and Aeromonas. One is weak, but a swarm can strip you fast. Dodge out, or spear them from range.'],
- parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites need a host within hours or they die.'],
+ parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites must find a host within a day or two or they die.'],
  siphon:['The siphon','That swirling ring is a siphon down into the substratum, the oxygen-free mud under the pond. It is dangerous, but rich.'],
  gene:['Gene absorbed','Eating four of a species can give you one of its genes. Bacteria really do this. It is called horizontal gene transfer, and it is how antibiotic resistance spreads.'],
  symbiont:['Symbionts','Some microbes now follow you and help, by eating waste or making nutrients. Partnerships like this, called symbiosis, are everywhere in nature.'],
@@ -2607,17 +2634,18 @@ function guideTick(){if(!player)return;for(const c of cells){if(c===player||c.re
   if(S.sub)tipLater('sub');
   if(PUFF.some(q=>q.k==='n'&&Math.hypot(q.m.position.x-player.x,q.m.position.z-player.z)<14))tipLater('nitrate');
   if(!stageOf(player)&&player.b>=45&&S.nt>=PARTS[0].cost(0))tipLater('euk')}
-const GTABS=[['cards','Field cards'],['ponds','Places'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='cards';
+const GTABS=[['cards','Field cards'],['trophies','Trophies'],['ponds','Places'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='cards';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderGuide(){$('gTabs').innerHTML=GTABS.map(([k,n])=>`<button class="ghost${k===gTab?' sel':''}" data-g="${k}">${n}</button>`).join('');$('gTabs').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gTab=b.dataset.g;renderGuide()}));
   const sp=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w);$('gCount').textContent=guideSeen.filter(k=>sp.includes(k)).length+' of '+sp.length+' species found';let h='';
   if(gTab==='cards')h=renderCardsTab();
-  else if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span><div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
+  else if(gTab==='trophies')h=renderTrophyTab();
+  else if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span>${completionHTML(i)}<div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
   else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">${q.sci?'<i>'+esc(q.sci)+'</i> · ':''}${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)} · about ${q.len||REAL[q.shape]||'?'}</span><span>${esc(q.blurb||ROLE[q.ai]||'')}</span>${q.diet?'<span class="note">Eats: '+esc(q.diet)+'</span>':''}${cardsKilled[cardKeyOf(k)]?`<button class="ghost" data-card="${cardKeyOf(k)}">Field card</button>`:''}</div>`:`<div class="gitem locked"><b>???</b><span class="m">${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)}</span></div>`}).join('')+'</div>';
   else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) still need checking on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
   else if(gTab==='tips'){const seen=Object.keys(TIPS).filter(k=>tipsSeen.includes(k));h='<div class="glist">'+(seen.length?seen.map(k=>`<div class="gitem"><b>${TIPS[k][0]}</b><span>${TIPS[k][1]}</span></div>`).join(''):'<p class="note">Tips you meet in the game collect here.</p>')+'</div>'}
   else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.'],['Hydra in the sea','True Hydra live only in fresh water. In the ocean you are really playing a hydroid, a marine relative in the same class, Hydrozoa.'],['Branches, not a ladder','Sponges, jellyfish, sea squirts and cuttlefish are separate branches of the animal tree. None of them evolved from another. In the ocean you step down one branch to your chosen target.'],['Sea squirts are our cousins','Tunicates are chordates, so they are closer to you than to any jellyfish. They have no stinging cells.'],['Who eats whom','Sea slugs here hunt the real prey of their species: hydroids, sponges or sea squirts. They ignore forms they do not eat.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
-  $('gBody').innerHTML=h;$('gBody').querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.card,cardsKilled[b.dataset.card],true)))}
+  $('gBody').innerHTML=h;const pg=$('pgShow');if(pg)pg.addEventListener('click',()=>PlayAch.show());$('gBody').querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.card,cardsKilled[b.dataset.card],true)))}
 $('guideBtn1').addEventListener('click',()=>openCodex(true));
 /* ---------- field cards: first-kill species cards ---------- */
 let cardsKilled=LS.get('pd-cards1',{});const cardQ=[];
@@ -2629,7 +2657,7 @@ function cardData(k){if(CARDS[k])return CARDS[k];const q=SP[k]&&SP[k].sci&&SP[k]
 function cardKeys(){const s=new Set(Object.keys(CARDS));for(const k in SP)if(SP[k].sci&&SP[k].tax&&!CARD_OF[k])s.add(k);for(const k in BOSS)if(BOSS[k].sci&&BOSS[k].tax&&!CARD_OF[k])s.add(k);return [...s]}
 function cardKeyOf(kind,boss){const k=boss||kind;if(!k)return null;const c=CARD_OF[k]||k;return cardData(c)?c:null}
 function cardKill(kind,boss){const key=cardKeyOf(kind,boss);if(!key||cardsKilled[key]||cardQ.some(q=>q.key===key))return;
-  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]})}
+  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]});updIdHud();trophyCheck(false)}
 function cardPump(){if(!cardQ.length||!S.started||S.dead>0||topOverlay()||(tut.on&&!$('tut').hidden))return;const q=cardQ.shift();showCard(q.key,q.ref,false)}
 setInterval(cardPump,600);
 function cardName(key,ref){if(ref&&ref.b&&BOSS[ref.b])return BOSS[ref.b].name;if(SP[key])return SP[key].name;return cardData(key).sci}
@@ -2672,6 +2700,212 @@ function renderCardsTab(){const keys=cardKeys().sort((a,b)=>(cardsKilled[a]?0:1)
     const where=SP[k]?'Pond '+(SP[k].lvl+1)+(SP[k].u?' mud':''):'Boss';
     return got?`<button class="ctile" data-card="${k}">${P?`<img src="${P.img}" alt="">`:'<span class="noimg"></span>'}<b>${esc(cardName(k,got))}</b><i>${esc(C.sci)}</i></button>`:`<div class="ctile locked"><b>???</b><span class="m">${where}</span></div>`}).join('')+'</div>'}
 
+/* ---------- classroom mode ----------
+   A teacher-facing mode, switched on from the start screen. It has no fail state: a cell that would die is healed and pushed clear instead,
+   so nothing is ever lost. Each new field card is followed by a short quiz question, and so is each place, about 20 seconds after its
+   briefing. A progress report can be printed (or saved as PDF) and downloaded as HTML or CSV for a teacher. Everything stays in this
+   browser under localStorage pd-class1: no accounts, nothing is sent anywhere. The hooks below wrap existing functions, so the rest
+   of the game does not need to know about classroom mode. */
+const CLS_KEY='pd-class1';
+const CLS=Object.assign({on:false,student:'',since:Date.now(),secs:0,rescues:0,asked:{},seen:{},log:[],places:[],maxLv:0,gen:0},LS.get(CLS_KEY,{}));
+function clsSave(){LS.set(CLS_KEY,CLS)}
+/* Hand-written questions for field cards: [question, right answer, wrong, wrong, why]. Facts match the card blurbs. */
+const QB_CARD={
+ ecoli:['Where do most strains of E. coli normally live?','In the guts of warm-blooded animals','Inside rocks deep underground','Only in hot springs','So finding E. coli in pond water is a sign of sewage or animal droppings nearby.'],
+ vibrio:['Where does Vibrio cholerae live naturally?','In brackish water, often stuck to copepod shells','In dry desert sand','Inside tree sap','Brackish water is a mix of fresh and salt water, such as river mouths. Cholera spreads where drinking water is not clean.'],
+ cyano:['What did cyanobacteria do that changed the Earth\'s air?','They were the first to make oxygen by photosynthesis','They removed all the carbon dioxide','They made the first methane','About 2.7 to 3 billion years ago cyanobacteria began releasing oxygen. Plant chloroplasts are descended from a cyanobacterium.'],
+ euglena:['How does Euglena find light?','A red eyespot shades a light sensor near its flagellum','It smells the sunshine','It follows the water current','As Euglena turns, the eyespot shades the sensor on and off, which tells it which way the light is.'],
+ diatomC:['What are diatom cell walls made of?','Glass (silica)','Wood (cellulose)','Bone (calcium phosphate)','Diatoms build two-part glass shells from silica dissolved in the water.'],
+ diatomP:['What does a diatom need from the water to build its shell?','Dissolved silica','Dissolved iron','Dissolved salt','Diatom shells are made of glass (silica). When silica runs out, diatoms stop growing.'],
+ amoeba:['How does an amoeba eat?','It wraps pseudopods around food and seals it in a food vacuole','It makes food from sunlight','It sucks food through a mouth tube','This swallowing is called phagocytosis. Your white blood cells use the same trick to eat germs.'],
+ paramecium:['What does Paramecium mostly eat?','Bacteria swept into its oral groove by cilia','Copepods','Nothing: it makes food from sunlight','Thousands of beating cilia sweep bacteria into the groove that leads to its "mouth".'],
+ didinium:['What does Didinium hunt?','Paramecium, almost only Paramecium','Small fish','Dissolved sugar','Didinium pins a Paramecium with poison darts and swallows it whole, even when the prey is bigger than itself.'],
+ cyclops:['What kind of animal is a Cyclops copepod?','A tiny crustacean','A tiny insect','A tiny worm','Copepods are crustaceans, relatives of crabs and shrimp. They are probably the most numerous animals on Earth.'],
+ nitrosomonas:['What does Nitrosomonas turn ammonium into?','Nitrite','Nitrogen gas','Sugar','This is the first step of nitrification. Nitrobacter then turns the nitrite into nitrate.'],
+ nitrobacter:['What does Nitrobacter turn nitrite into?','Nitrate','Ammonium','Oxygen','Nitrite is toxic to fish. Nitrate is used by plants and algae as fertiliser.'],
+ bsubtilis:['How does Bacillus subtilis survive when its food runs out?','It builds a tough spore inside itself','It grows a glass shell','It turns into an amoeba','Its spores can survive boiling, drying and radiation for years.'],
+ chlamy:['How does Chlamydomonas swim?','It does breaststroke with two flagella','It squirts water like a jet','It cannot swim at all','Its two flagella are built almost exactly like the cilia in your airways.'],
+ vorticella:['How does Vorticella catch its food?','Its cilia make a whirlpool that pulls bacteria into its mouth','It stings copepods','It photosynthesises','Vorticella stays on its stalk and lets the whirlpool bring bacteria to it.'],
+ daphnia:['What does the water flea Daphnia eat?','Algae and bacteria, sieved out with its legs','Fish eggs','Nothing: it photosynthesises','Daphnia are filter feeders. Lots of Daphnia can graze a pond clear of algae.'],
+ microcystis:['Why are Microcystis blooms dangerous?','Many strains make microcystin, a liver toxin','They eat fish','They make the water boil','In 2014 a Microcystis bloom in Lake Erie shut off the tap water of half a million people in Toledo, Ohio.'],
+ volvoxs:['What is a Volvox?','A ball of thousands of cells that split jobs between swimming and making new colonies','One giant single cell','A tiny shrimp','Most surface cells swim and never reproduce. A few big inside cells make the daughter colonies.'],
+ gallionella:['Where does Gallionella get its energy?','By oxidising (rusting) dissolved iron','From sunlight','By eating other bacteria','The orange rust it leaves behind is its waste. Making food from chemical energy is called chemosynthesis.'],
+ ich:['What does Ich (Ichthyophthirius) infect?','The skin and gills of fish','The roots of water plants','Human lungs','It causes white spot disease, one of the most common fish diseases in aquariums and fish farms.'],
+ naegleria:['What does Naegleria normally eat?','Bacteria','Algae, by photosynthesis','Fish','It eats bacteria in warm water and soil. Very rarely it infects people through the nose, so water for nose rinsing should be boiled first.'],
+ crayfishy:['What does the red swamp crayfish eat?','Almost anything: plants, snails and dead fish','Only algae','Only blood','An animal that eats both plants and animals is an omnivore.'],
+ pelomyxa:['How does Pelomyxa get energy in airless mud?','Partner bacteria living inside it help','Its mitochondria use oxygen','Its chloroplasts use sunlight','Pelomyxa has no working mitochondria, so it relies on bacteria that live inside it.'],
+ stentor:['What happens if a Stentor is cut into pieces?','Each piece with some nucleus regrows into a whole Stentor','All the pieces die','The pieces join into an amoeba','Its long bead-like nucleus spreads through the cell, so many pieces keep enough instructions to regrow.'],
+ rotifer:['What does a rotifer eat?','Bacteria, algae and bits of debris swept in by its crown of cilia','Copepods','Nothing: it photosynthesises','The crown of cilia looks like spinning wheels and pulls a current of food into its mouth.'],
+ tardigrade:['How does a water bear survive drying out?','It curls into a dry "tun" and almost stops its metabolism','It grows a hard shell','It swims to deeper water','A tun can survive for years and come back to life when it gets wet again.'],
+ beggiatoa:['What does Beggiatoa use for energy?','Sulfide from the mud','Sunlight','Dissolved iron','It oxidises sulfide where oxygen from above meets sulfide from below, and stores the sulfur as shiny droplets.'],
+ desulfovibrio:['What does Desulfovibrio breathe instead of oxygen?','Sulfate','Nitrogen gas','Nothing: it holds its breath','It releases hydrogen sulfide, the rotten-egg smell of black pond mud.'],
+ pisaster:['What does the ochre sea star eat?','Mussels, barnacles, snails and limpets','Kelp only','Nothing: it photosynthesises','It pulls mussels open with its tube feet. By eating mussels it keeps space free for many other species.'],
+ purpleurchin:['What happens to kelp forests where sea otters, which eat urchins, disappear?','Urchins multiply and eat the kelp down to bare "urchin barrens"','The kelp grows twice as tall','Nothing changes','Otters keep urchin numbers down. This chain of effects is called a trophic cascade.'],
+ hermissenda:['Hermissenda eats hydroids. What does it do with their stinging cells?','Stores the unfired ones in its back and uses them for defence','Digests them for energy','Spits them out','Sea slugs that steal stinging cells keep them in the tips of their cerata, the finger-like growths on their backs.'],
+ lettuceslug:['What does the lettuce sea slug do with the chloroplasts of the algae it eats?','Keeps them in its own cells and photosynthesises with them','Uses them to glow in the dark','Spits them back out','Stealing chloroplasts like this is called kleptoplasty.'],
+ trichodesmium:['Besides photosynthesis, what can Trichodesmium do?','Turn nitrogen gas from the air into food (fix nitrogen)','Make glass shells','Sting fish','Nitrogen fixers feed nitrogen into nutrient-poor tropical seas.'],
+ pederson:['What does a cleaner shrimp eat?','Parasites and dead skin picked off fish','Living coral','Sea urchins','Fish line up at cleaning stations and let the shrimp clean them. Both sides gain, which is called mutualism.'],
+ zoox:['What do zooxanthellae give the coral they live inside?','Sugars made by photosynthesis','Stinging cells','Venom','In return the coral gives them shelter, light and nutrients from its waste.'],
+ noctiluca:['Why can sea sparkle make breaking waves glow at night?','It makes its own light when the water is disturbed','It reflects moonlight','It is radioactive','Light made by living things is called bioluminescence.'],
+ cots:['Why are crown-of-thorns starfish outbreaks a problem for reefs?','They eat living coral and can strip large areas of reef','They squirt ink that blinds fish','They eat all the sharks','They push their stomach out over the coral and digest it. Outbreaks may be helped by nutrient runoff, which feeds their larvae.'],
+ glaucus:['What does the blue dragon sea slug eat?','Bluebottles and other floating hydrozoans','Kelp','Sand','It keeps the bluebottle\'s unfired stinging cells and uses them for its own defence.'],
+ bluebottle:['A bluebottle looks like one jellyfish. What is it really?','A colony of many specialised members working together','One giant single cell','A floating plant','Some members make the float, some sting and catch food, and others digest it.'],
+ loggerhead:['What does a loggerhead turtle eat?','Jellyfish, crabs, sea urchins, snails and clams','Only seagrass','Only plankton','Its big head holds strong jaw muscles that crush shells.'],
+ portjackson:['What does the Port Jackson shark eat?','Sea urchins, crabs, molluscs and small fish','Only plankton','Kelp','Its flat back teeth grind up shells.'],
+};
+/* One question per place, by LEVELS index (10 ponds, then 5 ocean habitats), plus the two muds. Facts match the briefing cards. */
+const QB_PLACE=[
+ ['Why is the water in a nutrient-poor (oligotrophic) lake so clear?','Few nutrients means few algae can grow','Fish drink the cloudy water','The water is too cold for any life','Algae make water green and cloudy. With little nitrogen and phosphorus, few algae grow.'],
+ ['Why are shaded lily ponds often low in oxygen?','Shade means fewer algae photosynthesise, and leaves slow gas exchange with the air','Lily pads breathe in all the oxygen','Shade makes the water salty','Algae make oxygen only in light. Floating leaves also cover the surface where air mixes in.'],
+ ['Where do most bacteria in a stream live?','In slimy biofilms stuck to stones','Floating freely in the water','In the air above the stream','In a biofilm, bacteria glue themselves down and let the current bring food past them.'],
+ ['Why do algae stop making oxygen at night?','Photosynthesis needs light','The algae fall asleep','The water gets too cold','At night algae still use oxygen to respire, but they cannot make any until morning.'],
+ ['In an algal bloom fed by fertiliser, what happens to oxygen at night?','It crashes, because algae and decomposers use it up','It rises, because algae keep photosynthesising','It stays exactly the same','This is eutrophication. It can leave dead zones where fish suffocate.'],
+ ['What do decomposers release when they break down dead leaves?','Nutrients such as ammonium that other life can use','Plastic','Pure oxygen','Decomposers recycle nutrients. Without them nitrogen and phosphorus would stay locked in dead leaves.'],
+ ['What is chemosynthesis?','Making food with energy from chemicals instead of light','Making food from sunlight','Eating other cells','Iron bacteria like Gallionella make food using energy from rusting dissolved iron.'],
+ ['This lake has plenty of nitrogen but very little phosphorus. What limits how much algae can grow?','Phosphorus, the limiting nutrient','Nitrogen','The total of all nutrients together','Growth is limited by the scarcest nutrient, not the total.'],
+ ['What is a parasite?','A living thing that lives on or in a host and harms it','A predator that kills and eats its prey at once','A plant that makes its own food','Ich and the fish louse are parasites of fish.'],
+ ['What do denitrifying bacteria turn nitrate into when oxygen is missing?','Nitrogen gas','Ammonium','Sugar','Nitrifiers make nitrate using oxygen. Denitrifiers turn it into nitrogen gas, which bubbles away into the air.'],
+ ['Ochre sea stars were removed from a rocky shore, and mussels crowded out most other species. What is the sea star called?','A keystone species','An invasive species','A producer','Robert Paine showed in the 1960s that one predator can hold a whole community together.'],
+ ['How do reef sponges feed?','By filtering bacteria and dissolved food out of the water','By photosynthesis only','By catching fish with tentacles','In nutrient-poor reef water, sponges turn dissolved food into cells other animals can eat.'],
+ ['Why do corals turn white (bleach) when the water gets too hot?','They push out the algae living in their cells','Salt crystals cover them','Their skeletons melt','Corals get most of their food from those algae, so bleached corals can starve.'],
+ ['How does the Irukandji jellyfish sting?','With stinging cells (cnidocytes) on its tentacles','With a stinger on its tail','With poison teeth','Hydra, corals and jellyfish all belong to the Cnidaria, the animals with stinging cells.'],
+ ['How do cuttlefish change colour so fast?','Muscles pull open millions of tiny pigment sacs called chromatophores','They swallow coloured food','Their blood changes colour','They can match their background in under a second, even though they are thought to be colour-blind.'],
+];
+const QB_SUB={sub:['Which microbes live in the oxygen-free mud under a pond?','Microbes that breathe nitrate or sulphate instead, or ferment','Only algae that need sunlight','None: nothing can live without oxygen','A Winogradsky column shows these layers: oxygen-lovers on top, sulphur bacteria at the bottom.'],
+ subO:['A few millimetres down in ocean mud the oxygen is gone. Which microbes take over?','Sulphate-reducing bacteria','Algae that photosynthesise','None: the mud is lifeless','Seawater is rich in sulphate. Its reduction makes the black, rotten-egg layer.']};
+const DOMAIN_WHY={Bacteria:'Bacteria are single cells with no nucleus.',Archaea:'Archaea are single cells with no nucleus, but their membranes and genes differ from bacteria.',Eukaryota:'Eukaryotes have a nucleus and organelles such as mitochondria. Protists, algae, plants, fungi and animals are all eukaryotes.'};
+const PHY_GLOSS={Pseudomonadota:'a huge, varied group of bacteria that was called Proteobacteria until 2021',Arthropoda:'animals with jointed legs and a hard outer skeleton, like insects, crabs and copepods',Ciliophora:'the ciliates, single cells covered in beating cilia',Chlorophyta:'green algae',Cyanobacteriota:'the cyanobacteria, bacteria that photosynthesise and make oxygen',Bacillariophyta:'the diatoms, algae in glass shells',Amoebozoa:'amoebas that crawl with blunt, lobe-shaped pseudopods',Charophyta:'the green algae most closely related to land plants',Bacillota:'mostly Gram-positive bacteria, many of them spore makers, once called Firmicutes',Euglenozoa:'flagellates such as Euglena and trypanosomes',Actinomycetota:'Gram-positive bacteria, once called Actinobacteria, that make most natural antibiotics',Ochrophyta:'golden and brown algae and their relatives',Dinoflagellata:'the dinoflagellates, algae with two flagella that make them spin as they swim',Nitrospirota:'bacteria that include important nitrite oxidisers',Bacteroidota:'bacteria that are experts at breaking down big molecules like cellulose',Tardigrada:'the water bears',Rotifera:'the rotifers, tiny animals with a crown of cilia',Percolozoa:'amoeboflagellates that can switch between a crawling amoeba and a swimming form',Thermodesulfobacteriota:'bacteria that include many sulphate breathers',Campylobacterota:'curved and spiral bacteria such as Campylobacter',Mollusca:'soft-bodied animals such as snails, sea slugs, clams and cuttlefish',Echinodermata:'spiny-skinned sea animals with five-part bodies, like sea stars and urchins',Chordata:'animals with a nerve cord along the back, including fish, turtles and sea squirts',Cnidaria:'animals with stinging cells, like Hydra, jellyfish and corals',Porifera:'the sponges',Annelida:'the segmented worms'};
+/* phyla that some systems nest inside each other, so neither may be a wrong answer for the other */
+const PHY_NEAR={Myzozoa:['Dinoflagellata'],Dinoflagellata:['Myzozoa'],Ochrophyta:['Bacillariophyta'],Bacillariophyta:['Ochrophyta']};
+const clsShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const clsTax=k=>{const C=cardData(k);return C?C.tax.split('|').map(v=>v.replace(/^~/,'')):null};
+function cardQuestion(key){const name=cardName(key,cardsKilled[key]);const H=QB_CARD[key];
+  if(H)return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:H[0],right:H[1],wrong:[H[2],H[3]],why:H[4]};
+  const t=clsTax(key);if(!t)return null;
+  const path=t[0]+' › '+t[1]+' › '+t[2];
+  if((CLS.gen++)%2===0){const D=t[0];return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:'Which domain of life does '+name+' belong to?',right:D,wrong:['Bacteria','Archaea','Eukaryota'].filter(x=>x!==D).slice(0,2),why:(DOMAIN_WHY[D]||'')+' Its classification: '+path+'.'}}
+  const P=t[2],near=PHY_NEAR[P]||[],taxa=cardKeys().map(clsTax).filter(x=>x&&x[2]!==P&&!near.includes(x[2])),phyla=f=>[...new Set(taxa.filter(f).map(x=>x[2]))];
+  let pool=phyla(x=>x[0]===t[0]&&x[1]===t[1]);if(pool.length<2)pool=phyla(x=>x[0]===t[0]);if(pool.length<2)pool=phyla(()=>true);
+  return {id:'c:'+key,kind:'card',topic:'Field card: '+name,q:'Which phylum does '+name+' belong to?',right:P,wrong:clsShuffle(pool).filter((x,i,a)=>!a.slice(0,i).some(y=>(PHY_NEAR[y]||[]).includes(x))).slice(0,2),why:name+' is in the phylum '+P+(PHY_GLOSS[P]?', '+PHY_GLOSS[P]:'')+'. Its classification: '+path+'.'}}
+function placeQuestion(id){const H=id[0]==='p'?QB_PLACE[+id.slice(1)]:QB_SUB[id];if(!H)return null;const i=id[0]==='p'?+id.slice(1):-1;
+  const nm=i>=0?LEVELS[i].name+' · '+ENV[i].env:(id==='subO'?ENV_SUB_O.env:ENV_SUB.env);return {id:'p:'+id,kind:'place',topic:'Place: '+nm,q:H[0],right:H[1],wrong:[H[2],H[3]],why:H[4]}}
+/* ----- the quiz card ----- */
+const clsCSS=document.createElement('style');clsCSS.textContent=`
+.quizcard{max-width:540px}.quizcard h2{font-family:var(--f-display);font-weight:600;font-size:21px;margin:0;line-height:1.25;color:var(--ink);text-wrap:balance}
+.qzopts{display:grid;gap:8px}.qzopts button{justify-self:stretch;text-align:left;background:#fff;font-size:14px;padding:9px 12px;line-height:1.35;display:flex;gap:10px;align-items:baseline}
+.qzopts button kbd{font-family:var(--f-data);font-size:11px;border:1.5px solid var(--line);border-radius:5px;padding:0 5px;background:var(--paper-solid)}
+.qzopts button.right{background:#c9f0d2;border-color:#1d7a4a;box-shadow:2px 2px 0 #1d7a4a}.qzopts button.wrong{background:#ffd9d0;border-color:#b23a2a;box-shadow:2px 2px 0 #b23a2a}
+.qzopts button[disabled]{cursor:default}.qzres{font-family:var(--f-display);font-weight:600;font-size:16px}.qzres.ok{color:#1d7a4a}.qzres.no{color:#b23a2a}
+.clsrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.clsrow input[type=text]{font:14px var(--f-body);background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:6px 9px;width:min(240px,100%)}
+.clsrow input[type=checkbox]{width:20px;height:20px}
+#clsBadge{font-weight:700;color:var(--teal)}
+.rpcard{max-width:820px}.rp{display:grid;gap:12px;font-size:13.5px}.rp h2{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0}
+.rp table{width:100%;border-collapse:collapse;font-size:12.5px}.rp th,.rp td{text-align:left;padding:5px 6px;border-bottom:1.5px solid rgba(34,52,60,.15);vertical-align:top}.rp th{color:var(--dim);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.rp .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.rp .stat{border:1.5px solid rgba(34,52,60,.3);border-radius:10px;padding:7px 9px;background:#fff}.rp .stat b{display:block;font-family:var(--f-display);font-size:20px}
+.rp .ok{color:#1d7a4a;font-weight:700}.rp .no{color:#b23a2a;font-weight:700}.rp .tw{overflow-x:auto}
+#clsPrint{display:none}
+@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}body.clsprinting>*{display:none!important}body.clsprinting>#clsPrint{display:block!important;padding:0 8mm;color:#000}
+  #clsPrint .rp{font-size:11pt}#clsPrint .stat{border-color:#999}#clsPrint tr{break-inside:avoid}}
+`;document.head.appendChild(clsCSS);
+function clsEl(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+document.body.appendChild(clsEl(`<div id="quizPop" class="overlay" hidden><div class="card quizcard" role="dialog" aria-label="Quiz question">
+  <span class="lbl" id="qzTag"></span><h2 id="qzQ"></h2><div class="qzopts" id="qzOpts"></div>
+  <p class="qzres" id="qzRes" hidden></p><p id="qzWhy" hidden></p><button id="qzGo" hidden>Keep playing</button></div></div>`));
+document.body.appendChild(clsEl(`<div id="classPop" class="overlay" hidden><div class="card" role="dialog" aria-label="Classroom mode" style="max-width:520px">
+  <h1 style="font-size:28px">Classroom mode</h1>
+  <p>For teachers and home-schoolers. There is no game over: a cell that would die is healed and pushed to safety instead, so nothing is lost. After each new field card, and a little while into each pond, the player answers one short question. Every answer goes into a progress report you can print or download.</p>
+  <label class="clsrow"><input type="checkbox" id="clsOn"><b>Classroom mode on</b></label>
+  <div class="clsrow"><label for="clsName" class="lbl">Student</label><input type="text" id="clsName" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Student name for the report"></div>
+  <div class="seedrow"><button id="clsReport">Progress report</button><button class="ghost" id="clsReset">Start a new student</button><button class="ghost" id="clsDone">Done</button></div>
+  <p class="note" id="clsResetNote" hidden></p>
+  <p class="note">Saved only on this device. Nothing is sent anywhere and no account is needed. For a new student on a shared device, press Start a new student and then New game.</p></div></div>`));
+document.body.appendChild(clsEl(`<div id="reportPop" class="overlay" hidden><div class="card rpcard" role="dialog" aria-label="Progress report">
+  <div class="evohead"><h2>Progress report</h2><button class="ghost" id="rpClose">Close</button></div>
+  <div id="rpBody"></div>
+  <div class="seedrow"><button id="rpPrint">Print or save as PDF</button><button class="ghost" id="rpHtml">Download report</button><button class="ghost" id="rpCsv">Download answers (CSV)</button></div></div></div>`));
+document.body.appendChild(clsEl('<div id="clsPrint"></div>'));
+OVS.unshift('reportPop','classPop','quizPop');
+let quizCur=null;const quizQ=[];let placePend=null;
+function quizShow(Q){quizCur=Object.assign({},Q,{opts:clsShuffle([{t:Q.right,ok:1},...Q.wrong.map(t=>({t,ok:0}))]),done:false});
+  $('qzTag').textContent='Quiz · '+Q.topic;$('qzQ').textContent=Q.q;$('qzRes').hidden=true;$('qzWhy').hidden=true;$('qzGo').hidden=true;
+  $('qzOpts').innerHTML=quizCur.opts.map((o,i)=>`<button data-qz="${i}"><kbd>${i+1}</kbd><span>${esc(o.t)}</span></button>`).join('');
+  $('qzOpts').querySelectorAll('[data-qz]').forEach(b=>b.addEventListener('click',()=>quizPick(+b.dataset.qz)));
+  $('quizPop').hidden=false;syncPause();setTimeout(()=>{const b=$('qzOpts').querySelector('button');if(b)b.focus()},50)}
+function quizPick(i){const Q=quizCur;if(!Q||Q.done||!Q.opts[i])return;Q.done=true;const ok=!!Q.opts[i].ok;
+  $('qzOpts').querySelectorAll('[data-qz]').forEach((b,k)=>{b.disabled=true;if(Q.opts[k].ok)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
+  const bonus=ok?15:0;if(bonus){S.nt+=bonus;try{refreshEvo()}catch(e){}}
+  $('qzRes').textContent=ok?'Correct! +'+bonus+' nt':'Not quite. The answer is: '+Q.right;$('qzRes').className='qzres '+(ok?'ok':'no');$('qzRes').hidden=false;
+  $('qzWhy').textContent=Q.why;$('qzWhy').hidden=!Q.why;$('qzGo').hidden=false;setTimeout(()=>$('qzGo').focus(),50);sfx(ok?'evolve':'eat');
+  CLS.asked[Q.id]=1;CLS.log.push({t:Date.now(),kind:Q.kind,topic:Q.topic,q:Q.q,pick:Q.opts[i].t,ans:Q.right,ok:ok?1:0});clsSave()}
+function quizClose(){if(quizCur&&!quizCur.done)return;$('quizPop').hidden=true;quizCur=null;syncPause();setTimeout(maybeOpenLvl,200)}
+$('qzGo').addEventListener('click',quizClose);
+function quizReady(){return CLS.on&&S.started&&!S.dead&&!S.levelDone&&player&&!topOverlay()&&!(tut.on&&!$('tut').hidden)}
+function quizPump(){if(!CLS.on)return;if(S.started&&S.sub&&!placePend){const id=isOcean()?'subO':'sub';if(!CLS.asked['p:'+id])placePend={id,due:CLS.secs+15}}
+  if(placePend&&CLS.secs>=placePend.due){const Q=CLS.asked['p:'+placePend.id]?null:placeQuestion(placePend.id);placePend=null;if(Q&&!quizQ.some(q=>q.id===Q.id))quizQ.push(Q)}
+  if(quizQ.length&&quizReady()){const Q=quizQ.shift();if(!CLS.asked[Q.id])quizShow(Q)}}
+setInterval(quizPump,700);
+setInterval(()=>{if(CLS.on&&S.started&&!paused&&!document.hidden){CLS.secs++;if(CLS.secs%15===0)clsSave()}},1000);
+/* a field card that closes queues its question; shown at once if nothing else is open */
+let clsLastCard=null;
+new MutationObserver(()=>{if(!$('killCard').hidden||!clsLastCard)return;const c=clsLastCard;clsLastCard=null;if(!CLS.on||c.fromGuide||CLS.asked['c:'+c.key])return;
+  const Q=cardQuestion(c.key);if(!Q)return;if(quizReady())quizShow(Q);else if(!quizQ.some(q=>q.id===Q.id))quizQ.push(Q)}).observe($('killCard'),{attributes:true,attributeFilter:['hidden']});
+/* ----- hooks into the game ----- */
+{const orig=showCard;showCard=function(key,ref,fromGuide){clsLastCard={key,fromGuide:!!fromGuide};if(CLS.on&&!fromGuide){CLS.seen[key]=1;clsSave()}return orig(key,ref,fromGuide)}}
+/* a new student on a shared device still meets each card once, even if this device collected it before */
+{const orig=cardKill;cardKill=function(kind,boss){const key=cardKeyOf(kind,boss),had=!!(key&&cardsKilled[key]);orig(kind,boss);
+  if(CLS.on&&key&&had&&!CLS.seen[key]&&!cardQ.some(q=>q.key===key)){CLS.seen[key]=1;clsSave();cardQ.push({key,ref:cardsKilled[key]})}}}
+{const orig=showBrief;showBrief=function(){const r=orig.apply(this,arguments);if(CLS.on){const i=LI();if(!CLS.places.includes(i))CLS.places.push(i);CLS.maxLv=Math.max(CLS.maxLv||0,level);clsSave();
+  if(!CLS.asked['p:p'+i])placePend={id:'p'+i,due:CLS.secs+20}}return r}}
+{const orig=maybeOpenLvl;maybeOpenLvl=function(){if(!$('quizPop').hidden||!$('classPop').hidden||!$('reportPop').hidden)return;return orig()}}
+function clsRescue(msg,att){if(S.dead||!player)return;CLS.rescues++;clsSave();player.hp=100;player.eater=null;S.iframe=Math.max(S.iframe||0,2.5);player.flash=1;
+  if(att&&Number.isFinite(att.x)){const d=Math.hypot(player.x-att.x,player.z-att.z)||1,push=(att.r||1)+player.r+3;player.x=clamp(att.x+(player.x-att.x)/d*push,2,WORLD-2);player.z=clamp(att.z+(player.z-att.z)/d*push,2,WORLD-2)}
+  floatText(player.x,player.z,'SAVED',true);toast(msg+' Classroom mode has no game over, so you were healed and pushed clear.',3.2);sfx('lunge')}
+{const orig=killPlayer;killPlayer=function(msg){if(CLS.on)return clsRescue(msg);return orig(msg)}}
+{const orig=startEngulf;startEngulf=function(big,small){if(CLS.on&&small===player&&!big.remote&&!(S.iframe>0)&&!S.dead){clsRescue(big.kind==='amoeba'?'Nearly swallowed by an amoeba!':'Nearly swallowed by a bigger cell!',big);return}return orig(big,small)}}
+/* ----- teacher panel ----- */
+function clsRender(){$('clsOn').checked=!!CLS.on;if($('clsName').value!==CLS.student)$('clsName').value=CLS.student||'';$('clsBadge').hidden=!CLS.on;$('pReport').hidden=!CLS.on}
+function openClass(on){$('classPop').hidden=!on;$('clsResetNote').hidden=true;clsResetArm=0;if(on)clsRender();syncPause();if(on)setTimeout(()=>$('clsOn').focus(),50)}
+let clsResetArm=0;
+$('clsOn').addEventListener('change',e=>{CLS.on=e.target.checked;if(CLS.on&&!CLS.since)CLS.since=Date.now();clsSave();clsRender()});
+$('clsName').addEventListener('input',e=>{CLS.student=String(e.target.value).replace(/[\u0000-\u001f]/g,'').slice(0,40);clsSave()});
+$('clsReset').addEventListener('click',()=>{if(!clsResetArm){clsResetArm=1;$('clsResetNote').textContent='Press Start a new student again to clear '+(CLS.student?CLS.student+'\'s':'this')+' report. Download it first if you want to keep it.';$('clsResetNote').hidden=false;$('clsReset').textContent='Yes, clear the report';return}
+  Object.assign(CLS,{student:'',since:Date.now(),secs:0,rescues:0,asked:{},seen:{},log:[],places:[],maxLv:0,gen:0});clsSave();clsResetArm=0;$('clsReset').textContent='Start a new student';$('clsResetNote').textContent='Cleared. Type the new student\'s name, then start a New game.';clsRender();$('clsName').focus()});
+$('clsDone').addEventListener('click',()=>openClass(false));$('clsReport').addEventListener('click',()=>openReport(true));
+{const b=document.createElement('button');b.className='ghost';b.id='clsBtn';b.textContent='Classroom';b.addEventListener('click',()=>openClass(true));$('guideBtn1').insertAdjacentElement('afterend',b);
+  const n=document.createElement('p');n.className='note';n.id='clsBadge';n.textContent='Classroom mode is on: no game over, with quiz questions and a progress report.';b.parentNode.insertAdjacentElement('afterend',n);
+  const p=document.createElement('button');p.className='ghost';p.id='pReport';p.textContent='Progress report';p.addEventListener('click',()=>openReport(true));$('pGuide').insertAdjacentElement('afterend',p)}
+/* ----- progress report ----- */
+const fmtDate=t=>{try{return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})}catch(e){return ''}};
+function clsStats(){const sv=LS.get('pd-save1',null);const lv=Math.max(CLS.maxLv||0,S.started?level:0);
+  const spAll=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w),keys=cardKeys();
+  const form=S.started&&player?stName(player.parts):sv&&sv.snap?stName(sv.snap.parts):'Not started';
+  const L=CLS.log,ok=L.filter(a=>a.ok).length,by=k=>{const a=L.filter(x=>x.kind===k);return [a.filter(x=>x.ok).length,a.length]};
+  return {lv,place:placeName(lv)+', '+LEVELS[LIof(lv)].name,form,species:guideSeen.filter(k=>spAll.includes(k)).length,spAll:spAll.length,cards:keys.filter(k=>cardsKilled[k]).length,seenCards:Object.keys(CLS.seen).length,cardAll:keys.length,ok,n:L.length,card:by('card'),place2:by('place')}}
+function reportHTML(){const s=clsStats(),pc=(a,b)=>b?Math.round(a/b*100)+'%':'–',mins=Math.round(CLS.secs/60);
+  const rows=CLS.log.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.topic)}</td><td>${esc(a.q)}</td><td>${esc(a.pick)}</td><td>${a.ok?'<span class="ok">✓ correct</span>':'<span class="no">✗</span> '+esc(a.ans)}</td></tr>`).join('');
+  const places=CLS.places.slice().sort((a,b)=>a-b).map(i=>`<li><b>${esc(LEVELS[i].name)}</b>: ${esc(ENV[i].env)}</li>`).join('');
+  return `<div class="rp"><div><h2>Grocel progress report</h2><p class="note">Student: <b>${esc(CLS.student||'(no name entered)')}</b> · Report made ${esc(fmtDate(Date.now()))} · Classroom mode since ${esc(fmtDate(CLS.since))}</p></div>
+  <div class="stats"><div class="stat"><b>${s.n?s.ok+' / '+s.n:'0'}</b>quiz questions right (${pc(s.ok,s.n)})</div><div class="stat"><b>${pc(s.card[0],s.card[1])}</b>living things and taxonomy (${s.card[0]} of ${s.card[1]})</div><div class="stat"><b>${pc(s.place2[0],s.place2[1])}</b>habitats and ecology (${s.place2[0]} of ${s.place2[1]})</div><div class="stat"><b>${mins} min</b>time played in classroom mode</div></div>
+  <div class="stats"><div class="stat"><b>${esc(s.place)}</b>furthest place reached</div><div class="stat"><b>${esc(s.form)}</b>current body plan</div><div class="stat"><b>${s.seenCards}</b>field cards read in classroom mode (${s.cards} of ${s.cardAll} collected on this device)</div><div class="stat"><b>${s.species} of ${s.spAll}</b>species found on this device</div></div>
+  ${places?`<div><h2 style="font-size:16px">Habitats visited</h2><ul style="margin:4px 0 0;padding-left:20px;line-height:1.5">${places}</ul></div>`:''}
+  <div><h2 style="font-size:16px">Answers</h2>${rows?`<div class="tw"><table><thead><tr><th>#</th><th>Topic</th><th>Question</th><th>Answer given</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">No questions answered yet. Questions appear after each new field card and about 20 seconds into each pond.</p>'}</div>
+  <p class="note">Each question is asked once, and the first answer counts. Times knocked out and rescued: ${CLS.rescues}. Made by Grocel on this device; nothing was sent anywhere.</p></div>`}
+function openReport(on){$('reportPop').hidden=!on;if(on)$('rpBody').innerHTML=reportHTML();syncPause();if(on)setTimeout(()=>$('rpClose').focus(),50)}
+$('rpClose').addEventListener('click',()=>openReport(false));
+const clsFile=()=>'grocel-report-'+(CLS.student||'student').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'-'+new Date().toISOString().slice(0,10);
+function clsDownload(name,type,text){try{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){toast('This device could not save the file. Try Print instead.',3)}}
+$('rpPrint').addEventListener('click',()=>{$('clsPrint').innerHTML=reportHTML();document.body.classList.add('clsprinting');const done=()=>{document.body.classList.remove('clsprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  try{window.print()}catch(e){toast('Printing is not available here. Use Download report instead.',3)}setTimeout(done,60000)});
+$('rpHtml').addEventListener('click',()=>{const css=clsCSS.textContent.replace(/#clsPrint\{display:none\}/,'');clsDownload(clsFile()+'.html','text/html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grocel progress report</title><style>:root{--ink:#22343c;--dim:#5f7680;--line:#22343c;--teal:#1f9e8f;--f-display:system-ui,sans-serif;--f-body:system-ui,sans-serif;--f-data:ui-monospace,monospace}body{font-family:var(--f-body);color:var(--ink);background:#fff;max-width:900px;margin:24px auto;padding:0 16px}${css}</style></head><body>${reportHTML()}</body></html>`)});
+$('rpCsv').addEventListener('click',()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const head=['Student','Date','Topic','Question','Answer given','Correct answer','Correct'];
+  const lines=[head.map(q).join(',')].concat(CLS.log.map(a=>[CLS.student,new Date(a.t).toISOString(),a.topic,a.q,a.pick,a.ans,a.ok?'yes':'no'].map(q).join(',')));clsDownload(clsFile()+'.csv','text/csv','﻿'+lines.join('\r\n'))});
+/* keys: 1-3 answer, Enter or Esc continues, Esc closes the teacher panels. Runs before the game's own key handler. */
+addEventListener('keydown',e=>{const k=e.key;
+  if(!$('quizPop').hidden){if(/^[1-9]$/.test(k)){quizPick(+k-1)}else if((k==='Enter'||k===' '||k==='Escape')&&quizCur&&quizCur.done){quizClose()}else if(k==='Enter'||k===' '){return}e.preventDefault();e.stopImmediatePropagation();return}
+  if(!$('reportPop').hidden||!$('classPop').hidden){if(k==='Escape'){if(!$('reportPop').hidden)openReport(false);else openClass(false)}if(e.target.tagName!=='INPUT'&&k!=='Enter'&&k!==' '&&k!=='Tab'){e.preventDefault()}e.stopImmediatePropagation()}},true);
+clsRender();
+window.__class={CLS,cardKeys,cardQuestion,placeQuestion,quizShow,quizPick,quizClose,openClass,openReport,reportHTML,QB_CARD,QB_PLACE,get quizQ(){return quizQ},get placePend(){return placePend}};
+
 /* ---------- pause and settings ---------- */
 function openPause(on){if(on&&(!S.started||topOverlay()))return;$('pause').hidden=!on;syncPause();if(on)setTimeout(()=>$('pResume').focus(),50);else setTimeout(maybeOpenLvl,200)}
 $('pResume').addEventListener('click',()=>openPause(false));$('pGuide').addEventListener('click',()=>openCodex(true));$('pKeys').addEventListener('click',()=>openKeys(true));$('pSet').addEventListener('click',()=>openSettings(true));
@@ -2692,14 +2926,294 @@ $('keysBtn').addEventListener('click',()=>{if(S.started)openPause(true);else ope
 document.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-pl]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');coop=b.dataset.pl==='2'}));
 applyKeys();
 Net.init();
+/* ---------- level completion + trophies ----------
+   A level's roster is every species introduced in that level (its pond or ocean water plus its substratum) and its two bosses.
+   Identifying = getting the field card (first kill). 100% of a level earns its trophy. Trophies live in localStorage pd-troph1
+   and, in the Android app, also unlock the matching Google Play Games achievement (see mobile/README.md). */
+const TIER={b:['Bronze','#c98a4b'],s:['Silver','#aeb9c2'],g:['Gold','#e2b129'],p:['Platinum','#8fd0e4']};
+const rosterCache={};
+function levelRoster(i){if(rosterCache[i])return rosterCache[i];const L=LEVELS[i],ks=new Set();
+  for(const k in SP){const s=SP[k];if(!s.w||s.lvl!==i||(i>=PONDS)!==!!s.o)continue;const c=cardKeyOf(k,null);if(c)ks.add(c)}
+  for(const b of [L.boss,L.sub]){const c=cardKeyOf('boss',b);if(c)ks.add(c)}
+  return rosterCache[i]=[...ks]}
+function levelDone(i){const r=levelRoster(i);return r.filter(k=>cardsKilled[k]).length}
+function levelPct(i){const r=levelRoster(i);return r.length?Math.floor(levelDone(i)/r.length*100):0}
+const lvPlace=i=>(i<PONDS?'Pond '+(i+1):'Ocean '+(i-PONDS+1))+': '+LEVELS[i].name;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const TROPHIES=[...LEVELS.map((L,i)=>({id:'lv'+i,name:L.name+' surveyed',tier:i<5?'b':i<PONDS?'s':'g',lv:i,
+    desc:'Identify every species in '+lvPlace(i)+' ('+levelRoster(i).length+' species, bosses included).'})),
+  {id:'ponds',name:'Freshwater naturalist',tier:'g',desc:'Survey all 10 ponds to 100%.',test:()=>TROPHIES.slice(0,PONDS).every(t=>trophies[t.id])},
+  {id:'ocean',name:'Marine biologist',tier:'g',desc:'Survey all 5 ocean habitats to 100%.',test:()=>TROPHIES.slice(PONDS,PONDS+OCEANS).every(t=>trophies[t.id])},
+  {id:'plat',name:'Master naturalist',tier:'p',desc:'Earn every other trophy.',test:()=>TROPHIES.every(t=>t.id==='plat'||trophies[t.id])}];
+TROPHIES.forEach(t=>t.key=slug(t.name));
+let trophies=LS.get('pd-troph1',{});const trophyQ=[];
+function trophyCheck(quiet){let got=0;for(const t of TROPHIES){if(trophies[t.id])continue;const ok=t.test?t.test():levelPct(t.lv)>=100;if(!ok)continue;
+    trophies[t.id]=Date.now();got=1;if(!quiet)trophyQ.push(t);PlayAch.unlock(t)}
+  if(got)LS.set('pd-troph1',trophies)}
+let trophyT=0;
+function trophyPump(){if(trophyT>0||!trophyQ.length)return;const t=trophyQ.shift(),T=TIER[t.tier];
+  $('trName').textContent=t.name;$('trTier').textContent=T[0]+' trophy earned';$('trCup').innerHTML=CUP;$('trCup').style.color=T[1];$('trophyPop').classList.add('show');
+  try{sfx('evolve')}catch(e){}trophyT=4.2;const tick=()=>{trophyT-=0.2;if(trophyT>0)setTimeout(tick,200);else $('trophyPop').classList.remove('show')};setTimeout(tick,200)}
+setInterval(trophyPump,500);
+/* HUD bar: species identified in the level you are in. */
+let idHudLast='';
+function updIdHud(){const i=LI(),r=levelRoster(i),n=levelDone(i),p=levelPct(i),sig=i+':'+n;if(sig===idHudLast)return;
+  const grew=idHudLast&&idHudLast.split(':')[0]===String(i);idHudLast=sig;
+  $('idbar').firstElementChild.style.width=p+'%';$('sId').textContent=p+'%';$('idRow').title=n+' of '+r.length+' species identified in '+LEVELS[i].name+' (bosses included). 100% earns a trophy.';
+  $('idRow').classList.toggle('full',p>=100);if(grew){$('idRow').classList.remove('pulse');void $('idRow').offsetWidth;$('idRow').classList.add('pulse');toast(n+' of '+r.length+' species identified ('+p+'%)',2)}}
+setInterval(updIdHud,400);
+function completionHTML(i){const r=levelRoster(i),n=levelDone(i),p=levelPct(i);
+  return `<div class="cmp${p>=100?' full':''}"><span>Identified ${n}/${r.length}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b>${trophies['lv'+i]?'<span class="cup" title="Trophy earned" style="color:'+TIER[TROPHIES[i].tier][1]+'">'+CUP+'</span>':''}</div>`}
+const CUP='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" stroke="#22343c" stroke-width="1.4" stroke-linejoin="round" d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.6V17h3v3H8v-3h3v-2.4A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3zM4 8a2 2 0 0 0 2 2h1V8zM20 8h-3v2h1a2 2 0 0 0 2-2z"/></svg>';
+function renderTrophyTab(){const n=TROPHIES.filter(t=>trophies[t.id]).length,all=LEVELS.reduce((a,_,i)=>a+levelRoster(i).length,0),got=LEVELS.reduce((a,_,i)=>a+levelDone(i),0);
+  return `<p class="note">Identify every species in a level, bosses included, to earn its trophy. A species counts once you have its field card. ${n} of ${TROPHIES.length} trophies earned · overall ${all?Math.floor(got/all*100):0}% identified.</p>`+
+  (PlayAch.ready?'<p><button class="ghost" id="pgShow">Google Play achievements</button></p>':'')+
+  '<div class="glist">'+TROPHIES.map(t=>{const has=trophies[t.id],T=TIER[t.tier];
+    return `<div class="gitem troph${has?'':' locked'}"><span class="cup" style="color:${has?T[1]:'#b9c0c4'}">${CUP}</span><div><b>${esc(t.name)}</b><span class="m">${T[0]}${has?' · earned '+new Date(has).toLocaleDateString():''}</span><span>${esc(t.desc)}</span>${t.lv!=null?completionHTML(t.lv):''}</div></div>`}).join('')+'</div>'}
+/* Google Play Games achievements, only inside the Android app and only once the Play Games IDs are filled in (mobile/README.md). */
+const PlayAch={ready:false,signedIn:false,
+  plugin(){const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PlayGames||null},
+  async init(){const P=this.plugin();if(!P)return;try{const s=await P.status();this.ready=!!s.ready;this.signedIn=!!s.signedIn;if(this.ready)for(const t of TROPHIES)if(trophies[t.id])this.unlock(t)}catch(e){}},
+  unlock(t){const P=this.plugin();if(!P||!this.ready)return;P.unlock({key:t.key}).catch(()=>{})},
+  async show(){const P=this.plugin();if(!P)return;try{if(!this.signedIn){const s=await P.signIn();this.signedIn=!!s.signedIn;if(this.signedIn)this.init()}await P.show()}catch(e){toast('Google Play Games is not available right now.',2.5)}}};
+trophyCheck(true);PlayAch.init();
 /* Android app (Capacitor): the Back button works like Esc and closes the app from the start screen; leaving the app pauses the game. */
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App)return;
   const esc=()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));dispatchEvent(new KeyboardEvent('keyup',{key:'Escape'}))};
   App.addListener('backButton',()=>{const t=topOverlay();if(t&&t.id==='start'){App.exitApp();return}if(!t&&S.started&&!S.levelDone){openPause(true);return}esc()});
   App.addListener('pause',()=>{if(S.started&&!S.levelDone&&!topOverlay())openPause(true)})})();
+/* ---------- visible genes: every absorbed gene changes how your cell looks ---------- */
+/* Each gene comes from a species you ate four of. What it adds depends on how that species lives:
+   fast swimmers give an extra flagellum, hunters give spines (extrusomes), toxic species give a glowing toxin sac,
+   armoured species give silica scale plates, nutrient recyclers give glowing metabolic membranes, grazers give storage granules. */
+var GTRAIT_OF={spd:'flag',dmg:'spine',def:'scale',regen:'glow',food:'gran'};
+var GTRAIT_INFO={flag:['Extra flagellum','#3a6f7a','More flagella, more push. Some real bacteria grow dozens.'],
+  spine:['Spines','#a8325e','Extrusomes: spring-loaded darts some protists fire at prey.'],
+  sac:['Toxin sac','#7fdc2a','A vesicle of toxin, like the toxicysts Didinium uses on Paramecium.'],
+  scale:['Silica scales','#9fc8e8','Glass plates like the armour of Mallomonas and testate amoebae.'],
+  glow:['Metabolic membranes','#2fd4be','Folded membranes packed with enzymes, as in nitrifying bacteria.'],
+  gran:['Storage granules','#e0a030','Starch, glycogen or polyphosphate kept for lean times.']};
+var GM=null,GGEO=null;
+function geneTraits(){const n={flag:[],spine:[],sac:[],scale:[],glow:[],gran:[]};
+  for(const k in (PL.gk||{})){const t=traitOfKind(k);if(t)n[t].push(k)}
+  return n}
+function traitOfKind(k){const sp=SP[k];if(!sp)return null;const g=sp.ai?(GENEOF[sp.ai]||'food'):(GENE_OLD[k]||'food');return (sp.ai==='toxic'||k==='diph')?'sac':(GTRAIT_OF[g]||'gran')}
+function geneTraitName(k){const t=traitOfKind(k);return t?'new trait: '+GTRAIT_INFO[t][0].toLowerCase():''}
+function geneInit(){if(GM)return;
+  GM={spine:toonU('#a8325e'),scale:toonU('#d8f0ff',{transparent:true,opacity:0.92}),gran:toonU('#e0a030'),
+    sac:toonU('#b6ff5a',{emissive:new THREE.Color('#3cff1a'),emissiveIntensity:0.6,transparent:true,opacity:0.9}),
+    halo:new THREE.MeshBasicMaterial({color:'#5ff0d8',transparent:true,opacity:0.3,depthWrite:false,blending:THREE.AdditiveBlending}),
+    dot:new THREE.MeshBasicMaterial({color:'#9ffff0'})};
+  GGEO={spine:new THREE.ConeGeometry(0.075,1,6).rotateZ(-Math.PI/2).translate(0.5,0,0),scale:new THREE.CylinderGeometry(0.16,0.16,0.035,6).rotateX(Math.PI/2),
+    gran:new THREE.SphereGeometry(0.07,6,4),sac:new THREE.SphereGeometry(0.17,10,8).scale(1,0.7,1),dot:new THREE.SphereGeometry(0.035,5,3),
+    halo:new THREE.TorusGeometry(1,0.05,5,40).rotateX(Math.PI/2)}}
+var GRIM=[[1.0,0.55],[1.1,0.95],[1.05,1.05],[1.15,1.0],[0.8,0.8],[0.95,0.95]];var GTOP=[0.53,0.36,0.3,0.4,0.28,0.5],GHY=[0.55,0.5,0.45,0.42,0.3,0.5];
+function geneDeco(c,g,st){
+  if(c.geneIM)c.geneIM.forEach(m=>{if(m.dispose)m.dispose()});c.geneIM=[];c.geneFx=false;
+  if(!PL.gk||!Object.keys(PL.gk).length)return;geneInit();
+  const T=geneTraits(),si=Math.min(5,st),rx=GRIM[si][0],rz=GRIM[si][1],ty=GTOP[si],d=new THREE.Object3D();
+  const inst=(geo,mat,n,place)=>{const m=new THREE.InstancedMesh(geo,mat,n);for(let i=0;i<n;i++){d.position.set(0,0,0);d.rotation.set(0,0,0);d.scale.set(1,1,1);place(i,n);d.updateMatrix();m.setMatrixAt(i,d.matrix)}m.frustumCulled=false;g.add(m);c.geneIM.push(m);return m};
+  const nrm=a=>Math.atan2(Math.sin(a)/rz,Math.cos(a)/rx);
+  // extra flagella fan out from the rear
+  const nf=Math.min(4,T.flag.length);for(let k=0;k<nf;k++){const s=(k%2?1:-1)*(1+(k>>1));addFlag(c,g,-rx*0.92,s*rz*0.28,s*0.32,st>=4?0.7:0.85,'#3a6f7a')}
+  // spines on the front half, longer with more hunter genes
+  if(T.spine.length){const n=Math.min(16,4+3*T.spine.length),L=0.32+0.05*Math.min(6,T.spine.length);
+    inst(GGEO.spine,GM.spine,n,(i,n)=>{const a=-1.9+3.8*(i+0.5)/n;d.position.set(Math.cos(a)*rx*0.94,0.12,Math.sin(a)*rz*0.94);d.rotation.set(0,-nrm(a),0.25);d.scale.set(L,1,1)})}
+  // silica scales lying flat on the upper surface, in rings from the rim upwards
+  if(T.scale.length){const n=Math.min(30,10+5*T.scale.length),hy=GHY[si],v=new THREE.Vector3();
+    inst(GGEO.scale,GM.scale,n,(i,n)=>{const ring=i<14?0:i<24?1:2,inR=ring===0?Math.min(n,14):ring===1?Math.min(n-14,10):n-24,j=i-(ring===0?0:ring===1?14:24);
+      const th=[1.2,0.85,0.5][ring],ph=(j/inR)*Math.PI*2+ring*0.2,sx=Math.sin(th);d.position.set(rx*1.02*sx*Math.cos(ph),hy*1.02*Math.cos(th),rz*1.02*sx*Math.sin(ph));
+      v.set(Math.sin(th)*Math.cos(ph)/rx,Math.cos(th)/hy,Math.sin(th)*Math.sin(ph)/rz).normalize().add(d.position);d.lookAt(v);d.scale.set(1,1,1)})}
+  // storage granules inside, near the top
+  if(T.gran.length){const n=Math.min(16,4+3*T.gran.length);
+    inst(GGEO.gran,GM.gran,n,(i)=>{const a=i*2.39996,r=Math.sqrt((i+0.5)/n)*0.62;d.position.set(Math.cos(a)*r*rx,ty,Math.sin(a)*r*rz*(st===0?0.6:1))})}
+  // toxin sacs at the back, glowing
+  const ns=Math.min(3,T.sac.length);for(let k=0;k<ns;k++){const s=withOut(GGEO.sac,GM.sac,1.18);const z=[-0.38,0.38,0][k]*rz;s.position.set(-0.45*rx+(k===2?0.25:0),ty+0.02,z);g.add(s);c.geneFx=true}
+  // metabolic membranes: a glowing rim plus bright dots
+  if(T.glow.length){const h=new THREE.Mesh(GGEO.halo,GM.halo);h.scale.set(rx*1.06,1+0.4*Math.min(4,T.glow.length),rz*1.06);h.position.y=0.06;g.add(h);c.geneFx=true;
+    const n=Math.min(10,3+2*T.glow.length);inst(GGEO.dot,GM.dot,n,(i,n)=>{const a=(i/n)*Math.PI*2+0.3;d.position.set(Math.cos(a)*rx*0.55,ty+0.01,Math.sin(a)*rz*0.55)})}
+}
+function geneAnim(c,t){if(!GM)return;GM.sac.emissiveIntensity=0.55+0.45*Math.sin(t*3.2);GM.halo.opacity=0.22+0.12*Math.sin(t*2.1)}
+
+/* ---------- share my organism: a snapshot card saved as an image ---------- */
+var SNAP=null;
+function snapModel(size){
+  if(!SNAP){const cv=document.createElement('canvas');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setClearColor(0x000000,0);r.setPixelRatio(1);
+    const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,0.62));const dl=new THREE.DirectionalLight(0xfff2d6,0.95);dl.position.set(5,12,8);sc.add(dl);
+    const cam=new THREE.PerspectiveCamera(30,1,0.1,100);SNAP={r,sc,cam}}
+  const g=player.g.clone(true),hi=player.hpWrap?player.g.children.indexOf(player.hpWrap):-1;if(hi>=0)g.remove(g.children[hi]);
+  g.position.set(0,0,0);g.rotation.set(0,0.45,0);g.scale.setScalar(1);g.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
+  const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(2.9/Math.max(0.6,sz.x,sz.z,sz.y*1.3));SNAP.sc.add(piv);
+  SNAP.cam.position.set(0,5.2,4.4);SNAP.cam.lookAt(0,0,0);SNAP.r.setSize(size,size,false);SNAP.r.render(SNAP.sc,SNAP.cam);
+  const out=document.createElement('canvas');out.width=out.height=size;out.getContext('2d').drawImage(SNAP.r.domElement,0,0);SNAP.sc.remove(piv);return out}
+function myTaxonomy(){const p=player,st=stageOf(p),P=p.parts;let L;
+  if(st>=5){const B=BRANCH[brOf(p)];L=[['Domain','Eukaryota'],['Kingdom','Animalia'],['Phylum',B.name]];const t=tierOf(p);for(let i=0;i<t-1&&i<B.steps.length;i++)if(B.steps[i].name!==B.name&&!/ /.test(B.steps[i].name))L.push(['Clade',B.steps[i].name])}
+  else if(st===0)L=[['Domain','Bacteria'],['Phylum','Pseudomonadota'],['Class','Gammaproteobacteria'],['Order','Enterobacterales']];
+  else if(st===1)L=P.chloro?[['Domain','Eukaryota'],['Supergroup','Discoba'],['Phylum','Euglenozoa'],['Class','Euglenida']]:P.cilia?[['Domain','Eukaryota'],['Supergroup','SAR'],['Phylum','Ciliophora'],['Class','Oligohymenophorea']]:[['Domain','Eukaryota'],['Supergroup','Amorphea'],['Phylum','Amoebozoa'],['Class','Tubulinea']];
+  else if(st===2)L=P.chloro?[['Domain','Eukaryota'],['Kingdom','Plantae'],['Phylum','Chlorophyta'],['Family','Volvocaceae']]:[['Domain','Eukaryota'],['Supergroup','Opisthokonta'],['Class','Choanoflagellatea'],['Family','Salpingoecidae']];
+  else if(st===3)L=[['Domain','Eukaryota'],['Kingdom','Animalia'],['Phylum','Platyhelminthes'],['Order','Tricladida']];
+  else L=[['Domain','Eukaryota'],['Kingdom','Animalia'],['Phylum','Cnidaria'],['Class','Hydrozoa'],['Family','Hydridae']];
+  const ep=(String(cName||'nova').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')||'nova').slice(0,14);
+  L.push(['Genus','Grocelia'],['Species','Grocelia '+(/[aeiou]$/.test(ep)?ep.replace(/[aeiou]$/,'')+'ae':ep+'ii')]);return L}
+function shareCanvas(){
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const FD='"Fredoka","Trebuchet MS",sans-serif',FB='"Nunito Sans",system-ui,sans-serif';
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#bfeee8');bg.addColorStop(0.55,'#7fd3d6');bg.addColorStop(1,'#4fa9b8');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.globalAlpha=0.18;x.fillStyle='#ffffff';for(let i=0;i<26;i++){const a=i*2.39996,r=60+((i*97)%440);x.beginPath();x.arc(540+Math.cos(a)*r*1.1,430+Math.sin(a)*r*0.7,6+(i*13)%22,0,7);x.fill()}x.globalAlpha=1;
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  x.fillStyle='rgba(34,52,60,0.9)';x.font='600 34px '+FD;x.textAlign='left';x.fillText('GROCEL',60,80);x.textAlign='right';x.font='600 26px '+FB;x.fillText('Field record',W-60,80);
+  const sh=x.createRadialGradient(540,600,20,540,600,330);sh.addColorStop(0,'rgba(34,52,60,0.28)');sh.addColorStop(1,'rgba(34,52,60,0)');x.fillStyle=sh;x.beginPath();x.ellipse(540,600,300,80,0,0,7);x.fill();
+  try{x.drawImage(snapModel(640),220,90,640,640)}catch(e){console.warn('snapshot',e)}
+  rr(48,720,W-96,H-768,36);x.fillStyle='rgba(255,253,247,0.95)';x.fill();x.lineWidth=5;x.strokeStyle='#22343c';x.stroke();
+  x.textAlign='left';x.fillStyle='#22343c';let fs=64;x.font='700 '+fs+'px '+FD;while(x.measureText(cName||'My organism').width>W-180&&fs>36){fs-=4;x.font='700 '+fs+'px '+FD}x.fillText(cName||'My organism',90,808);
+  const tax=myTaxonomy(),T=geneTraits(),ngen=Object.keys(PL.gk||{}).length;
+  x.font='italic 600 32px '+FB;x.fillStyle='#1f9e8f';x.fillText(tax[tax.length-1][1],90,856);
+  x.font='600 26px '+FB;x.fillStyle='#5f7680';x.fillText(stName(player.parts)+' · level '+PL.lvl+' · '+LV().name+' · '+ngen+' gene'+(ngen===1?'':'s'),90,898);
+  x.font='600 24px '+FB;let y=956;for(const [rk,v] of tax.slice(0,-1)){x.fillStyle='#5f7680';x.fillText(rk,90,y);x.fillStyle='#22343c';x.fillText(v,240,y);y+=36}
+  x.font='600 19px '+FB;x.fillStyle='#5f7680';x.fillText('A real lineage up to the genus.',90,y+14);x.fillText('Grocelia is a genus of your own.',90,y+40);
+  let gy=956;const gx=560;x.fillStyle='#22343c';x.font='700 26px '+FD;x.fillText(ngen?'Genes it carries':'No genes yet',gx,gy);if(!ngen){x.font='600 19px '+FB;x.fillStyle='#5f7680';x.fillText('Eat four of one species',gx,gy+34);x.fillText('to absorb one of its genes.',gx,gy+60)}gy+=38;
+  for(const t in T){if(!T[t].length)continue;if(gy>H-80)break;const I=GTRAIT_INFO[t];x.fillStyle=I[1];x.beginPath();x.arc(gx+12,gy-9,11,0,7);x.fill();x.lineWidth=3;x.strokeStyle='#22343c';x.stroke();
+    x.fillStyle='#22343c';x.font='700 24px '+FB;x.fillText(I[0]+(T[t].length>1?' ×'+T[t].length:''),gx+34,gy);
+    x.fillStyle='#5f7680';x.font='600 18px '+FB;let src='from '+T[t].map(k=>SP[k].name.split(' (')[0]).join(', ');while(x.measureText(src).width>W-gx-100&&src.length>8)src=src.slice(0,-4)+'…';x.fillText(src,gx+34,gy+22);gy+=52}
+  x.textAlign='center';
+  x.fillStyle='rgba(255,255,255,0.9)';x.font='600 24px '+FB;x.fillText('biospyro.github.io/proton-drive',W/2,H-16);
+  return cv}
+function shareFileName(){return 'grocel-'+((cName||'organism').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'organism')+'.png'}
+var shareBlob=null,shareURL='',shFromPause=false;
+function openShare(on){const el=$('shareCard');if(!on){el.hidden=true;if(shFromPause){$('pause').hidden=false;setTimeout(()=>$('pResume').focus(),50)}shFromPause=false;syncPause();if(shareURL){URL.revokeObjectURL(shareURL);shareURL=''}shareBlob=null;return}
+  if(!player)return;shFromPause=!$('pause').hidden;$('pause').hidden=true;el.hidden=false;syncPause();$('shImg').removeAttribute('src');$('shMsg').textContent='Taking the picture…';
+  setTimeout(()=>{let cv;try{cv=shareCanvas()}catch(e){console.warn(e);$('shMsg').textContent='Could not take the picture on this device.';return}
+    cv.toBlob(b=>{shareBlob=b;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);$('shImg').src=shareURL;$('shMsg').textContent='';
+      const C=window.Capacitor,nat=C&&C.isNativePlatform&&C.isNativePlatform();$('shShare').hidden=!(nat||(navigator.canShare&&navigator.canShare({files:[new File([b],shareFileName(),{type:'image/png'})]})));
+      $('shSave').hidden=!!nat;setTimeout(()=>($('shSave').hidden?$('shShare'):$('shSave')).focus(),50)},'image/png')},30)}
+function saveShare(){if(!shareBlob)return;const a=document.createElement('a');a.href=shareURL;a.download=shareFileName();document.body.appendChild(a);a.click();a.remove();$('shMsg').textContent='Saved as '+shareFileName()+'.'}
+async function shareShare(){if(!shareBlob)return;const C=window.Capacitor,FS=C&&C.Plugins&&C.Plugins.Filesystem,SH=C&&C.Plugins&&C.Plugins.Share;
+  try{if(C&&C.isNativePlatform&&C.isNativePlatform()){
+      if(!FS||!SH){$('shMsg').textContent='Sharing needs the latest app update.';return}
+      const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(shareBlob)});
+      const w=await FS.writeFile({path:shareFileName(),data:b64,directory:'CACHE'});
+      await SH.share({title:cName+' in Grocel',text:'Meet '+cName+', my organism in Grocel.',files:[w.uri],dialogTitle:'Save or share your organism'});return}
+    await navigator.share({files:[new File([shareBlob],shareFileName(),{type:'image/png'})],title:cName+' in Grocel',text:'Meet '+cName+', my organism in Grocel.'})}
+  catch(e){if(!e||e.name!=='AbortError')$('shMsg').textContent='Sharing was cancelled or is not available here.'}}
+(function(){
+  const st=document.createElement('style');st.textContent='.shcard{max-width:520px;align-items:stretch;gap:10px}.shcard .shpic{width:100%;aspect-ratio:4/5;border-radius:16px;border:3px solid var(--line);background:#7fd3d6;object-fit:contain;display:block}.shcard .menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.shcard .note{min-height:1.2em;text-align:center;margin:0}@media (max-height:700px){.shcard .shpic{max-height:58vh;width:auto;margin:0 auto}}';document.head.appendChild(st);
+  document.body.insertAdjacentHTML('beforeend','<div id="shareCard" class="overlay" hidden><div class="card shcard" role="dialog" aria-label="Share my organism"><h2 style="margin:0;font-family:var(--f-display)">Share my organism</h2><img id="shImg" class="shpic" alt="Snapshot card of your organism"><p class="note" id="shMsg"></p><div class="menu"><button id="shSave">Save image</button><button id="shShare">Share</button><button class="ghost" id="shClose">Close</button></div></div></div>');
+  OVS.unshift('shareCard');
+  $('shSave').addEventListener('click',saveShare);$('shShare').addEventListener('click',shareShare);$('shClose').addEventListener('click',()=>openShare(false));
+  $('shareCard').addEventListener('pointerdown',e=>{if(e.target.id==='shareCard')openShare(false)});
+  addEventListener('keydown',e=>{if($('shareCard').hidden)return;const k=e.key.toLowerCase();if(k==='escape'){e.preventDefault();e.stopImmediatePropagation();openShare(false)}},true);
+  const q=$('pQuit');if(q){const b=document.createElement('button');b.className='ghost';b.id='pShare';b.textContent='Share my organism';b.addEventListener('click',()=>openShare(true));q.parentNode.insertBefore(b,q)}
+})();
+/* ================= daily challenge =================
+   Everyone gets the same pond each day: the same wave function collapse seed, habitat, starting kit, goal and time limit.
+   The day turns over at midnight Pacific time, because that is when Google Play Games resets its daily leaderboards,
+   so the leaderboard and the pond always match. Nothing runs on a server: personal bests stay on this device
+   (localStorage pd-daily1). On Android the score also goes to a Play Games leaderboard once it is set up
+   (mobile/README.md); everywhere else that part quietly does nothing. The daily never touches the story save. */
+const Daily=(()=>{
+  const KEY='pd-daily1',TZ='America/Los_Angeles',D={on:false,done:false,t:0,last:0,kills:0,seen:new Set(),deaths0:0,c:null};
+  const pad2=n=>String(n).padStart(2,'0'),mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad2(s%60)};
+  function dayKey(ms){const at=new Date(ms==null?Date.now():ms);try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at),g=t=>(p.find(x=>x.type===t)||{}).value;const k=g('year')+'-'+g('month')+'-'+g('day');if(/^\d{4}-\d{2}-\d{2}$/.test(k))return k}catch(e){}
+    return new Date(at.getTime()-8*3600e3).toISOString().slice(0,10)}
+  const dayNum=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+  const niceDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
+  function untilNext(){const k=dayKey(),now=Date.now();let lo=now,hi=now+26*3600e3;while(hi-lo>60e3){const mid=(lo+hi)/2;if(dayKey(mid)===k)lo=mid;else hi=mid}const m=Math.ceil((hi-now)/60e3);return (m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min'}
+  /* starting kit per pond, so a late pond is a fair fight from the first second */
+  const KITS=[
+    {parts:{t6ss:1,stator:2,flagella:1},b:30,nt:40},
+    {parts:{stage1:1,t6ss:1,capsule:1,ribo:1,mito:1},b:120,nt:60},
+    {parts:{stage1:1,stage2:1,t6ss:1,capsule:1,ribo:1,mito:1,cup:1,cilia:1},b:200,nt:80},
+    {parts:{stage1:1,stage2:1,t6ss:1,capsule:1,ribo:1,mito:1,cup:1,cilia:1,pilus:1,toxin:1},b:280,nt:100},
+    {parts:{stage1:1,stage2:1,stage3:1,t6ss:1,capsule:1,wall:1,ribo:1,mito:1,cup:1,cilia:1,pilus:1,toxin:1,cnido:1},b:400,nt:120},
+  ];
+  const HYDRA={stage1:1,stage2:1,stage3:1,stage4:1,t6ss:1,capsule:1,wall:1,ribo:1,mito:1,chloro:1,vacuole:1,cup:1,cilia:1,pilus:1,toxin:1,cnido:1};
+  const kitFor=i=>Object.assign({pend:2+i},i<KITS.length?KITS[i]:{parts:HYDRA,b:480+(i-5)*60,nt:140+(i-5)*20});
+  const poolSize=i=>{let n=0;for(const k in SP){const s=SP[k];if(s.w&&s.lvl<=i&&!s.u&&!s.o)n++}return n};
+  const GOALS={
+    spot:{name:'Spot species',limit:300,n:i=>clamp(Math.round(poolSize(i)*0.5),5,9),txt:n=>'Spot '+n+' different species',
+      how:'Swim close to a species to log it, the way ecologists survey a real pond. Anything you meet counts, so explore.'},
+    hunt:{name:'Take down',limit:300,n:i=>10+i,txt:n=>'Take down '+n+' cells',how:'Burst cells with weapons or swallow them whole. Bosses do not count.'},
+    boss:{name:'Beat the boss',limit:480,n:()=>1,txt:()=>'Beat the pond boss',how:'The Food bar starts half full. Fill it to bring out the boss, then beat it.'}};
+  const ORDER=['spot','hunt','boss'];
+  function challenge(){const k=dayKey(),n=dayNum(k);let h=Math.imul(n^0x2545f491,2654435761)>>>0;h=(h^(h>>>15))>>>0;
+    const pond=(n*3)%PONDS,/* 10 ponds x 3 goals: every pairing comes round once a month */type=ORDER[n%ORDER.length],G=GOALS[type];
+    return {key:k,day:n,seed:100000+h%900000,pond,type,n:G.n(pond),limit:G.limit,kit:kitFor(pond)}}
+  /* local records */
+  const load=()=>{const r=LS.get(KEY,null);return r&&r.days?r:{v:1,days:{}}};
+  function record(c,score,done,used){const r=load(),e=r.days[c.key]||{tries:0,best:0};e.pond=c.pond;e.type=c.type;e.n=c.n;
+    const pb=score>e.best;if(pb){e.best=score;e.done=done;e.used=Math.ceil(used)}r.days[c.key]=e;
+    const ks=Object.keys(r.days).sort();while(ks.length>90)delete r.days[ks.shift()];LS.set(KEY,r);return pb}
+  function addTry(c){const r=load(),e=r.days[c.key]||{tries:0,best:0,pond:c.pond,type:c.type,n:c.n};e.tries++;r.days[c.key]=e;LS.set(KEY,r)}
+  function streak(){const r=load(),set=new Set(Object.keys(r.days).filter(k=>r.days[k].tries).map(dayNum));let d=dayNum(dayKey());if(!set.has(d))d--;let s=0;while(set.has(d)){s++;d--}return s}
+  /* optional Google Play Games leaderboard (Android app only) */
+  const PG=(()=>{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.PlayGames;let ok=false;
+    const ready=P&&P.isAvailable?Promise.resolve().then(()=>P.isAvailable()).then(r=>{ok=!!(r&&r.available);return ok}).catch(()=>false):Promise.resolve(false);
+    return {ready,get ok(){return ok},
+      submit(score){if(ok)Promise.resolve().then(()=>P.signIn()).then(r=>r&&r.signedIn===false?null:P.submitScore({score:Math.round(score)})).catch(()=>{})},
+      show(){if(!ok)return;Promise.resolve().then(()=>P.signIn()).then(()=>P.showLeaderboard()).catch(()=>toast('Could not open the Google Play leaderboard',2.5))}}})();
+  /* DOM */
+  const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+  document.body.appendChild(mk('<div id="dailyHud" class="panel" hidden aria-live="off"><span class="lbl">Daily</span><span id="dhGoal"></span><div class="bar"><i id="dhFill" style="width:0%;background:var(--sun)"></i></div><span class="dclock" id="dhClock">5:00</span></div>'));
+  document.body.appendChild(mk(`<div id="dailyPop" class="overlay" hidden><div class="card dailycard" role="dialog" aria-label="Daily challenge">
+    <div class="evohead"><span class="lbl" id="dpDate"></span><button class="ghost" id="dpClose">Close</button></div>
+    <h1 id="dpPond"></h1><h3 id="dpGoal"></h3><p id="dpHow"></p><p class="sub" id="dpKit"></p>
+    <div class="dstats"><div><span class="lbl">Best today</span><b id="dpBest">–</b></div><div><span class="lbl">Tries</span><b id="dpTries">0</b></div><div><span class="lbl">Streak</span><b id="dpStreak">0</b></div></div>
+    <div class="dhist" id="dpHist"></div>
+    <p class="note" id="dpNote"></p>
+    <div class="seedrow big" style="justify-content:center"><button id="dpGo">Start today's pond</button><button class="ghost" id="dpBoard" hidden>Leaderboard</button></div></div></div>`));
+  document.body.appendChild(mk(`<div id="dailyDone" class="overlay" hidden><div class="card dailycard" role="dialog" aria-label="Daily result" style="text-align:center;justify-items:center">
+    <span class="lbl" id="ddDate"></span><h1 id="ddTitle"></h1><p class="dscore" id="ddScore"></p><p class="dpb" id="ddPb" hidden>New personal best!</p><p id="ddText"></p><p class="note" id="ddNote"></p>
+    <div class="seedrow big" style="justify-content:center"><button id="ddAgain">Try again</button><button class="ghost" id="ddBoard" hidden>Leaderboard</button><button class="ghost" id="ddQuit">Back to title</button></div></div></div>`));
+  OVS.splice(OVS.indexOf('start'),0,'dailyDone','dailyPop');
+  const goBtn=$('go');goBtn.insertAdjacentHTML('afterend','<button id="dailyBtn" title="Same pond for everyone today">Daily challenge</button>');
+  const fmtScore=s=>Math.round(s).toLocaleString();
+  const goalTxt=c=>GOALS[c.type].txt(c.n)+' in '+mmss(c.limit);
+  function kitTxt(c){const k=c.kit;return 'You start as a '+stName(k.parts).toLowerCase()+' with '+k.b+' fg, '+k.nt+' nt and '+k.pend+' level-ups to spend. Your story save is not touched.'}
+  function openPop(on){if(on){const c=challenge(),r=load(),e=r.days[c.key];
+      $('dpDate').textContent='Daily challenge · '+niceDay(c.key);$('dpPond').textContent=LEVELS[c.pond].name;$('dpGoal').textContent=goalTxt(c);$('dpHow').textContent=GOALS[c.type].how;$('dpKit').textContent=kitTxt(c);
+      $('dpBest').textContent=e&&e.best?fmtScore(e.best):'–';$('dpTries').textContent=e?e.tries:0;const s=streak();$('dpStreak').textContent=s+(s===1?' day':' days');
+      const past=Object.keys(r.days).filter(k=>k!==c.key&&r.days[k].tries).sort().reverse().slice(0,7);
+      $('dpHist').innerHTML=past.length?'<span class="lbl">Your last days</span>'+past.map(k=>{const x=r.days[k];return `<div><span>${esc(niceDay(k))}</span><span>${esc(LEVELS[x.pond]?LEVELS[x.pond].name:'')} · ${esc(GOALS[x.type]?GOALS[x.type].name.toLowerCase():'')}</span><span class="w">${x.done?'✓ ':''}${fmtScore(x.best||0)}</span></div>`}).join(''):'';
+      $('dpNote').textContent='Everyone plays the same pond, goal and starting kit today. New challenge in '+untilNext()+'.'+(PG.ok?' Scores also go to the Google Play leaderboard.':'');
+      $('dpBoard').hidden=!PG.ok}
+    $('dailyPop').hidden=!on;syncPause();if(on)setTimeout(()=>$('dpGo').focus(),50)}
+  function hud(){const c=D.c;if(!c)return;const p=progress();$('dhGoal').textContent=c.type==='spot'?'Spotted '+D.seen.size+'/'+c.n:c.type==='hunt'?'Down '+D.kills+'/'+c.n:S.bossSpawned?'Boss '+Math.round(p*100)+'%':'Food to boss';
+    $('dhFill').style.width=Math.round(p*100)+'%';const left=c.limit-D.t;$('dhClock').textContent=mmss(left);$('dailyHud').classList.toggle('low',left<30)}
+  function progress(){const c=D.c;if(!c)return 0;if(c.type==='spot')return Math.min(1,D.seen.size/c.n);if(c.type==='hunt')return Math.min(1,D.kills/c.n);
+    if(D.done&&D.won)return 1;if(S.bossSpawned)return S.boss?0.5+0.5*clamp(1-S.boss.hp/100,0,1):0.5;return 0.5*clamp(S.food/(LV().goal*loopMul()*GOALX),0,1)}
+  function begin(){const c=challenge();D.c=c;D.on=true;D.done=false;D.won=false;D.t=0;D.kills=0;D.seen=new Set();D.deaths0=S.deaths||0;addTry(c);
+    $('dailyPop').hidden=true;$('dailyDone').hidden=true;coop=false;tut.on=false;$('tut').hidden=true;
+    level=c.pond;S.food=0;resetPL();PL.pend=c.kit.pend;const wasOn=S.started;
+    startLevel(c.seed,Object.assign({},c.kit.parts),c.kit.b,c.kit.nt);
+    if(c.type==='boss'){S.food=LV().goal*loopMul()*GOALX*0.5;S.snap.food=S.food}
+    $('dailyHud').hidden=false;hud();if(!wasOn){beginPlay();showBrief()}D.last=performance.now()}
+  function finish(won){if(D.done)return;D.done=true;D.won=won;const c=D.c,left=Math.max(0,c.limit-D.t),p=progress();
+    const score=won?1000+Math.round(left*3):Math.round(p*900),pb=record(c,score,won,D.t),deaths=(S.deaths||0)-D.deaths0;
+    $('ddDate').textContent='Daily challenge · '+niceDay(c.key)+' · '+LEVELS[c.pond].name;$('ddTitle').textContent=won?'Challenge complete!':'Time is up!';$('ddScore').textContent=fmtScore(score)+' pts';$('ddPb').hidden=!pb;
+    $('ddText').textContent=(won?'You did it in '+mmss(D.t)+' with '+mmss(left)+' to spare.':'You got '+Math.round(p*100)+'% of the way: '+GOALS[c.type].txt(c.n).toLowerCase()+'.')+(deaths?' You popped '+deaths+(deaths===1?' time.':' times.'):'');
+    $('ddNote').textContent=(won?'Score: 1,000 for finishing, plus 3 for every second left. ':'Score: up to 900 for how far you got. ')+'Best today: '+fmtScore(load().days[c.key].best)+'. New challenge in '+untilNext()+'.';
+    $('ddBoard').hidden=!PG.ok;PG.submit(score);sfx(won?'evolve':'die');$('dailyDone').hidden=false;syncPause();setTimeout(()=>$('ddAgain').focus(),50)}
+  function tick(){const now=performance.now(),dt=Math.min(0.5,(now-D.last)/1000);D.last=now;if(!D.on||D.done||!S.started||paused||!player)return;
+    D.t+=dt;const c=D.c;
+    if(c.type==='spot')for(const o of cells){if(o===player||o.remote||o.ally||o.boss||!SP[o.kind]||D.seen.has(o.kind))continue;if(Math.hypot(o.x-player.x,o.z-player.z)<16+player.r*3){D.seen.add(o.kind);toast('Spotted '+SP[o.kind].name+' ('+D.seen.size+'/'+c.n+')',1.6)}}
+    hud();if(progress()>=1&&c.type!=='boss')finish(true);else if(D.t>=c.limit)finish(false)}
+  setInterval(tick,200);
+  /* hooks into the main game, so the rest of the code needs no changes */
+  {const o=saveGame;saveGame=function(){if(!D.on)return o.apply(this,arguments)}}
+  {const o=geneKill;geneKill=function(){if(D.on&&!D.done)D.kills++;return o.apply(this,arguments)}}
+  {const o=bossDefeated;bossDefeated=function(b){const r=o.apply(this,arguments);if(D.on&&!D.done&&D.c.type==='boss'&&!S.sub){D.won=true;hud();finish(true)}return r}}
+  {const o=showLevelDone;showLevelDone=function(){if(D.on){toast('The daily challenge stays in this pond.',2);return}return o.apply(this,arguments)}}
+  {const o=showBrief;showBrief=function(){const r=o.apply(this,arguments);if(D.on&&D.c){const c=D.c;$('brNum').textContent='Daily challenge · '+niceDay(c.key);$('brGoal').textContent='Today: '+goalTxt(c)+'. '+GOALS[c.type].how+' The clock starts when you dive in.';$('brGo').textContent='Dive in'}return r}}
+  $('dailyBtn').addEventListener('click',()=>openPop(true));$('dpClose').addEventListener('click',()=>openPop(false));$('dpGo').addEventListener('click',begin);
+  $('dpBoard').addEventListener('click',()=>PG.show());$('ddBoard').addEventListener('click',()=>PG.show());$('ddAgain').addEventListener('click',begin);$('ddQuit').addEventListener('click',()=>{try{location.reload()}catch(e){}});
+  addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(!$('dailyPop').hidden){if(k==='escape'){openPop(false);e.stopImmediatePropagation()}else if(k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()}
+    else if(!$('dailyDone').hidden&&k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()},true);
+  PG.ready.then(ok=>{if(ok&&!$('dailyPop').hidden)$('dpBoard').hidden=false});
+  return {get on(){return D.on},get state(){return D},challenge,begin,finish,openPop,dayKey,records:load,streak,PG}})();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
-window.__game={cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
+window.__game={Daily,levelRoster,levelPct,get trophies(){return trophies},TROPHIES,cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
   get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>
