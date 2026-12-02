@@ -35,7 +35,7 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- Google Play Games: the id comes from res/values/games-ids.xml (empty until Play Console is set up). -->
+        <!-- Google Play Games (trophies and the daily challenge leaderboard): the id comes from res/values/games-ids.xml (empty until Play Console is set up). -->
         <meta-data
             android:name="com.google.android.gms.games.APP_ID"
             android:value="@string/app_id" />
