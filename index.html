@@ -36,6 +36,8 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 #p2hud{top:calc(64px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));padding:6px 9px;width:168px;display:grid;gap:3px;border-radius:11px}
 #splitLine{position:fixed;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--line);pointer-events:none}
 #stage{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--coral);line-height:1.1;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+#cName{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.namerow input{width:220px;font-size:15px}
 #stage small{font-size:11px;color:var(--dim);font-family:var(--f-body);font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-family:var(--f-data);font-size:11px;font-variant-numeric:tabular-nums}
 .row b{font-weight:700}
@@ -163,6 +165,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 <div id="flash"></div>
 
 <div id="stats" class="panel" aria-live="polite">
+  <div id="cName" title="Your creature"></div>
   <div id="stage"><span id="stageName">Bacterium</span><small id="lvlName">Pond 1</small></div>
   <div class="row"><b id="sLvl">Lv 1</b><span id="sBio">10 fg</span><span id="sNt">0 nt</span></div>
   <div class="bar thin" title="Experience to next level"><i id="lvlFill" style="width:0%;background:var(--coral)"></i></div>
@@ -203,6 +206,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div class="card startcard">
     <h1>Grocel</h1>
     <p>Begin as one microbe in a pond. Eat, evolve real molecular machines, and grow into a Hydra across ten real freshwater habitats.</p>
+    <div class="seedrow namerow"><label for="cNameIn" class="lbl">Name</label><input id="cNameIn" maxlength="25" autocomplete="off" spellcheck="false" placeholder="Name your microbe"><button class="ghost" id="nameRand" title="Random name">🎲 Random</button></div>
     <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button></div>
     <p class="note" id="contInfo" hidden></p>
     <div class="seedrow"><button class="ghost" id="keysBtn2">Controls</button><button class="ghost" id="setBtn1">Settings</button><button class="ghost" id="guideBtn1">Field Guide</button></div>
@@ -1381,8 +1385,8 @@ function maintain(){
 }
 
 /* ================= simulation ================= */
-const BCAP=[80,200,360,560,900];const bcap=()=>BCAP[stageOf(player)]*(1+Math.floor(level/LEVELS.length)*0.25);
-function grow(c,db){const me=c===player||c.ally;if(me){S.nt+=db*0.55;const cap=bcap();if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+STAGES[stageOf(player)].toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;c.r=radiusOf(c.b)}
+const BCAP=[80,200,360,560,900],BIO_MAX=1200;const capFor=st=>Math.min(BIO_MAX,BCAP[st]*(1+Math.floor(level/LEVELS.length)*0.25));const bcap=()=>capFor(stageOf(player));
+function grow(c,db){const me=c===player||c.ally;if(me){S.nt+=db*0.55;const cap=bcap();if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+STAGES[stageOf(player)].toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;if(me)c.b=Math.min(c.b,BIO_MAX);c.r=radiusOf(c.b)}
 function nutrient(v,x,z){const p=player;S.food+=v;v*=1+0.35*Math.max(0,stageOf(p)-1);if(stageOf(p)>=1&&stageOf(p)<=3&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
 function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;if(c.boss)return;
@@ -1777,7 +1781,7 @@ function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.n
   if(down){if(siphon){player.x=siphon.x+4;player.z=siphon.z+4;rockPush(player)}toast('You sink into the '+LV().name+'. The only way back up is past the sub-boss.',4.5);tipLater('sub')}
   else{if(siphon){player.x=siphon.x;player.z=siphon.z+5;rockPush(player);siphon.cd=6}if(S.surfBeaten){S.bossSpawned=true;if(gate){gate.open=true;gate.t=10}}toast('Back up in '+LV().name+'.',3)}
   sfx('evolve')}
-function buildArea(sd,parts,b,nt,food){if(player&&parts){const st=parts.stage4?4:parts.stage3?3:parts.stage2?2:parts.stage1?1:0;b=Math.min(b,BCAP[st]*(1+Math.floor(level/LEVELS.length)*0.25))}const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
+function buildArea(sd,parts,b,nt,food){if(player&&parts){const st=parts.stage4?4:parts.stage3?3:parts.stage2?2:parts.stage1?1:0;b=Math.min(b,capFor(st))}const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
   Object.assign(S,{nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
   dayClock=DAY_LEN*(L.night?0.55:0.12);dayCount=1;updateDay(0);
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
@@ -1797,9 +1801,25 @@ $('go').addEventListener('click',()=>{level=0;S.food=0;startLevel(seed,null,10,8
 $('contBtn').addEventListener('click',()=>{const sv=LS.get('pd-save1',null);if(!sv)return;level=sv.level|0;seed=sv.seed|0;seedEl.value=seed;setHash();Object.assign(PL,JSON.parse(JSON.stringify(sv.snap.pl)));
   startLevel(level?seed+level*101:seed,Object.assign({},sv.snap.parts),sv.snap.b,sv.snap.nt);S.food=sv.snap.food||0;if(sv.snap.food)S.snap.food=sv.snap.food;beginPlay();tut.on=false;showBrief()});
 /* ---------- save ---------- */
-function saveGame(snap){LS.set('pd-save1',{v:1,level,seed,snap,t:Date.now()})}
+function saveGame(snap){LS.set('pd-save1',{v:1,level,seed,snap,name:cName,t:Date.now()})}
+/* ---------- creature name ---------- */
+const NAME_A=['Blob','Squish','Wobble','Gloop','Jelly','Fizz','Goob','Bloop','Wiggle','Spritz','Mito','Flagel','Cyto','Proto','Vacu','Rhizo','Plasmo','Spiro','Bacci','Zygo','Nucleo','Pseudo','Ooze','Drizzle','Sludge','Puddle','Plink','Twirl','Squiggle','Pip'];
+const NAME_B=['bert','ina','o','ella','ix','zilla','ster','by','kins','ton','ette','ly','oid','ina','abelle','ford','wick','bean','nugget','pop','muffin','monster','bun','doodle','smith'];
+const NAME_W=['Cellvin','Blobert','Mitzi Chondria','Lil Vacuole','Sir Squishington','Goober','Wigglesworth','Plasma Pete','Cilia Sue','Dr. Ooze','Gloopy McGlobface','Spirella','Proto Paulie','Membrane Mo','Captain Cilia','Nucleo','Zippy Zygote','Lady Lysosome','Pondo','Fizzbert','Slurpy','Tiny Tess','Ribo Rick','Bubbles B. Blob','Mucus Max'];
+const NAME_T=['the Hungry','the Wobbly','the Mighty','Jr.','III','the Gooey','the Brave','the Squishy','of the Pond'];
+const pick=a=>a[(Math.random()*a.length)|0];
+function randomName(){let n;const r=Math.random();
+  if(r<0.3)n=pick(NAME_W);else{let a=pick(NAME_A),b=pick(NAME_B);if(/[aeiou]$/i.test(a)&&/^[aeiou]/i.test(b))b=b.slice(1);n=a+b;
+    if(r<0.5)n=pick('ABCDEFGHJKLMPRSTVZ'.split(''))+'-'+a;else if(r<0.7)n+=' '+pick(NAME_T)}
+  return n.slice(0,25)}
+let cName=String(LS.get('pd-name1','')||'').slice(0,25);
+function setName(n){cName=String(n||'').replace(/[\u0000-\u001f]/g,'').slice(0,25);LS.set('pd-name1',cName);$('cName').textContent=cName;$('cName').hidden=!cName;if($('cNameIn').value!==cName)$('cNameIn').value=cName}
+$('cNameIn').addEventListener('input',e=>setName(e.target.value));
+$('nameRand').addEventListener('click',()=>setName(randomName()));
+if(!cName)cName=randomName();setName(cName);
 function refreshContinue(){const sv=LS.get('pd-save1',null);const ok=!!(sv&&sv.snap&&sv.snap.pl);$('contBtn').hidden=!ok;$('contInfo').hidden=!ok;
-  if(ok){const st=STAGES[Math.min(4,(sv.snap.parts.stage4?4:sv.snap.parts.stage3?3:sv.snap.parts.stage2?2:sv.snap.parts.stage1?1:0))];$('contInfo').textContent='Saved: pond '+(sv.level+1)+', '+LEVELS[sv.level%LEVELS.length].name+', as a '+st.toLowerCase()+(sv.snap.food?' (at the boss)':'')+'. A new game replaces this save.'}}
+  if(ok&&sv.name)setName(sv.name);
+  if(ok){const st=STAGES[Math.min(4,(sv.snap.parts.stage4?4:sv.snap.parts.stage3?3:sv.snap.parts.stage2?2:sv.snap.parts.stage1?1:0))];$('contInfo').textContent='Saved: '+(sv.name?sv.name+', ':'')+'pond '+(sv.level+1)+', '+LEVELS[sv.level%LEVELS.length].name+', as a '+st.toLowerCase()+(sv.snap.food?' (at the boss)':'')+'. A new game replaces this save.'}}
 refreshContinue();
 /* ---------- pond briefing ---------- */
 const LVW=v=>v<0.34?'Low':v<0.67?'Medium':'High';
