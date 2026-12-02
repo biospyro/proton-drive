@@ -1185,6 +1185,7 @@ function damage(o,amt,att){
   if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}amt=amt*(o.parts.capsule?0.65:1)*(o.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(o)];if(att&&att!==o&&cells.includes(att)&&!att.remote){if(pk('dww')&&amt>0.3)setTimeout(()=>{if(cells.includes(att))damage(att,amt*0.6*pk('dww'),player)},0);if(pk('ddw')&&S.counterCd<=0&&p_has_spear()){S.counterCd=1.5/pk('ddw');launch(o,Math.atan2(att.z-o.z,att.x-o.x),{col:'#ffd36b',dmg:22*clamp(o.r/0.9,0.6,2.5)})}}o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
     if(o.hp<=0)killPlayer(att&&att.remote?'Beaten by '+(att.nm||'another player')+'.':att&&att.boss?'Beaten by '+BOSS[att.boss].name.split(',')[0]+'.':att&&att.kind==='vibrio'?'Speared by Vibrio cholerae.':att&&att.kind==='diph'?'Poisoned by diphtheria toxin.':att&&att.kind?'Taken down by '+SP[att.kind].name+'.':'Your membrane burst.');return}
   if(o.boss){if(o.tun>0){floatText(o.x,o.z,'tun!',true);return}amt*=o.armor}
+  if(att&&(att===player||att.ally)&&!o.boss&&!(o.alertT>0)){o.alertT=2;packAlert(o)}
   o.hp-=amt;o.flash=1;o.hpShow=3;if(amt>0.8)floatText(o.x,o.z,'-'+Math.max(1,Math.round(amt)));
   if(o.kind==='paramecium'&&att&&att!==o&&o.cool<=0){for(let k=0;k<8;k++)launch(o,k/8*Math.PI*2,{col:'#ffd6e6',dmg:8,speed:12,range:3+o.r,size:0.6});o.cool=2.5}
   if(o.hp<=0)lyse(o,att)}
@@ -1232,7 +1233,7 @@ function special(kind){const p=player;if(!canAct())return;const need={protein:'r
 
 /* ================= bosses & levels ================= */
 function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++){const a=rand()*6.28,d=16+p.r*4;x=p.x+Math.cos(a)*d;z=p.z+Math.sin(a)*d;if(!pointInRock(x,z)&&x>8&&z>8&&x<WORLD-8&&z<WORLD-8)break}
-  const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:1+PL.lvl*0.02,dmgMul:1+PL.lvl*0.015});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
+  const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:(1+PL.lvl*0.02)*DIFF.boss[pondI()]*adapt()*(1+0.5*loopN()),dmgMul:(1+PL.lvl*0.015)*Math.sqrt(dDmg())});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
   $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast(BOSS[L.boss].name+' has appeared! Checkpoint saved.',3.5)}else toast(BOSS[L.boss].name+' has appeared!',3.5);tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
 function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const nx=LEVELS[(level+1)%LEVELS.length];$('ldTitle').textContent=LV().name+' cleared!';
@@ -1357,13 +1358,31 @@ $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addE
 
 /* ================= population ================= */
 const TARGET_POP=44;let spawnNear=false;
+/* ---- pond difficulty: gentle early, steep from pond 6, hard at ponds 8-10 even for a big weapon build ----
+   hp/dmg: multipliers on enemy toughness and damage. aggr: faster attacks, longer sight and chase range, braver.
+   grip: a big cell must be wounded below this share of its health before you can engulf it. boss: boss toughness. */
+const DIFF={hp:[1,1.15,1.35,1.6,2,2.5,3.3,5.5,7.5,9.5],dmg:[1,1.05,1.15,1.3,1.45,1.65,1.9,2.5,3,3.6],aggr:[0,0.05,0.1,0.18,0.26,0.35,0.45,0.6,0.75,0.9],
+  grip:[1,1,1,1,1,0.8,0.65,0.5,0.4,0.33],boss:[1,1.3,1.7,2.2,2.8,3.5,4.5,6,7.5,9],pack:[0,0,6,7,8,9,11,13,15,17],floor:[0,2,5,9,13,18,24,30,36,42]};
+const pondI=()=>level%LEVELS.length,loopN=()=>Math.floor(level/LEVELS.length);
+/* weapon adaptation: if your spear damage is ahead of what a typical build has by this pond, cells grow tougher to
+   take back part of that lead (more so in later ponds), so a pure weapon build still has to work for ponds 8-10 */
+const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4];const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05);
+const adapt=()=>Math.pow(Math.max(1,offence()/PAR_OFF[pondI()]),0.25+0.06*pondI());
+const dHp=()=>DIFF.hp[pondI()]*(1+0.5*loopN()),dDmg=()=>DIFF.dmg[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
+const ATTACKERS=new Set(['hunter','shooter','swarm','charger','parasite','armored']);const isAttacker=c=>!!SP[c.kind]&&(ATTACKERS.has(SP[c.kind].ai)||c.kind==='vibrio'||c.kind==='didinium'||c.kind==='diph');
+/* a hit cell calls its neighbours: attackers nearby turn on you for a while and stop running from you */
+function packAlert(o){const R=DIFF.pack[pondI()]+(loopN()?4:0);if(!R||o.boss)return;const T=3+pondI()*0.7;if(isAttacker(o))o.aggro=Math.max(o.aggro||0,T);for(const c of cells){if(c===o||c===player||c.ally||c.remote||c.boss||c.eater||!isAttacker(c))continue;if(Math.hypot(c.x-o.x,c.z-o.z)<R)c.aggro=Math.max(c.aggro||0,T)}}
+/* aim with a lead on a moving target (higher ponds aim better) */
+function leadAim(c,foe,sp){const base=Math.atan2(foe.z-c.z,foe.x-c.x);const k=clamp((dAg()-0.3)*1.4,0,0.9);if(!k)return base;const t=Math.hypot(foe.x-c.x,foe.z-c.z)/(sp||18)*k;return Math.atan2(foe.z+(foe.vz||0)*t-c.z,foe.x+(foe.vx||0)*t-c.x)}
+let gripTipT=0;function canGrip(big,small){if(!(big===player||big.ally)||small.boss||small.remote||!SP[small.kind])return true;const g=DIFF.grip[pondI()];if(g>=1||small.b<player.b*0.35||small.hp<=100*g)return true;
+  if(big===player&&gripTipT<=0){gripTipT=6;floatText(small.x,small.z,'too strong!',true);toast(SP[small.kind].name.split(' (')[0]+' is too strong to engulf whole. Wound it first.',2)}return false}
 function speciesPool(){const lv=level%LEVELS.length,out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>lv)continue;if(S.sub){if(!s.u&&!s.both)continue}else if(s.u)continue;let w=s.w;if(!S.sub){if(s.lvl===lv)w*=2.2;else if(s.lvl<lv-3)w*=0.3}out.push([k,w])}return out}
 function addEliteWall(c){const t=Math.min(WALLS.length-1,Math.floor(c.lvl/30));const m=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.09,6,36).rotateX(Math.PI/2),toon(WALLCOL[t]));m.position.y=0.15;c.g.add(m);c.wallMesh=m}
 function spawnNPC(){const pool=speciesPool();let tot=0;for(const q of pool)tot+=q[1];let r=rand()*tot,kind=pool[0][0];for(const q of pool){r-=q[1];if(r<=0){kind=q[0];break}}
   const m=SP[kind].mult;const b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));const pf=level%LEVELS.length;
   for(let k=0;k<30;k++){const t=openTiles[(rand()*openTiles.length)|0];const [x,z]=tileCenterRandom(t);const d=Math.hypot(x-player.x,z-player.z);
-    if(d>(spawnNear?9:20)+player.r*6&&d<(spawnNear?24:55)+player.r*8&&!pointInRock(x,z)){const lv=Math.max(1,Math.round(PL.lvl*(0.7+rand()*0.5)));const elite=lv>=12&&rand()<0.12+lv/500;
-      const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.06)*(elite?1.8:1)*(1+0.12*pf)*(SP[kind].ai==='armored'?2:1),dmgMul:(1+lv*0.04)*(elite?1.3:1)*(1+0.08*pf),spdMul:1+Math.min(0.4,lv*0.004)});
+    if(d>(spawnNear?9:20)+player.r*6&&d<(spawnNear?24:55)+player.r*8&&!pointInRock(x,z)){const lv=Math.max(1+DIFF.floor[pf],Math.round(PL.lvl*(0.7+rand()*0.5)));const elite=lv>=Math.max(4,12-pf)&&rand()<0.12+lv/500+0.03*pf;
+      const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.06)*(elite?1.8:1)*dHp()*adapt()*(SP[kind].ai==='armored'?2:1),dmgMul:(1+lv*0.04)*(elite?1.3:1)*dDmg(),spdMul:1+Math.min(0.4,lv*0.004)+0.25*dAg()});
       if(SP[kind].ai==='swarm'){const fl={m:[]};const n=6+(rand()*6|0);for(let j=0;j<n;j++){const a=rand()*6.28,r=rand()*2.5;const c=makeCell(kind,x+Math.cos(a)*r,z+Math.sin(a)*r,b*(0.8+rand()*0.4),{},Object.assign(ex(),{elite:false,flock:fl}));fl.m.push(c)}return n}
       const c=makeCell(kind,x,z,b,{},ex());if(elite)addEliteWall(c);return 1}}return 1}
 function maintain(){
@@ -1416,10 +1435,10 @@ function AI(c,sp,dt,t,threat,foe,fd){const p=player;let speed=1,want=c.a,turn=2;
         if((c.runT-=dt)<=0){c.tumbleT=0.25;c.runT=0.8+rand()*1.5;const fi=nearestCope(c,10,c.r);c.want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x)+(rand()-.5):rand()*6.28}want=c.want??c.a}break}
     case 'swarm':{speed=3.6;turn=5;const fl=c.flock;let n=0,ax=0,az=0,cx=0,cz=0,sx=0,sz2=0;if(fl)for(const o of fl.m){if(o===c||o.gone||o.eater)continue;n++;const dx=o.x-c.x,dz=o.z-c.z,d=Math.hypot(dx,dz)||1;cx+=o.x;cz+=o.z;ax+=Math.cos(o.a);az+=Math.sin(o.a);if(d<c.r*3){sx-=dx/d/d;sz2-=dz/d/d}}
       let vx=Math.cos(c.a),vz=Math.sin(c.a);if(n){vx+=ax/n*0.6+(cx/n-c.x)*0.08+sx*0.9;vz+=az/n*0.6+(cz/n-c.z)*0.08+sz2*0.9}
-      const hunt=pd<18&&n>=2;if(hunt){vx+=(p.x-c.x)/pd*2.2;vz+=(p.z-c.z)/pd*2.2;speed=4.4;if(pd<c.r+p.r+0.15&&c.cool<=0){damage(p,3,c);c.cool=0.8}}else if(pd<10&&n<2){vx-=(p.x-c.x)/pd*2;vz-=(p.z-c.z)/pd*2}else{const w=wander(2);vx+=Math.cos(w)*0.5;vz+=Math.sin(w)*0.5}
+      const hunt=(pd<18*c.reach||c.aggro>0)&&n>=2;if(hunt){vx+=(p.x-c.x)/pd*2.2;vz+=(p.z-c.z)/pd*2.2;speed=4.4;if(pd<c.r+p.r+0.15&&c.cool<=0){damage(p,3,c);c.cool=0.8}}else if(pd<10&&n<2){vx-=(p.x-c.x)/pd*2;vz-=(p.z-c.z)/pd*2}else{const w=wander(2);vx+=Math.cos(w)*0.5;vz+=Math.sin(w)*0.5}
       want=Math.atan2(vz,vx);break}
-    case 'hunter':{speed=2.5*sz;turn=2.6;if(flee!=null&&threat.r>c.r*1.3&&threat!==foe)want=flee;else if(foe&&fd<9+c.r*2){want=toF;speed*=1.3;if(fd<c.r+foe.r+0.25&&c.cool<=0){damage(foe,10*clamp(c.r/foe.r,0.5,2),c);c.cool=1.3}}else want=wander(2.5);break}
-    case 'shooter':{speed=2.3*sz;turn=3;if(flee!=null&&threat.r>c.r*1.6)want=flee;else if(foe&&fd<9+c.r){want=toF+(fd<4?Math.PI:0.9);if(c.cool<=0){launch(c,toF+(rand()-.5)*0.15,{col:sp.col,dmg:22*clamp(c.r/0.9,0.6,2.5)});c.cool=2.6+rand()}}else want=wander(2);break}
+    case 'hunter':{speed=2.5*sz;turn=2.6;if(flee!=null&&threat.r>c.r*1.3&&threat!==foe)want=flee;else if(foe&&fd<(9+c.r*2)*c.reach){want=toF;speed*=1.3;if(fd<c.r+foe.r+0.25&&c.cool<=0){damage(foe,10*clamp(c.r/foe.r,0.5,2),c);c.cool=1.3}}else want=wander(2.5);break}
+    case 'shooter':{speed=2.3*sz;turn=3;if(flee!=null&&threat.r>c.r*1.6)want=flee;else if(foe&&fd<(9+c.r)*c.reach){want=toF+(fd<4?Math.PI:0.9);if(c.cool<=0&&fd<(9+c.r)*(1+0.6*dAg())){launch(c,leadAim(c,foe)+(rand()-.5)*0.15,{col:sp.col,dmg:22*clamp(c.r/0.9,0.6,2.5)});c.cool=2.6+rand()}}else want=wander(2);break}
     case 'toxic':{speed=0.5;turn=0.6;want=wander(5);if(foe&&fd<3.5+c.r*2&&c.cool<=0){launchToxin(c,new THREE.Color(sp.col).getHex());c.cool=7+rand()*2}break}
     case 'detritivore':{speed=1.9*sz;turn=2.6;if(flee!=null&&threat.r>c.r*1.2){want=flee;break}const di=nearDebris(c,14);if(di>=0){want=Math.atan2(dz_[di]-c.z,dx_[di]-c.x);if(Math.hypot(dx_[di]-c.x,dz_[di]-c.z)<c.r+0.4){killDebris(di);c.fed=(c.fed||0)+1;c.b=Math.min(c.b0*1.6,c.b+0.4);c.r=radiusOf(c.b);if(c.fed>=3){c.fed=0;addPuff('a',c.x,c.z);spawnCope(c.x,c.z,0);spawnCope(c.x+0.5,c.z,0)}}}else want=wander(3);break}
     case 'nitrifier':{speed=1.3;turn=1.6;const ai=nearPuff('a',c.x,c.z,18);if(ai>=0){const q=PUFF[ai];want=Math.atan2(q.z-c.z,q.x-c.x);speed=1.8;if(Math.hypot(q.x-c.x,q.z-c.z)<c.r+0.7){takePuff(ai);addPuff('n',c.x,c.z)}}else{want=wander(4);if(rand()<dt*0.04)addPuff('n',c.x,c.z)}break}
@@ -1427,9 +1446,9 @@ function AI(c,sp,dt,t,threat,foe,fd){const p=player;let speed=1,want=c.a,turn=2;
       if(sp.shape==='sunburst'&&foe&&fd<c.r*1.9+foe.r){damage(foe,12*dt*clamp(c.r/foe.r,0.5,2),c)}break}
     case 'filter':{turn=2;if(c.hopT>0){c.hopT-=dt;speed=6*c.hopT/0.4}else{speed=0.4;if((c.runT-=dt)<=0){c.runT=0.7+rand()*0.6;c.hopT=0.4;c.want=flee!=null&&threat.r>c.r?flee+(rand()-.5):c.a+(rand()-.5)*1.6}}want=c.want??c.a;pulls.push({x:c.x+Math.cos(c.a)*c.r,z:c.z+Math.sin(c.a)*c.r,r:2+c.r*1.4,s:3.5});break}
     case 'charger':{turn=2.4;speed=1.3;if(c.dash>0){c.dash-=dt;speed=12;if(foe&&fd<c.r+foe.r+0.3&&!c.bit){damage(foe,24*clamp(c.r/foe.r,0.6,2),c);c.bit=true}}
-      else if(flee!=null&&threat.r>c.r*1.4)want=flee;else if(foe&&fd<6+c.r*1.5&&c.cool<=0){want=toF;if(Math.abs(angDiff(c.a,want))<0.3){c.dash=0.35;c.bit=false;c.cool=3.2}}else{const fi=nearestCope(c,8,c.r);want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x):wander(2)}break}
+      else if(flee!=null&&threat.r>c.r*1.4)want=flee;else if(foe&&fd<6+c.r*1.5&&c.cool<=0){want=toF;if(Math.abs(angDiff(c.a,want))<0.3){c.dash=0.35;c.bit=false;c.cool=3.2}}else if(foe&&c.aggro>0){want=toF;speed=2.2}else{const fi=nearestCope(c,8,c.r);want=fi>=0?Math.atan2(cpz[fi]-c.z,cpx[fi]-c.x):wander(2)}break}
     case 'parasite':{if(c.attached){if(S.dead||S.roll>0||(c.attT-=dt)<=0||c.hp<c.attHp){c.attached=false;c.cool=3;c.stun=0.6;if(S.roll>0)floatText(c.x,c.z,'shaken off',true);break}const a=p.a+c.attOff;c.x=p.x+Math.cos(a)*(p.r+c.r*0.95);c.z=p.z+Math.sin(a)*(p.r+c.r*0.95);c.a=a+Math.PI;damage(p,4*dt,c);return [0,c.a,0]}
-      speed=2.8*sz;turn=3.5;if(pd<12&&c.cool<=0){want=Math.atan2(p.z-c.z,p.x-c.x);if(pd<p.r+c.r+0.3){c.attached=true;c.attT=6;c.attHp=c.hp-25;c.attOff=Math.atan2(c.z-p.z,c.x-p.x)-p.a;toast(sp.name.split(' (')[0]+' latched on! Dodge (Space) to shake it off.',2)}}else want=wander(2.5);break}
+      speed=2.8*sz;turn=3.5;if(pd<12*c.reach&&c.cool<=0){want=Math.atan2(p.z-c.z,p.x-c.x);if(pd<p.r+c.r+0.3){c.attached=true;c.attT=6;c.attHp=c.hp-25;c.attOff=Math.atan2(c.z-p.z,c.x-p.x)-p.a;toast(sp.name.split(' (')[0]+' latched on! Dodge (Space) to shake it off.',2)}}else want=wander(2.5);break}
     case 'armored':{speed=0.8;turn=1;want=foe&&fd<6?toF:wander(4);if(foe&&fd<c.r+foe.r+0.2&&c.cool<=0){damage(foe,8,c);c.cool=1.5}break}
   }
   return [speed,want,turn]}
@@ -1448,15 +1467,17 @@ function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;
   const sp=SP[c.kind];
   if(sp.photo){if(daylight>0.3)c.b=Math.min(c.b0*2.2,c.b+dt*0.035*c.b*daylight);else c.b=Math.max(c.b0,c.b-dt*0.008*c.b);c.r=radiusOf(c.b);if(c.beads){const n=clamp(Math.round(12+28*(c.b/c.b0-1)/1.2),12,c.beadMax);c.beads[0].count=c.beads[1].count=n}}
   if(c.stun>0){c.stun-=dt;c.vx=c.vz=0;return}
-  const sense=6+c.r*4;let threat=null,td=1e9,prey=null,pd=1e9,foe=null,fd=1e9;
+  const ag=dAg();if(c.aggro>0)c.aggro-=dt;if(c.alertT>0)c.alertT-=dt;c.reach=(1+0.6*ag)*(c.aggro>0?2:1);
+  const sense=(6+c.r*4)*(isAttacker(c)?c.reach:1);let threat=null,td=1e9,prey=null,pd=1e9,foe=null,fd=1e9;
   for(const o of cells){if(o===c||o.eater)continue;if(o===player&&S.dead)continue;if(o.ally&&o.dead>0)continue;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d>sense)continue;
     if(canEngulfCells(o)&&o.r>c.r*eatRatio(o,c)&&d<td){td=d;threat=o}
     if(canEngulfCells(c)&&c.r>o.r*eatRatio(c,o)&&d<pd){pd=d;prey=o}
     if(o.kind!==c.kind&&!o.boss&&d<fd&&(o===player||o.ally||(c.kind==='didinium'&&o.kind==='paramecium')||rand()<0.02)){fd=d;foe=o}}
-  c.cool-=dt;
-  if(c.kind==='vibrio'&&foe&&fd<6.5&&c.cool<=0){launch(c,Math.atan2(foe.z-c.z,foe.x-c.x)+(rand()-.5)*0.15,{col:'#ffc23d',dmg:30*clamp(c.r/0.9,0.6,2.5)});c.cool=2.4+rand()}
+  if(c.aggro>0&&player&&!S.dead){if(threat===player)threat=null;const d=Math.hypot(player.x-c.x,player.z-c.z);if(d<40){foe=player;fd=d}}
+  c.cool-=dt*(isAttacker(c)?1+ag:1);
+  if(c.kind==='vibrio'&&foe&&fd<6.5*c.reach&&c.cool<=0){launch(c,leadAim(c,foe)+(rand()-.5)*0.15,{col:'#ffc23d',dmg:30*clamp(c.r/0.9,0.6,2.5)});c.cool=2.4+rand()}
   if(c.kind==='diph'&&foe&&fd<3.5+c.r*2&&c.cool<=0){launchToxin(c,0xb38cf0);c.cool=6+rand()*2}
-  if(c.kind==='didinium'&&foe&&fd<7+c.r&&c.cool<=0){launch(c,Math.atan2(foe.z-c.z,foe.x-c.x),{col:'#3f7fae',dmg:16,speed:14,slow:2,range:8+c.r});c.cool=3+rand()}
+  if(c.kind==='didinium'&&foe&&fd<(7+c.r)*c.reach&&c.cool<=0){launch(c,leadAim(c,foe,14),{col:'#3f7fae',dmg:16,speed:14,slow:2,range:8+c.r});c.cool=3+rand()}
   let speed=0,want=c.a,turn=3;
   if(sp.ai){const r=AI(c,sp,dt,t,threat,foe,fd);speed=r[0];want=r[1];turn=r[2];if(c.attached){c.vx=c.vz=0;return}}
   else switch(c.kind){
@@ -1523,8 +1544,8 @@ function interactions(dt){const p=player,pst=stageOf(p);
     for(let j=i+1;j<cells.length;j++){const b=cells[j];if(b.eater||b.dead||(b===p&&S.dead))continue;
       const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>a.r+b.r)continue;
       let big=a,small=b;if(b.r>a.r){big=b;small=a}
-      if(canEngulfCells(big)&&!(big.full>0)&&big.r>=small.r*eatRatio(big,small)&&d<big.r*0.95){startEngulf(big,small);continue}
-      if(S.lunge>0&&(a===p||b===p)){const o=a===p?b:a;const fa=Math.cos(p.a)*(o.x-p.x)+Math.sin(p.a)*(o.z-p.z);if(!o.boss&&!o.ally&&!(o.remote&&(!Net.pvpWith(o)||o.eatCd>0))&&fa>0&&p.r*(SP[o.kind]&&SP[o.kind].shell?1.2:1.0)>=o.r*0.98){startEngulf(p,o);continue}}
+      if(canEngulfCells(big)&&!(big.full>0)&&big.r>=small.r*eatRatio(big,small)&&d<big.r*0.95&&canGrip(big,small)){startEngulf(big,small);continue}
+      if(S.lunge>0&&(a===p||b===p)){const o=a===p?b:a;const fa=Math.cos(p.a)*(o.x-p.x)+Math.sin(p.a)*(o.z-p.z);if(!o.boss&&!o.ally&&!(o.remote&&(!Net.pvpWith(o)||o.eatCd>0))&&fa>0&&p.r*(SP[o.kind]&&SP[o.kind].shell?1.2:1.0)>=o.r*0.98&&canGrip(p,o)){startEngulf(p,o);continue}}
       if((a===p||b===p)&&(ST.grind[pst]||S.overdrive>0)){const o=a===p?b:a;const front=Math.cos(p.a)*(o.x-p.x)+Math.sin(p.a)*(o.z-p.z)>0;o._grind=(o._grind||0)+(ST.grind[pst]*(pst===3&&front?1.6:1)+(S.overdrive>0?30:0))*dt;if(o._grind>=5){damage(o,o._grind,p);o._grind=0;if(!cells.includes(o))continue}}
       if(a.kind==='paramecium'&&!a.back)a.back=0.4;if(b.kind==='paramecium'&&!b.back)b.back=0.4;
       const ov=(a.r+b.r-d)*0.5,nx=d>1e-4?dx/d:1,nz=d>1e-4?dz/d:0;let wa=b.r/(a.r+b.r),wb=1-wa;if(a.boss){wa=0.1;wb=0.9}if(b.boss){wa=0.9;wb=0.1}if(a.remote){wa=0;wb=1}if(b.remote){wa=1;wb=0}
@@ -1736,7 +1757,7 @@ function frame(now){requestAnimationFrame(frame);
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
     interactions(dt);updateProjectiles(dt);updateClouds(dt,t);updateWaves(dt);updateFlashes(dt);
     updateCopes(dt,t);updateFood(dt,t);updateDebris(dt,t);updateBubbles(dt,t);tutTick();
-    if((popT-=dt)<=0){popT=0.5;maintain()}
+    if((popT-=dt)<=0){popT=0.5;maintain()}if(gripTipT>0)gripTipT-=dt;
     if(!S.bossSpawned&&S.food>=LV().goal*loopMul()*GOALX)spawnBoss();
     if(S.sub&&!S.bossSpawned&&(S.subT+=dt)>10)spawnBoss();
     updatePuffs(dt,t);updateSymbionts(dt,t);updateSiphon(dt,t);
@@ -1805,8 +1826,9 @@ refreshContinue();
 const LVW=v=>v<0.34?'Low':v<0.67?'Medium':'High';
 function waterTestHTML(E){return [['Light',E.light],['Oxygen',E.o2],['Carbon',E.c],['Nitrogen',E.n],['Phosphorus',E.p]].map(([n,v])=>`<span>${n}</span><div class="bar"><i style="width:${Math.round(v*100)}%"></i></div><span class="w">${LVW(v)}</span>`).join('')}
 function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent='Pond '+(level+1)+' of '+LEVELS.length;$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
-  const st=stageOf(player);$('brGoal').textContent='As a '+STAGES[st].toLowerCase()+' you eat '+DIET_TXT[st]+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'');
+  const st=stageOf(player);$('brGoal').textContent='As a '+STAGES[st].toLowerCase()+' you eat '+DIET_TXT[st]+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'')+' Danger: '+DANGER[pondI()]+(loopN()?' (tougher second round)':'')+'.'+(pondI()>=5?' Big cells here must be wounded before you can engulf them, and an attack calls their neighbours.':pondI()>=2?' Hitting a hunter calls the hunters around it.':'');
   $('brFact').textContent='Real world: '+E.fact;$('brief').hidden=false;syncPause();setTimeout(()=>$('brGo').focus(),50)}
+const DANGER=['calm','calm','mild','moderate','moderate','high','high','severe','severe','extreme'];
 function closeBrief(){$('brief').hidden=true;syncPause();if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
 $('brGo').addEventListener('click',closeBrief);
 /* ---------- tutorial ---------- */
@@ -1885,7 +1907,7 @@ applyKeys();
 Net.init();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
-window.__game={S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
+window.__game={DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
   get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>
