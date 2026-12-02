@@ -5,12 +5,14 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | Card | File | Author | Licence | Shown |
 |---|---|---|---|---|
 | acanthamoeba | [Acanthamoeba polyphaga cyst.jpg](https://commons.wikimedia.org/wiki/File:Acanthamoeba_polyphaga_cyst.jpg) | Photo Credit: Content Providers(s): CDC/ Dr. George Healy | Public domain | Cyst of a close relative, A. polyphaga |
+| actinophrys | [Actinophrys sol.jpg](https://commons.wikimedia.org/wiki/File:Actinophrys_sol.jpg) | ja:User:NEON / User:NEON_ja | CC BY-SA 3.0 |  |
 | actinosphaerium | [Actinosphaerium eichhorni Ehrbg 1918.jpg](https://commons.wikimedia.org/wiki/File:Actinosphaerium_eichhorni_Ehrbg_1918.jpg) | Alfred Edmund Brehm | CC0 | Drawing from 1918 |
 | aeromonas | [Aeromonas hydrophila.jpg](https://commons.wikimedia.org/wiki/File:Aeromonas_hydrophila.jpg) | CDC/ Dr. W.A. Clark | Public domain |  |
 | alcaligenes | [Alcaligenes faecalis PHIL-stained.jpg](https://commons.wikimedia.org/wiki/File:Alcaligenes_faecalis_PHIL-stained.jpg) | CDC/ Dr. W.A. Clark | Public domain |  |
 | amoeba | [Amoeba proteus with many pseudopodia.jpg](https://commons.wikimedia.org/wiki/File:Amoeba_proteus_with_many_pseudopodia.jpg) | SmallRex | CC BY-SA 4.0 |  |
 | anabaena | [Anabaena sperica2.jpg](https://commons.wikimedia.org/wiki/File:Anabaena_sperica2.jpg) | Unknown author | CC BY-SA 3.0 | Anabaena sp. |
 | aphanizomenon | [Aphanizomenon colony fluorescence microscopy.jpg](https://commons.wikimedia.org/wiki/File:Aphanizomenon_colony_fluorescence_microscopy.jpg) | Apothecia | CC BY-SA 3.0 |  |
+| arcellas | [Arcella spectabilis.jpg](https://commons.wikimedia.org/wiki/File:Arcella_spectabilis.jpg) | Deuterostome | CC BY-SA 4.0 | Arcella spectabilis |
 | arguluss | [Argulus foliaceus 54697252.jpg](https://commons.wikimedia.org/wiki/File:Argulus_foliaceus_54697252.jpg) | Dmitry Kulakov | CC BY 4.0 |  |
 | asellus | [Asellus aquaticus Wasserassel.jpg](https://commons.wikimedia.org/wiki/File:Asellus_aquaticus_Wasserassel.jpg) | Peter Pfeiffer | CC BY-SA 4.0 |  |
 | asterionella | [Asterionella formosa mosbo6.jpg](https://commons.wikimedia.org/wiki/File:Asterionella_formosa_mosbo6.jpg) | Mosbo6 | CC BY-SA 4.0 |  |
@@ -37,6 +39,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | cytophaga | [Бактерии рода Cytophaga, выросшие на твёрдой питательной среде.jpg](https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B8_%D1%80%D0%BE%D0%B4%D0%B0_Cytophaga,_%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D1%88%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%82%D0%B2%D1%91%D1%80%D0%B4%D0%BE%D0%B9_%D0%BF%D0%B8%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D1%81%D1%80%D0%B5%D0%B4%D0%B5.jpg) | Лавров Константин Валерьевич, паспорт 4500188068 | CC BY-SA 4.0 | Cytophaga colonies on a culture plate |
 | daphnia | [Daphnia pulex.png](https://commons.wikimedia.org/wiki/File:Daphnia_pulex.png) | (Photo: Paul Hebert) | CC BY 2.5 |  |
 | desulfovibrio | [Dvulgaris micrograph.JPG](https://commons.wikimedia.org/wiki/File:Dvulgaris_micrograph.JPG) | No machine-readable author provided. Graham Bradley assumed (based on copyright claims). | Public domain |  |
+| diaptomus | [Diaptomus GLERL 1.jpg](https://commons.wikimedia.org/wiki/File:Diaptomus_GLERL_1.jpg) | Unknown author | Public domain | Diaptomus sp. |
 | diatomC | [Cyclotellameneghiniana.jpg](https://commons.wikimedia.org/wiki/File:Cyclotellameneghiniana.jpg) | Unknown author | Public domain |  |
 | diatomP | [Navicula reinhardtii.jpeg](https://commons.wikimedia.org/wiki/File:Navicula_reinhardtii.jpeg) | Kristian Peters http://www.korseby.net/outer/flora/algae/index.html | CC BY-SA 3.0 | Navicula reinhardtii |
 | didinium | [040 Didinium nasutum.jpg](https://commons.wikimedia.org/wiki/File:040_Didinium_nasutum.jpg) | V. Schewiakoff | Public domain |  |
@@ -65,6 +68,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | paeruginosa | [Pseudomonas aeruginosa on blood agar.jpg](https://commons.wikimedia.org/wiki/File:Pseudomonas_aeruginosa_on_blood_agar.jpg) | HansN. | CC BY-SA 4.0 | Colonies on blood agar |
 | pandorina | [Pandorina.jpg](https://commons.wikimedia.org/wiki/File:Pandorina.jpg) | Deuterostome | CC BY-SA 3.0 |  |
 | paramecium | [Paramecium caudatum Ehrenberg, 1833.jpg](https://commons.wikimedia.org/wiki/File:Paramecium_caudatum_Ehrenberg,_1833.jpg) | Deuterostome | CC BY-SA 3.0 |  |
+| pediastrum | [Pediastrum duplex wagner.jpg](https://commons.wikimedia.org/wiki/File:Pediastrum_duplex_wagner.jpg) | Dr. Ralf Wagner | CC BY-SA 3.0 |  |
 | pelomyxa | [Pelomyxa palustris.jpg](https://commons.wikimedia.org/wiki/File:Pelomyxa_palustris.jpg) | Deuterostome | CC BY-SA 3.0 |  |
 | peranema | [Peranema.jpg](https://commons.wikimedia.org/wiki/File:Peranema.jpg) | Deuterostome | CC BY-SA 3.0 |  |
 | peridinium | [FMIB 40833 Peridinium digitale.jpeg](https://commons.wikimedia.org/wiki/File:FMIB_40833_Peridinium_digitale.jpeg) | Gary N. Calkins | Public domain | Old drawing of Peridinium digitale |
