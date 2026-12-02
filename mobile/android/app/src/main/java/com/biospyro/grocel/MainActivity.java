@@ -10,6 +10,8 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Local plugin: Google Play Games leaderboard for the daily challenge (off until res/values/games.xml is filled in).
+        registerPlugin(PlayGamesPlugin.class);
         super.onCreate(savedInstanceState);
         // Keep the screen on while playing, and hide the status and navigation bars (swipe from an edge to show them).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

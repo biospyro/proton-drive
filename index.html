@@ -170,6 +170,23 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 @media (max-width:640px){.kcgrid{grid-template-columns:1fr}.kcpics{grid-template-columns:1fr 1fr}.kcard{padding:14px}.kctext h2{font-size:20px}}
 @media (max-height:520px) and (min-width:641px){.kcgrid{grid-template-columns:minmax(0,220px) 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* daily challenge */
+#dailyHud{top:calc(106px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:5px 12px;display:flex;gap:10px;align-items:center;font-family:var(--f-display);font-size:14px;white-space:nowrap;zoom:var(--ui,1)}
+#dailyHud .dclock{font-family:var(--f-data);font-weight:700;min-width:44px;text-align:right}
+#dailyHud.low .dclock{color:var(--berry)}
+#dailyHud .bar{width:70px}
+.dailycard{max-width:520px}
+.dailycard h1{font-size:32px;margin:0}.dailycard h3{margin:0}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.dstats div{border:2px solid var(--line);border-radius:10px;padding:6px 4px;background:#fff}
+.dstats b{display:block;font:700 20px var(--f-display)}
+.dhist{display:grid;gap:3px;font-size:12.5px}
+.dhist div{display:grid;grid-template-columns:72px 1fr auto;gap:8px;border-bottom:1px dashed rgba(34,52,60,.25);padding:2px 0}
+.dhist .w{font-family:var(--f-data);font-weight:700}
+.dscore{font:700 44px var(--f-display);text-align:center;margin:0}
+.dpb{color:var(--berry);font-weight:700;text-align:center}
+#dailyBtn{background:var(--sun)}
+@media (max-width:640px){#dailyHud{top:auto;bottom:calc(230px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <canvas id="gl"></canvas>
@@ -2697,9 +2714,115 @@ Net.init();
   const esc=()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));dispatchEvent(new KeyboardEvent('keyup',{key:'Escape'}))};
   App.addListener('backButton',()=>{const t=topOverlay();if(t&&t.id==='start'){App.exitApp();return}if(!t&&S.started&&!S.levelDone){openPause(true);return}esc()});
   App.addListener('pause',()=>{if(S.started&&!S.levelDone&&!topOverlay())openPause(true)})})();
+/* ================= daily challenge =================
+   Everyone gets the same pond each day: the same wave function collapse seed, habitat, starting kit, goal and time limit.
+   The day turns over at midnight Pacific time, because that is when Google Play Games resets its daily leaderboards,
+   so the leaderboard and the pond always match. Nothing runs on a server: personal bests stay on this device
+   (localStorage pd-daily1). On Android the score also goes to a Play Games leaderboard once it is set up
+   (mobile/README.md); everywhere else that part quietly does nothing. The daily never touches the story save. */
+const Daily=(()=>{
+  const KEY='pd-daily1',TZ='America/Los_Angeles',D={on:false,done:false,t:0,last:0,kills:0,seen:new Set(),deaths0:0,c:null};
+  const pad2=n=>String(n).padStart(2,'0'),mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad2(s%60)};
+  function dayKey(ms){const at=new Date(ms==null?Date.now():ms);try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at),g=t=>(p.find(x=>x.type===t)||{}).value;const k=g('year')+'-'+g('month')+'-'+g('day');if(/^\d{4}-\d{2}-\d{2}$/.test(k))return k}catch(e){}
+    return new Date(at.getTime()-8*3600e3).toISOString().slice(0,10)}
+  const dayNum=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+  const niceDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
+  function untilNext(){const k=dayKey(),now=Date.now();let lo=now,hi=now+26*3600e3;while(hi-lo>60e3){const mid=(lo+hi)/2;if(dayKey(mid)===k)lo=mid;else hi=mid}const m=Math.ceil((hi-now)/60e3);return (m>=60?Math.floor(m/60)+' h ':'')+(m%60)+' min'}
+  /* starting kit per pond, so a late pond is a fair fight from the first second */
+  const KITS=[
+    {parts:{t6ss:1,stator:2,flagella:1},b:30,nt:40},
+    {parts:{stage1:1,t6ss:1,capsule:1,ribo:1,mito:1},b:120,nt:60},
+    {parts:{stage1:1,stage2:1,t6ss:1,capsule:1,ribo:1,mito:1,cup:1,cilia:1},b:200,nt:80},
+    {parts:{stage1:1,stage2:1,t6ss:1,capsule:1,ribo:1,mito:1,cup:1,cilia:1,pilus:1,toxin:1},b:280,nt:100},
+    {parts:{stage1:1,stage2:1,stage3:1,t6ss:1,capsule:1,wall:1,ribo:1,mito:1,cup:1,cilia:1,pilus:1,toxin:1,cnido:1},b:400,nt:120},
+  ];
+  const HYDRA={stage1:1,stage2:1,stage3:1,stage4:1,t6ss:1,capsule:1,wall:1,ribo:1,mito:1,chloro:1,vacuole:1,cup:1,cilia:1,pilus:1,toxin:1,cnido:1};
+  const kitFor=i=>Object.assign({pend:2+i},i<KITS.length?KITS[i]:{parts:HYDRA,b:480+(i-5)*60,nt:140+(i-5)*20});
+  const poolSize=i=>{let n=0;for(const k in SP){const s=SP[k];if(s.w&&s.lvl<=i&&!s.u&&!s.o)n++}return n};
+  const GOALS={
+    spot:{name:'Spot species',limit:300,n:i=>clamp(Math.round(poolSize(i)*0.5),5,9),txt:n=>'Spot '+n+' different species',
+      how:'Swim close to a species to log it, the way ecologists survey a real pond. Anything you meet counts, so explore.'},
+    hunt:{name:'Take down',limit:300,n:i=>10+i,txt:n=>'Take down '+n+' cells',how:'Burst cells with weapons or swallow them whole. Bosses do not count.'},
+    boss:{name:'Beat the boss',limit:480,n:()=>1,txt:()=>'Beat the pond boss',how:'The Food bar starts half full. Fill it to bring out the boss, then beat it.'}};
+  const ORDER=['spot','hunt','boss'];
+  function challenge(){const k=dayKey(),n=dayNum(k);let h=Math.imul(n^0x2545f491,2654435761)>>>0;h=(h^(h>>>15))>>>0;
+    const pond=(n*3)%PONDS,/* 10 ponds x 3 goals: every pairing comes round once a month */type=ORDER[n%ORDER.length],G=GOALS[type];
+    return {key:k,day:n,seed:100000+h%900000,pond,type,n:G.n(pond),limit:G.limit,kit:kitFor(pond)}}
+  /* local records */
+  const load=()=>{const r=LS.get(KEY,null);return r&&r.days?r:{v:1,days:{}}};
+  function record(c,score,done,used){const r=load(),e=r.days[c.key]||{tries:0,best:0};e.pond=c.pond;e.type=c.type;e.n=c.n;
+    const pb=score>e.best;if(pb){e.best=score;e.done=done;e.used=Math.ceil(used)}r.days[c.key]=e;
+    const ks=Object.keys(r.days).sort();while(ks.length>90)delete r.days[ks.shift()];LS.set(KEY,r);return pb}
+  function addTry(c){const r=load(),e=r.days[c.key]||{tries:0,best:0,pond:c.pond,type:c.type,n:c.n};e.tries++;r.days[c.key]=e;LS.set(KEY,r)}
+  function streak(){const r=load(),set=new Set(Object.keys(r.days).filter(k=>r.days[k].tries).map(dayNum));let d=dayNum(dayKey());if(!set.has(d))d--;let s=0;while(set.has(d)){s++;d--}return s}
+  /* optional Google Play Games leaderboard (Android app only) */
+  const PG=(()=>{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.PlayGames;let ok=false;
+    const ready=P&&P.isAvailable?Promise.resolve().then(()=>P.isAvailable()).then(r=>{ok=!!(r&&r.available);return ok}).catch(()=>false):Promise.resolve(false);
+    return {ready,get ok(){return ok},
+      submit(score){if(ok)Promise.resolve().then(()=>P.signIn()).then(r=>r&&r.signedIn===false?null:P.submitScore({score:Math.round(score)})).catch(()=>{})},
+      show(){if(!ok)return;Promise.resolve().then(()=>P.signIn()).then(()=>P.showLeaderboard()).catch(()=>toast('Could not open the Google Play leaderboard',2.5))}}})();
+  /* DOM */
+  const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+  document.body.appendChild(mk('<div id="dailyHud" class="panel" hidden aria-live="off"><span class="lbl">Daily</span><span id="dhGoal"></span><div class="bar"><i id="dhFill" style="width:0%;background:var(--sun)"></i></div><span class="dclock" id="dhClock">5:00</span></div>'));
+  document.body.appendChild(mk(`<div id="dailyPop" class="overlay" hidden><div class="card dailycard" role="dialog" aria-label="Daily challenge">
+    <div class="evohead"><span class="lbl" id="dpDate"></span><button class="ghost" id="dpClose">Close</button></div>
+    <h1 id="dpPond"></h1><h3 id="dpGoal"></h3><p id="dpHow"></p><p class="sub" id="dpKit"></p>
+    <div class="dstats"><div><span class="lbl">Best today</span><b id="dpBest">–</b></div><div><span class="lbl">Tries</span><b id="dpTries">0</b></div><div><span class="lbl">Streak</span><b id="dpStreak">0</b></div></div>
+    <div class="dhist" id="dpHist"></div>
+    <p class="note" id="dpNote"></p>
+    <div class="seedrow big" style="justify-content:center"><button id="dpGo">Start today's pond</button><button class="ghost" id="dpBoard" hidden>Leaderboard</button></div></div></div>`));
+  document.body.appendChild(mk(`<div id="dailyDone" class="overlay" hidden><div class="card dailycard" role="dialog" aria-label="Daily result" style="text-align:center;justify-items:center">
+    <span class="lbl" id="ddDate"></span><h1 id="ddTitle"></h1><p class="dscore" id="ddScore"></p><p class="dpb" id="ddPb" hidden>New personal best!</p><p id="ddText"></p><p class="note" id="ddNote"></p>
+    <div class="seedrow big" style="justify-content:center"><button id="ddAgain">Try again</button><button class="ghost" id="ddBoard" hidden>Leaderboard</button><button class="ghost" id="ddQuit">Back to title</button></div></div></div>`));
+  OVS.splice(OVS.indexOf('start'),0,'dailyDone','dailyPop');
+  const goBtn=$('go');goBtn.insertAdjacentHTML('afterend','<button id="dailyBtn" title="Same pond for everyone today">Daily challenge</button>');
+  const fmtScore=s=>Math.round(s).toLocaleString();
+  const goalTxt=c=>GOALS[c.type].txt(c.n)+' in '+mmss(c.limit);
+  function kitTxt(c){const k=c.kit;return 'You start as a '+stName(k.parts).toLowerCase()+' with '+k.b+' fg, '+k.nt+' nt and '+k.pend+' level-ups to spend. Your story save is not touched.'}
+  function openPop(on){if(on){const c=challenge(),r=load(),e=r.days[c.key];
+      $('dpDate').textContent='Daily challenge · '+niceDay(c.key);$('dpPond').textContent=LEVELS[c.pond].name;$('dpGoal').textContent=goalTxt(c);$('dpHow').textContent=GOALS[c.type].how;$('dpKit').textContent=kitTxt(c);
+      $('dpBest').textContent=e&&e.best?fmtScore(e.best):'–';$('dpTries').textContent=e?e.tries:0;const s=streak();$('dpStreak').textContent=s+(s===1?' day':' days');
+      const past=Object.keys(r.days).filter(k=>k!==c.key&&r.days[k].tries).sort().reverse().slice(0,7);
+      $('dpHist').innerHTML=past.length?'<span class="lbl">Your last days</span>'+past.map(k=>{const x=r.days[k];return `<div><span>${esc(niceDay(k))}</span><span>${esc(LEVELS[x.pond]?LEVELS[x.pond].name:'')} · ${esc(GOALS[x.type]?GOALS[x.type].name.toLowerCase():'')}</span><span class="w">${x.done?'✓ ':''}${fmtScore(x.best||0)}</span></div>`}).join(''):'';
+      $('dpNote').textContent='Everyone plays the same pond, goal and starting kit today. New challenge in '+untilNext()+'.'+(PG.ok?' Scores also go to the Google Play leaderboard.':'');
+      $('dpBoard').hidden=!PG.ok}
+    $('dailyPop').hidden=!on;syncPause();if(on)setTimeout(()=>$('dpGo').focus(),50)}
+  function hud(){const c=D.c;if(!c)return;const p=progress();$('dhGoal').textContent=c.type==='spot'?'Spotted '+D.seen.size+'/'+c.n:c.type==='hunt'?'Down '+D.kills+'/'+c.n:S.bossSpawned?'Boss '+Math.round(p*100)+'%':'Food to boss';
+    $('dhFill').style.width=Math.round(p*100)+'%';const left=c.limit-D.t;$('dhClock').textContent=mmss(left);$('dailyHud').classList.toggle('low',left<30)}
+  function progress(){const c=D.c;if(!c)return 0;if(c.type==='spot')return Math.min(1,D.seen.size/c.n);if(c.type==='hunt')return Math.min(1,D.kills/c.n);
+    if(D.done&&D.won)return 1;if(S.bossSpawned)return S.boss?0.5+0.5*clamp(1-S.boss.hp/100,0,1):0.5;return 0.5*clamp(S.food/(LV().goal*loopMul()*GOALX),0,1)}
+  function begin(){const c=challenge();D.c=c;D.on=true;D.done=false;D.won=false;D.t=0;D.kills=0;D.seen=new Set();D.deaths0=S.deaths||0;addTry(c);
+    $('dailyPop').hidden=true;$('dailyDone').hidden=true;coop=false;tut.on=false;$('tut').hidden=true;
+    level=c.pond;S.food=0;resetPL();PL.pend=c.kit.pend;const wasOn=S.started;
+    startLevel(c.seed,Object.assign({},c.kit.parts),c.kit.b,c.kit.nt);
+    if(c.type==='boss'){S.food=LV().goal*loopMul()*GOALX*0.5;S.snap.food=S.food}
+    $('dailyHud').hidden=false;hud();if(!wasOn){beginPlay();showBrief()}D.last=performance.now()}
+  function finish(won){if(D.done)return;D.done=true;D.won=won;const c=D.c,left=Math.max(0,c.limit-D.t),p=progress();
+    const score=won?1000+Math.round(left*3):Math.round(p*900),pb=record(c,score,won,D.t),deaths=(S.deaths||0)-D.deaths0;
+    $('ddDate').textContent='Daily challenge · '+niceDay(c.key)+' · '+LEVELS[c.pond].name;$('ddTitle').textContent=won?'Challenge complete!':'Time is up!';$('ddScore').textContent=fmtScore(score)+' pts';$('ddPb').hidden=!pb;
+    $('ddText').textContent=(won?'You did it in '+mmss(D.t)+' with '+mmss(left)+' to spare.':'You got '+Math.round(p*100)+'% of the way: '+GOALS[c.type].txt(c.n).toLowerCase()+'.')+(deaths?' You popped '+deaths+(deaths===1?' time.':' times.'):'');
+    $('ddNote').textContent=(won?'Score: 1,000 for finishing, plus 3 for every second left. ':'Score: up to 900 for how far you got. ')+'Best today: '+fmtScore(load().days[c.key].best)+'. New challenge in '+untilNext()+'.';
+    $('ddBoard').hidden=!PG.ok;PG.submit(score);sfx(won?'evolve':'die');$('dailyDone').hidden=false;syncPause();setTimeout(()=>$('ddAgain').focus(),50)}
+  function tick(){const now=performance.now(),dt=Math.min(0.5,(now-D.last)/1000);D.last=now;if(!D.on||D.done||!S.started||paused||!player)return;
+    D.t+=dt;const c=D.c;
+    if(c.type==='spot')for(const o of cells){if(o===player||o.remote||o.ally||o.boss||!SP[o.kind]||D.seen.has(o.kind))continue;if(Math.hypot(o.x-player.x,o.z-player.z)<16+player.r*3){D.seen.add(o.kind);toast('Spotted '+SP[o.kind].name+' ('+D.seen.size+'/'+c.n+')',1.6)}}
+    hud();if(progress()>=1&&c.type!=='boss')finish(true);else if(D.t>=c.limit)finish(false)}
+  setInterval(tick,200);
+  /* hooks into the main game, so the rest of the code needs no changes */
+  {const o=saveGame;saveGame=function(){if(!D.on)return o.apply(this,arguments)}}
+  {const o=geneKill;geneKill=function(){if(D.on&&!D.done)D.kills++;return o.apply(this,arguments)}}
+  {const o=bossDefeated;bossDefeated=function(b){const r=o.apply(this,arguments);if(D.on&&!D.done&&D.c.type==='boss'&&!S.sub){D.won=true;hud();finish(true)}return r}}
+  {const o=showLevelDone;showLevelDone=function(){if(D.on){toast('The daily challenge stays in this pond.',2);return}return o.apply(this,arguments)}}
+  {const o=showBrief;showBrief=function(){const r=o.apply(this,arguments);if(D.on&&D.c){const c=D.c;$('brNum').textContent='Daily challenge · '+niceDay(c.key);$('brGoal').textContent='Today: '+goalTxt(c)+'. '+GOALS[c.type].how+' The clock starts when you dive in.';$('brGo').textContent='Dive in'}return r}}
+  $('dailyBtn').addEventListener('click',()=>openPop(true));$('dpClose').addEventListener('click',()=>openPop(false));$('dpGo').addEventListener('click',begin);
+  $('dpBoard').addEventListener('click',()=>PG.show());$('ddBoard').addEventListener('click',()=>PG.show());$('ddAgain').addEventListener('click',begin);$('ddQuit').addEventListener('click',()=>{try{location.reload()}catch(e){}});
+  addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(!$('dailyPop').hidden){if(k==='escape'){openPop(false);e.stopImmediatePropagation()}else if(k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()}
+    else if(!$('dailyDone').hidden&&k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()},true);
+  PG.ready.then(ok=>{if(ok&&!$('dailyPop').hidden)$('dpBoard').hidden=false});
+  return {get on(){return D.on},get state(){return D},challenge,begin,finish,openPop,dayKey,records:load,streak,PG}})();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
-window.__game={cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
+window.__game={Daily,cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
   get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>

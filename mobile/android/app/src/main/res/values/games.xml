@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Google Play Games ids for the daily challenge leaderboard. Leave both empty to keep Play Games off.
+  Fill them in from Play Console (Play Games Services > Setup and management), see mobile/README.md.
+-->
+<resources>
+    <!-- The numeric project id, shown as "Project ID" at the top of the Play Games Services configuration page. -->
+    <string name="game_services_project_id" translatable="false"></string>
+    <!-- The leaderboard id, a string that starts with Cgk... -->
+    <string name="leaderboard_daily" translatable="false"></string>
+</resources>

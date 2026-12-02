@@ -47,6 +47,24 @@ npm run sync          # copies ../index.html into the app
 npx cap open android  # opens Android Studio; press Run to try it on a phone or emulator
 ```
 
+## Daily challenge leaderboard (Google Play Games, optional)
+
+The daily challenge works without this: each player's best scores are kept on their own device. Once you set up Play Games, the Android app also sends each daily score to a Google Play leaderboard and shows a **Leaderboard** button. The web, itch and desktop builds never show it.
+
+The leaderboard opens on its **Today** view. Google resets daily leaderboards at midnight Pacific time, so the game changes its daily pond at the same moment and the two always match.
+
+One-time setup in [Play Console](https://play.google.com/console) (the app must already exist there):
+
+1. Open the app, then **Grow users > Play Games Services > Setup and management > Configuration**. Choose "No, my game doesn't use Google APIs", give it the name Grocel, and create it.
+2. Under **Credentials**, add an Android credential: package `com.biospyro.grocel`, and the SHA-1 of the **app signing key** (Play Console > Test and release > App integrity > App signing). Add a second credential with your **upload key** SHA-1 too, so builds you install yourself can sign in (`keytool -list -v -keystore grocel-upload.jks -alias upload`).
+3. Under **Leaderboards**, create one: name "Daily challenge", score format Numeric, ordering **Larger is better**, no decimals. Leave limits empty.
+4. Copy two ids into `mobile/android/app/src/main/res/values/games.xml`:
+   - `game_services_project_id`: the numeric **Project ID** at the top of the Configuration page.
+   - `leaderboard_daily`: the leaderboard's id (starts with `Cgk`).
+5. Add yourself under **Testers** and publish the Play Games configuration (**Review and publish**). Until it is published, only testers can sign in.
+
+Commit `games.xml` and the next build has the leaderboard. Leaving either id empty keeps Play Games switched off, so the app never asks players to sign in.
+
 ## Notes
 
 - three.js is bundled, so the game runs offline. The Google fonts load when online and fall back to system fonts offline.
