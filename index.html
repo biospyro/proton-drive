@@ -33,6 +33,12 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 #stats{top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));padding:6px 9px;width:168px;display:grid;gap:3px;max-height:calc(100% - 170px);overflow-y:auto;border-radius:11px}
 .mrow{display:grid;grid-template-columns:30px 1fr 26px;gap:5px;align-items:center;font-family:var(--f-data);font-size:10.5px}.mrow .lbl{font-size:9.5px;letter-spacing:.04em}.mrow span:last-child{text-align:right}.mrow .bar{height:7px}
 .bar.thin{height:4px;border-width:1px}
+#idRow{grid-template-columns:30px 1fr 32px}#idbar i{background:var(--sky);transition:width .5s}#idRow.full #idbar i{background:#e2b129}#idRow.pulse #idbar{animation:idp .8s}
+@keyframes idp{0%{box-shadow:0 0 0 0 rgba(90,169,230,.9)}100%{box-shadow:0 0 0 8px rgba(90,169,230,0)}}
+#trophyPop{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:60;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 12px;border-radius:14px;background:rgba(20,30,36,.92);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateX(130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:300px}
+#trophyPop.show{transform:none}#trophyPop small{display:block;font-family:var(--f-data);font-size:11px;opacity:.75}#trophyPop b{font-family:var(--f-display);font-size:16px}#trCup svg{width:34px;height:34px}
+.cmp{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;font-family:var(--f-data);font-size:11px}.cmp .bar{height:8px}.cmp .bar i{background:var(--sky)}.cmp.full .bar i{background:#e2b129}
+.gitem.troph{grid-template-columns:auto 1fr;gap:10px;align-items:start}.gitem.troph>div{display:grid;gap:3px}.gitem.troph .cup svg{width:30px;height:30px}
 #p2hud{top:calc(64px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));padding:6px 9px;width:168px;display:grid;gap:3px;border-radius:11px}
 #splitLine{position:fixed;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--line);pointer-events:none}
 #stage{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--coral);line-height:1.1;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
@@ -184,6 +190,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div class="mrow" title="Membrane health"><span class="lbl">HP</span><div class="bar" id="hpbar"><i></i></div><span id="sHp">100</span></div>
   <div class="mrow" id="pmfRow" title="Energy"><span class="lbl" id="pmfLbl">PMF</span><div class="bar" id="pmfbar"><i></i></div><span id="sPmf">100</span></div>
   <div class="mrow" id="goalRow" title="Nutrients until the boss appears"><span class="lbl" id="goalLbl">Food</span><div class="bar" id="goalbar"><i></i></div><span id="sGoal">0</span></div>
+  <div class="mrow" id="idRow" title="Species identified in this level"><span class="lbl">ID</span><div class="bar" id="idbar"><i></i></div><span id="sId">0%</span></div>
   <div class="envrow" id="envRow" title="Water test for this pond: light, oxygen, dissolved carbon, nitrogen and phosphorus"><div>☀<div class="bar"><i id="ev0"></i></div></div><div>O₂<div class="bar" id="evO"><i id="ev1"></i></div></div><div>C<div class="bar"><i id="ev2"></i></div></div><div>N<div class="bar"><i id="ev3"></i></div></div><div>P<div class="bar"><i id="ev4"></i></div></div></div>
   <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats">M0 · W0 · D0</span><button class="ghost" id="lvlBadge" hidden style="padding:0 6px;font-size:10.5px">Level up!</button></div>
   <div id="motor" hidden><canvas id="motorc" width="112" height="112"></canvas><div id="motortxt"><b id="sRpm"></b><span id="sDir"></span><span id="sStat"></span></div></div>
@@ -210,6 +217,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 <div id="abil" class="panel"></div>
 <button id="sound" class="ghost panel" title="Music (M)">♪ Music on</button>
 <div id="toast"></div>
+<div id="trophyPop" role="status" aria-live="polite"><span id="trCup"></span><div><small id="trTier">Trophy earned</small><b id="trName"></b></div></div>
 <div id="dmgLayer"></div>
 <div id="tut" class="panel" hidden><b class="step" id="tutStep">1/5</b><span id="tutTxt"></span><button class="ghost" id="tutSkip">Skip</button></div>
 <div id="scale" class="panel" title="Scale bar: real-world size"><div id="scaleBar"></div><span id="scaleTxt">10 µm</span><span id="scaleSub"></span></div>
@@ -2607,17 +2615,18 @@ function guideTick(){if(!player)return;for(const c of cells){if(c===player||c.re
   if(S.sub)tipLater('sub');
   if(PUFF.some(q=>q.k==='n'&&Math.hypot(q.m.position.x-player.x,q.m.position.z-player.z)<14))tipLater('nitrate');
   if(!stageOf(player)&&player.b>=45&&S.nt>=PARTS[0].cost(0))tipLater('euk')}
-const GTABS=[['cards','Field cards'],['ponds','Places'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='cards';
+const GTABS=[['cards','Field cards'],['trophies','Trophies'],['ponds','Places'],['species','Species'],['machines','Machines'],['tips','Tips'],['real','Game vs real']];let gTab='cards';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderGuide(){$('gTabs').innerHTML=GTABS.map(([k,n])=>`<button class="ghost${k===gTab?' sel':''}" data-g="${k}">${n}</button>`).join('');$('gTabs').querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{gTab=b.dataset.g;renderGuide()}));
   const sp=Object.keys(SP).filter(k=>SP[k].ai&&SP[k].w);$('gCount').textContent=guideSeen.filter(k=>sp.includes(k)).length+' of '+sp.length+' species found';let h='';
   if(gTab==='cards')h=renderCardsTab();
-  else if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span><div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
+  else if(gTab==='trophies')h=renderTrophyTab();
+  else if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span>${completionHTML(i)}<div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
   else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">${q.sci?'<i>'+esc(q.sci)+'</i> · ':''}${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)} · about ${q.len||REAL[q.shape]||'?'}</span><span>${esc(q.blurb||ROLE[q.ai]||'')}</span>${q.diet?'<span class="note">Eats: '+esc(q.diet)+'</span>':''}${cardsKilled[cardKeyOf(k)]?`<button class="ghost" data-card="${cardKeyOf(k)}">Field card</button>`:''}</div>`:`<div class="gitem locked"><b>???</b><span class="m">${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)}</span></div>`}).join('')+'</div>';
   else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) still need checking on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
   else if(gTab==='tips'){const seen=Object.keys(TIPS).filter(k=>tipsSeen.includes(k));h='<div class="glist">'+(seen.length?seen.map(k=>`<div class="gitem"><b>${TIPS[k][0]}</b><span>${TIPS[k][1]}</span></div>`).join(''):'<p class="note">Tips you meet in the game collect here.</p>')+'</div>'}
   else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.'],['Hydra in the sea','True Hydra live only in fresh water. In the ocean you are really playing a hydroid, a marine relative in the same class, Hydrozoa.'],['Branches, not a ladder','Sponges, jellyfish, sea squirts and cuttlefish are separate branches of the animal tree. None of them evolved from another. In the ocean you step down one branch to your chosen target.'],['Sea squirts are our cousins','Tunicates are chordates, so they are closer to you than to any jellyfish. They have no stinging cells.'],['Who eats whom','Sea slugs here hunt the real prey of their species: hydroids, sponges or sea squirts. They ignore forms they do not eat.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
-  $('gBody').innerHTML=h;$('gBody').querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.card,cardsKilled[b.dataset.card],true)))}
+  $('gBody').innerHTML=h;const pg=$('pgShow');if(pg)pg.addEventListener('click',()=>PlayAch.show());$('gBody').querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.card,cardsKilled[b.dataset.card],true)))}
 $('guideBtn1').addEventListener('click',()=>openCodex(true));
 /* ---------- field cards: first-kill species cards ---------- */
 let cardsKilled=LS.get('pd-cards1',{});const cardQ=[];
@@ -2629,7 +2638,7 @@ function cardData(k){if(CARDS[k])return CARDS[k];const q=SP[k]&&SP[k].sci&&SP[k]
 function cardKeys(){const s=new Set(Object.keys(CARDS));for(const k in SP)if(SP[k].sci&&SP[k].tax&&!CARD_OF[k])s.add(k);for(const k in BOSS)if(BOSS[k].sci&&BOSS[k].tax&&!CARD_OF[k])s.add(k);return [...s]}
 function cardKeyOf(kind,boss){const k=boss||kind;if(!k)return null;const c=CARD_OF[k]||k;return cardData(c)?c:null}
 function cardKill(kind,boss){const key=cardKeyOf(kind,boss);if(!key||cardsKilled[key]||cardQ.some(q=>q.key===key))return;
-  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]})}
+  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]});updIdHud();trophyCheck(false)}
 function cardPump(){if(!cardQ.length||!S.started||S.dead>0||topOverlay()||(tut.on&&!$('tut').hidden))return;const q=cardQ.shift();showCard(q.key,q.ref,false)}
 setInterval(cardPump,600);
 function cardName(key,ref){if(ref&&ref.b&&BOSS[ref.b])return BOSS[ref.b].name;if(SP[key])return SP[key].name;return cardData(key).sci}
@@ -2692,6 +2701,57 @@ $('keysBtn').addEventListener('click',()=>{if(S.started)openPause(true);else ope
 document.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-pl]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');coop=b.dataset.pl==='2'}));
 applyKeys();
 Net.init();
+/* ---------- level completion + trophies ----------
+   A level's roster is every species introduced in that level (its pond or ocean water plus its substratum) and its two bosses.
+   Identifying = getting the field card (first kill). 100% of a level earns its trophy. Trophies live in localStorage pd-troph1
+   and, in the Android app, also unlock the matching Google Play Games achievement (see mobile/README.md). */
+const TIER={b:['Bronze','#c98a4b'],s:['Silver','#aeb9c2'],g:['Gold','#e2b129'],p:['Platinum','#8fd0e4']};
+const rosterCache={};
+function levelRoster(i){if(rosterCache[i])return rosterCache[i];const L=LEVELS[i],ks=new Set();
+  for(const k in SP){const s=SP[k];if(!s.w||s.lvl!==i||(i>=PONDS)!==!!s.o)continue;const c=cardKeyOf(k,null);if(c)ks.add(c)}
+  for(const b of [L.boss,L.sub]){const c=cardKeyOf('boss',b);if(c)ks.add(c)}
+  return rosterCache[i]=[...ks]}
+function levelDone(i){const r=levelRoster(i);return r.filter(k=>cardsKilled[k]).length}
+function levelPct(i){const r=levelRoster(i);return r.length?Math.floor(levelDone(i)/r.length*100):0}
+const lvPlace=i=>(i<PONDS?'Pond '+(i+1):'Ocean '+(i-PONDS+1))+': '+LEVELS[i].name;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const TROPHIES=[...LEVELS.map((L,i)=>({id:'lv'+i,name:L.name+' surveyed',tier:i<5?'b':i<PONDS?'s':'g',lv:i,
+    desc:'Identify every species in '+lvPlace(i)+' ('+levelRoster(i).length+' species, bosses included).'})),
+  {id:'ponds',name:'Freshwater naturalist',tier:'g',desc:'Survey all 10 ponds to 100%.',test:()=>TROPHIES.slice(0,PONDS).every(t=>trophies[t.id])},
+  {id:'ocean',name:'Marine biologist',tier:'g',desc:'Survey all 5 ocean habitats to 100%.',test:()=>TROPHIES.slice(PONDS,PONDS+OCEANS).every(t=>trophies[t.id])},
+  {id:'plat',name:'Master naturalist',tier:'p',desc:'Earn every other trophy.',test:()=>TROPHIES.every(t=>t.id==='plat'||trophies[t.id])}];
+TROPHIES.forEach(t=>t.key=slug(t.name));
+let trophies=LS.get('pd-troph1',{});const trophyQ=[];
+function trophyCheck(quiet){let got=0;for(const t of TROPHIES){if(trophies[t.id])continue;const ok=t.test?t.test():levelPct(t.lv)>=100;if(!ok)continue;
+    trophies[t.id]=Date.now();got=1;if(!quiet)trophyQ.push(t);PlayAch.unlock(t)}
+  if(got)LS.set('pd-troph1',trophies)}
+let trophyT=0;
+function trophyPump(){if(trophyT>0||!trophyQ.length)return;const t=trophyQ.shift(),T=TIER[t.tier];
+  $('trName').textContent=t.name;$('trTier').textContent=T[0]+' trophy earned';$('trCup').innerHTML=CUP;$('trCup').style.color=T[1];$('trophyPop').classList.add('show');
+  try{sfx('evolve')}catch(e){}trophyT=4.2;const tick=()=>{trophyT-=0.2;if(trophyT>0)setTimeout(tick,200);else $('trophyPop').classList.remove('show')};setTimeout(tick,200)}
+setInterval(trophyPump,500);
+/* HUD bar: species identified in the level you are in. */
+let idHudLast='';
+function updIdHud(){const i=LI(),r=levelRoster(i),n=levelDone(i),p=levelPct(i),sig=i+':'+n;if(sig===idHudLast)return;
+  const grew=idHudLast&&idHudLast.split(':')[0]===String(i);idHudLast=sig;
+  $('idbar').firstElementChild.style.width=p+'%';$('sId').textContent=p+'%';$('idRow').title=n+' of '+r.length+' species identified in '+LEVELS[i].name+' (bosses included). 100% earns a trophy.';
+  $('idRow').classList.toggle('full',p>=100);if(grew){$('idRow').classList.remove('pulse');void $('idRow').offsetWidth;$('idRow').classList.add('pulse');toast(n+' of '+r.length+' species identified ('+p+'%)',2)}}
+setInterval(updIdHud,400);
+function completionHTML(i){const r=levelRoster(i),n=levelDone(i),p=levelPct(i);
+  return `<div class="cmp${p>=100?' full':''}"><span>Identified ${n}/${r.length}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b>${trophies['lv'+i]?'<span class="cup" title="Trophy earned" style="color:'+TIER[TROPHIES[i].tier][1]+'">'+CUP+'</span>':''}</div>`}
+const CUP='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" stroke="#22343c" stroke-width="1.4" stroke-linejoin="round" d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.6V17h3v3H8v-3h3v-2.4A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3zM4 8a2 2 0 0 0 2 2h1V8zM20 8h-3v2h1a2 2 0 0 0 2-2z"/></svg>';
+function renderTrophyTab(){const n=TROPHIES.filter(t=>trophies[t.id]).length,all=LEVELS.reduce((a,_,i)=>a+levelRoster(i).length,0),got=LEVELS.reduce((a,_,i)=>a+levelDone(i),0);
+  return `<p class="note">Identify every species in a level, bosses included, to earn its trophy. A species counts once you have its field card. ${n} of ${TROPHIES.length} trophies earned · overall ${all?Math.floor(got/all*100):0}% identified.</p>`+
+  (PlayAch.ready?'<p><button class="ghost" id="pgShow">Google Play achievements</button></p>':'')+
+  '<div class="glist">'+TROPHIES.map(t=>{const has=trophies[t.id],T=TIER[t.tier];
+    return `<div class="gitem troph${has?'':' locked'}"><span class="cup" style="color:${has?T[1]:'#b9c0c4'}">${CUP}</span><div><b>${esc(t.name)}</b><span class="m">${T[0]}${has?' · earned '+new Date(has).toLocaleDateString():''}</span><span>${esc(t.desc)}</span>${t.lv!=null?completionHTML(t.lv):''}</div></div>`}).join('')+'</div>'}
+/* Google Play Games achievements, only inside the Android app and only once the Play Games IDs are filled in (mobile/README.md). */
+const PlayAch={ready:false,signedIn:false,
+  plugin(){const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.PlayGames||null},
+  async init(){const P=this.plugin();if(!P)return;try{const s=await P.status();this.ready=!!s.ready;this.signedIn=!!s.signedIn;if(this.ready)for(const t of TROPHIES)if(trophies[t.id])this.unlock(t)}catch(e){}},
+  unlock(t){const P=this.plugin();if(!P||!this.ready)return;P.unlock({key:t.key}).catch(()=>{})},
+  async show(){const P=this.plugin();if(!P)return;try{if(!this.signedIn){const s=await P.signIn();this.signedIn=!!s.signedIn;if(this.signedIn)this.init()}await P.show()}catch(e){toast('Google Play Games is not available right now.',2.5)}}};
+trophyCheck(true);PlayAch.init();
 /* Android app (Capacitor): the Back button works like Esc and closes the app from the start screen; leaving the app pauses the game. */
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App)return;
   const esc=()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));dispatchEvent(new KeyboardEvent('keyup',{key:'Escape'}))};
@@ -2699,7 +2759,7 @@ Net.init();
   App.addListener('pause',()=>{if(S.started&&!S.levelDone&&!topOverlay())openPause(true)})})();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
-window.__game={cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
+window.__game={levelRoster,levelPct,get trophies(){return trophies},TROPHIES,cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
   get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>

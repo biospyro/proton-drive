@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play Games ids. Leave empty until Play Console is set up; the game then still keeps its own trophies.
+     Fill in app_id and each achievement id from Play Console (see mobile/README.md, "Trophies and Play Games achievements"). -->
+<resources>
+    <string name="app_id" translatable="false"></string>
+    <string name="achievement_sunny_shallows_surveyed" translatable="false"></string>
+    <string name="achievement_lily_pad_cove_surveyed" translatable="false"></string>
+    <string name="achievement_mossy_creek_surveyed" translatable="false"></string>
+    <string name="achievement_moonlit_marsh_surveyed" translatable="false"></string>
+    <string name="achievement_green_bloom_surveyed" translatable="false"></string>
+    <string name="achievement_leaf_litter_hollow_surveyed" translatable="false"></string>
+    <string name="achievement_iron_spring_surveyed" translatable="false"></string>
+    <string name="achievement_stonewort_meadow_surveyed" translatable="false"></string>
+    <string name="achievement_eelgrass_channel_surveyed" translatable="false"></string>
+    <string name="achievement_crayfish_burrow_surveyed" translatable="false"></string>
+    <string name="achievement_rocky_tide_pool_surveyed" translatable="false"></string>
+    <string name="achievement_sponge_garden_reef_surveyed" translatable="false"></string>
+    <string name="achievement_coral_lagoon_surveyed" translatable="false"></string>
+    <string name="achievement_irukandji_shallows_surveyed" translatable="false"></string>
+    <string name="achievement_cuttlefish_reef_surveyed" translatable="false"></string>
+    <string name="achievement_freshwater_naturalist" translatable="false"></string>
+    <string name="achievement_marine_biologist" translatable="false"></string>
+    <string name="achievement_master_naturalist" translatable="false"></string>
+</resources>
