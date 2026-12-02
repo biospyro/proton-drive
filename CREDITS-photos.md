@@ -60,6 +60,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | lernaea | [Lernaea parasite on a Murray cod.jpg](https://commons.wikimedia.org/wiki/File:Lernaea_parasite_on_a_Murray_cod.jpg) | Dnatheist | CC BY-SA 3.0 | Anchor worms on a Murray cod |
 | micrasterias | [Micrasterias radiata.jpg](https://commons.wikimedia.org/wiki/File:Micrasterias_radiata.jpg) | ja:User:NEON / User:NEON_ja | CC BY-SA 2.5 | Micrasterias radiata |
 | microcystis | [Microcystis aeruginosa 299022557.jpg](https://commons.wikimedia.org/wiki/File:Microcystis_aeruginosa_299022557.jpg) | Zihao Wang | CC BY 4.0 |  |
+| mmarinum | [Mycobacterium balnei (CDC-PHIL -3111) lores.jpg](https://commons.wikimedia.org/wiki/File:Mycobacterium_balnei_(CDC-PHIL_-3111)_lores.jpg) | Unknown author | Public domain | Under its old name, M. balnei |
 | moina | [Moina macrocopa - Lorena Orduña Martínez.jpg](https://commons.wikimedia.org/wiki/File:Moina_macrocopa_-_Lorena_Ordu%C3%B1a_Mart%C3%ADnez.jpg) | Lorena Orduña Martínez | CC BY-SA 3.0 |  |
 | naegleria | [Naegleria trophA.JPG](https://commons.wikimedia.org/wiki/File:Naegleria_trophA.JPG) | Unknown author | Public domain | Naegleria amoeba stage |
 | nitrobacter | [TEM Image of Nitrobacter winogradskyi str. Nb-255.jpg](https://commons.wikimedia.org/wiki/File:TEM_Image_of_Nitrobacter_winogradskyi_str._Nb-255.jpg) | Professor William Hickey | CC BY-SA 2.0 |  |
@@ -79,6 +80,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | rotifer | [Philodina acuticornis 295469.jpg](https://commons.wikimedia.org/wiki/File:Philodina_acuticornis_295469.jpg) | Don Loarie | CC BY 4.0 | Philodina acuticornis |
 | salmonella | [Salmonella enterica serovar typhimurium 01.jpg](https://commons.wikimedia.org/wiki/File:Salmonella_enterica_serovar_typhimurium_01.jpg) | Centers for Disease Control and Prevention | Public domain |  |
 | scenedesmus | [Scenedesmus bijunga EPA.jpg](https://commons.wikimedia.org/wiki/File:Scenedesmus_bijunga_EPA.jpg) | Environmental Protection Agency | Public domain | Scenedesmus bijunga |
+| shrimp | [Glass-shrimp-close.jpg](https://commons.wikimedia.org/wiki/File:Glass-shrimp-close.jpg) | Enziarro / Joseph Stansbury Rosin | Public domain | A glass shrimp |
 | sphaerotilus | [Sphaerotilus natansD.jpeg](https://commons.wikimedia.org/wiki/File:Sphaerotilus_natansD.jpeg) | Jürgen Mages (import on Commons by Lamiot) | CC BY-SA 3.0 de |  |
 | spirogyra | [The freshwater alga Spirogyra.jpg](https://commons.wikimedia.org/wiki/File:The_freshwater_alga_Spirogyra.jpg) | Wiedehopf20 | CC BY-SA 4.0 | Spirogyra sp. |
 | spirost | [Spirostomum.jpeg](https://commons.wikimedia.org/wiki/File:Spirostomum.jpeg) | Unknown author | CC BY-SA 4.0 |  |
