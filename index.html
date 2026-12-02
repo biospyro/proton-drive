@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style></head><body>
-<title>Proton Drive</title>
+<title>Grocel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -201,7 +201,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 
 <div id="start" class="overlay">
   <div class="card startcard">
-    <h1>Proton Drive</h1>
+    <h1>Grocel</h1>
     <p>Begin as one microbe in a pond. Eat, evolve real molecular machines, and grow into a Hydra across ten real freshwater habitats.</p>
     <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button></div>
     <p class="note" id="contInfo" hidden></p>
@@ -1883,6 +1883,11 @@ $('keysBtn').addEventListener('click',()=>{if(S.started)openPause(true);else ope
 document.querySelectorAll('[data-pl]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-pl]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');coop=b.dataset.pl==='2'}));
 applyKeys();
 Net.init();
+/* Android app (Capacitor): the Back button works like Esc and closes the app from the start screen; leaving the app pauses the game. */
+(function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App)return;
+  const esc=()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));dispatchEvent(new KeyboardEvent('keyup',{key:'Escape'}))};
+  App.addListener('backButton',()=>{const t=topOverlay();if(t&&t.id==='start'){App.exitApp();return}if(!t&&S.started&&!S.levelDone){openPause(true);return}esc()});
+  App.addListener('pause',()=>{if(S.started&&!S.levelDone&&!topOverlay())openPause(true)})})();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
 window.__game={S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,

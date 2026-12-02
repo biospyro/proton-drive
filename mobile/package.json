@@ -1,0 +1,19 @@
+{
+  "name": "grocel-android",
+  "version": "0.9.1",
+  "private": true,
+  "description": "Grocel for Android, wrapped with Capacitor",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "sync": "node prepare.js && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "three": "0.128.0"
+  }
+}

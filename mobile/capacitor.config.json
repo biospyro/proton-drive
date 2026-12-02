@@ -1,0 +1,10 @@
+{
+  "appId": "com.biospyro.grocel",
+  "appName": "Grocel",
+  "webDir": "www",
+  "backgroundColor": "#7fd3d6",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
