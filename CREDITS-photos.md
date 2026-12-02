@@ -21,6 +21,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | bliche | [Bacillus licheniformis.jpg](https://commons.wikimedia.org/wiki/File:Bacillus_licheniformis.jpg) | Stefan Walkowski | CC BY-SA 4.0 |  |
 | bosmina | [Bosmina longirostris 262922417.jpg](https://commons.wikimedia.org/wiki/File:Bosmina_longirostris_262922417.jpg) | Ken Kneidel | CC0 |  |
 | bsubtilis | [Bacillus subtilis.jpg](https://commons.wikimedia.org/wiki/File:Bacillus_subtilis.jpg) | Allonweiner at English Wikipedia | Public domain |  |
+| caecidotea | [Caecidotea reddelli.png](https://commons.wikimedia.org/wiki/File:Caecidotea_reddelli.png) | Photo by Dr. Jean K. Krejca, Zara Environmental LLC - Nissen BD, Devitt TJ, Bendik NF, Gluesenkamp AG, Gibson R (2018) New occurrence records for stygobiontic invertebrates from the Edwards and Trinity aquifers in west-central Texas, USA. Subterranean Biology 28: 1-13. https://doi.org/10.3897/subtbiol.28.29282 | CC BY 4.0 | Caecidotea reddelli, a Texas cave species |
 | campylobacter | [ARS Campylobacter jejuni.jpg](https://commons.wikimedia.org/wiki/File:ARS_Campylobacter_jejuni.jpg) | De Wood, Pooley, USDA, ARS, EMU. | Public domain |  |
 | candona | [Hvitmuslingkreps Candona candida.jpg](https://commons.wikimedia.org/wiki/File:Hvitmuslingkreps_Candona_candida.jpg) | Markus Lindholm, Anders Hobæk, Norsk institutt for vannforskning | CC BY 3.0 |  |
 | canthocamptus | [Canthocamptus glacialis female c5.jpg](https://commons.wikimedia.org/wiki/File:Canthocamptus_glacialis_female_c5.jpg) | Новиков Александр | CC BY-SA 4.0 | Canthocamptus glacialis |
@@ -30,6 +31,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | chlamy | [Chlamydomonas6-1.jpg](https://commons.wikimedia.org/wiki/File:Chlamydomonas6-1.jpg) | Dartmouth Electron Microscope Facility, Dartmouth College | Public domain |  |
 | chromatium | [Chromatium Okenii al microscopio.jpg](https://commons.wikimedia.org/wiki/File:Chromatium_Okenii_al_microscopio.jpg) | Mariiantoniietta | CC BY-SA 4.0 |  |
 | chydorus | [Tavaline lestik (Chydorus sphaericus).jpg](https://commons.wikimedia.org/wiki/File:Tavaline_lestik_(Chydorus_sphaericus).jpg) | Janek Lass | CC BY 4.0 |  |
+| closterium | [Closterium sp.jpg](https://commons.wikimedia.org/wiki/File:Closterium_sp.jpg) | ja:User:NEON / User:NEON_ja | CC BY-SA 3.0 | Closterium sp. |
 | clostridium | [Amylobacter - développement.jpg](https://commons.wikimedia.org/wiki/File:Amylobacter_-_d%C3%A9veloppement.jpg) | Gaston Bonnier | Public domain | Old drawing, under its former name Amylobacter |
 | cosmarium | [Cosmarium201512081550.JPG](https://commons.wikimedia.org/wiki/File:Cosmarium201512081550.JPG) | Atriplex82 | CC BY-SA 4.0 | Cosmarium sp. |
 | crayfishy | [Procambarus clarkii.jpg](https://commons.wikimedia.org/wiki/File:Procambarus_clarkii.jpg) | No machine-readable author provided. MikeMurphy assumed (based on copyright claims). | Public domain |  |
@@ -43,6 +45,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | diatomC | [Cyclotellameneghiniana.jpg](https://commons.wikimedia.org/wiki/File:Cyclotellameneghiniana.jpg) | Unknown author | Public domain |  |
 | diatomP | [Navicula reinhardtii.jpeg](https://commons.wikimedia.org/wiki/File:Navicula_reinhardtii.jpeg) | Kristian Peters http://www.korseby.net/outer/flora/algae/index.html | CC BY-SA 3.0 | Navicula reinhardtii |
 | didinium | [040 Didinium nasutum.jpg](https://commons.wikimedia.org/wiki/File:040_Didinium_nasutum.jpg) | V. Schewiakoff | Public domain |  |
+| difflugia | [Difflugia urceolata.jpg](https://commons.wikimedia.org/wiki/File:Difflugia_urceolata.jpg) | Rothaus | CC BY-SA 4.0 | Difflugia urceolata |
 | diph | [Corynebacterium diphtheriae Gram stain.jpg](https://commons.wikimedia.org/wiki/File:Corynebacterium_diphtheriae_Gram_stain.jpg) | Photo Credit: Content Providers(s): | Public domain |  |
 | ecoli | [E coli at 10000x, original.jpg](https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg) | Photo by Eric Erbe, digital colorization by Christopher Pooley, both of USDA, ARS, EMU. | Public domain |  |
 | enterococcus | [Enterococcus faecalis20023-300.jpg](https://commons.wikimedia.org/wiki/File:Enterococcus_faecalis20023-300.jpg) | United States Department of Agriculture | Public domain |  |
@@ -57,6 +60,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | ich | [Ichthyophthiriasis.jpg](https://commons.wikimedia.org/wiki/File:Ichthyophthiriasis.jpg) | No machine-readable author provided. Djpalme assumed (based on copyright claims). | Public domain | White spots of Ich on a fish |
 | ichthyobodo | [Ichthyobodo gill infection.jpg](https://commons.wikimedia.org/wiki/File:Ichthyobodo_gill_infection.jpg) | Carla M Conway | Public domain | Ichthyobodo on fish gill tissue |
 | legionella | [Legionella pneumophila (SEM).jpg](https://commons.wikimedia.org/wiki/File:Legionella_pneumophila_(SEM).jpg) | Janice Haney Carr; provided by CDC/ Margaret Williams, PhD; Claressa Lucas, PhD;Tatiana Travis, BS | Public domain |  |
+| leptothrix | [Leptothrix in ditch.jpg](https://commons.wikimedia.org/wiki/File:Leptothrix_in_ditch.jpg) | Brudersohn | CC BY-SA 3.0 | Leptothrix film and fluff in a ditch |
 | lernaea | [Lernaea parasite on a Murray cod.jpg](https://commons.wikimedia.org/wiki/File:Lernaea_parasite_on_a_Murray_cod.jpg) | Dnatheist | CC BY-SA 3.0 | Anchor worms on a Murray cod |
 | micrasterias | [Micrasterias radiata.jpg](https://commons.wikimedia.org/wiki/File:Micrasterias_radiata.jpg) | ja:User:NEON / User:NEON_ja | CC BY-SA 2.5 | Micrasterias radiata |
 | microcystis | [Microcystis aeruginosa 299022557.jpg](https://commons.wikimedia.org/wiki/File:Microcystis_aeruginosa_299022557.jpg) | Zihao Wang | CC BY 4.0 |  |
@@ -65,6 +69,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | naegleria | [Naegleria trophA.JPG](https://commons.wikimedia.org/wiki/File:Naegleria_trophA.JPG) | Unknown author | Public domain | Naegleria amoeba stage |
 | nitrobacter | [TEM Image of Nitrobacter winogradskyi str. Nb-255.jpg](https://commons.wikimedia.org/wiki/File:TEM_Image_of_Nitrobacter_winogradskyi_str._Nb-255.jpg) | Professor William Hickey | CC BY-SA 2.0 |  |
 | nitrosomonas | [Nm-europaea.jpg](https://commons.wikimedia.org/wiki/File:Nm-europaea.jpg) | Asw-hamburg | CC BY 3.0 |  |
+| oedogonium | [Oedogonium oogonium and antheridia.jpg](https://commons.wikimedia.org/wiki/File:Oedogonium_oogonium_and_antheridia.jpg) | Curtis Clark | CC BY-SA 3.0 | Oedogonium reproductive cells |
 | oscillatoria | [Oscillatoria princeps.jpeg](https://commons.wikimedia.org/wiki/File:Oscillatoria_princeps.jpeg) | Kristian Peters http://www.korseby.net/outer/flora/algae/index.html | CC BY-SA 3.0 |  |
 | paeruginosa | [Pseudomonas aeruginosa on blood agar.jpg](https://commons.wikimedia.org/wiki/File:Pseudomonas_aeruginosa_on_blood_agar.jpg) | HansN. | CC BY-SA 4.0 | Colonies on blood agar |
 | pandorina | [Pandorina.jpg](https://commons.wikimedia.org/wiki/File:Pandorina.jpg) | Deuterostome | CC BY-SA 3.0 |  |
@@ -77,6 +82,7 @@ The real photos on the field cards come from Wikimedia Commons. Each is public d
 | planktothrix | [Planktothrix rubescens.jpeg](https://commons.wikimedia.org/wiki/File:Planktothrix_rubescens.jpeg) | Kristian Peters http://www.korseby.net/outer/flora/algae/index.html | CC BY-SA 3.0 |  |
 | pputida | [Pseudomonas putida on King's B agar under UV light.jpg](https://commons.wikimedia.org/wiki/File:Pseudomonas_putida_on_King%27s_B_agar_under_UV_light.jpg) | Mroghair | CC BY-SA 4.0 | Colonies glowing under UV light |
 | pseudomonas | [Pseudomonas stutzeri.jpg](https://commons.wikimedia.org/wiki/File:Pseudomonas_stutzeri.jpg) | שועל | CC BY-SA 3.0 |  |
+| rhodobacter | [Rhodobacter sphaeroides.png](https://commons.wikimedia.org/wiki/File:Rhodobacter_sphaeroides.png) | Weerakkody Ranasinghe, Eduardo Gutierrez, Zelaya Alyson, Sabrina Vazquez, Ashleigh Ogg, Rajesh Prabhu Balaraman, Hyuk Cho, Madhusudan Choudhary | CC BY 4.0 | A close relative, R. sphaeroides |
 | rotifer | [Philodina acuticornis 295469.jpg](https://commons.wikimedia.org/wiki/File:Philodina_acuticornis_295469.jpg) | Don Loarie | CC BY 4.0 | Philodina acuticornis |
 | salmonella | [Salmonella enterica serovar typhimurium 01.jpg](https://commons.wikimedia.org/wiki/File:Salmonella_enterica_serovar_typhimurium_01.jpg) | Centers for Disease Control and Prevention | Public domain |  |
 | scenedesmus | [Scenedesmus bijunga EPA.jpg](https://commons.wikimedia.org/wiki/File:Scenedesmus_bijunga_EPA.jpg) | Environmental Protection Agency | Public domain | Scenedesmus bijunga |
