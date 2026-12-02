@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Grocel</string>
+    <string name="title_activity_main">Grocel</string>
+    <string name="package_name">com.biospyro.grocel</string>
+    <string name="custom_url_scheme">com.biospyro.grocel</string>
+</resources>

@@ -1,7 +1,7 @@
 const {app,BrowserWindow,Menu,shell}=require('electron');
 const path=require('path');
 function createWindow(){
-  const win=new BrowserWindow({width:1600,height:900,minWidth:960,minHeight:600,backgroundColor:'#7fd3d6',autoHideMenuBar:true,title:'Proton Drive',
+  const win=new BrowserWindow({width:1600,height:900,minWidth:960,minHeight:600,backgroundColor:'#7fd3d6',autoHideMenuBar:true,title:'Grocel',
     webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,backgroundThrottling:false}});
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname,'app','index.html'));
