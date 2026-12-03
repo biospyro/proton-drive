@@ -1,6 +1,8 @@
 package com.biospyro.grocel;
 
 import android.os.Bundle;
+import android.view.InputDevice;
+import android.view.KeyEvent;
 import android.view.WindowManager;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -22,6 +24,20 @@ public class MainActivity extends BridgeActivity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) hideSystemBars();
+    }
+
+    /**
+     * Game controllers: the WebView reads them through the web Gamepad API. Android turns an unhandled
+     * controller B button into Back, which would also open the pause menu, so B from a controller never
+     * becomes Back here. B still reaches the game as a gamepad button (cnidocytes, or "go back" in menus).
+     */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        boolean handled = super.dispatchKeyEvent(event);
+        boolean fromPad = (event.getSource() & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+            || (event.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+        if (fromPad && event.getKeyCode() == KeyEvent.KEYCODE_BUTTON_B) return true;
+        return handled;
     }
 
     private void hideSystemBars() {

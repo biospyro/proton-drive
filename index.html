@@ -29,6 +29,22 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 #gl{position:fixed;inset:0;display:block;width:100%;height:100%}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,40,60,.3) 100%)}
 #flash{position:fixed;inset:0;pointer-events:none;background:#fffbe0;opacity:0}
+#bigpop{position:fixed;top:24%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:5;opacity:0;max-width:92vw}
+#bigpop b{display:block;font-family:var(--f-display);font-weight:700;font-size:calc(40px*var(--ui,1));line-height:1.05;color:#fff;text-shadow:0 3px 0 var(--line),3px 0 0 var(--line),-3px 0 0 var(--line),0 -3px 0 var(--line),0 6px 18px rgba(0,0,0,.35)}
+#bigpop span{display:block;margin-top:6px;font-family:var(--f-display);font-weight:600;font-size:calc(18px*var(--ui,1));color:#fff;text-shadow:0 2px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line)}
+#bigpop.on{animation:bigpop var(--bpT,1.8s) ease-out forwards}
+@keyframes bigpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+#warp{position:fixed;top:calc(140px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:var(--paper-solid);border:2px solid var(--line);font-family:var(--f-display);font-weight:700;font-size:calc(17px*var(--ui,1));pointer-events:none;text-align:center;z-index:4}
+#nightv{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(4,10,30,0) 22%,rgba(4,10,30,.55) 62%,rgba(2,6,20,.9) 100%)}
+#tipCard .kbig{display:inline-block;min-width:1.6em;padding:2px 10px;margin:0 2px;border-radius:8px;border:2px solid var(--line);background:var(--paper-solid);font-family:var(--f-display);font-weight:700;font-size:22px}
+.lvcard .cb{font-size:13.5px!important}
+.combotrack{display:flex;gap:8px;justify-content:center;align-items:center;margin:6px 0 2px;font-weight:700}
+.combotrack i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:2px dashed var(--line);font-style:normal;font-size:18px;background:var(--paper-solid)}
+.combotrack i.f{border-style:solid;color:#fff}.combotrack i.m{background:#3aa8d8}.combotrack i.w{background:#e2603f}.combotrack i.d{background:#d7a22a}
+.combogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:5px;margin-top:6px;text-align:left;font-size:12px;line-height:1.3}
+
+.combogrid div{padding:4px 8px;border-radius:10px;background:var(--paper-solid);opacity:.45}.combogrid div.ok{opacity:1;outline:2px solid var(--teal)}
+.combogrid .rc{font-size:15px;letter-spacing:1px}.combogrid .rc .m{color:#2b8fbf}.combogrid .rc .w{color:#d24e2c}.combogrid .rc .d{color:#b8860b}
 .panel{position:fixed;background:var(--paper);border:2px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 rgba(34,52,60,.85)}
 #stats{top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));padding:6px 9px;width:168px;display:grid;gap:3px;max-height:calc(100% - 170px);overflow-y:auto;border-radius:11px}
 .mrow{display:grid;grid-template-columns:30px 1fr 26px;gap:5px;align-items:center;font-family:var(--f-data);font-size:10.5px}.mrow .lbl{font-size:9.5px;letter-spacing:.04em}.mrow span:last-child{text-align:right}.mrow .bar{height:7px}
@@ -99,6 +115,7 @@ button.ghost{background:#fff}
 button.sel{background:var(--teal);color:#fff}
 button:disabled{background:#e7e2d4;color:var(--dim);cursor:not-allowed;box-shadow:none}
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline-offset:2px}
 #mini{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));padding:5px}
 #minic{display:block;width:124px;height:124px;border-radius:9px}
 #abil{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;padding:6px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(760px,calc(100% - 300px))}
@@ -197,7 +214,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 
 <canvas id="gl"></canvas>
 <div id="vignette"></div>
-<div id="flash"></div>
+<div id="nightv"></div><div id="bigpop"><b></b><span></span></div><div id="warp" hidden></div><div id="flash"></div>
 
 <div id="stats" class="panel" aria-live="polite">
   <div id="cName" title="Your creature"></div>
@@ -222,7 +239,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 <div id="evo" class="panel"><button id="evoBtn" title="Open upgrades (V)">Evolve <kbd>V</kbd><span id="evoBadge" hidden>0</span></button><button class="ghost" id="codexBtn" title="Field Guide (C)">Guide</button><button class="ghost" id="keysBtn" title="Menu (Esc)">Menu</button></div>
 <div id="lvlPop" class="overlay" hidden><div class="card lvlcard" role="dialog" aria-label="Level up">
   <h1 id="lvlTitle">Level 2!</h1><p class="sub" id="lvlSub"></p><div id="lvlCards"></div><p class="sub" id="lvlWin"></p>
-  <p class="sub" style="font-size:12.5px">Combos: three Weapon picks in a row gives a weapon advancement (spear bursts up to 3 in a row, then piercing). Three Defence picks thickens your cell wall to the next material. Three Movement picks gives a speed advancement. Mixed picks unlock perks like Hit and run, Spiked wall or Adaptive.</p>
+  <p class="sub" style="font-size:12.5px;margin-bottom:0">Every three picks make a combo. The order does not matter, only the mix. Lit combos are still possible with your picks so far.</p><div id="lvlCombos" class="combogrid"></div>
 </div></div>
 <div id="evoPop" class="overlay" hidden><div class="card evocard" role="dialog" aria-label="Evolve">
   <div class="evohead"><h2>Evolve</h2><span id="evoNt" class="lbl"></span><button class="ghost" id="cladoBtn" hidden>Cladogram</button><button class="ghost" id="evoClose" title="Close (V or Esc)">Close</button></div>
@@ -270,6 +287,8 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <label class="setrow"><span>Music volume</span><input type="range" id="setMusic" min="0" max="100"></label>
   <label class="setrow"><span>Sound effects</span><input type="range" id="setSfx" min="0" max="100"></label>
   <div class="setrow"><span>Text and panel size</span><div class="seg"><button class="ghost" data-ui="0.85">Small</button><button class="ghost" data-ui="1">Normal</button><button class="ghost" data-ui="1.15">Large</button><button class="ghost" data-ui="1.3">Huge</button></div></div>
+  <div class="setrow"><span>Movement keys</span><div class="seg"><button class="ghost" data-mv="screen" title="W always moves up the screen">Screen: W is up</button><button class="ghost" data-mv="ship" title="W swims forward, A and D turn your cell, S backs up">Ship: W is forward</button></div></div>
+  <p class="note" style="margin:-4px 0 4px">Ship mode steers like a boat: W swims where your cell faces, A and D turn it, S backs up. Controllers always use the stick direction.</p>
   <label class="setrow"><span>Colourblind-friendly colours</span><input type="checkbox" id="setCb"></label>
   <div class="setrow"><span>Tutorial and tips</span><button class="ghost" id="setTips">Show them again</button></div>
   <button id="setClose">Done</button></div></div>
@@ -284,7 +303,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div class="card">
     <h1 id="ldTitle" style="font-size:30px">Pond cleared!</h1>
     <p id="ldText"></p>
-    <button id="ldNext">Swim to the next pond</button>
+    <div class="seedrow" style="justify-content:center"><button id="ldNext">Swim to the next pond</button><button class="ghost" id="ldEnd" hidden>End my journey here</button><button id="ldTitleBtn" hidden>Back to the title screen</button></div>
   </div>
 </div>
 
@@ -650,7 +669,7 @@ const angDiff=(a,b)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+
 const turnToward=(a,b,m)=>a+clamp(angDiff(a,b),-m,m);
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SET=Object.assign({music:0.8,sfx:0.8,ui:1,cb:false},LS.get('pd-set1',{}));
+const SET=Object.assign({music:0.8,sfx:0.8,ui:1,cb:false,mv:'screen'},LS.get('pd-set1',{}));
 function applySettings(){document.documentElement.style.setProperty('--ui',SET.ui);document.documentElement.classList.toggle('cb',!!SET.cb);
   let mu=null;try{mu=Music}catch(e){}if(mu&&mu.ctx){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.1);Music.sfx.gain.value=0.5*SET.sfx}}
 applySettings();
@@ -685,9 +704,11 @@ let level=0;const netLv=()=>level*2+(S.sub?1:0);
 const SUBL={};function SUBLV(){const L=LEVELS[LI()];return SUBL[level]||(SUBL[level]={name:L.name+(L.ocean?' seafloor':' substratum'),tiles:['#5a5040','#2f2a20','#6a6640','#6a6458'],water:'#4a5a4c',goal:1e9,boss:L.sub,style:L.style,design:'open',flora:'mats',night:true,weights:[6,3.4,1.4,1.3],blurb:'',sub:true})}
 const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[LI()];
 const loopMul=()=>level<PONDS?1:1.5+oceanRound()*0.5;
-const GOALX=6;
+const GOALX=7;
+/* the boss also waits for a minimum time in the pond (4 min in pond 1, up to about 8 in pond 10), so a big eater can't rush it */
+const bossWait=()=>{try{if(D.on)return 0}catch(e){}return 240+25*Math.min(9,pondI())-(S.pondT||0)};
 const ENVL=()=>(typeof S!=='undefined'&&S.sub)?(isOcean()?ENV_SUB_O:ENV_SUB):ENV[LI()];
-function o2Now(){const E=ENVL();let o=E.o2;if(E.bloom)o*=0.3+0.85*daylight;else if(E.light>0.3)o*=0.85+0.25*daylight;return clamp(o,0,1)}
+function o2Now(){const E=ENVL();let o=E.o2;if(E.bloom)o*=0.3+0.85*daylight;else if(E.light>0.3)o*=0.62+0.45*daylight;return clamp(o,0,1)}
 
 /* ================= wave function collapse ================= */
 const ADJ=[(1<<W)|(1<<NU)|(1<<B),(1<<W)|(1<<NU),(1<<W)|(1<<B)|(1<<R),(1<<B)|(1<<R)];
@@ -872,11 +893,15 @@ function buildGate(L,rnd){const gx=WORLD/2,gz=TILE*1.9;const g=new THREE.Group()
   const arrow=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.2,8).rotateZ(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#9ff7ff'}));arrow.visible=false;
   [po,pipe,lip,hole,bars,glow].forEach(o=>scene.add(o));scene.add(arrow);worldObjs.push(po,pipe,lip,hole,glow,arrow);worldObjs.push(bars);
   gate={x:gx,z:gz,w:TILE*1.7,open:false,t:0,bars,glow,arrow,entered:false}}
-function openGate(){if(!gate||gate.open)return;gate.open=true;gate.t=0;toast('The grate is open! Swim north into the pipe to reach the next pond.',4);sfx('evolve')}
+/* after the boss: a countdown, then the current carries you on, so you can't over-level in a pond that is no longer a challenge */
+const WARP_SECS=20;
+function openGate(){if(!gate||gate.open)return;gate.open=true;gate.t=0;let daily=false;try{daily=!!D.on}catch(e){}S.warpT=daily?0:WARP_SECS;toast(daily?'The grate is open! Swim north into the pipe to reach the next pond.':'The grate is open! Swim into the pipe now, or the current will carry you on.',4);sfx('evolve')}
 function gatePush(c){if(!gate||gate.open)return false;if(Math.abs(c.x-gate.x)<gate.w+c.r&&c.z<gate.z+c.r){c.z=gate.z+c.r;return true}return false}
 function updateGate(dt,t){if(!gate)return;if(gate.open){gate.t+=dt;gate.bars.position.y=-Math.min(7,gate.t*4);gate.glow.material.opacity=0.45+0.25*Math.sin(t*4);gate.glow.scale.setScalar(4+0.5*Math.sin(t*3));
     const p=player;if(p&&!S.dead){const dx=gate.x-p.x,dz=gate.z-p.z,d=Math.hypot(dx,dz);gate.arrow.visible=d>12;if(gate.arrow.visible){const a=Math.atan2(dz,dx);gate.arrow.position.set(p.x+Math.cos(a)*(p.r+2.5),1.5,p.z+Math.sin(a)*(p.r+2.5));gate.arrow.rotation.y=-a}
-      if(!gate.entered&&Math.abs(p.x-gate.x)<gate.w+2&&p.z<gate.z+0.8){gate.entered=true;gate.arrow.visible=false;toast('Into the pipe…',1.2);S.levelDone=1.0}}}}
+      if(!gate.entered&&Math.abs(p.x-gate.x)<gate.w+2&&p.z<gate.z+0.8){gate.entered=true;gate.arrow.visible=false;toast('Into the pipe…',1.2);S.levelDone=1.0}
+      if(!gate.entered&&S.warpT>0&&!S.sub&&!paused){S.warpT-=dt;if(S.warpT<=0){S.warpT=0;gate.entered=true;gate.arrow.visible=false;bigPop('SWEPT AWAY!','The current carries you to the next pond',2.2,'#8fe0ff');S.levelDone=2.0}}}}
+  const w=$('warp');if(w){const on=gate.open&&!gate.entered&&S.warpT>0&&!S.sub&&S.started;if(w.hidden===on)w.hidden=!on;if(on){const s=Math.ceil(S.warpT)+'';if(w.dataset.s!==s){w.dataset.s=s;w.textContent='The current carries you to the next pond in '+s+' s. Swim into the pipe to go now.';w.style.color=S.warpT<6?'var(--berry)':''}}}}
 
 
 /* ---- siphon down to the substratum, and the vent back up ---- */
@@ -1363,7 +1388,7 @@ function buildPlayer(c){
     g.add(out(new THREE.CylinderGeometry(0.72,0.82,0.5,22),1.07));
     const hyp=withOut(new THREE.ConeGeometry(0.3,0.4,10).translate(0,0.4,0),toon(p.parts.chloro?'#5aa84e':'#d99a78'),1.1);g.add(hyp);addDecal(g,GEO.dot,'#5b2333',0,0.62,0,1.6,1.6);
     if(p.parts.chloro)for(let k=0;k<10;k++){const a=k*0.63;addDecal(g,GEO.tiny,'#2f7a2f',Math.cos(a)*0.5,0.27,Math.sin(a)*0.5,2,2)}
-    const TN=6,SG=11;const tm=new THREE.InstancedMesh(GEO.seg,c.mat,TN*SG),to=new THREE.InstancedMesh(GEO.seg,OUT,TN*SG),tc=new THREE.InstancedMesh(GEO.tiny,lineMat('#ffffff'),TN*SG);
+    const TN=6+Math.min(3,(p.parts&&p.parts.tent)||0),SG=11;const tm=new THREE.InstancedMesh(GEO.seg,c.mat,TN*SG),to=new THREE.InstancedMesh(GEO.seg,OUT,TN*SG),tc=new THREE.InstancedMesh(GEO.tiny,lineMat('#ffffff'),TN*SG);
     [tm,to,tc].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;g.add(m)});
     c.tent={tm,to,tc,TN,SG,aim:new Array(TN).fill(null),sting:new Array(TN).fill(0)};
   }
@@ -1394,8 +1419,8 @@ const GENEOF={runner:'spd',denitrifier:'regen',swarm:'spd',hunter:'dmg',shooter:
 const GENE_OLD={ecoli:'spd',vibrio:'dmg',diph:'dmg',cyano:'food',euglena:'food',diatomC:'def',diatomP:'def',amoeba:'def',paramecium:'spd',didinium:'dmg',cyclops:'dmg'};
 const GENENAME={spd:'4% speed',dmg:'5% damage',def:'5% defence',regen:'5% energy regen',food:'6% food from copepods'};
 function geneKill(kind){const sp=SP[kind];if(!sp||kind==='boss'||kind==='remote'||!player)return;PL.kc[kind]=(PL.kc[kind]||0)+1;if(PL.gk[kind]||PL.kc[kind]<4)return;const g=sp.ai?GENEOF[sp.ai]:(GENE_OLD[kind]||'food');PL.gk[kind]=1;PL.genes[g]++;tipLater('gene');rebuildPlayer();
-  toast('Gene absorbed from '+sp.name.split(' (')[0]+': +'+GENENAME[g]+(typeof geneTraitName==='function'?', '+geneTraitName(kind):'')+'. You have '+Object.keys(PL.gk).length+' genes.',3.2);sfx('evolve');floatText(player.x,player.z,'GENE!',true)}
-const needXP=L=>3+Math.floor(L/3);
+  notice('Gene absorbed: +'+GENENAME[g],'You beat four '+sp.name.split(' (')[0]+' and took up one of their genes'+(typeof geneTraitName==='function'?' ('+geneTraitName(kind)+')':'')+'. Real bacteria and protists can do this too: it is called horizontal gene transfer. You have '+Object.keys(PL.gk).length+' genes. They show on your cell and are listed in the Field Guide.');sfx('evolve');floatText(player.x,player.z,'GENE!',true);bigPop('GENE!',GENENAME[g],1.6,'#8ff0c0')}
+const needXP=L=>4+Math.floor(L/2);
 const WALLS=['Peptidoglycan wall','Cellulose wall','Chitin wall','Silica frustule','Calcite lorica','Sporopollenin armour'];
 const WALLCOL=['#d9c38a','#9fd18b','#c9a16b','#bfe9ff','#f2efe6','#e0b85a'];
 const ADV={w:['Twin spear burst','Triple spear burst','Piercing spears','Heavy spears','Venom-tipped spears'],m:['Flagellar overdrive','Quick recovery','Slipstream','Afterimage','Rotary blur'],d:WALLS};
@@ -1419,12 +1444,15 @@ const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint(
   def:()=>1/((1+0.04*PL.df)*(1+0.1*PL.adv.d)*geneM('def',0.05)),
   burst:()=>Math.min(3,1+PL.adv.w),
   cd:()=>1+0.02*PL.wp};
-function gainXP(v){if(PL.lvl>=MAXLV||!player)return;PL.xp+=v;let up=0;while(PL.lvl+PL.pend<MAXLV&&PL.xp>=needXP(PL.lvl+PL.pend)){PL.xp-=needXP(PL.lvl+PL.pend);PL.pend++;up++}if(up){sfx('evolve');floatText(player.x,player.z,'LEVEL UP!',true);S.lvlT=0.5}}
+function gainXP(v){if(PL.lvl>=MAXLV||!player)return;PL.xp+=v;let up=0;while(PL.lvl+PL.pend<MAXLV&&PL.xp>=needXP(PL.lvl+PL.pend)){PL.xp-=needXP(PL.lvl+PL.pend);PL.pend++;up++}if(up){sfx('evolve');floatText(player.x,player.z,'LEVEL UP!',true);bigPop('LEVEL UP!','Pick an upgrade',1.4,'#ffe27a');S.lvlT=0.9}}
 function maybeOpenLvl(){if(!PL.pend||!$('killCard').hidden||!$('pause').hidden||!$('brief').hidden||!$('tipCard').hidden||!$('settings').hidden||!$('keysPop').hidden||!$('lvlPop').hidden||!$('evoPop').hidden||!$('branchPop').hidden||!$('codex').hidden||!$('levelDone').hidden||S.dead||!S.started)return;openLvl()}
 function openLvl(){const L=PL.lvl+1;$('lvlTitle').textContent='Level '+L+'!';$('lvlSub').textContent=PL.pend>1?PL.pend+' level-ups to spend. Pick one path.':'Pick one path. Three picks in a row make a combo.';
   const cards=[{k:'m',key:'1',name:'Movement',ic:'➶',now:PL.mv,eff:'+speed, faster stamina'},{k:'w',key:'2',name:'Weapon',ic:'✦',now:PL.wp,eff:'+5% damage, faster cooldowns'},{k:'d',key:'3',name:'Defence',ic:'⬢',now:PL.df,eff:'Thicker cell wall, less damage'}];
   const el=$('lvlCards');el.innerHTML='';for(const c of cards){const b=document.createElement('button');b.className='lvcard lv-'+c.k;b.innerHTML=`<span class="ic">${c.ic}</span><b>${c.name}</b><span class="lv">${c.now} → ${c.now+1}</span><span class="ef">${c.eff}</span><span class="cb"></span><kbd>${c.key}</kbd>`;b.querySelector('.cb').textContent=comboPreview(c.k);b.addEventListener('click',()=>pickLvl(c.k));el.appendChild(b)}
-  $('lvlWin').textContent=PL.win.length?'Combo so far: '+PL.win.map(k=>({m:'Movement',w:'Weapon',d:'Defence'})[k]).join(' + '):'';
+  {const IC={m:'➶',w:'✦',d:'⬢'};let tr='<span>Combo</span>';for(let i=0;i<3;i++){const k=PL.win[i];tr+=k?`<i class="f ${k}">${IC[k]}</i>`:'<i>?</i>'}$('lvlWin').innerHTML='<span class="combotrack">'+tr+'</span>'+(PL.win.length?'Picks so far: '+PL.win.map(k=>({m:'Movement',w:'Weapon',d:'Defence'})[k]).join(' + ')+'. '+(3-PL.win.length)+' more to finish this combo.':'A new combo starts with this pick.');
+   const cnt=a=>{const c={m:0,w:0,d:0};for(const x of a)c[x]++;return c},have=cnt(PL.win);const ALL=['www','mmm','ddd',...Object.keys(PERKS)];
+   $('lvlCombos').innerHTML=ALL.map(ck=>{const need=cnt(ck.split(''));const ok=['m','w','d'].every(x=>need[x]>=have[x]);const nm=ck==='www'?'Weapon advancement: '+(ADV.w[PL.adv.w]||'Weapon mastery'):ck==='mmm'?'Speed advancement: '+(ADV.m[PL.adv.m]||'Speed mastery'):ck==='ddd'?'Wall advancement: '+(ADV.d[PL.adv.d]||'Wall mastery'):PERKS[ck].name+' '+roman((PL.perk[ck]||0)+1);
+     const ds=ck==='www'?'Stronger spear volleys.':ck==='mmm'?'Faster and harder to catch.':ck==='ddd'?'Your wall becomes a tougher material.':PERKS[ck].desc;return `<div class="${ok?'ok':''}" title="${ds}"><span class="rc">${ck.split('').map(x=>`<span class="${x}">${IC[x]}</span>`).join('')}</span> <b>${nm}</b>${ok&&PL.win.length?'<br>'+ds:''}</div>`}).join('')}
   $('lvlPop').hidden=false;syncPause()}
 function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'df'}[k]]++;PL.hist.push(k);PL.win.push(k);let banner='';
   if(PL.win.length===3){const ck=comboKey(PL.win);PL.win=[];
@@ -1434,7 +1462,7 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
     else{PL.perk[ck]=(PL.perk[ck]||0)+1;banner='Combo: '+PERKS[ck].name+' '+roman(PL.perk[ck])+'. '+PERKS[ck].desc;if(ck==='dmw'){PL.mv++;PL.wp++;PL.df++;player.hp=100;S.pmf=100}}}
   $('lvlPop').hidden=true;syncPause();rebuildPlayer();renderAbil();
   const col={m:'#5ad1ff',w:'#ff7f5c',d:'#ffd36b'}[k];launchWave(player,6+player.r*3,0,col,14);waves[waves.length-1].ghost=true;if(banner){screenFlash();launchWave(player,10+player.r*4,0,'#ffffff',18);waves[waves.length-1].ghost=true}
-  S.pop=0.45;sfx(banner?'evolve':'gulp');floatText(player.x,player.z,'+'+({m:'MOVEMENT',w:'WEAPON',d:'DEFENCE'})[k],true);toast(banner||('Level '+PL.lvl+': '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' '+PL[{m:'mv',w:'wp',d:'df'}[k]]),banner?4:1.8);
+  S.pop=0.45;sfx(banner?'evolve':'gulp');floatText(player.x,player.z,'+'+({m:'MOVEMENT',w:'WEAPON',d:'DEFENCE'})[k],true);if(banner){const i=banner.indexOf('. ');notice(i>0?banner.slice(0,i):banner,(i>0?banner.slice(i+2):'Three '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' picks in a row.')+' Your next three picks start a new combo.')}else toast('Level '+PL.lvl+': '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' '+PL[{m:'mv',w:'wp',d:'df'}[k]],1.8);
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
 const OVS=['killCard','keysPop','settings','tipCard','codex','pause','brief','branchPop','lvlPop','evoPop','levelDone','start'];
 function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden)}
@@ -1443,14 +1471,15 @@ function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('s
 
 /* ================= day / night ================= */
 const DAY_LEN=150;let dayClock=DAY_LEN*0.12,daylight=1,dayCount=1;
-const cDay=new THREE.Color('#7fd3d6'),cDusk=new THREE.Color('#e7a98a'),cNight=new THREE.Color('#24557a'),cWater=new THREE.Color();
+const cDay=new THREE.Color('#7fd3d6'),cDusk=new THREE.Color('#e7a98a'),cNight=new THREE.Color('#0c2038'),cWater=new THREE.Color();
 function updateDay(dt){dayClock+=dt;if(dayClock>=DAY_LEN){dayClock-=DAY_LEN;dayCount++}
   const ph=dayClock/DAY_LEN,s=Math.sin(ph*Math.PI*2);daylight=clamp(s*1.6+0.35,0,1);
   if(daylight>0.6)cWater.copy(cDay);else if(daylight>0.15)cWater.copy(cDusk).lerp(cDay,(daylight-0.15)/0.45);else cWater.copy(cNight).lerp(cDusk,daylight/0.15);
   renderer.setClearColor(cWater,1);document.body.style.background='#'+cWater.getHexString();
   if(floorMat){floorMat.uniforms.uDay.value=daylight;floorMat.uniforms.uWater.value.copy(cWater)}
-  sun.intensity=0.25+0.75*daylight;sun.color.setHSL(lerp(0.6,0.11,daylight),0.6,lerp(0.75,0.9,daylight));
-  amb.intensity=0.42+0.2*daylight;amb.color.setHSL(lerp(0.6,0.12,daylight),0.4,0.85);
+  sun.intensity=0.08+0.92*daylight;sun.color.setHSL(lerp(0.6,0.11,daylight),0.6,lerp(0.75,0.9,daylight));
+  amb.intensity=0.24+0.38*daylight;{const nv=$('nightv');if(nv){const o=((1-daylight)*0.85).toFixed(2);if(nv.style.opacity!==o)nv.style.opacity=o}}
+  {const night=daylight<0.15;if(S.started&&player&&night!==S.wasNight){if(S.wasNight!==undefined){if(night){bigPop('NIGHT FALLS','No sunlight · oxygen drops · hunters roam',2.6,'#9fc4ff');tipLater('night')}else bigPop('DAWN','Sunlight is back',1.8,'#ffe27a')}S.wasNight=night}}amb.color.setHSL(lerp(0.6,0.12,daylight),0.4,0.85);
   if(snow)snow.material.uniforms.uA.value=lerp(LV().design==='marsh'?0.95:0.35,0.6,daylight)}
 
 /* ================= state & input ================= */
@@ -1504,6 +1533,7 @@ function updatePointerWorld(){const half=coop?innerWidth/2:innerWidth;const pad=
   if(ptrActive&&lastInput!=='pad'){v2.set(Math.min(ptrSX,half)/half*2-1,-(ptrSY/innerHeight)*2+1);ray.setFromCamera(v2,camera);if(ray.ray.intersectPlane(plane,hitP)){aim.x=hitP.x;aim.z=hitP.z}}else{aim.x=player.x+Math.cos(player.a)*5;aim.z=player.z+Math.sin(player.a)*5}
   let kx=(kd('right')?1:0)-(kd('left')?1:0),kz=(kd('down')?1:0)-(kd('up')?1:0);
   if(!coop){kx+=(keys.arrowright?1:0)-(keys.arrowleft?1:0);kz+=(keys.arrowdown?1:0)-(keys.arrowup?1:0)}
+  S.ship=null;if(SET.mv==='ship'&&(kx||kz)&&!(pad&&Math.hypot(pad.lx,pad.ly)>0.25)){S.ship={rot:Math.sign(kx),fwd:-Math.sign(kz)};if(!ptrActive||lastInput==='pad'){aim.x=player.x+Math.cos(player.a)*5;aim.z=player.z+Math.sin(player.a)*5}ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1;return}
   if(pad&&Math.hypot(pad.lx,pad.ly)>0.25){kx=pad.lx;kz=pad.ly}
   if(pad&&Math.hypot(pad.rx,pad.ry)>0.35){aim.x=player.x+pad.rx*10;aim.z=player.z+pad.ry*10}else if(pad&&lastInput==='pad'&&(kx||kz)){aim.x=player.x+kx*10;aim.z=player.z+kz*10}
   if(kx||kz){const l=Math.max(1,Math.hypot(kx,kz));ptr.x=player.x+kx/l*20;ptr.z=player.z+kz/l*20}else if(lastTouch&&ptrActive){ptr.x=aim.x;ptr.z=aim.z}else{ptr.x=player.x+Math.cos(player.a)*0.1;ptr.z=player.z+Math.sin(player.a)*0.1}}
@@ -1516,15 +1546,18 @@ function readPad(gp){const b=i=>{const q=gp.buttons[i];return !!q&&(q.pressed||q
   const sy=st.ly<-0.6?'UP':st.ly>0.6?'DOWN':st.lx<-0.6?'LEFT':st.lx>0.6?'RIGHT':'';st.nav=['UP','DOWN','LEFT','RIGHT'].find(k=>st.hit[k])||(sy&&sy!==pr._sy?sy:'');now._sy=sy;PADS.prev[gp.index]=now;
   if(Object.values(st.hit).some(Boolean)||Math.abs(st.lx)+Math.abs(st.ly)+Math.abs(st.rx)+Math.abs(st.ry)>0.5)st.active=true;return st}
 function topOverlay(){for(const id of OVS)if(!$(id).hidden)return $(id);return null}
-function padNav(dir){const ov=topOverlay();if(!ov)return;const els=[...ov.querySelectorAll('button:not([disabled]),input')].filter(e=>e.offsetParent);if(!els.length)return;const cur=els.includes(document.activeElement)?document.activeElement:null;
+function padNav(dir){const ov=topOverlay();if(!ov)return;{const a=document.activeElement;if(a&&a.type==='range'&&ov.contains(a)&&(dir==='LEFT'||dir==='RIGHT')){a.value=+a.value+(dir==='RIGHT'?5:-5);a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}));return}}const els=[...ov.querySelectorAll('button:not([disabled]),input')].filter(e=>e.offsetParent);if(!els.length)return;const cur=els.includes(document.activeElement)?document.activeElement:null;
   if(!cur){els[0].focus();return}const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
   for(const e of els){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy;const ok=dir==='UP'?y<-4:dir==='DOWN'?y>4:dir==='LEFT'?x<-4:x>4;if(!ok)continue;const d=(dir==='UP'||dir==='DOWN')?Math.abs(y)+Math.abs(x)*2.5:Math.abs(x)+Math.abs(y)*2.5;if(d<bd){bd=d;best=e}}
   if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
 let padToastShown=false;
 function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(g=>g&&g.connected);
   const sts=list.map(readPad);PADS.p1=null;PADS.p2=null;if(coop){if(sts.length>=2){PADS.p1=sts[0];PADS.p2=sts[1]}else if(sts.length===1)PADS.p2=sts[0]}else if(sts.length)PADS.p1=sts[0];
-  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected. A dodges, RB shoots, Start opens Evolve, Back opens the menu.',3)}
+  if(sts.some(st=>st.active))lastInput='pad';syncGlyphs();
+  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected',2.5)}
+  if(sts.length&&S.started&&!window.__padNote){window.__padNote=1;notice('Controller connected','Left stick swims, right stick aims. <b>RB</b> fires the spear, <b>A</b> dodges, <b>RT</b> sprints, <b>LB</b> pilus, <b>X</b> toxin, <b>Y</b> engulf, <b>B</b> cnidocytes, and the <b>d-pad</b> fires your organelle specials. <b>Start</b> opens Evolve and <b>Back</b> opens the menu. In menus, the d-pad or left stick moves, <b>A</b> picks and <b>B</b> goes back.')}
   const ov=topOverlay();
+  if(ov&&lastInput==='pad'&&!ov.contains(document.activeElement)){const els=[...ov.querySelectorAll('button:not([disabled])')].filter(e=>e.offsetParent);const f=els.find(e=>!e.classList.contains('ghost'))||els[0];if(f)f.focus({preventScroll:true})}
   for(const st of sts){if(!ov)continue;if(st.nav)padNav(st.nav);if(st.hit.A&&document.activeElement&&ov.contains(document.activeElement))document.activeElement.click();
     if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='killCard')closeCard();else if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='tipCard')closeTip();else if(ov.id==='brief')closeBrief();else if(ov.id==='branchPop')openBranch(false)}
     if(st.hit.START&&ov.id==='start')($('contBtn').hidden?$('go'):$('contBtn')).click()}
@@ -1536,6 +1569,10 @@ function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
 
 /* ================= feedback ================= */
 let toastT=0;function toast(s,t=2.2){$('toast').textContent=s;toastT=t}
+/* big centre banner for moments that matter (a cell bursts, level up, boss): Scott found the small toasts easy to miss */
+function bigPop(title,sub,t=1.8,col){const el=$('bigpop');if(!el)return;el.querySelector('b').textContent=title;el.querySelector('span').textContent=sub||'';el.querySelector('b').style.color=col||'';el.style.setProperty('--bpT',t+'s');el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+/* notices pause the game until acknowledged: new abilities and their keys, genes, combos, new body stages */
+const noticeQ=[];function notice(title,html){if(noticeQ.some(n=>n.title===title))return;noticeQ.push({title,html});setTimeout(()=>{try{tipPump()}catch(e){}},0)}
 const dmgPool=[];for(let k=0;k<16;k++){const d=document.createElement('div');d.className='dmg';d.hidden=true;$('dmgLayer').appendChild(d);dmgPool.push({el:d,t:0,x:0,z:0})}
 function floatText(x,z,txt,good){let d=dmgPool.find(q=>q.t<=0);if(!d)d=dmgPool.reduce((a,b)=>a.t<b.t?a:b);d.t=0.9;d.x=x+(rand()-.5)*.6;d.z=z;d.el.textContent=txt;d.el.className='dmg'+(good?' good':'');d.el.hidden=false}
 const pv=new THREE.Vector3();
@@ -1567,7 +1604,7 @@ function updateWaves(dt){for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r
   if(w.r>=w.max){scene.remove(w.m);w.m.material.dispose();waves.splice(i,1)}}}
 function damage(o,amt,att){
   if((att===player||(att&&att.ally))&&(o===player||o.ally))return;
-  if((att===player||(att&&att.ally))&&o!==player)amt*=ST2.dmg();if(att&&att!==player&&att.dmgMul&&(o===player||o.ally))amt*=att.dmgMul;
+  if((att===player||(att&&att.ally))&&o!==player)amt*=ST2.dmg();if(att&&att!==player&&att.dmgMul&&(o===player||o.ally))amt*=att.dmgMul*(1+0.4*(1-daylight));
   if(o.ally){if(o.dead>0||o.iframe>0)return;amt=amt*(player.parts.capsule?0.65:1)*(player.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(player)];o.hp-=amt;o.flash=1;if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));if(o.hp<=0){o.dead=5;o.hp=0;toast('Player 2 popped! Back in 5 seconds.',2);sfx('die')}return}if(o!==player&&o.hpMul)amt/=o.hpMul;
   if(o.remote){if(att===player&&Net.pvpWith(o)&&!o.dead){Net.hit(o,amt,false);o.flash=1;if(amt>0.8)floatText(o.x,o.z,'-'+Math.round(amt))}return}
   if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}if(S.clamp>0)amt*=0.3;if(S.acid>0&&att&&att!==o&&cells.includes(att)&&!att.remote&&!att.boss){const aa=att;setTimeout(()=>{if(cells.includes(aa))damage(aa,amt*1.2+4,player)},0)}amt=amt*(o.parts.capsule&&stageOf(o)<5?0.65:1)*(o.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(o)];if(att&&att!==o&&cells.includes(att)&&!att.remote){if(pk('dww')&&amt>0.3)setTimeout(()=>{if(cells.includes(att))damage(att,amt*0.6*pk('dww'),player)},0);if(pk('ddw')&&S.counterCd<=0&&p_has_spear()){S.counterCd=1.5/pk('ddw');launch(o,Math.atan2(att.z-o.z,att.x-o.x),{col:'#ffd36b',dmg:22*clamp(o.r/0.9,0.6,2.5)})}}o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
@@ -1582,7 +1619,7 @@ function lyse(o,att){if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b
   for(let k=0;k<Math.min(10,n/2);k++)spawnBubble(o.x+(rand()-.5)*o.r*2,o.z+(rand()-.5)*o.r*2,0.6+rand()*0.8);
   if(att===player||(att&&att.ally))cardKill(o.kind,o.boss);
   if(o.boss){gainXP(8);bossDefeated(o);disposeCell(o);return}
-  if(att===player||(att&&att.ally)){toast(SP[o.kind].name+' burst open. Eat the pieces!',1.6);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
+  if(att===player||(att&&att.ally)){bigPop(SP[o.kind].name.split(' (')[0]+' burst!','Eat the pieces',1.7);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
   disposeCell(o)}
 function killPlayer(msg){if(S.dead)return;tipLater('death');S.dead=2.8;S.deaths++;toast(msg+' You will wake up as you were when you entered this pond. Your remains hold everything since.',3.6);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
 function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));scene.add(l);return l}
@@ -1624,13 +1661,17 @@ function special(kind){const p=player;if(!canAct())return;const need={protein:'r
 /* ================= bosses & levels ================= */
 function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++){const a=rand()*6.28,d=16+p.r*4;x=p.x+Math.cos(a)*d;z=p.z+Math.sin(a)*d;if(!pointInRock(x,z)&&x>8&&z>8&&x<WORLD-8&&z<WORLD-8)break}
   const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:(1+PL.lvl*0.02)*DIFF.boss[pondI()]*adapt()*(1+0.5*loopN()),dmgMul:(1+PL.lvl*0.015)*Math.sqrt(dDmg())});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
-  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast(BOSS[L.boss].name+' has appeared! Checkpoint saved.',3.5)}else toast(BOSS[L.boss].name+' has appeared!',3.5);tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
+  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast('Checkpoint saved.',3.5)}bigPop('BOSS!',BOSS[L.boss].name.split(',')[0]+' has appeared',2.4,'#ff8f7a');tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
 function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const ni=LIof(level+1),nx=LEVELS[ni];$('ldTitle').textContent=LV().name+' cleared!';let btn=level+1<PONDS?'Swim to the next pond':'Swim to the next reef';
-  if(level===PONDS-1){$('ldText').textContent='You cleared all ten ponds! New Game+ unlocked: the ocean. A flood carries you out to sea as a Hydra. Five real marine habitats wait. In the ocean you pick a branch of the animal tree and a target organism, and each upgrade takes you one clade closer to it. You keep every evolution and level.';btn='Swim out to sea'}
+  if(level===PONDS-1){$('ldText').textContent='You cleared all ten ponds! New Game+ unlocked: the ocean. A flood carries you out to sea as a Hydra. Five real marine habitats wait. In the ocean you pick a branch of the animal tree and a target organism, and each upgrade takes you one clade closer to it. You keep every evolution and level.';btn='Swim out to sea (New Game+)'}
   else if(LI()===PONDS+OCEANS-1){$('ldText').textContent='You cleared the ocean! It starts again from the tide pool, tougher, and you keep your form.';btn='Start the next ocean round'}
   else $('ldText').textContent='Next: '+nx.name+' ('+ENV[ni].env.toLowerCase()+'). You keep everything you evolved.';$('ldNext').textContent=btn;
+  $('ldEnd').hidden=level!==PONDS-1;$('ldTitleBtn').hidden=true;$('ldNext').hidden=false;
+  if(level===PONDS-1){$('ldTitle').textContent='Congratulations!';$('ldText').innerHTML='You cleared all ten ponds and grew from one bacterium into a Hydra. That is the end of the pond story.<br><br>Want more? <b>New Game+</b> takes you out to sea as a hydroid. Five real marine habitats wait, and you pick a branch of the animal tree and a target organism to evolve towards. You keep every evolution and level.<br><br>Or end your journey here. Your organism is saved, so you can sail out to sea later from Continue.'}
   $('levelDone').hidden=false;paused=true}
+$('ldEnd').addEventListener('click',()=>{let n=0;try{n=Object.keys(cardsKilled).length}catch(e){}$('ldTitle').textContent='The end';$('ldText').innerHTML=`Thanks for playing Grocel, ${String(cName||'microbe').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}.<br><br>You finished at level ${PL.lvl} with ${Object.keys(PL.gk||{}).length} genes, and you identified ${n} species along the way. Every one of them is a real organism, and they all wait for you in the Field Guide.<br><br>Press Continue on the title screen whenever you want to sail out to sea in New Game+.`;$('ldEnd').hidden=true;$('ldNext').hidden=true;$('ldTitleBtn').hidden=false;try{LS.set('pd-ng1',1)}catch(e){}});
+$('ldTitleBtn').addEventListener('click',()=>{try{$('ldNext').click()}catch(e){}try{location.reload()}catch(e){}});
 $('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts);let b=player.b,nt=S.nt;if(level===PONDS){for(const k of ['stage1','stage2','stage3','stage4'])keep[k]=1;b=Math.max(b,300);nt+=150;LS.set('pd-ng1',1)}startLevel(seed+level*101,keep,b,nt)});
 function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
   const alive=!S.dead;
@@ -1661,9 +1702,9 @@ function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx
 /* ================= evolution ================= */
 const PARTS=[
   {grp:'Body',id:'stage1',name:'Become a eukaryote',protein:'Nucleus and microtubule cytoskeleton',pdb:'1JFF',cost:()=>60,req:p=>p.b<45?'Needs 45 fg biomass':'',effect:'A bigger, tougher cell with a see-through membrane, so you can watch your organelles work. Unlocks organelles, cilia and the phagocytic cup.'},
-  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>level<1?'Unlocks in pond 2':!p.parts.stage1?'Become a eukaryote first':p.b<110?'Needs 110 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
-  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>level<3?'Unlocks in pond 4':!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
-  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>level<5?'Unlocks in pond 6':!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
+  {grp:'Body',id:'stage2',name:'Form a colony',protein:'Cadherin cell adhesion',pdb:'1L3W',cost:()=>110,req:p=>level<2?'Unlocks in pond 3':!p.parts.stage1?'Become a eukaryote first':p.b<110?'Needs 110 fg biomass':'',effect:'Seven cells stick together. Much tougher and faster, and the colony grinds any cell it touches.'},
+  {grp:'Body',id:'stage3',name:'Multicellular body',protein:'Collagen extracellular matrix',pdb:'1BKV',cost:()=>180,req:p=>level<4?'Unlocks in pond 5':!p.parts.stage2?'Form a colony first':p.b<210?'Needs 210 fg biomass':'',effect:'Specialised tissues and a mouth that bites anything in front of it. Unlocks cnidocytes.'},
+  {grp:'Body',id:'stage4',name:'Hydra',protein:'Cnidarian polyp with nerve net',pdb:null,cost:()=>260,req:p=>level<6?'Unlocks in pond 7':!p.parts.stage3?'Become multicellular first':p.b<330?'Needs 330 fg biomass':'',effect:'Six tentacles that sting automatically and pull small prey into your mouth. Volleys fire more darts. With chloroplasts you become a green hydra.'},
   {grp:'Organelles',id:'ribo',name:'Ribosomes & rough ER',protein:'80S ribosome on the endoplasmic reticulum, plus Golgi',pdb:'4V6X',cost:()=>35,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Digested food becomes protein: ribosomes flash, and Golgi vesicles carry it out. A full charge unlocks 1: enzyme burst.'},
   {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'About 1.5 to 2 billion years ago a host cell swallowed an oxygen-breathing bacterium and kept it. Its descendants are mitochondria. Energy refills twice as fast, more so where oxygen is high. A full charge unlocks 2: ATP overdrive.'},
   {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Chloroplasts were once free-living cyanobacteria taken in the same way. Photosynthesis grows you in daylight, faster in bright ponds. A full charge unlocks 3: photon flare.'},
@@ -1678,8 +1719,14 @@ const PARTS=[
   {grp:'Weapons',id:'cnido',name:'Cnidocytes',protein:'Nematocysts: coiled, harpoon-like stinging capsules',pdb:null,cost:()=>70,req:p=>stageOf(p)<3?'Become multicellular first':'',effect:'Cnidocyte key: fire a ring of stinging nematocyst darts in every direction.'},
   {grp:'Defence',id:'wall',name:'Cell wall',protein:'Peptidoglycan mesh made by penicillin-binding proteins',pdb:'3PBO',cost:()=>30,effect:'A rigid wall around your membrane: 20% less damage. Defence level-ups thicken it and turn it into tougher materials.'},
   {grp:'Defence',id:'capsule',name:'Capsule',protein:'Polysaccharide coat, Wza exporter',pdb:'2J58',cost:()=>25,effect:'A slimy outer coat. You take 35% less damage.'},
+  /* late Hydra evolutions, one more per pond from 7 to 10, so there is still something to evolve after pond 6 */
+  {grp:'Polyp',id:'tent',name:'Extra tentacle',protein:'Tentacle buds from the hypostome',pdb:null,max:3,cost:n=>130+n*70,show:()=>!isOcean(),req:p=>stageOf(p)!==4?'Become a Hydra first':level<6+(p.parts.tent||0)?'Next one unlocks in pond '+(7+(p.parts.tent||0)):'',effect:'One more stinging tentacle (up to 9). Hydra vulgaris grows new tentacles as it gets bigger and usually has 5 to 8.'},
+  {grp:'Polyp',id:'icell',name:'Interstitial stem cells',protein:'Wnt-driven regeneration from i-cells',pdb:null,cost:()=>200,show:()=>!isOcean(),req:p=>stageOf(p)!==4?'Become a Hydra first':level<7?'Unlocks in pond 8':'',effect:'Hydra keeps dividing stem cells all its life, so it can regrow a whole body from a small piece. You heal about three times faster.'},
+  {grp:'Polyp',id:'gsh',name:'Glutathione sensing',protein:'Feeding response to reduced glutathione',pdb:null,cost:()=>230,show:()=>!isOcean(),req:p=>stageOf(p)!==4?'Become a Hydra first':level<8?'Unlocks in pond 9':'',effect:'Wounded prey leak glutathione, and that chemical alone makes a Hydra open its mouth and curl its tentacles in (Loomis, 1955). Your tentacles sting faster and reach further.'},
+  {grp:'Polyp',id:'desmo',name:'Desmoneme coils',protein:'Volvent nematocysts that wrap around bristles',pdb:null,cost:()=>260,show:()=>!isOcean(),req:p=>stageOf(p)!==4?'Become a Hydra first':level<9?'Unlocks in pond 10':'',effect:'Hydra has four kinds of nematocyst. Desmonemes do not pierce: their threads coil around the bristles of prey and hold it. Tentacle stings now pin small prey in place for a moment.'},
 ];
-for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*1.2)}
+/* Scott (v7 playtest): far too much nt, everything bought the moment it unlocked. Costs went from x1.2 to x2. */
+const COSTX=2;for(const P of PARTS){const f=P.cost;P.cost=n=>Math.round(f(n)*COSTX)}
 const evolist=$('evolist');
 const GRPS=[...new Set(PARTS.map(P=>P.grp))];let evoTab=null;
 const canBuy=P=>{if(P.show&&!P.show())return false;if(P.tier)return tierOf(player)<P.tier&&!(P.req&&P.req(player))&&S.nt>=P.cost(0);const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
@@ -1695,32 +1742,41 @@ function renderEvo(){if(!evoTab)evoTab=GRPS[0];renderTabs();$('cladoBtn').hidden
     d.innerHTML=`<div class="t"><span class="n">${P.name}${max>1?` <span class="pdb" style="color:var(--dim)">${have}/${max}</span>`:(full?' ✓':'')}</span>${link}</div><div class="pr">${P.protein}</div><div class="ef">${P.effect}</div><div class="why" id="why-${P.id}"></div>`;
     const b=document.createElement('button');b.id='buy-'+P.id;b.textContent=full?'Done':`Evolve · ${P.cost(have)} nt`;b.addEventListener('click',()=>buy(P));d.appendChild(b);evolist.appendChild(d)}
   refreshEvo()}
-let evoReady=-1;function refreshBadge(){const n=PARTS.filter(canBuy).length;if(n!==evoReady){if(n>evoReady&&evoReady>=0&&S.started)toast('New upgrade ready: press V',2);evoReady=n;const bd=$('evoBadge');bd.hidden=!n;bd.textContent=n}}
+let evoReady=-1;function refreshBadge(){const n=PARTS.filter(canBuy).length;if(n!==evoReady){if(n>evoReady&&evoReady>=0&&S.started)bigPop('NEW UPGRADE','Press V to evolve',2);evoReady=n;const bd=$('evoBadge');bd.hidden=!n;bd.textContent=n}}
 function buy(P){const p=player,have=P.tier?(tierOf(p)>=P.tier?1:0):p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.tier&&tierOf(p)!==P.tier-1)return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;
   S.nt-=c;if(!P.tier)p.parts[P.id]=have+1;S.tutBuy=1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
-  if(P.tier){p.parts.form=P.tier;rebuildPlayer();renderAbil();renderEvo();toast('You became a '+formStep(p).form+' ('+formStep(p).name+')!'+(P.tier===4?' You reached your target.':''),3.5)}else if(P.grp==='Body')toast('You evolved: '+stName(p.parts)+'!'+(stageOf(p)>=2&&stageOf(p)<5?' Your organelles came with you and work 35% harder.':''),3);else toast(P.name+' evolved')}
+  if(P.tier){p.parts.form=P.tier;rebuildPlayer();renderAbil();renderEvo();notice('You became a '+formStep(p).form+'!',formStep(p).name+'. '+(P.tier===4?'You reached your target organism.':'One clade closer to your target.'))}else if(P.grp==='Body'){notice('You evolved: '+stName(p.parts)+'!',(P.effect||'')+(stageOf(p)>=2&&stageOf(p)<5?' Your organelles came with you and work 35% harder.':''));bigPop(stName(p.parts).toUpperCase()+'!','New body',1.6,'#8ff0c0')}else toast(P.name+' evolved')}
 function refreshEvo(){refreshBadge();if(!$('evoPop').hidden){const t=Math.floor(S.nt)+' nt to spend';if($('evoNt').textContent!==t)$('evoNt').textContent=t}for(const P of PARTS){const b=$('buy-'+P.id);if(!b)continue;const have=P.tier?(tierOf(player)>=P.tier?1:0):player.parts[P.id]||0,full=have>=(P.max||1),why=full?'':(P.req?P.req(player):'');b.disabled=full||!!why||S.nt<P.cost(have);const w=$('why-'+P.id);if(w.textContent!==why)w.textContent=why}}
 $('evoBtn').addEventListener('click',()=>openEvo(true));$('cladoBtn').addEventListener('click',()=>{openEvo(false);openBranch(true)});$('branchClose').addEventListener('click',()=>openBranch(false));$('lvlBadge').addEventListener('click',()=>maybeOpenLvl());$('evoClose').addEventListener('click',()=>openEvo(false));$('evoPop').addEventListener('pointerdown',e=>{if(e.target.id==='evoPop')openEvo(false)});
 
 /* ================= ability bar & charges ================= */
 const CHG=[{k:'protein',n:1,key:'1',part:'ribo',name:'Ribosomes · ER',sp:'Enzyme burst'},{k:'atp',n:2,key:'2',part:'mito',name:'Mitochondria',sp:'ATP overdrive'},{k:'photon',n:3,key:'3',part:'chloro',name:'Chloroplasts',sp:'Photon flare'},{k:'vac',n:4,key:'4',part:'vacuole',name:'Contractile vacuole',sp:'Water jet'}];
+/* controller glyphs: the ability bar, charge list and new-ability cards show pad buttons once a controller is in use */
+const PADGLYPH={sprint:'RT',dodge:'A',tumble:'LT',pilus:'LB',spear:'RB',toxin:'X',engulf:'Y',cnido:'B',sp1:'D-pad ↑',sp2:'D-pad →',sp3:'D-pad ↓',sp4:'D-pad ←'};
+const kLbl=a=>lastInput==='pad'&&PADGLYPH[a]?PADGLYPH[a]:keyName(BIND[a]);let glyphMode='kb';
+function syncGlyphs(){if(glyphMode===lastInput)return;document.documentElement.classList.toggle('pad',lastInput==='pad');if(!player)return;glyphMode=lastInput;try{renderAbil();renderCharges()}catch(e){}}
 const ABIL=[
-  {id:'sprint',get key(){return keyName(BIND.sprint)},name:'Sprint',has:()=>true,hold:'sprint'},
-  {id:'dodge',get key(){return keyName(BIND.dodge)},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
-  {id:'tumble',get key(){return keyName(BIND.tumble)},name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
-  {id:'pilus',get key(){return keyName(BIND.pilus)},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
-  {id:'spear',get key(){return keyName(BIND.spear)},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
-  {id:'toxin',get key(){return keyName(BIND.toxin)},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
-  {id:'engulf',get key(){return keyName(BIND.engulf)},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
-  {id:'cnido',get key(){return keyName(BIND.cnido)},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
-  ...CHG.map(c=>({id:'sp-'+c.k,get key(){return keyName(BIND['sp'+c.n])},name:c.sp,has:()=>player.parts[c.part],fire:()=>special(c.k),cd:()=>1-S.charge[c.k]/100,special:c.k})),
+  {id:'sprint',get key(){return kLbl('sprint')},name:'Sprint',has:()=>true,hold:'sprint'},
+  {id:'dodge',get key(){return kLbl('dodge')},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
+  {id:'tumble',get key(){return kLbl('tumble')},name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
+  {id:'pilus',get key(){return kLbl('pilus')},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
+  {id:'spear',get key(){return kLbl('spear')},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
+  {id:'toxin',get key(){return kLbl('toxin')},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
+  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
+  {id:'cnido',get key(){return kLbl('cnido')},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
+  ...CHG.map(c=>({id:'sp-'+c.k,get key(){return kLbl('sp'+c.n)},name:c.sp,has:()=>player.parts[c.part],fire:()=>special(c.k),cd:()=>1-S.charge[c.k]/100,special:c.k})),
 ];
-function renderAbil(){const el=$('abil');el.innerHTML='';for(const A of ABIL){if(!A.has())continue;const d=document.createElement('div');d.className='slot'+(A.special?' special':'');d.id='ab-'+A.id;d.innerHTML=`<span class="k">${A.key}</span><span class="nm">${A.name}</span><span class="cd"></span>`;
+const ABIL_HOW={pilus:'Shoots a grappling pilus. It reels in a smaller cell or pulls you to a rock.',spear:'Fires at your pointer, or straight ahead if you play with keys or a controller. Left click fires too.',toxin:'Releases a toxin cloud that poisons every other cell inside it.',engulf:'Lunges forward and swallows a cell up to your own size.',cnido:'Fires a ring of stinging darts in every direction.'};
+let abilKnown=null;const abilEver=new Set();function abilNotice(){const now=ABIL.filter(A=>{try{return A.has()}catch(e){return false}}).map(A=>A.id);if(!abilKnown||!S.started){abilKnown=new Set(now);return}
+  for(const id of now){if(abilKnown.has(id)||abilEver.has(id))continue;abilKnown.add(id);abilEver.add(id);const A=ABIL.find(a=>a.id===id);const how=A.special?'Its bar fills as the organelle works. When it is full, press the key to use it.':(ABIL_HOW[id]||'');
+    notice('New ability: '+A.name.replace(/\u00ad/g,''),`<span style="display:block;text-align:center;margin:6px 0 10px">Press <span class="kbig">${A.key}</span>${id==='spear'&&lastInput!=='pad'?' or click':''}</span>${how} It now sits in your ability bar. You can change keys in Controls.`)}
+  abilKnown=new Set(now)}
+function renderAbil(){abilNotice();const el=$('abil');el.innerHTML='';for(const A of ABIL){if(!A.has())continue;const d=document.createElement('div');d.className='slot'+(A.special?' special':'');d.id='ab-'+A.id;d.innerHTML=`<span class="k">${A.key}</span><span class="nm">${A.name}</span><span class="cd"></span>`;
   if(A.hold){d.addEventListener('pointerdown',e=>{e.preventDefault();hold[A.hold]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,()=>hold[A.hold]=false))}
   else d.addEventListener('pointerdown',e=>{e.preventDefault();A.fire()});el.appendChild(d)}}
 function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue;if(A.cd)d.querySelector('.cd').style.height=clamp(A.cd(),0,1)*100+'%';
   if(A.hold)d.classList.toggle('on',A.hold==='sprint'?isSprint():isTumble());if(A.special)d.classList.toggle('ready',S.charge[A.special]>=100)}}
-function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}" title="${c.name}"><kbd>${keyName(BIND['sp'+c.n])}</kbd><div><div class="row" style="font-size:10px"><span>${c.sp}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
+function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}" title="${c.name}"><kbd>${kLbl('sp'+c.n)}</kbd><div><div class="row" style="font-size:10px"><span>${c.sp}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
 function refreshCharges(){for(const c of CHG){const b=$('chgb-'+c.k);if(!b)continue;const v=Math.floor(S.charge[c.k]);b.style.width=v+'%';$('chgp-'+c.k).textContent=v>=100?'Ready':v+'%';$('chg-'+c.k).classList.toggle('full',v>=100)}}
 const isSprint=()=>!!(kd('sprint')||hold.sprint||(PADS.p1&&PADS.p1.held.RT));
 const isTumble=()=>!!(kd('tumble')||hold.tumble||(PADS.p1&&PADS.p1.held.LT));
@@ -1752,7 +1808,8 @@ let paused=false;function openCodex(on){$('codex').hidden=!on;if(on)renderGuide(
 $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addEventListener('click',()=>openCodex(false));
 
 /* ================= population ================= */
-const TARGET_POP=44;let spawnNear=false;
+/* fewer cells than v7 (44 everywhere), thinning a little each pond, but each one hits harder (see DEADLY) */
+const popTarget=()=>Math.round(38-Math.min(9,pondI())*0.8);let spawnNear=false;
 /* ---- pond difficulty: gentle early, steep from pond 6, hard at ponds 8-10 even for a big weapon build ----
    hp/dmg: multipliers on enemy toughness and damage. aggr: faster attacks, longer sight and chase range, braver.
    grip: a big cell must be wounded below this share of its health before you can engulf it. boss: boss toughness.
@@ -1767,7 +1824,7 @@ const DANGER=['calm','calm','mild','moderate','moderate','high','high','severe',
    take back part of that lead (more so in later ponds), so a pure weapon build still has to work for ponds 8-10 */
 const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4, 3.8,4.2,4.6,5,5.4];const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05);
 const adapt=()=>Math.pow(Math.max(1,offence()/PAR_OFF[pondI()]),Math.min(0.85,0.25+0.06*pondI()));
-const dHp=()=>DIFF.hp[pondI()]*(1+0.5*loopN()),dDmg=()=>DIFF.dmg[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
+const dHp=()=>DIFF.hp[pondI()]*(1+0.5*loopN()),DEADLY=[1,1.15,1.22,1.28,1.32,1.35,1.35,1.35,1.35,1.35, 1.35,1.35,1.35,1.35,1.35],dDmg=()=>DIFF.dmg[pondI()]*DEADLY[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
 const ATTACKERS=new Set(['hunter','shooter','swarm','charger','parasite','armored']);const isAttacker=c=>!!SP[c.kind]&&(ATTACKERS.has(SP[c.kind].ai)||c.kind==='vibrio'||c.kind==='didinium'||c.kind==='diph');
 /* a hit cell calls its neighbours: attackers nearby turn on you for a while and stop running from you */
 function packAlert(o){const R=DIFF.pack[pondI()]+(loopN()?4:0);if(!R||o.boss)return;const T=3+pondI()*0.7;if(isAttacker(o))o.aggro=Math.max(o.aggro||0,T);for(const c of cells){if(c===o||c===player||c.ally||c.remote||c.boss||c.eater||!isAttacker(c))continue;if(Math.hypot(c.x-o.x,c.z-o.z)<R)c.aggro=Math.max(c.aggro||0,T)}}
@@ -1786,7 +1843,7 @@ function spawnNPC(){const pool=speciesPool();let tot=0;for(const q of pool)tot+=
       const c=makeCell(kind,x,z,b,{},ex());if(elite)addEliteWall(c);return 1}}return 1}
 function maintain(){
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(c===player||c.ally||c.eater||c.boss||c.remote)continue;if(Math.hypot(c.x-player.x,c.z-player.z)>80+player.r*10)disposeCell(c)}
-  let n=cells.length-1-(S.boss?1:0)-(P2?1:0);while(n<TARGET_POP){n+=spawnNPC()||1}
+  let n=cells.length-1-(S.boss?1:0)-(P2?1:0);while(n<popTarget()){n+=spawnNPC()||1}
   if(rand()<0.6){const src=seepTiles.length?seepTiles:openTiles;const [x,z]=tileCenterRandom(src[(rand()*src.length)|0]);if(Math.hypot(x-player.x,z-player.z)<60)for(let k=0;k<3;k++)spawnDebris(x+(rand()-.5)*2,z+(rand()-.5)*2)}
   for(let i=0;i<CMAX;i++)if(cpOn[i]&&Math.hypot(cpx[i]-player.x,cpz[i]-player.z)>85+player.r*10)killCope(i);
   {const fw=foodWant();for(let ti=0;ti<3;ti++){const p=FP[ti];for(let i=p.n-1;i>=0;i--)if(Math.hypot(p.x[i]-player.x,p.z[i]-player.z)>80+player.r*10)killFood(ti,i)}
@@ -1800,7 +1857,9 @@ function maintain(){
 
 /* ================= simulation ================= */
 const BCAP=[80,200,360,560,900,1000,1080,1140,1200],BIO_MAX=1200;const capFor=st=>Math.min(BIO_MAX,BCAP[st]*capLoop());const bcap=()=>capFor(stageOf(player));
-function grow(c,db){const me=c===player||c.ally;if(me){S.nt+=db*0.55;const cap=bcap();if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+stName(player.parts).toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;if(me)c.b=Math.min(c.b,BIO_MAX);c.r=radiusOf(c.b)}
+/* nt per fg of growth: 0.55 before Scott's playtest. Bigger bodies eat far more, so later stages earn a smaller share as nt, and growth past the size cap earns half */
+const NT_FG=0.4,NT_ST=[1,1,0.75,0.45,0.35,0.5,0.5,0.5,0.5];
+function grow(c,db){const me=c===player||c.ally;if(me){const cap=bcap();S.nt+=db*NT_FG*(NT_ST[stageOf(player)]||0.5)*(c.b>=cap?0.5:1);if(db>0&&c.b+db>cap){const room=Math.max(0,cap-c.b);db=room+(db-room)*0.04;if(S.capWarn!==stageOf(player)&&c===player){S.capWarn=stageOf(player);toast('Full size for a '+stName(player.parts).toLowerCase()+'. Spend your nt in Evolve to grow into the next stage.',3.5)}}}c.b+=db;if(me)c.b=Math.min(c.b,BIO_MAX);c.r=radiusOf(c.b)}
 function nutrient(v,x,z){const p=player;S.food+=v;v*=1+0.35*Math.max(0,stageOf(p)-1);if(stageOf(p)>=1&&stageOf(p)<=3&&p.org){const f=p.org.food.find(q=>!q.on);if(f){const a=Math.atan2(z-p.z,x-p.x)-(-p.a);f.on=true;f.t=0;f.v=v;f.x=Math.cos(a)*0.75;f.z=Math.sin(a)*0.65;f.m.visible=true;return}}
   if(p.parts.ribo)S.charge.protein=Math.min(100,S.charge.protein+v*2.2);S.ribFlash=1}
 function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;if(c.boss)return;
@@ -1898,7 +1957,7 @@ function updateNPC(c,dt,t){if(c.full>0)c.full-=dt;oceanTick(c,dt);if(!cells.incl
   }
   if(turn)c.a=turnToward(c.a,want,turn*dt);
   if(c.slow>0){c.slow-=dt;speed*=0.5}
-  if(tileAt(c.x,c.z)===B)speed*=0.6;speed*=c.spdMul||1;
+  if(tileAt(c.x,c.z)===B)speed*=0.6;speed*=(c.spdMul||1)*(daylight<0.3&&NIGHT_AI[SP[c.kind]&&SP[c.kind].ai]?1.25:1);
   c.vx=Math.cos(c.a)*speed;c.vz=Math.sin(c.a)*speed;c.running=c.tumbleT<=0}
 function updatePlayer(dt){
   const p=player,st=stageOf(p);updatePointerWorld();
@@ -1906,7 +1965,8 @@ function updatePlayer(dt){
   const tumbling=st===0&&isTumble();S.running=!tumbling;
   const turn=tumbling?10:p.parts.cilia?7:st===0?3.4:5.2;
   if(dist>0.3&&S.jet<=0)p.a=turnToward(p.a,Math.atan2(dz,dx),turn*dt);
-  let thrust=dist>p.r*1.2?1:0;if(tumbling)thrust*=0.1;
+  let thrust=dist>p.r*1.2?1:0;
+  if(S.ship&&S.jet<=0){p.a+=S.ship.rot*clamp(turn*0.62,2.1,4.2)*dt;thrust=S.ship.fwd>0?1:S.ship.fwd<0?-0.5:0}if(tumbling)thrust*=0.1;
   const o2=o2Now(),regen=(p.parts.mito?10:5)*(st>=1?0.45+0.75*o2:1),pmfF=S.pmf>4?1:0.35;
   let speed=ST2.spd()*(1.8+4.4*p.parts.stator/11)*(1+0.16*(p.parts.flagella-1))*(p.parts.cilia?1.25:1)*ST.speed[st]*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04);
   if(st>0)speed=Math.max(speed,ST2.spd()*3.6*ST.speed[st]*(p.parts.cilia?1.25:1)*pmfF*Math.pow(Math.max(1,p.r/0.6),0.22)*geneM('spd',0.04));
@@ -1927,7 +1987,7 @@ function updatePlayer(dt){
   if(S.roll>0){S.roll-=dt;const rs=Math.max(13,speed*3.2);tvx=Math.cos(S.rollA)*rs;tvz=Math.sin(S.rollA)*rs;p.vx=tvx;p.vz=tvz;if(rand()<dt*30)spawnBubble(p.x,p.z,0.3+rand()*0.3)}
   p.g.visible=!(S.iframe>0&&((S.iframe*24)|0)%2);if(S.pop>0){S.pop-=dt;p.popK=1+0.35*Math.sin((0.45-S.pop)/0.45*Math.PI)}else p.popK=1;if(S.lvlT>0){S.lvlT-=dt;if(S.lvlT<=0)maybeOpenLvl()}
   const k=Math.min(1,dt*18);p.vx+=(tvx-p.vx)*k;p.vz+=(tvz-p.vz)*k;
-  p.hp=Math.min(100,p.hp+dt*2.5);
+  p.hp=Math.min(100,p.hp+dt*(p.parts.icell?7.5:2.5));
   const spd=Math.hypot(p.vx,p.vz);if(spd>0.5&&rand()<dt*10)Water.drop(p.x-Math.cos(p.a)*p.r,p.z-Math.sin(p.a)*p.r,0.6+p.r*0.5,0.004*spd);
   if(p.parts.cilia||p.vortex)pulls.push({x:p.x,z:p.z,r:p.r*3.2+1.8,s:4.5+p.r});
   for(const kk of ['camo','camoStrike','clamp','strike'])if(S[kk]>0)S[kk]-=dt;
@@ -1937,9 +1997,9 @@ function updatePlayer(dt){
     if(P.t>0.12&&P.hit){if(alive&&P.target.r<p.r&&!P.target.boss){const o=P.target,ox=p.x-o.x,oz=p.z-o.z,d=Math.hypot(ox,oz);if(d>0.01){o.x+=ox/d*15*dt;o.z+=oz/d*15*dt}}
       else{const ox=tx-p.x,oz=tz-p.z,d=Math.hypot(ox,oz);if(d>p.r+0.3){p.vx=ox/d*12;p.vz=oz/d*12}}}
     if(P.t>0.65||(P.t>0.12&&!P.hit)){scene.remove(P.line);P.line.geometry.dispose();P.line.material.dispose();S.pil=null}}
-  if(p.tent){S.tentT-=dt;if(S.tentT<=0){S.tentT=0.35;const T=p.tent,reach=(T.reach||2.9)*p.r;T.aim.fill(null);let used=0;
+  if(p.tent){S.tentT-=dt;if(S.tentT<=0){S.tentT=p.parts.gsh?0.24:0.35;const T=p.tent,reach=(T.reach||2.9)*p.r*(p.parts.gsh?1.15:1);T.aim.fill(null);let used=0;
     for(const o of cells){if(o===p||o.eater||used>=T.TN)continue;if(o.ally||(o.remote&&(o.dead||!Net.pvpWith(o))))continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<reach+o.r&&d>p.r*0.6){const ang=Math.atan2(o.z-p.z,o.x-p.x);
-      const ti=used++;T.aim[ti]=ang;T.sting[ti]=0.3;damage(o,10*clamp(p.r/o.r,0.6,2.5)*(p.parts.cnido||st>=5?1.4:1),p);if(st>=5&&tierOf(p)===4&&rand()<0.35&&cells.includes(o)&&!o.remote){o._venT=1.4;o._venD=(o._venD||0)+10}lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12);if(!o.boss&&!o.remote&&o.r<p.r*0.8&&cells.includes(o)){o.x+=(p.x-o.x)*0.25;o.z+=(p.z-o.z)*0.25}}}}}
+      const ti=used++;T.aim[ti]=ang;T.sting[ti]=0.3;damage(o,10*clamp(p.r/o.r,0.6,2.5)*(p.parts.cnido||st>=5?1.4:1),p);if(st>=5&&tierOf(p)===4&&rand()<0.35&&cells.includes(o)&&!o.remote){o._venT=1.4;o._venD=(o._venD||0)+10}lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12);if(!o.boss&&!o.remote&&o.r<p.r*0.8&&cells.includes(o)){o.x+=(p.x-o.x)*(p.parts.gsh?0.35:0.25);o.z+=(p.z-o.z)*(p.parts.gsh?0.35:0.25);if(p.parts.desmo&&!(o.stun>0))o.stun=0.5}}}}}
   {const cm=ST2.cd();for(const kk in S.cd)S.cd[kk]-=dt*cm;}if(S.counterCd>0)S.counterCd-=dt;if(pk('ddm')&&!S.dead&&player.hp<100)player.hp=Math.min(100,player.hp+dt*1.5*pk('ddm'));S.stabAnim-=dt}
 function interactions(dt){const p=player,pst=stageOf(p);
   for(let i=0;i<cells.length;i++){const a=cells[i];if(a.eater||a.dead||(a===p&&S.dead))continue;
@@ -1954,7 +2014,7 @@ function interactions(dt){const p=player,pst=stageOf(p);
       a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb}}
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(!c.eater)continue;const e=c.eater;if(!cells.includes(e)){c.eater=null;continue}
     c.eatT+=dt;const k=Math.min(1,dt*8);c.x+=(e.x-c.x)*k;c.z+=(e.z-c.z)*k;c.g.scale.setScalar(c.r*Math.max(0.01,1-c.eatT/0.45));
-    if(c.eatT>=0.45){grow(e,c.b*((e===p||e.ally)?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.ally&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p||e.ally){gainXP(clamp(c.b/e.b,0.4,3)*(c.elite?2:1));geneKill(c.kind);S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(c.b*0.7)+' nt',1.5);sfx('gulp')}
+    if(c.eatT>=0.45){const nt0=S.nt;grow(e,c.b*((e===p||e.ally)?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.ally&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p||e.ally){gainXP(clamp(c.b/e.b,0.4,3)*(c.elite?2:1));geneKill(c.kind);S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(S.nt-nt0)+' nt',1.5);sfx('gulp')}
       if(c===p){c.eater=null;continue}disposeCell(c)}}}
 function startEngulf(big,small){if(small.remote){if(big===player){Net.hit(small,0,true);small.eatCd=3;grow(player,small.b*0.5);toast('You swallowed '+(small.nm||'another player')+'!',2);sfx('gulp')}return}if(big.remote)return;if(small===player&&S.iframe>0)return;if(big.kind==='amoeba')big.full=8;small.eater=big;small.eatT=0;if(small===player)killPlayer(big.kind==='amoeba'?'Swallowed by an amoeba.':'Swallowed by a bigger cell.')}
 function animateOrganelles(c,t,dt){const o=c.org;if(!o)return;
@@ -2107,7 +2167,7 @@ function drawScale(){const st=stageOf(player),umPerU=REALUM[st]/(2*Math.max(0.2,
 function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';$('sNt').textContent=Math.floor(S.nt)+' nt';
   $('sHp').textContent=Math.max(0,Math.round(player.hp));$('hpbar').firstElementChild.style.width=Math.max(0,player.hp)+'%';
   $('sPmf').textContent=Math.round(S.pmf);$('pmfbar').firstElementChild.style.width=S.pmf+'%';
-  const goal=Math.round(L.goal*loopMul()*GOALX);$('goalLbl').textContent=S.bossSpawned?'Boss':'Food';$('sGoal').textContent=S.bossSpawned?'!':Math.floor(Math.min(100,S.food/goal*100))+'%';$('goalbar').firstElementChild.style.width=(S.bossSpawned?100:Math.min(100,S.food/goal*100))+'%';
+  const goal=Math.round(L.goal*loopMul()*GOALX);const bw=S.bossSpawned?0:bossWait(),wait=!S.bossSpawned&&S.food>=goal&&bw>0;$('goalLbl').textContent=S.bossSpawned?'Boss':wait?'Boss in':'Food';$('sGoal').textContent=S.bossSpawned?'!':wait?Math.floor(bw/60)+':'+String(Math.floor(bw%60)).padStart(2,'0'):Math.floor(Math.min(100,S.food/goal*100))+'%';$('goalbar').firstElementChild.style.width=(S.bossSpawned?100:Math.min(100,S.food/goal*100))+'%';
   $('pmfLbl').textContent=st===0?'PMF':'ATP';$('stageName').textContent=stName(player.parts);$('lvlName').textContent=placeName();
   $('p2hud').hidden=!P2;$('splitLine').hidden=!P2;if(P2){$('p2hp').firstElementChild.style.width=Math.max(0,P2.hp)+'%';$('p2hpT').textContent=Math.max(0,Math.round(P2.hp));$('p2State').textContent=P2.dead>0?'back in '+Math.ceil(P2.dead):Math.round(P2.b)+' fg'}
   {const E=ENVL(),o=o2Now(),v=[E.light*(0.25+0.75*daylight),o,E.c,E.n,E.p];for(let k=0;k<5;k++)$('ev'+k).style.width=Math.round(v[k]*100)+'%';$('evO').classList.toggle('lowo',o<0.35)}
@@ -2503,7 +2563,7 @@ function frame(now){requestAnimationFrame(frame);
     interactions(dt);updateProjectiles(dt);updateClouds(dt,t);updateWaves(dt);updateFlashes(dt);
     updateCopes(dt,t);updateFood(dt,t);updateDebris(dt,t);updateBubbles(dt,t);tutTick();
     if((popT-=dt)<=0){popT=0.5;maintain()}if(gripTipT>0)gripTipT-=dt;
-    if(!S.bossSpawned&&S.food>=LV().goal*loopMul()*GOALX)spawnBoss();
+    if(!S.bossSpawned)S.pondT=(S.pondT||0)+dt;if(!S.bossSpawned&&!S.sub&&S.food>=LV().goal*loopMul()*GOALX&&bossWait()<=0)spawnBoss();
     if(S.sub&&!S.bossSpawned&&(S.subT+=dt)>10)spawnBoss();
     updatePuffs(dt,t);updateSymbionts(dt,t);updateSiphon(dt,t);
     if(S.levelDone>0){S.levelDone-=dt;if(S.levelDone<=0){S.levelDone=0;showLevelDone()}}
@@ -2534,7 +2594,7 @@ function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=f
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
   if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs();clearFood()}
-function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
+function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.pondT=0;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
   if(S.started){saveGame(S.snap);showBrief()}}
 function snapState(){return {pl:JSON.parse(JSON.stringify(PL)),parts:Object.assign({},player.parts),b:player.b,nt:S.nt}}
 function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.nt,hp=player.hp;
@@ -2544,7 +2604,7 @@ function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.n
   else{if(siphon){player.x=siphon.x;player.z=siphon.z+5;rockPush(player);siphon.cd=6}if(S.surfBeaten){S.bossSpawned=true;if(gate){gate.open=true;gate.t=10}}toast('Back up in '+LV().name+'.',3)}
   sfx('evolve')}
 function buildArea(sd,parts,b,nt,food){if(player&&parts){const st=stageOfParts(parts);b=Math.min(b,capFor(st))}const p2b=P2?P2.b:null;P2=null;clearWorld();const L=LV();cDay.set(L.water);buildWorld(sd);buildSnow();spawnPlayer(b,parts);
-  Object.assign(S,{acid:0,camo:0,camoStrike:0,clamp:0,strike:0,pulse:0,nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
+  Object.assign(S,{acid:0,camo:0,camoStrike:0,clamp:0,strike:0,pulse:0,nt,pmf:100,food,boss:null,bossSpawned:false,levelDone:0,warpT:0,dead:0,lunge:0,jet:0,overdrive:0,slow:0,subT:0});$('boss').hidden=true;
   dayClock=DAY_LEN*(L.night?0.55:0.12);dayCount=1;updateDay(0);
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
   for(let k=0;k<30;k++){const a=rand()*6.28,d=6+rand()*24;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
@@ -2606,7 +2666,8 @@ function tutEnd(msg){tut.on=false;$('tut').hidden=true;LS.set('pd-tut1',true);if
 function tutTick(){if(tut.on&&level>0){tutEnd();return}if(!tut.on||$('tut').hidden||S.dead)return;if(TUT[tut.i].done()){sfx('evolve');tut.i++;if(tut.i>=TUT.length)tutEnd('Tutorial done! Press Esc any time for the menu and the Field Guide.');else tutShow()}}
 $('tutSkip').addEventListener('click',()=>tutEnd('Tutorial skipped. Press Esc any time for the menu.'));
 /* ---------- one-time tips ---------- */
-const TIPS={
+const NIGHT_AI={hunter:1,charger:1,parasite:1,shooter:1};
+const TIPS={night:['Night in the pond','With no sunlight, algae and chloroplasts stop making oxygen, but everything keeps breathing it, so oxygen falls until dawn. Your energy refills more slowly and photosynthesis stops. In real ponds many copepods also swim up at night to feed, safe from fish that hunt by sight. Hunters roam faster and hit harder in the dark. Stay near cover until dawn, or fight with care.'],
  swarm:['Swarm!','Some bacteria hunt in flocks, like real myxobacteria and Aeromonas. One is weak, but a swarm can strip you fast. Dodge out, or spear them from range.'],
  parasite:['Parasite','Parasites latch on and drain you. Dodge-roll to shake one off. In real ponds many parasites must find a host within a day or two or they die.'],
  siphon:['The siphon','That swirling ring is a siphon down into the substratum, the oxygen-free mud under the pond. It is dangerous, but rich.'],
@@ -2621,7 +2682,7 @@ const TIPS={
 };
 const tipQ=[];let tipsSeen=LS.get('pd-tips',[]);
 function tipLater(k){if(tipsSeen.includes(k)||tipQ.includes(k)||!TIPS[k])return;tipQ.push(k)}
-function tipPump(){if(!tipQ.length||!S.started||S.dead>0||topOverlay()||(tut.on&&!$('tut').hidden))return;const k=tipQ.shift();if(tipsSeen.includes(k))return;tipsSeen.push(k);LS.set('pd-tips',tipsSeen);$('tcTitle').textContent=TIPS[k][0];$('tcText').textContent=TIPS[k][1];$('tipCard').hidden=false;syncPause();setTimeout(()=>$('tcOk').focus(),50)}
+function tipPump(){if((!tipQ.length&&!noticeQ.length)||!S.started||S.dead>0||topOverlay()||(tut.on&&!$('tut').hidden))return;const nn=$('tipCard').querySelector('.note');if(noticeQ.length){const n=noticeQ.shift();$('tcTitle').textContent=n.title;$('tcText').innerHTML=n.html;if(nn)nn.hidden=true;$('tipCard').hidden=false;syncPause();setTimeout(()=>$('tcOk').focus(),50);return}if(nn)nn.hidden=false;const k=tipQ.shift();if(tipsSeen.includes(k))return;tipsSeen.push(k);LS.set('pd-tips',tipsSeen);$('tcTitle').textContent=TIPS[k][0];$('tcText').textContent=TIPS[k][1];$('tipCard').hidden=false;syncPause();setTimeout(()=>$('tcOk').focus(),50)}
 function closeTip(){$('tipCard').hidden=true;syncPause();setTimeout(maybeOpenLvl,200)}
 $('tcOk').addEventListener('click',closeTip);setInterval(tipPump,700);
 /* ---------- field guide ---------- */
@@ -2910,12 +2971,13 @@ window.__class={CLS,cardKeys,cardQuestion,placeQuestion,quizShow,quizPick,quizCl
 function openPause(on){if(on&&(!S.started||topOverlay()))return;$('pause').hidden=!on;syncPause();if(on)setTimeout(()=>$('pResume').focus(),50);else setTimeout(maybeOpenLvl,200)}
 $('pResume').addEventListener('click',()=>openPause(false));$('pGuide').addEventListener('click',()=>openCodex(true));$('pKeys').addEventListener('click',()=>openKeys(true));$('pSet').addEventListener('click',()=>openSettings(true));
 $('pQuit').addEventListener('click',()=>{try{location.reload()}catch(e){}});
-function renderSettings(){$('setMusic').value=Math.round(SET.music*100);$('setSfx').value=Math.round(SET.sfx*100);$('setCb').checked=!!SET.cb;document.querySelectorAll('[data-ui]').forEach(b=>b.classList.toggle('sel',+b.dataset.ui===SET.ui))}
+function renderSettings(){$('setMusic').value=Math.round(SET.music*100);$('setSfx').value=Math.round(SET.sfx*100);$('setCb').checked=!!SET.cb;document.querySelectorAll('[data-ui]').forEach(b=>b.classList.toggle('sel',+b.dataset.ui===SET.ui));document.querySelectorAll('[data-mv]').forEach(b=>b.classList.toggle('sel',b.dataset.mv===(SET.mv||'screen')))}
 function openSettings(on){$('settings').hidden=!on;if(on)renderSettings();syncPause()}
 function saveSet(){LS.set('pd-set1',SET);applySettings()}
 $('setMusic').addEventListener('input',e=>{SET.music=e.target.value/100;saveSet()});$('setSfx').addEventListener('input',e=>{SET.sfx=e.target.value/100;saveSet();sfx('eat',2)});
 $('setCb').addEventListener('change',e=>{SET.cb=e.target.checked;saveSet()});
 document.querySelectorAll('[data-ui]').forEach(b=>b.addEventListener('click',()=>{SET.ui=+b.dataset.ui;saveSet();renderSettings()}));
+document.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',()=>{SET.mv=b.dataset.mv;saveSet();renderSettings();if(typeof renderKeys==='function')try{renderKeys()}catch(e){}}));
 $('setTips').addEventListener('click',()=>{tipsSeen=[];LS.set('pd-tips',[]);LS.set('pd-tut1',false);toast('The tutorial will run on your next new game, and tips will show again.',3)});
 $('setClose').addEventListener('click',()=>openSettings(false));$('setBtn1').addEventListener('click',()=>openSettings(true));
 function applyKeys(){if(player){renderAbil();renderCharges()}}
