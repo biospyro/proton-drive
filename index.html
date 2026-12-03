@@ -115,6 +115,7 @@ button.ghost{background:#fff}
 button.sel{background:var(--teal);color:#fff}
 button:disabled{background:#e7e2d4;color:var(--dim);cursor:not-allowed;box-shadow:none}
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline-offset:2px}
 #mini{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));padding:5px}
 #minic{display:block;width:124px;height:124px;border-radius:9px}
 #abil{bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;padding:6px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(760px,calc(100% - 300px))}
@@ -1545,15 +1546,18 @@ function readPad(gp){const b=i=>{const q=gp.buttons[i];return !!q&&(q.pressed||q
   const sy=st.ly<-0.6?'UP':st.ly>0.6?'DOWN':st.lx<-0.6?'LEFT':st.lx>0.6?'RIGHT':'';st.nav=['UP','DOWN','LEFT','RIGHT'].find(k=>st.hit[k])||(sy&&sy!==pr._sy?sy:'');now._sy=sy;PADS.prev[gp.index]=now;
   if(Object.values(st.hit).some(Boolean)||Math.abs(st.lx)+Math.abs(st.ly)+Math.abs(st.rx)+Math.abs(st.ry)>0.5)st.active=true;return st}
 function topOverlay(){for(const id of OVS)if(!$(id).hidden)return $(id);return null}
-function padNav(dir){const ov=topOverlay();if(!ov)return;const els=[...ov.querySelectorAll('button:not([disabled]),input')].filter(e=>e.offsetParent);if(!els.length)return;const cur=els.includes(document.activeElement)?document.activeElement:null;
+function padNav(dir){const ov=topOverlay();if(!ov)return;{const a=document.activeElement;if(a&&a.type==='range'&&ov.contains(a)&&(dir==='LEFT'||dir==='RIGHT')){a.value=+a.value+(dir==='RIGHT'?5:-5);a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}));return}}const els=[...ov.querySelectorAll('button:not([disabled]),input')].filter(e=>e.offsetParent);if(!els.length)return;const cur=els.includes(document.activeElement)?document.activeElement:null;
   if(!cur){els[0].focus();return}const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
   for(const e of els){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy;const ok=dir==='UP'?y<-4:dir==='DOWN'?y>4:dir==='LEFT'?x<-4:x>4;if(!ok)continue;const d=(dir==='UP'||dir==='DOWN')?Math.abs(y)+Math.abs(x)*2.5:Math.abs(x)+Math.abs(y)*2.5;if(d<bd){bd=d;best=e}}
   if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
 let padToastShown=false;
 function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads()]:[]).filter(g=>g&&g.connected);
   const sts=list.map(readPad);PADS.p1=null;PADS.p2=null;if(coop){if(sts.length>=2){PADS.p1=sts[0];PADS.p2=sts[1]}else if(sts.length===1)PADS.p2=sts[0]}else if(sts.length)PADS.p1=sts[0];
-  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected. A dodges, RB shoots, Start opens Evolve, Back opens the menu.',3)}
+  if(sts.some(st=>st.active))lastInput='pad';syncGlyphs();
+  if(sts.length&&!padToastShown){padToastShown=true;toast('Controller connected',2.5)}
+  if(sts.length&&S.started&&!window.__padNote){window.__padNote=1;notice('Controller connected','Left stick swims, right stick aims. <b>RB</b> fires the spear, <b>A</b> dodges, <b>RT</b> sprints, <b>LB</b> pilus, <b>X</b> toxin, <b>Y</b> engulf, <b>B</b> cnidocytes, and the <b>d-pad</b> fires your organelle specials. <b>Start</b> opens Evolve and <b>Back</b> opens the menu. In menus, the d-pad or left stick moves, <b>A</b> picks and <b>B</b> goes back.')}
   const ov=topOverlay();
+  if(ov&&lastInput==='pad'&&!ov.contains(document.activeElement)){const els=[...ov.querySelectorAll('button:not([disabled])')].filter(e=>e.offsetParent);const f=els.find(e=>!e.classList.contains('ghost'))||els[0];if(f)f.focus({preventScroll:true})}
   for(const st of sts){if(!ov)continue;if(st.nav)padNav(st.nav);if(st.hit.A&&document.activeElement&&ov.contains(document.activeElement))document.activeElement.click();
     if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='killCard')closeCard();else if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='tipCard')closeTip();else if(ov.id==='brief')closeBrief();else if(ov.id==='branchPop')openBranch(false)}
     if(st.hit.START&&ov.id==='start')($('contBtn').hidden?$('go'):$('contBtn')).click()}
@@ -1747,28 +1751,32 @@ $('evoBtn').addEventListener('click',()=>openEvo(true));$('cladoBtn').addEventLi
 
 /* ================= ability bar & charges ================= */
 const CHG=[{k:'protein',n:1,key:'1',part:'ribo',name:'Ribosomes · ER',sp:'Enzyme burst'},{k:'atp',n:2,key:'2',part:'mito',name:'Mitochondria',sp:'ATP overdrive'},{k:'photon',n:3,key:'3',part:'chloro',name:'Chloroplasts',sp:'Photon flare'},{k:'vac',n:4,key:'4',part:'vacuole',name:'Contractile vacuole',sp:'Water jet'}];
+/* controller glyphs: the ability bar, charge list and new-ability cards show pad buttons once a controller is in use */
+const PADGLYPH={sprint:'RT',dodge:'A',tumble:'LT',pilus:'LB',spear:'RB',toxin:'X',engulf:'Y',cnido:'B',sp1:'D-pad ↑',sp2:'D-pad →',sp3:'D-pad ↓',sp4:'D-pad ←'};
+const kLbl=a=>lastInput==='pad'&&PADGLYPH[a]?PADGLYPH[a]:keyName(BIND[a]);let glyphMode='kb';
+function syncGlyphs(){if(glyphMode===lastInput)return;document.documentElement.classList.toggle('pad',lastInput==='pad');if(!player)return;glyphMode=lastInput;try{renderAbil();renderCharges()}catch(e){}}
 const ABIL=[
-  {id:'sprint',get key(){return keyName(BIND.sprint)},name:'Sprint',has:()=>true,hold:'sprint'},
-  {id:'dodge',get key(){return keyName(BIND.dodge)},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
-  {id:'tumble',get key(){return keyName(BIND.tumble)},name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
-  {id:'pilus',get key(){return keyName(BIND.pilus)},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
-  {id:'spear',get key(){return keyName(BIND.spear)},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
-  {id:'toxin',get key(){return keyName(BIND.toxin)},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
-  {id:'engulf',get key(){return keyName(BIND.engulf)},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
-  {id:'cnido',get key(){return keyName(BIND.cnido)},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
-  ...CHG.map(c=>({id:'sp-'+c.k,get key(){return keyName(BIND['sp'+c.n])},name:c.sp,has:()=>player.parts[c.part],fire:()=>special(c.k),cd:()=>1-S.charge[c.k]/100,special:c.k})),
+  {id:'sprint',get key(){return kLbl('sprint')},name:'Sprint',has:()=>true,hold:'sprint'},
+  {id:'dodge',get key(){return kLbl('dodge')},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
+  {id:'tumble',get key(){return kLbl('tumble')},name:'Tumble',has:()=>stageOf(player)===0,hold:'tumble'},
+  {id:'pilus',get key(){return kLbl('pilus')},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
+  {id:'spear',get key(){return kLbl('spear')},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
+  {id:'toxin',get key(){return kLbl('toxin')},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
+  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
+  {id:'cnido',get key(){return kLbl('cnido')},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido,fire:fireCnido,cd:()=>S.cd.cnido/3},
+  ...CHG.map(c=>({id:'sp-'+c.k,get key(){return kLbl('sp'+c.n)},name:c.sp,has:()=>player.parts[c.part],fire:()=>special(c.k),cd:()=>1-S.charge[c.k]/100,special:c.k})),
 ];
 const ABIL_HOW={pilus:'Shoots a grappling pilus. It reels in a smaller cell or pulls you to a rock.',spear:'Fires at your pointer, or straight ahead if you play with keys or a controller. Left click fires too.',toxin:'Releases a toxin cloud that poisons every other cell inside it.',engulf:'Lunges forward and swallows a cell up to your own size.',cnido:'Fires a ring of stinging darts in every direction.'};
 let abilKnown=null;const abilEver=new Set();function abilNotice(){const now=ABIL.filter(A=>{try{return A.has()}catch(e){return false}}).map(A=>A.id);if(!abilKnown||!S.started){abilKnown=new Set(now);return}
   for(const id of now){if(abilKnown.has(id)||abilEver.has(id))continue;abilKnown.add(id);abilEver.add(id);const A=ABIL.find(a=>a.id===id);const how=A.special?'Its bar fills as the organelle works. When it is full, press the key to use it.':(ABIL_HOW[id]||'');
-    notice('New ability: '+A.name.replace(/\u00ad/g,''),`<span style="display:block;text-align:center;margin:6px 0 10px">Press <span class="kbig">${A.key}</span>${id==='spear'?' or click':''}</span>${how} It now sits in your ability bar. You can change keys in Controls.`)}
+    notice('New ability: '+A.name.replace(/\u00ad/g,''),`<span style="display:block;text-align:center;margin:6px 0 10px">Press <span class="kbig">${A.key}</span>${id==='spear'&&lastInput!=='pad'?' or click':''}</span>${how} It now sits in your ability bar. You can change keys in Controls.`)}
   abilKnown=new Set(now)}
 function renderAbil(){abilNotice();const el=$('abil');el.innerHTML='';for(const A of ABIL){if(!A.has())continue;const d=document.createElement('div');d.className='slot'+(A.special?' special':'');d.id='ab-'+A.id;d.innerHTML=`<span class="k">${A.key}</span><span class="nm">${A.name}</span><span class="cd"></span>`;
   if(A.hold){d.addEventListener('pointerdown',e=>{e.preventDefault();hold[A.hold]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,()=>hold[A.hold]=false))}
   else d.addEventListener('pointerdown',e=>{e.preventDefault();A.fire()});el.appendChild(d)}}
 function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue;if(A.cd)d.querySelector('.cd').style.height=clamp(A.cd(),0,1)*100+'%';
   if(A.hold)d.classList.toggle('on',A.hold==='sprint'?isSprint():isTumble());if(A.special)d.classList.toggle('ready',S.charge[A.special]>=100)}}
-function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}" title="${c.name}"><kbd>${keyName(BIND['sp'+c.n])}</kbd><div><div class="row" style="font-size:10px"><span>${c.sp}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
+function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}" title="${c.name}"><kbd>${kLbl('sp'+c.n)}</kbd><div><div class="row" style="font-size:10px"><span>${c.sp}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
 function refreshCharges(){for(const c of CHG){const b=$('chgb-'+c.k);if(!b)continue;const v=Math.floor(S.charge[c.k]);b.style.width=v+'%';$('chgp-'+c.k).textContent=v>=100?'Ready':v+'%';$('chg-'+c.k).classList.toggle('full',v>=100)}}
 const isSprint=()=>!!(kd('sprint')||hold.sprint||(PADS.p1&&PADS.p1.held.RT));
 const isTumble=()=>!!(kd('tumble')||hold.tumble||(PADS.p1&&PADS.p1.held.LT));
