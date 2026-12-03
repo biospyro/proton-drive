@@ -183,7 +183,8 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 .kcard{max-width:860px;gap:10px}.kchead{display:flex;justify-content:space-between;align-items:center;gap:10px}.kchead .lbl{font-family:var(--f-display);font-weight:600;color:var(--coral);font-size:15px}
 .kcgrid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:start}
 .kcpics{display:grid;gap:10px}.kcmodel{position:relative;aspect-ratio:1/1;border:2px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#e9f7f4,#bfe0dc);overflow:hidden}
-.kcmodel canvas{width:100%;height:100%;display:block}.kccap{position:absolute;left:8px;top:6px;font:11px var(--f-data);color:var(--dim)}
+.kcmodel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kcgrid>*,.kcpics>*,.kctext>*{min-width:0}.kctext{overflow-wrap:anywhere}.kcphoto img{max-width:100%;display:block}.kcphoto figcaption{overflow-wrap:anywhere}.kccap{position:absolute;left:8px;top:6px;font:11px var(--f-data);color:var(--dim)}
 .kcphoto{margin:0;display:grid;gap:4px}.kcphoto img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);background:#dfe9e6}
 .kcphoto figcaption{font:10.5px/1.4 var(--f-data);color:var(--dim)}.kcphoto a{color:var(--teal)}
 .kctext{display:grid;gap:8px;align-content:start}.kctext h2{margin:0;font-family:var(--f-display);font-size:24px;line-height:1.1;color:var(--ink)}.kcsci{color:var(--teal);font-size:15px}
@@ -290,11 +291,13 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
   <div class="setrow"><span>Movement keys</span><div class="seg"><button class="ghost" data-mv="screen" title="W always moves up the screen">Screen: W is up</button><button class="ghost" data-mv="ship" title="W swims forward, A and D turn your cell, S backs up">Ship: W is forward</button></div></div>
   <p class="note" style="margin:-4px 0 4px">Ship mode steers like a boat: W swims where your cell faces, A and D turn it, S backs up. Controllers always use the stick direction.</p>
   <label class="setrow"><span>Colourblind-friendly colours</span><input type="checkbox" id="setCb"></label>
+  <div class="setrow" id="fsRow"><span>Full screen <kbd>F11</kbd></span><button class="ghost" id="setFs">Turn on</button></div>
+  <p class="note" id="fsNote" style="margin:-4px 0 4px" hidden></p>
   <div class="setrow"><span>Tutorial and tips</span><button class="ghost" id="setTips">Show them again</button></div>
   <button id="setClose">Done</button></div></div>
 
 <div id="keysPop" class="overlay" hidden><div class="card" role="dialog" aria-label="Controls">
-  <h1 style="font-size:28px">Controls</h1><p class="sub">Click a button, then press the key you want. Esc cancels. Controller buttons are fixed: left stick move, right stick aim, RB shoot, A dodge, RT sprint, LT tumble, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials, Start evolve, Back codex.</p>
+  <h1 style="font-size:28px">Controls</h1><p class="sub">Click a button, then press the key you want. Esc cancels. Controller buttons are fixed: left stick move, right stick aim, RB shoot, A dodge, RT sprint, LT tumble, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials, Start evolve, Back codex. F11 or Alt+Enter switches full screen (also in Settings, which a controller can reach from the Back menu).</p>
   <div id="keysList" class="klist"></div>
   <div class="seedrow"><button class="ghost" id="keysReset">Reset to defaults</button><button id="keysClose">Done</button></div>
 </div></div>
@@ -2978,6 +2981,27 @@ $('setMusic').addEventListener('input',e=>{SET.music=e.target.value/100;saveSet(
 $('setCb').addEventListener('change',e=>{SET.cb=e.target.checked;saveSet()});
 document.querySelectorAll('[data-ui]').forEach(b=>b.addEventListener('click',()=>{SET.ui=+b.dataset.ui;saveSet();renderSettings()}));
 document.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',()=>{SET.mv=b.dataset.mv;saveSet();renderSettings();if(typeof renderKeys==='function')try{renderKeys()}catch(e){}}));
+/* full screen: Electron asks the window (F11 / Alt+Enter are caught in main.js), the web uses the Fullscreen API, the Android app is always full screen */
+const FS=(function(){const D=window.grocelDesktop||null,C=window.Capacitor,nat=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+  const de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen,ext=document.exitFullscreen||document.webkitExitFullscreen;
+  const webOk=!!(req&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));let deskOn=false;
+  const on=()=>D?deskOn:!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const sync=()=>{const b=$('setFs');if(b){b.textContent=on()?'Turn off':'Turn on';b.classList.toggle('sel',on())}};
+  async function set(v){if(D){D.setFullscreen(v);return}if(!webOk)return;try{if(v&&!on())await req.call(de,{navigationUI:'hide'});else if(!v&&on())await ext.call(document)}
+    catch(e){toast(lastInput==='pad'?'Browsers only allow full screen from a key or a click. Press F11, or click the button.':'Full screen was blocked by the browser. Try F11.',3.5)}}
+  const toggle=()=>set(!on());
+  if(D){D.onFullscreen(v=>{deskOn=!!v;if(SET.fs!==deskOn){SET.fs=deskOn;LS.set('pd-set1',SET)}sync()});D.isFullscreen().then(v=>{deskOn=!!v;if(SET.fs&&!deskOn)D.setFullscreen(true);sync()})}
+  else{document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync)}
+  const row=$('fsRow'),note=$('fsNote');
+  if(nat){row.hidden=true}
+  else if(!D&&!webOk){row.hidden=true;note.hidden=false;note.textContent='This browser cannot go full screen from a page. On a phone, add the game to your home screen.'}
+  else if(!D){note.hidden=false;note.textContent='Also F11 or Alt+Enter. Esc leaves full screen in a browser.'}
+  else{note.hidden=false;note.textContent='Also F11 or Alt+Enter. The game remembers this next time.'}
+  $('setFs').addEventListener('click',toggle);
+  /* web only: Electron catches these keys before the page sees them */
+  addEventListener('keydown',e=>{if(D||nat||e.repeat)return;if(e.key==='F11'||(e.altKey&&e.key==='Enter')){e.preventDefault();e.stopImmediatePropagation();toggle()}},true);
+  sync();return {on,set,toggle}})();
+window.__fs=FS;
 $('setTips').addEventListener('click',()=>{tipsSeen=[];LS.set('pd-tips',[]);LS.set('pd-tut1',false);toast('The tutorial will run on your next new game, and tips will show again.',3)});
 $('setClose').addEventListener('click',()=>openSettings(false));$('setBtn1').addEventListener('click',()=>openSettings(true));
 function applyKeys(){if(player){renderAbil();renderCharges()}}
