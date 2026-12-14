@@ -57,7 +57,7 @@ In the Android app each trophy can also unlock a Google Play Games achievement. 
 
 1. In Play Console, open the Grocel app, then **Grow users > Play Games Services > Setup and management > Configuration**. Choose "No, my game doesn't use Google APIs", name it Grocel, and create it.
 2. Under **Credentials**, add an Android credential for package `com.biospyro.grocel`. Use the SHA-1 of the **app signing key** (Play Console > Test and release > App integrity). Add a second one with the SHA-1 of your upload key if you want debug or side-loaded builds to sign in too.
-3. Under **Achievements**, create these 18, in this order. Use the names exactly as written, because the game finds each one by name. The icons are ready in `mobile/achievements/` (512 x 512 PNG). Points must add up to 1,000 or less (this table uses 950).
+3. Under **Achievements**, create these 22, in this order. Use the names exactly as written, because the game finds each one by name. The icons are ready in `mobile/achievements/` (512 x 512 PNG). Points must add up to 1,000 or less (this table uses 990).
 
 | Name | Description | Tier | Points | Resource name | Icon |
 | --- | --- | --- | --- | --- | --- |
@@ -78,7 +78,11 @@ In the Android app each trophy can also unlock a Google Play Games achievement. 
 | Cuttlefish Reef surveyed | Identify every species in Ocean 5: Cuttlefish Reef (10 species, bosses included). | Gold | 80 | `achievement_cuttlefish_reef_surveyed` | `achievements/cuttlefish_reef_surveyed.png` |
 | Freshwater naturalist | Survey all 10 ponds to 100%. | Gold | 100 | `achievement_freshwater_naturalist` | `achievements/freshwater_naturalist.png` |
 | Marine biologist | Survey all 5 ocean habitats to 100%. | Gold | 100 | `achievement_marine_biologist` | `achievements/marine_biologist.png` |
-| Master naturalist | Earn every other trophy. | Platinum | 150 | `achievement_master_naturalist` | `achievements/master_naturalist.png` |
+| First boss down | Beat your first boss. | Bronze | 10 | `achievement_first_boss_down` | `achievements/first_boss_down.png` |
+| Boss hunter | Beat 10 bosses (substratum bosses count). | Silver | 20 | `achievement_boss_hunter` | `achievements/boss_hunter.png` |
+| Animal at last | Evolve into a Hydra. | Silver | 20 | `achievement_animal_at_last` | `achievements/animal_at_last.png` |
+| Out of the ponds | Beat the pond 10 boss. | Gold | 40 | `achievement_out_of_the_ponds` | `achievements/out_of_the_ponds.png` |
+| Master naturalist | Earn every other trophy. | Platinum | 100 | `achievement_master_naturalist` | `achievements/master_naturalist.png` |
 
 4. Back on the Achievements page, click **Get resources**. It shows an XML file with lines like `<string name="app_id">1234567890</string>` and `<string name="achievement_sunny_shallows_surveyed">CgkI...</string>`.
 5. Open `mobile/android/app/src/main/res/values/games-ids.xml` (on GitHub you can edit it in the browser) and copy each id into the matching empty line. Copy only `app_id` and the `achievement_...` lines. Do not paste the whole file, because `package_name` is already defined elsewhere and the build would fail. If a resource name from Play Console differs from the table, rename the achievement or paste the id into the line that matches the trophy.
