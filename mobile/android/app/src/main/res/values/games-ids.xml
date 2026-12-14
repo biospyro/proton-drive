@@ -20,6 +20,10 @@
     <string name="achievement_cuttlefish_reef_surveyed" translatable="false"></string>
     <string name="achievement_freshwater_naturalist" translatable="false"></string>
     <string name="achievement_marine_biologist" translatable="false"></string>
+    <string name="achievement_first_boss_down" translatable="false"></string>
+    <string name="achievement_boss_hunter" translatable="false"></string>
+    <string name="achievement_animal_at_last" translatable="false"></string>
+    <string name="achievement_out_of_the_ponds" translatable="false"></string>
     <string name="achievement_master_naturalist" translatable="false"></string>
     <!-- Daily challenge leaderboard id (starts with Cgk...). -->
     <string name="leaderboard_daily" translatable="false"></string>

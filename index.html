@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;padding:0}</style>
 <title>Grocel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,7 +126,6 @@ html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline
 .slot.on{background:var(--sun)}
 .slot.special{border-color:var(--berry)}
 .slot.ready{background:#ffe1ec}
-#sound{bottom:calc(10px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
 #toast{position:fixed;top:calc(104px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:var(--f-display);font-weight:600;font-size:15px;color:#fff;text-shadow:0 2px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line);pointer-events:none;text-align:center;max-width:90vw}
 .dmg{position:fixed;font-family:var(--f-display);font-weight:700;font-size:15px;color:#fff;text-shadow:0 2px 0 var(--berry),2px 0 0 var(--berry),-2px 0 0 var(--berry),0 -2px 0 var(--berry);pointer-events:none;transform:translate(-50%,-50%)}
 .tag{position:fixed;font:700 12px var(--f-body);background:var(--paper-solid);border:1.5px solid var(--line);border-radius:6px;padding:0 6px;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
@@ -211,7 +210,33 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 .dpb{color:var(--berry);font-weight:700;text-align:center}
 #dailyBtn{background:var(--sun)}
 @media (max-width:640px){#dailyHud{top:auto;bottom:calc(230px + env(safe-area-inset-bottom,0px))}}
+
+/* QA 2026-12-13: touch screens get touch prompts and 48 dp in-game buttons; short landscape screens (phones, foldable cover, tabletop) get a compact HUD. */
+body.touch .slot .k,body.touch .lvcard kbd,body.touch #evoBtn kbd{display:none}
+@media (pointer:coarse){#evo button,#sound{min-height:48px;min-width:48px}.overlay button:not(.lvcard){min-height:44px}#kcClose{min-width:64px}}
+@media (pointer:coarse){#scale{bottom:calc(66px + env(safe-area-inset-bottom,0px))}#tutSkip{min-height:44px;min-width:56px}#p2hud{top:calc(78px + env(safe-area-inset-top,0px))}}
+body:has(#dailyHud:not([hidden])) #toast{top:calc(150px + env(safe-area-inset-top,0px))}
+@media (max-width:820px) and (orientation:portrait){#tut{top:calc(214px + env(safe-area-inset-top,0px))}}
+@media (max-height:420px){
+  #envRow,#motor{display:none}#stats{max-height:calc(100% - 20px)}
+  .lvcard{padding:8px 8px;gap:3px}.lvcard .ic{display:none}.lvcard b{font-size:17px}.lvcard .cb{min-height:0}
+  #lvlPop h1{font-size:26px;margin:0}
+}
+@media (max-height:420px),(max-width:820px) and (max-height:560px) and (orientation:landscape){
+  #tut{top:auto!important;bottom:calc(118px + env(safe-area-inset-bottom,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none;width:min(360px,calc(100% - 300px));font-size:12.5px;padding:7px 10px}
+}
+/* Menus 2026-12-14: one consistent card layout; nothing clips on short landscape screens. */
+.pausecard .menu{grid-template-columns:1fr 1fr}.pausecard .menu #pResume,.pausecard .menu #pShare{grid-column:1/-1}.pausecard .menu .danger{grid-column:1/-1;color:#a8432f}
+@media (max-height:420px){
+  .card{padding:12px 16px;gap:8px;max-height:calc(100% - 16px)}.overlay{padding-top:8px;padding-bottom:8px}
+  .card h1{font-size:24px!important;margin:0}.pausecard .note{display:none}
+  .startcard>p:first-of-type{display:none}.startcard h1{font-size:30px!important}
+  #lvlCards{grid-template-columns:repeat(3,1fr)!important;gap:8px}.lvcard{font-size:12px}#lvlCombos,#lvlPop .sub[style]{display:none}
+  .kcgrid{grid-template-columns:200px 1fr!important;gap:12px}.kcphoto img{aspect-ratio:3/2}
+  .briefcard #brFact,.briefcard #brTest{display:none}.briefcard h1{font-size:24px!important}
+}
 </style>
+</head><body>
 
 <canvas id="gl"></canvas>
 <div id="vignette"></div>
@@ -237,7 +262,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 <div id="clock" class="panel"><canvas id="clockc" width="56" height="56"></canvas><span id="clockTxt">Morning</span></div>
 <div id="boss" class="panel" hidden><div class="t"><span id="bossName">Boss</span><span id="bossPct">100%</span></div><div class="bar"><i id="bossFill" style="width:100%"></i></div></div>
 
-<div id="evo" class="panel"><button id="evoBtn" title="Open upgrades (V)">Evolve <kbd>V</kbd><span id="evoBadge" hidden>0</span></button><button class="ghost" id="codexBtn" title="Field Guide (C)">Guide</button><button class="ghost" id="keysBtn" title="Menu (Esc)">Menu</button></div>
+<div id="evo" class="panel"><button id="evoBtn" title="Open upgrades (V)">Evolve <kbd>V</kbd><span id="evoBadge" hidden>0</span></button><button class="ghost" id="codexBtn" title="Field Guide (C)" hidden>Guide</button><button class="ghost" id="keysBtn" title="Menu (Esc)">☰ Menu</button></div>
 <div id="lvlPop" class="overlay" hidden><div class="card lvlcard" role="dialog" aria-label="Level up">
   <h1 id="lvlTitle">Level 2!</h1><p class="sub" id="lvlSub"></p><div id="lvlCards"></div><p class="sub" id="lvlWin"></p>
   <p class="sub" style="font-size:12.5px;margin-bottom:0">Every three picks make a combo. The order does not matter, only the mix. Lit combos are still possible with your picks so far.</p><div id="lvlCombos" class="combogrid"></div>
@@ -250,7 +275,6 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 
 <div id="mini" class="panel"><canvas id="minic" width="160" height="160"></canvas></div>
 <div id="abil" class="panel"></div>
-<button id="sound" class="ghost panel" title="Music (M)">♪ Music on</button>
 <div id="toast"></div>
 <div id="trophyPop" role="status" aria-live="polite"><span id="trCup"></span><div><small id="trTier">Trophy earned</small><b id="trName"></b></div></div>
 <div id="dmgLayer"></div>
@@ -282,7 +306,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 </div></div>
 <div id="tipCard" class="overlay" hidden><div class="card tipcard" role="dialog" aria-label="Tip"><h3 id="tcTitle"></h3><p id="tcText"></p><p class="note">Saved to your Field Guide.</p><button id="tcOk">Got it</button></div></div>
 <div id="pause" class="overlay" hidden><div class="card pausecard" role="dialog" aria-label="Paused"><h1 style="font-size:30px">Paused</h1>
-  <div class="menu"><button id="pResume">Resume</button><button class="ghost" id="pGuide">Field Guide</button><button class="ghost" id="pKeys">Controls</button><button class="ghost" id="pSet">Settings</button><button class="ghost" id="pQuit">Quit to title</button></div>
+  <div class="menu"><button id="pResume">Resume</button><button class="ghost" id="pGuide">Field Guide</button><button class="ghost" id="pKeys">Controls</button><button class="ghost" id="pSet">Settings</button><button id="sound" class="ghost" title="Music (M)">♪ Music on</button><button class="ghost danger" id="pQuit">Quit to title</button></div>
   <p class="note">The game saves when you enter a pond and when a boss appears. Quitting takes you back to that point.</p></div></div>
 <div id="settings" class="overlay" hidden><div class="card" role="dialog" aria-label="Settings" style="max-width:480px"><h1 style="font-size:28px">Settings</h1>
   <label class="setrow"><span>Music volume</span><input type="range" id="setMusic" min="0" max="100"></label>
@@ -674,7 +698,7 @@ const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SET=Object.assign({music:0.8,sfx:0.8,ui:1,cb:false,mv:'screen'},LS.get('pd-set1',{}));
 function applySettings(){document.documentElement.style.setProperty('--ui',SET.ui);document.documentElement.classList.toggle('cb',!!SET.cb);
-  let mu=null;try{mu=Music}catch(e){}if(mu&&mu.ctx){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.1);Music.sfx.gain.value=0.5*SET.sfx}}
+  let mu=null;try{mu=Music}catch(e){}if(mu&&mu.ctx){try{musicLevel()}catch(e){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.1)}Music.sfx.gain.value=0.5*SET.sfx}}
 applySettings();
 
 /* ================= levels ================= */
@@ -709,7 +733,7 @@ const LV=()=>(typeof S!=='undefined'&&S.sub)?SUBLV():LEVELS[LI()];
 const loopMul=()=>level<PONDS?1:1.5+oceanRound()*0.5;
 const GOALX=7;
 /* the boss also waits for a minimum time in the pond (4 min in pond 1, up to about 8 in pond 10), so a big eater can't rush it */
-const bossWait=()=>{try{if(D.on)return 0}catch(e){}return 240+25*Math.min(9,pondI())-(S.pondT||0)};
+const bossWait=()=>{try{if(D.on)return 0}catch(e){}return 90-(S.pondT||0)};/* boss comes as soon as food is full, but never in the first 90 s (was 240+25/pond) */
 const ENVL=()=>(typeof S!=='undefined'&&S.sub)?(isOcean()?ENV_SUB_O:ENV_SUB):ENV[LI()];
 function o2Now(){const E=ENVL();let o=E.o2;if(E.bloom)o*=0.3+0.85*daylight;else if(E.light>0.3)o*=0.62+0.45*daylight;return clamp(o,0,1)}
 
@@ -739,6 +763,9 @@ function wfc(seed,w,f){w=w||[7,1.1,2.4,1.5];for(let k=0;k<40;k++){const r=wfcOnc
 /* ================= renderer & materials ================= */
 const canvas=$('gl');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+/* Android can take the GPU context away from a backgrounded WebView. Ask for it back, then reload from the last save, instead of leaving a frozen screen. */
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setTimeout(()=>{if(renderer.getContext().isContextLost())location.reload()},4000)});
+canvas.addEventListener('webglcontextrestored',()=>location.reload());
 const scene=new THREE.Scene();
 const waterScene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(50,1,0.5,260);
@@ -756,7 +783,8 @@ const softMat=(col,op)=>new THREE.MeshBasicMaterial({color:col,transparent:true,
 /* ================= quality ================= */
 const canSim=renderer.capabilities.isWebGL2;
 let quality=canSim?2:0,qualityAuto=true;
-const QUAL=[{sim:0,rt:0,snow:500,px:1},{sim:0,rt:0,snow:1500,px:1.25},{sim:0,rt:0,snow:3000,px:1.5}];
+const QUAL=[{sim:0,rt:0,snow:500,px:1,flora:0.35},{sim:0,rt:0,snow:1500,px:1.25,flora:0.65},{sim:0,rt:0,snow:3000,px:1.5,flora:1}];
+let floraChunks=[],floraGeo=null;function floraDensity(){const f=QUAL[quality]?QUAL[quality].flora:1;for(const m of floraChunks)m.count=Math.round(m.userData.full*f)}
 function resize(){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,QUAL[quality].px));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=(typeof P2!=='undefined'&&P2?innerWidth/2:innerWidth)/innerHeight;camera.updateProjectionMatrix();Water.resizeRT()}
 addEventListener('resize',()=>resize());
 
@@ -929,7 +957,8 @@ function fernGeo(){const L=[];for(let k=0;k<5;k++){const f=frondGeo();f.rotateY(
 function duckGeo(){const L=[];for(let k=0;k<3;k++){const d=new THREE.CircleGeometry(0.32,10);d.rotateX(-Math.PI/2);d.scale(1,1,0.75);d.translate(Math.cos(k*2.1)*0.3,0,Math.sin(k*2.1)*0.3);L.push(d)}return mergeG(L)}
 function hornGeo(){const L=[];const st=new THREE.CylinderGeometry(0.03,0.04,2.4,4);st.translate(0,1.2,0);L.push(st);
   for(let w=0;w<5;w++){const y=0.4+w*0.45;for(let k=0;k<8;k++){const nd=new THREE.ConeGeometry(0.035,0.55-w*0.05,3);nd.rotateZ(-Math.PI/2);nd.translate(0.27,0,0);nd.rotateZ(0.35);nd.rotateY(k/8*Math.PI*2+w*0.4);nd.translate(0,y,0);L.push(nd)}}return mergeG(L)}
-function tubeG(pts,r){return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),Math.max(8,pts.length*4),r,4)}
+/* Flora is instanced thousands of times per pond, so its tubes stay low-poly (QA 2026-12-13: 768 triangles per tuft was 9 million per frame). */
+function tubeG(pts,r){return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),Math.max(6,pts.length*2),r,r<0.08?3:4)}
 function spiroGeo(){const L=[];for(let k=0;k<3;k++){const pts=[];const a=k*2.1;for(let i=0;i<8;i++){const t=i/7;pts.push([Math.cos(a)*t*2+Math.sin(t*9+k)*0.3,0.15+0.25*Math.sin(t*5+k),Math.sin(a)*t*2+Math.cos(t*8+k)*0.3])}L.push(tubeG(pts,0.05))}return mergeG(L)}
 function matGeo(){const L=[];for(let k=0;k<5;k++){const pts=[];const a=k*1.3;for(let i=0;i<6;i++){const t=i/5;pts.push([Math.cos(a)*t*1.4+Math.sin(t*7+k)*0.25,0.05,Math.sin(a)*t*1.4+Math.cos(t*6+k)*0.25])}L.push(tubeG(pts,0.04))}return mergeG(L)}
 function whorlGeo(n,per,len,wid,h){const L=[];const st=new THREE.CylinderGeometry(0.03,0.04,h,4);st.translate(0,h/2,0);L.push(st);
@@ -952,7 +981,7 @@ function buildWorld(seed){
       for(let y=Math.floor(cy-2);y<=cy+2;y++)for(let x=Math.floor(cx-2);x<=cx+2;x++){const d=Math.hypot(x-cx,y-cy);if(d<=1.2)forced.set(y*N+x,R);else if(d<=2.2)forced.set(y*N+x,B)}}
     {const gx=N>>1;for(let x=gx-2;x<=gx+2;x++){forced.set(x,B);forced.set(N+x,B);forced.set(2*N+x,Math.abs(x-gx)<2?W:B);forced.set(3*N+x,Math.abs(x-gx)<2?W:B)}}
     tiles=wfc(seed,w,forced);let bad=true;for(let i=0;i<N*N;i++)if(tiles[i]){bad=false;break}if(bad)tiles=wfc(seed,L.weights,null)}
-  for(const o of worldObjs){scene.remove(o);if(o.geometry&&o.geometry!==GEO.cloud)o.geometry.dispose()}worldObjs=[];pads=[];for(const m of worldMats)m.dispose();worldMats=[];gate=null;
+  for(const o of worldObjs){scene.remove(o);if(o.geometry&&o.geometry!==GEO.cloud)o.geometry.dispose()}worldObjs=[];if(floorMat){const fm0=floorMat.uniforms.map&&floorMat.uniforms.map.value;if(fm0)fm0.dispose();floorMat.dispose()}/* the floor texture leaked one 1024px canvas per pond */pads=[];for(const m of worldMats)m.dispose();worldMats=[];gate=null;
   const rnd=mulberry32(seed^0x9e3779b9);
   const px=8,c0=document.createElement('canvas');c0.width=c0.height=N*px;const x0=c0.getContext('2d');
   for(let i=0;i<N*N;i++){x0.fillStyle=L.tiles[tiles[i]];x0.fillRect((i%N)*px,((i/N)|0)*px,px,px)}
@@ -979,8 +1008,15 @@ function buildWorld(seed){
   rocks.forEach((r,i)=>{d.position.set(r[0],-0.35,r[1]);d.rotation.set(rnd()*6,rnd()*6,rnd()*6);d.scale.set(r[2],r[2]*0.45,r[2]);d.updateMatrix();rm.setMatrixAt(i,d.matrix);rm.setColorAt(i,col.set(rockCols[i%4]));d.scale.multiplyScalar(1.07);d.updateMatrix();ro.setMatrixAt(i,d.matrix)});
   scene.add(ro,rm);worldObjs.push(ro,rm);
   const FLR=FLORA[L.flora]||FLORA.open;const tg=FLR.geo();const fm=toon(FLR.col).clone();fm.side=THREE.DoubleSide;worldMats.push(fm);
-  const tm=new THREE.InstancedMesh(tg,fm,Math.max(1,tufts.length));
-  tufts.forEach((f,i)=>{d.position.set(f[0],-0.7,f[1]);d.rotation.set((rnd()-.5)*.5,rnd()*6,(rnd()-.5)*.5);d.scale.setScalar(f[2]);d.updateMatrix();tm.setMatrixAt(i,d.matrix)});tm.count=tufts.length;scene.add(tm);worldObjs.push(tm);
+  /* Flora goes in map chunks so the camera culls the ones off screen, and the graphics setting thins it (see floraDensity). */
+  const tmx=tufts.map(f=>{d.position.set(f[0],-0.7,f[1]);d.rotation.set((rnd()-.5)*.5,rnd()*6,(rnd()-.5)*.5);d.scale.setScalar(f[2]);d.updateMatrix();return d.matrix.clone()});
+  {const CH=8*TILE,fr=mulberry32(seed^0x2c1b3c6d),buckets=new Map();tufts.forEach((f,i)=>{const k=Math.floor(f[0]/CH)+','+Math.floor(f[1]/CH);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(i)});
+    floraChunks=[];if(floraGeo&&floraGeo!==tg)floraGeo.dispose();floraGeo=tg;
+    for(const [k,list] of buckets){for(let i=list.length-1;i>0;i--){const j=(fr()*(i+1))|0;const t=list[i];list[i]=list[j];list[j]=t}
+      const g=new THREE.BufferGeometry();g.setIndex(tg.index);for(const a in tg.attributes)g.setAttribute(a,tg.attributes[a]);const [kx,kz]=k.split(',').map(Number);
+      g.boundingSphere=new THREE.Sphere(new THREE.Vector3((kx+0.5)*CH,0,(kz+0.5)*CH),CH*0.71+4);
+      const m=new THREE.InstancedMesh(g,fm,list.length);m.frustumCulled=true;/* r128 turns culling off for instanced meshes; the chunk sphere above makes it safe */list.forEach((ti,i)=>m.setMatrixAt(i,tmx[ti]));m.userData.full=list.length;floraChunks.push(m);scene.add(m);worldObjs.push(m)}
+    floraDensity()}
   const lg=new THREE.SphereGeometry(1,8,4);lg.scale(1,0.05,0.45);
   const lm=new THREE.InstancedMesh(lg,toon('#9a6a3a'),Math.max(1,leaves.length));
   leaves.forEach((f,i)=>{d.position.set(f[0],-0.62,f[1]);d.rotation.set(0,f[3],0);d.scale.setScalar(f[2]);d.updateMatrix();lm.setMatrixAt(i,d.matrix)});lm.count=leaves.length;scene.add(lm);worldObjs.push(lm);
@@ -1032,7 +1068,10 @@ function updateBubbles(dt,t){for(let i=0;i<BMAX;i++){if(bOn[i]){by[i]+=dt*(1.4+b
 const CMAX=260;
 const cpx=new Float32Array(CMAX),cpz=new Float32Array(CMAX),cpa=new Float32Array(CMAX),cps=new Float32Array(CMAX),cpH=new Float32Array(CMAX),cpVel=new Float32Array(CMAX),cpVal=new Uint8Array(CMAX),cpOn=new Uint8Array(CMAX),cpPh=new Float32Array(CMAX);
 let cpCount=0;const cpFree=[];for(let i=CMAX-1;i>=0;i--)cpFree.push(i);
-const COPE=[{s:0.24,v:1,c:'#ffb36b',w:50},{s:0.38,v:3,c:'#ff9466',w:28},{s:0.58,v:6,c:'#f0735a',w:15},{s:0.82,v:11,c:'#d95a4e',w:7}];
+/* Copepods are ~1 mm, hundreds of times a bacterium: they only exist once the player is multicellular (stage 3+) or in the ocean, and are drawn larger than any bacterium. */
+const COPE=[{s:0.36,v:1,c:'#ffb36b',w:50},{s:0.57,v:3,c:'#ff9466',w:28},{s:0.87,v:6,c:'#f0735a',w:15},{s:1.23,v:11,c:'#d95a4e',w:7}];
+const copeOK=()=>{try{return !!player&&(isOcean()||stageOf(player)>=3)}catch(e){return false}};
+const bactCache={};const isBact=k=>k in bactCache?bactCache[k]:(bactCache[k]=/^Bacteria/.test(((CARDS[CARD_OF[k]||k])||{}).tax||''));
 function copepodGeo(eyeBig){
   const body=new THREE.SphereGeometry(1,10,8);body.scale(1,0.55,0.62);
   const head=new THREE.SphereGeometry(0.55,8,6);head.translate(0.6,0.05,0);
@@ -1049,7 +1088,7 @@ const copeMesh=new THREE.InstancedMesh(copeGeo,new THREE.MeshToonMaterial({gradi
 const copeOut=new THREE.InstancedMesh(copeOutGeo,OUT,CMAX);
 [copeMesh,copeOut].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;scene.add(m)});
 const tmpC=new THREE.Color();for(let i=0;i<CMAX;i++)copeMesh.setColorAt(i,tmpC.set('#ffb36b'));
-function spawnCope(x,z,cls){if(!cpFree.length)return;const i=cpFree.pop(),C=COPE[cls];cpx[i]=x;cpz[i]=z;cpa[i]=rand()*6.28;cps[i]=C.s*(0.9+rand()*.2);cpVal[i]=C.v;cpOn[i]=1;cpH[i]=rand()*2;cpVel[i]=0;cpPh[i]=rand()*6;copeMesh.setColorAt(i,tmpC.set(C.c));copeMesh.instanceColor.needsUpdate=true;cpCount++}
+function spawnCope(x,z,cls){if(!cpFree.length||!copeOK())return;const i=cpFree.pop(),C=COPE[cls];cpx[i]=x;cpz[i]=z;cpa[i]=rand()*6.28;cps[i]=C.s*(0.9+rand()*.2);cpVal[i]=C.v;cpOn[i]=1;cpH[i]=rand()*2;cpVel[i]=0;cpPh[i]=rand()*6;copeMesh.setColorAt(i,tmpC.set(C.c));copeMesh.instanceColor.needsUpdate=true;cpCount++}
 function killCope(i){if(!cpOn[i])return;cpOn[i]=0;cpFree.push(i);cpCount--}
 function pickCopeClass(){let r=rand()*100;for(let k=0;k<COPE.length;k++){r-=COPE[k].w;if(r<=0)return k}return 0}
 const pulls=[];// vortices that drag food: {x,z,r,s}
@@ -1092,8 +1131,8 @@ function updateFood(dt,t){for(let ti=0;ti<3;ti++){const p=FP[ti],T=FT[ti];
     const s=T.s*(ti===0?(0.85+0.25*Math.sin(t*3+p.ph[i])):1);dummy.position.set(p.x[i],0.12+0.05*Math.sin(t*1.7+p.ph[i]),p.z[i]);dummy.rotation.set(0,ti===1?-p.a[i]:p.ph[i],0);dummy.scale.set(s,s,s);dummy.updateMatrix();p.m.setMatrixAt(i,dummy.matrix)}
   p.m.count=p.n;p.m.instanceMatrix.needsUpdate=true}}
 // what each body plan can eat: bacteria absorb dissolved nutrients, protists swallow bacteria and algae, animals catch copepods
-function dietOf(st){return {nut:st===0?1:st<=2?0.5:0,bac:st>=1&&st<=3?1:0,alg:st>=1?1:0,cope:st>=4?4:st===3?2:0}}
-const DIET_TXT=['dissolved nutrients and dead-cell debris','free bacteria and algal cells (plus some dissolved nutrients)','free bacteria and algal cells','algal cells, bacteria and baby copepods','copepods of every size and algae'];
+function dietOf(st){return {nut:st===0?1:st<=2?0.5:0,bac:st>=1&&st<=3?1:0,alg:st>=1&&st<=3?1:0,cope:st>=4?4:st===3?2:0}}
+const DIET_TXT=['dissolved nutrients and dead-cell debris','free bacteria and algal cells (plus some dissolved nutrients)','free bacteria and algal cells','algal cells, bacteria and baby copepods','copepods of every size (Hydra is a strict carnivore)'];
 
 /* ================= debris ================= */
 const DMAX=320,dx_=new Float32Array(DMAX),dz_=new Float32Array(DMAX),dOn=new Uint8Array(DMAX),dT=new Float32Array(DMAX);const dFree=[];for(let i=DMAX-1;i>=0;i--)dFree.push(i);
@@ -1409,7 +1448,7 @@ function makeCell(kind,x,z,b,parts,extra){
 function disposeCell(c){scene.remove(c.g);if(c.wallMesh){c.wallMesh.geometry.dispose()}if(c.vortex){scene.remove(c.vortex);c.vortex=null}c.gone=true;if(c.sheathMat)c.sheathMat.dispose();if(c.mat)c.mat.dispose();if(c.geo)c.geo.dispose();if(c.beads)c.beads.forEach(m=>m.dispose());const i=cells.indexOf(c);if(i>=0)cells.splice(i,1);if(c===S.boss)S.boss=null}
 function rebuildPlayer(){if(player.memMat2){player.memMat2.dispose();player.memMat2=null}scene.remove(player.g);if(player.wallGeo){player.wallGeo.dispose();player.wallGeo=null}if(player.vortex){scene.remove(player.vortex);player.vortex=null}player.mat.dispose();player.g=buildPlayer(player);scene.add(player.g)}
 function eatRatio(e,t){if(t.boss||e.boss||e.remote||t.ally||(e.ally&&t===player))return 1e9;if(t.remote&&(e!==player||!Net.pvpWith(t)||t.eatCd>0||t.dead))return 1e9;let r=(e===player||e.ally)?ST.ratio[stageOf(e)]:(e.kind==='amoeba'?1.5:1.25);if(SP[t.kind]&&SP[t.kind].shell)r*=1.25;return r}
-const canEngulfCells=c=>c===player||c.ally||c.kind==='amoeba';
+const canEngulfCells=c=>c===player?stageOf(player)>=1&&!isSponge(player):c.ally||c.kind==='amoeba';const isSponge=p=>{try{const b=BRANCH[brOf(p)];return !!b&&b.k==='pori'&&tierOf(p)>=1}catch(e){return false}};/* bacteria cannot swallow cells; they kill with the spear and absorb what spills out */
 
 
 /* ================= kill-based level-ups (Movement / Weapon / Defence) ================= */
@@ -1468,7 +1507,8 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
   S.pop=0.45;sfx(banner?'evolve':'gulp');floatText(player.x,player.z,'+'+({m:'MOVEMENT',w:'WEAPON',d:'DEFENCE'})[k],true);if(banner){const i=banner.indexOf('. ');notice(i>0?banner.slice(0,i):banner,(i>0?banner.slice(i+2):'Three '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' picks in a row.')+' Your next three picks start a new combo.')}else toast('Level '+PL.lvl+': '+({m:'Movement',w:'Weapon',d:'Defence'})[k]+' '+PL[{m:'mv',w:'wp',d:'df'}[k]],1.8);
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
 const OVS=['killCard','keysPop','settings','tipCard','codex','pause','brief','branchPop','lvlPop','evoPop','levelDone','start'];
-function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden)}
+let audioAway=false,pauseHush=false;
+function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);const h=S.started&&(!$('pause').hidden||!$('settings').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
   const st='Move '+PL.mv+' · Wpn '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st;$('lvlBadge').hidden=!PL.pend}
 
@@ -1502,7 +1542,7 @@ const actOf=k=>{for(const a of ACTIONS)if(BIND[a[0]]===k&&(coop||!a[0].startsWit
 let rebinding=null,coop=false;
 const FIRE={pilus:()=>firePilus(),spear:()=>fireSpear(),toxin:()=>fireToxin(),engulf:()=>fireEngulf(),cnido:()=>fireCnido()};
 const SPK={sp1:'protein',sp2:'atp',sp3:'photon',sp4:'vac'};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(touchUI&&!e.repeat)setTouchUI(false);const k=e.key.toLowerCase();
   if(rebinding){e.preventDefault();if(k!=='escape'){const old=BIND[rebinding];for(const a in BIND)if(BIND[a]===k)BIND[a]=old;BIND[rebinding]=k;saveBinds()}rebinding=null;renderKeys();return}
   keys[k]=true;if(k===' '||k.startsWith('arrow')||k==='/'||k==='tab')e.preventDefault();lastInput='kb';
   const A=actOf(k);
@@ -1524,10 +1564,13 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   if(A==='evolve')openEvo(true);if(A==='codex')openCodex(true);if(k==='escape')openPause(true)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
-canvas.addEventListener('pointermove',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)lastInput='kb'});
-canvas.addEventListener('pointerdown',e=>{ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;lastInput='kb';lastTouch=e.pointerType==='touch';if(lastTouch)return;if(e.button===2)rmb=true;if(e.button===0)lmb=true;
+let steerId=null;/* touch: the first finger steers; a second finger taps to aim and fire, so you can swim away while shooting back */
+function aimAtScreen(x,y){const half=coop?innerWidth/2:innerWidth;v2.set(Math.min(x,half)/half*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,camera);if(ray.ray.intersectPlane(plane,hitP)){aim.x=hitP.x;aim.z=hitP.z}}
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&steerId!==null&&e.pointerId!==steerId)return;ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)lastInput='kb'});
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){setTouchUI(true);if(steerId!==null&&steerId!==e.pointerId){if(S.started&&!S.levelDone&&player&&!paused&&(canShoot()||player.parts.toxin)){aimAtScreen(e.clientX,e.clientY);if(player.parts.t6ss||tierOf(player)>=1)fireSpear();else if(player.parts.toxin)fireToxin()}return}steerId=e.pointerId}
+  ptrSX=e.clientX;ptrSY=e.clientY;ptrActive=true;lastInput='kb';lastTouch=e.pointerType==='touch';if(lastTouch)return;if(e.button===2)rmb=true;if(e.button===0)lmb=true;
   if(S.started&&!S.levelDone&&player&&!paused){if(e.button===0&&canShoot())fireSpear();if(e.button===2&&player.parts.pilus&&stageOf(player)<5)firePilus()}});
-addEventListener('pointerup',e=>{if(e.button===2)rmb=false;if(e.button===0)lmb=false});
+addEventListener('pointerup',e=>{if(e.pointerId===steerId)steerId=null;if(e.button===2)rmb=false;if(e.button===0)lmb=false});addEventListener('pointercancel',e=>{if(e.pointerId===steerId)steerId=null});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),v2=new THREE.Vector2(),hitP=new THREE.Vector3();
 const aim={x:0,z:0};let lmb=false,lastTouch=false;
@@ -1612,7 +1655,7 @@ function damage(o,amt,att){
   if(o.remote){if(att===player&&Net.pvpWith(o)&&!o.dead){Net.hit(o,amt,false);o.flash=1;if(amt>0.8)floatText(o.x,o.z,'-'+Math.round(amt))}return}
   if(o===player){if(S.dead)return;if(S.iframe>0){if(amt>0.5)floatText(o.x,o.z,'dodged',true);return}if(S.clamp>0)amt*=0.3;if(S.acid>0&&att&&att!==o&&cells.includes(att)&&!att.remote&&!att.boss){const aa=att;setTimeout(()=>{if(cells.includes(aa))damage(aa,amt*1.2+4,player)},0)}amt=amt*(o.parts.capsule&&stageOf(o)<5?0.65:1)*(o.parts.wall?0.8:1)*ST2.def()/ST.hp[stageOf(o)];if(att&&att!==o&&cells.includes(att)&&!att.remote){if(pk('dww')&&amt>0.3)setTimeout(()=>{if(cells.includes(att))damage(att,amt*0.6*pk('dww'),player)},0);if(pk('ddw')&&S.counterCd<=0&&p_has_spear()){S.counterCd=1.5/pk('ddw');launch(o,Math.atan2(att.z-o.z,att.x-o.x),{col:'#ffd36b',dmg:22*clamp(o.r/0.9,0.6,2.5)})}}o.hp-=amt;o.flash=1;if(att&&att!==o&&Number.isFinite(att.x)&&amt>2){const d=Math.hypot(o.x-att.x,o.z-att.z)||1;o.x+=(o.x-att.x)/d*0.35;o.z+=(o.z-att.z)/d*0.35}if(amt>1.5)floatText(o.x,o.z,'-'+Math.round(amt));
     if(o.hp<=0)killPlayer(att&&att.remote?'Beaten by '+(att.nm||'another player')+'.':att&&att.boss?'Beaten by '+BOSS[att.boss].name.split(',')[0]+'.':att&&att.kind==='vibrio'?'Speared by Vibrio cholerae.':att&&att.kind==='diph'?'Poisoned by diphtheria toxin.':att&&att.kind?'Taken down by '+SP[att.kind].name+'.':'Your membrane burst.');return}
-  if(o.boss){if(o.tun>0){floatText(o.x,o.z,'tun!',true);return}amt*=o.armor}
+  if(o.boss){if(o.tun>0){floatText(o.x,o.z,'tun!',true);return}amt*=o.armor;/* long fights wear the boss down, so no fight drags past a few minutes */const ft=o.fightT||0;const tw=isOcean()?45:90;if(ft>tw){amt*=1+(ft-tw)/(isOcean()?25:45);if(!o.tired){o.tired=1;toast(BOSS[o.boss].name.split(',')[0]+' is tiring. Keep at it!',2.5)}}}
   if(att&&(att===player||att.ally)&&!o.boss&&!(o.alertT>0)){o.alertT=2;packAlert(o)}
   o.hp-=amt;o.flash=1;o.hpShow=3;if(amt>0.8)floatText(o.x,o.z,'-'+Math.max(1,Math.round(amt)));
   if(o.hp>0&&(o.boss?BOSS[o.boss].fl:SP[o.kind]&&SP[o.kind].fl))oceanDefend(o,att);
@@ -1622,7 +1665,7 @@ function lyse(o,att){if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b
   for(let k=0;k<Math.min(10,n/2);k++)spawnBubble(o.x+(rand()-.5)*o.r*2,o.z+(rand()-.5)*o.r*2,0.6+rand()*0.8);
   if(att===player||(att&&att.ally))cardKill(o.kind,o.boss);
   if(o.boss){gainXP(8);bossDefeated(o);disposeCell(o);return}
-  if(att===player||(att&&att.ally)){bigPop(SP[o.kind].name.split(' (')[0]+' burst!','Eat the pieces',1.7);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1))}
+  if(att===player||(att&&att.ally)){bigPop(SP[o.kind].name.split(' (')[0]+' burst!','Eat the pieces',1.7);sfx('burst');geneKill(o.kind);gainXP(clamp(o.b/player.b,0.4,3)*(o.elite?2:1)*(stageOf(player)===0&&!isOcean()?1.6:1))}
   disposeCell(o)}
 function killPlayer(msg){if(S.dead)return;tipLater('death');S.dead=2.8;S.deaths++;toast(msg+' You will wake up as you were when you entered this pond. Your remains hold everything since.',3.6);player.g.visible=false;if(player.vortex)player.vortex.visible=false;sfx('die')}
 function makeLine(col=0x22343c){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col}));scene.add(l);return l}
@@ -1645,7 +1688,8 @@ function firePilus(){if(formFire('pilus'))return;const p=player;if(!canAct())ret
   let rockT=null;for(let t=p.r;t<bt;t+=0.4){if(pointInRock(p.x+dx*t,p.z+dz*t)){rockT=t;break}}if(rockT!==null){best=null;bt=rockT}
   S.pil={t:0,target:best,tx:p.x+dx*bt,tz:p.z+dz*bt,hit:!!best||rockT!==null,line:makeLine()};sfx('pilus')}
 function fireSpear(){if(formFire('spear'))return;const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
-  const shoot=()=>{if(!player||S.dead)return;launch(player,ptrAng(),{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
+  const ang=ptrAng();/* aim is fixed when you fire, so burst shots don't follow the steering finger */
+  const shoot=()=>{if(!player||S.dead)return;launch(player,ang,{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
   const n=ST2.burst();for(let k=0;k<n;k++)setTimeout(shoot,k*90);Water.drop(p.x,p.z,1.2,0.05)}
 function fireToxin(){if(formFire('toxin'))return;const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.rd=0.8;S.cd.toxin=6;launchToxin(p,0x9bdc5a);sfx('toxin')}
 function fireEngulf(){if(formFire('engulf'))return;const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
@@ -1663,9 +1707,14 @@ function special(kind){const p=player;if(!canAct())return;const need={protein:'r
 
 /* ================= bosses & levels ================= */
 function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++){const a=rand()*6.28,d=16+p.r*4;x=p.x+Math.cos(a)*d;z=p.z+Math.sin(a)*d;if(!pointInRock(x,z)&&x>8&&z>8&&x<WORLD-8&&z<WORLD-8)break}
-  const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:(1+PL.lvl*0.02)*DIFF.boss[pondI()]*adapt()*(1+0.5*loopN()),dmgMul:(1+PL.lvl*0.015)*Math.sqrt(dDmg())});boss.hp=100;boss.cool=3;S.boss=boss;S.bossSpawned=true;
-  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){S.snap=snapState();S.snap.food=S.food;saveGame(S.snap);toast('Checkpoint saved.',3.5)}bigPop('BOSS!',BOSS[L.boss].name.split(',')[0]+' has appeared',2.4,'#ff8f7a');tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
-function bossDefeated(o){toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
+  const b=Math.max(60,p.b*4)*loopMul()*(S.sub?0.75:1);const boss=makeCell('boss',x,z,b,{},{boss:L.boss,armor:0.14/(1+level*0.15)/loopMul(),hpMul:(1+PL.lvl*0.02)*DIFF.boss[pondI()]*adapt()*(1+0.3*loopN()),dmgMul:(1+PL.lvl*0.015)*dDmg()/* was sqrt: late bosses did almost no damage */});boss.hp=100;boss.cool=3;boss.fightT=0;S.boss=boss;S.bossSpawned=true;
+  $('boss').hidden=false;$('bossName').textContent=BOSS[L.boss].name;if(!S.sub){
+    /* No weapon at the boss checkpoint would mean respawning beside the boss forever: top up nt so the spear is affordable. */
+    weaponGuard(2600);
+    S.snap=snapState();S.snap.food=S.food;S.snap.pondT=S.pondT;saveGame(S.snap);toast('Checkpoint saved.',3.5)}bigPop('BOSS!',BOSS[L.boss].name.split(',')[0]+' has appeared',2.4,'#ff8f7a');tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
+/* Never let a boss checkpoint leave the player with no way to deal damage. */
+function weaponGuard(delay){const p=player;if(!p||isOcean()||!S.boss||stageOf(p)>0||p.parts.t6ss||p.parts.toxin)return;const c=PARTS.find(P=>P.id==='t6ss').cost(0);if(S.nt<c){S.nt=c;setTimeout(()=>notice('Grab a weapon!','The pond gave you enough nt for the Type VI spear. Open Evolve, Weapons tab.'),delay||0)}}
+function bossDefeated(o){miles.bosses=(miles.bosses||0)+1;if(!S.sub&&level===PONDS-1)miles.pond10=1;saveMiles();toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;$('boss').hidden=true;if(S.sub){S.subBeaten=true;gainXP(6);setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const ni=LIof(level+1),nx=LEVELS[ni];$('ldTitle').textContent=LV().name+' cleared!';let btn=level+1<PONDS?'Swim to the next pond':'Swim to the next reef';
   if(level===PONDS-1){$('ldText').textContent='You cleared all ten ponds! New Game+ unlocked: the ocean. A flood carries you out to sea as a Hydra. Five real marine habitats wait. In the ocean you pick a branch of the animal tree and a target organism, and each upgrade takes you one clade closer to it. You keep every evolution and level.';btn='Swim out to sea (New Game+)'}
   else if(LI()===PONDS+OCEANS-1){$('ldText').textContent='You cleared the ocean! It starts again from the tide pool, tougher, and you keep your form.';btn='Start the next ocean round'}
@@ -1676,7 +1725,7 @@ function showLevelDone(){const ni=LIof(level+1),nx=LEVELS[ni];$('ldTitle').textC
 $('ldEnd').addEventListener('click',()=>{let n=0;try{n=Object.keys(cardsKilled).length}catch(e){}$('ldTitle').textContent='The end';$('ldText').innerHTML=`Thanks for playing Grocel, ${String(cName||'microbe').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}.<br><br>You finished at level ${PL.lvl} with ${Object.keys(PL.gk||{}).length} genes, and you identified ${n} species along the way. Every one of them is a real organism, and they all wait for you in the Field Guide.<br><br>Press Continue on the title screen whenever you want to sail out to sea in New Game+.`;$('ldEnd').hidden=true;$('ldNext').hidden=true;$('ldTitleBtn').hidden=false;try{LS.set('pd-ng1',1)}catch(e){}});
 $('ldTitleBtn').addEventListener('click',()=>{try{$('ldNext').click()}catch(e){}try{location.reload()}catch(e){}});
 $('ldNext').addEventListener('click',()=>{$('levelDone').hidden=true;paused=false;level++;const keep=Object.assign({},player.parts);let b=player.b,nt=S.nt;if(level===PONDS){for(const k of ['stage1','stage2','stage3','stage4'])keep[k]=1;b=Math.max(b,300);nt+=150;LS.set('pd-ng1',1)}startLevel(seed+level*101,keep,b,nt)});
-function updateBoss(c,dt,t){const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
+function updateBoss(c,dt,t){c.fightT=(c.fightT||0)+dt;const p=player,dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),toP=Math.atan2(dz,dx);c.cool-=dt;let speed=1.2,want=toP,turn=1.2;
   const alive=!S.dead;
   switch(BOSS[c.boss].as||c.boss){
     case 'pelomyxa':{speed=1.4;if(c.cool<=0&&d<16){launchWave(c,7+c.r*1.5,22,0x8a7a62,8);c.cool=5.5}break}
@@ -1716,7 +1765,7 @@ const PARTS=[
   {grp:'Motility',id:'flagella',name:'Extra flagellum',protein:'FliC filament on a FlgE hook',pdb:'1UCU',max:6,cost:n=>n*14,req:p=>stageOf(p)?'Bacteria only':'',effect:'More thrust. The filaments bundle when the motor turns counterclockwise.'},
   {grp:'Motility',id:'pilus',name:'Type IV pilus',protein:'PilA pilin, PilT retraction motor',pdb:'2HI2',cost:()=>22,effect:'Pilus key: grapple. It reels in a smaller cell or pulls you to a rock, and algae mats no longer slow you down.'},
   {grp:'Motility',id:'cilia',name:'Cilia',protein:'9+2 axoneme, dynein arms',pdb:'6U42',cost:()=>45,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'A feeding current that sucks in food and debris around you (the teal ring). Also faster, with sharp turns.'},
-  {grp:'Weapons',id:'t6ss',name:'Type VI spear',protein:'VipA/VipB contractile sheath',pdb:'3J9G',cost:()=>28,effect:'Spear key: fire a toxin-tipped spike at the pointer.'},
+  {grp:'Weapons',id:'t6ss',name:'Type VI spear',protein:'VipA/VipB contractile sheath',pdb:'3J9G',cost:()=>9,effect:'Spear key: fire a toxin-tipped spike at the pointer.'},
   {grp:'Weapons',id:'toxin',name:'AB toxin gland',protein:'Diphtheria-type toxin',pdb:'1DDT',cost:()=>35,effect:'Toxin key: release a cloud that poisons every other cell inside it for 3 seconds.'},
   {grp:'Weapons',id:'cup',name:'Phagocytic cup',protein:'Actin network, Arp2/3 branching',pdb:'1K8K',cost:()=>40,req:p=>!stageOf(p)?'Become a eukaryote first':'',effect:'Engulf key: lunge forward with pseudopods and swallow a cell up to your own size, even a diatom in its glass shell.'},
   {grp:'Weapons',id:'cnido',name:'Cnidocytes',protein:'Nematocysts: coiled, harpoon-like stinging capsules',pdb:null,cost:()=>70,req:p=>stageOf(p)<3?'Become multicellular first':'',effect:'Cnidocyte key: fire a ring of stinging nematocyst darts in every direction.'},
@@ -1746,7 +1795,7 @@ function renderEvo(){if(!evoTab)evoTab=GRPS[0];renderTabs();$('cladoBtn').hidden
     const b=document.createElement('button');b.id='buy-'+P.id;b.textContent=full?'Done':`Evolve · ${P.cost(have)} nt`;b.addEventListener('click',()=>buy(P));d.appendChild(b);evolist.appendChild(d)}
   refreshEvo()}
 let evoReady=-1;function refreshBadge(){const n=PARTS.filter(canBuy).length;if(n!==evoReady){if(n>evoReady&&evoReady>=0&&S.started)bigPop('NEW UPGRADE','Press V to evolve',2);evoReady=n;const bd=$('evoBadge');bd.hidden=!n;bd.textContent=n}}
-function buy(P){const p=player,have=P.tier?(tierOf(p)>=P.tier?1:0):p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.tier&&tierOf(p)!==P.tier-1)return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;
+function buy(P){const p=player,have=P.tier?(tierOf(p)>=P.tier?1:0):p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.tier&&tierOf(p)!==P.tier-1)return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;if(P.id==='stage4'){miles.hydra=1;setTimeout(saveMiles,0)}if(P.id==='stage3'&&!isOcean())setTimeout(()=>{bigPop('Scale shift','Bacteria are specks now',2.6,'#ffb36b');notice('A bigger world','As a multicellular animal you are about a millimetre long. Bacteria are now specks, and the smallest copepods (young crustaceans like the Cyclops you may have met) drift into view as food.')},900);
   S.nt-=c;if(!P.tier)p.parts[P.id]=have+1;S.tutBuy=1;rebuildPlayer();renderEvo();renderAbil();renderCharges();sfx('evolve');
   if(P.tier){p.parts.form=P.tier;rebuildPlayer();renderAbil();renderEvo();notice('You became a '+formStep(p).form+'!',formStep(p).name+'. '+(P.tier===4?'You reached your target organism.':'One clade closer to your target.'))}else if(P.grp==='Body'){notice('You evolved: '+stName(p.parts)+'!',(P.effect||'')+(stageOf(p)>=2&&stageOf(p)<5?' Your organelles came with you and work 35% harder.':''));bigPop(stName(p.parts).toUpperCase()+'!','New body',1.6,'#8ff0c0')}else toast(P.name+' evolved')}
 function refreshEvo(){refreshBadge();if(!$('evoPop').hidden){const t=Math.floor(S.nt)+' nt to spend';if($('evoNt').textContent!==t)$('evoNt').textContent=t}for(const P of PARTS){const b=$('buy-'+P.id);if(!b)continue;const have=P.tier?(tierOf(player)>=P.tier?1:0):player.parts[P.id]||0,full=have>=(P.max||1),why=full?'':(P.req?P.req(player):'');b.disabled=full||!!why||S.nt<P.cost(have);const w=$('why-'+P.id);if(w.textContent!==why)w.textContent=why}}
@@ -1775,7 +1824,7 @@ let abilKnown=null;const abilEver=new Set();function abilNotice(){const now=ABIL
     notice('New ability: '+A.name.replace(/\u00ad/g,''),`<span style="display:block;text-align:center;margin:6px 0 10px">Press <span class="kbig">${A.key}</span>${id==='spear'&&lastInput!=='pad'?' or click':''}</span>${how} It now sits in your ability bar. You can change keys in Controls.`)}
   abilKnown=new Set(now)}
 function renderAbil(){abilNotice();const el=$('abil');el.innerHTML='';for(const A of ABIL){if(!A.has())continue;const d=document.createElement('div');d.className='slot'+(A.special?' special':'');d.id='ab-'+A.id;d.innerHTML=`<span class="k">${A.key}</span><span class="nm">${A.name}</span><span class="cd"></span>`;
-  if(A.hold){d.addEventListener('pointerdown',e=>{e.preventDefault();hold[A.hold]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,()=>hold[A.hold]=false))}
+  if(A.hold){d.addEventListener('pointerdown',e=>{e.preventDefault();try{d.setPointerCapture(e.pointerId)}catch(_){}hold[A.hold]=true});['pointerup','lostpointercapture','pointercancel'].forEach(ev=>d.addEventListener(ev,()=>hold[A.hold]=false))}
   else d.addEventListener('pointerdown',e=>{e.preventDefault();A.fire()});el.appendChild(d)}}
 function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue;if(A.cd)d.querySelector('.cd').style.height=clamp(A.cd(),0,1)*100+'%';
   if(A.hold)d.classList.toggle('on',A.hold==='sprint'?isSprint():isTumble());if(A.special)d.classList.toggle('ready',S.charge[A.special]>=100)}}
@@ -1806,7 +1855,7 @@ const CODEX=[
   ['Contractile vacuole','Pumps out water that seeps into freshwater cells. It swells, then squeezes empty.','3J9T'],
   ['Archaellum','The archaeal propeller.','5O4U'],['Type IV pilus','A grappling hook.','2HI2'],['Type III injectisome','A molecular syringe.','2LPZ'],
 ];
-const ROLE={drift:'Drifts and photosynthesises or grazes',runner:'Runs and tumbles, flees bigger cells',denitrifier:'Turns nitrate back into nitrogen gas (bubbles)',swarm:'Hunts in a flock and nibbles you',hunter:'Chases and bites',shooter:'Shoots toxin darts',toxic:'Releases a toxin cloud',detritivore:'Eats debris, releases ammonium and food',nitrifier:'Turns ammonium into nitrate that feeds algae and your chloroplasts',sessile:'Anchored; some sting, some suck in food',filter:'Hops and filter-feeds',charger:'Dashes and bites',parasite:'Latches on and drains you; dodge to shake it off',armored:'Slow and heavily armoured'};for(const k in SP){const q=SP[k];if(q.ai&&q.w)CODEX.push([q.name,'Pond '+(q.lvl+1)+(q.u?' substratum':'')+'. '+ROLE[q.ai]+'.','—'])}
+const ROLE={drift:'Drifts and photosynthesises or grazes',runner:'Runs and tumbles, flees bigger cells',denitrifier:'Turns nitrate back into nitrogen gas (bubbles)',swarm:'Hunts in a flock and nibbles you',hunter:'Chases and bites',shooter:'Shoots toxin darts',toxic:'Releases a toxin cloud',detritivore:'Eats debris, releases ammonium and food',nitrifier:'Turns ammonium into nitrate that feeds algae and your chloroplasts',sessile:'Anchored; some sting, some suck in food',filter:'Hops and filter-feeds',charger:'Dashes and bites',parasite:'Latches on and drains you; dodge to shake it off',armored:'Slow and heavily armoured'};for(const k in SP){const q=SP[k];if(q.ai&&q.w)CODEX.push([q.name,(q.lvl>=10?'Ocean '+(q.lvl-9):'Pond '+(q.lvl+1))+(q.u?' substratum':'')+'. '+ROLE[q.ai]+'.','—'])}
 let paused=false;function openCodex(on){$('codex').hidden=!on;if(on)renderGuide();syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
 $('codexBtn').addEventListener('click',()=>openCodex(true));$('codexClose').addEventListener('click',()=>openCodex(false));
 
@@ -1818,16 +1867,19 @@ const popTarget=()=>Math.round(38-Math.min(9,pondI())*0.8);let spawnNear=false;
    grip: a big cell must be wounded below this share of its health before you can engulf it. boss: boss toughness.
    Entries 0-9 are the ponds, 10-14 the ocean (New Game+): the ocean restarts near pond 8 (a new body and new prey)
    and climbs past pond 10 by Ocean 5. After Ocean 5 the ocean loops, and each round is tougher (loopN). */
-const DIFF={hp:[1,1.15,1.35,1.6,2,2.5,3.3,5.5,7.5,9.5, 6.5,8,9.5,11,12.5],dmg:[1,1.05,1.15,1.3,1.45,1.65,1.9,2.5,3,3.6, 2.7,3,3.4,3.8,4.2],
+const DIFF={hp:[1,1.15,1.35,1.6,2,2.5,3.3,5.5,7.5,9.5, 6.5,7.5,8.5,9.5,10.5],dmg:[1,1.05,1.15,1.3,1.45,1.65,1.9,2.5,3,3.6, 2.7,3,3.4,3.8,4.2],
   aggr:[0,0.05,0.1,0.18,0.26,0.35,0.45,0.6,0.75,0.9, 0.7,0.8,0.9,1,1.1],grip:[1,1,1,1,1,0.8,0.65,0.5,0.4,0.33, 0.5,0.45,0.4,0.33,0.3],
-  boss:[1,1.3,1.7,2.2,2.8,3.5,4.5,6,7.5,9, 7,8,9.5,11,12.5],pack:[0,0,6,7,8,9,11,13,15,17, 13,14,15,17,19],floor:[0,2,5,9,13,18,24,30,36,42, 30,34,38,44,50]};
+  boss:[1,1.3,1.7,2.2,2.8,3.5,4.5,6,7.5,9, 5,5.5,6,6.5,7],pack:[0,0,6,7,8,9,11,13,15,17, 13,14,15,17,19],floor:[0,2,5,9,13,18,24,30,36,42, 30,34,38,44,50]};
 const pondI=()=>LI(),loopN=()=>oceanRound();
 const DANGER=['calm','calm','mild','moderate','moderate','high','high','severe','severe','extreme', 'severe','severe','extreme','extreme','extreme'];
 /* weapon adaptation: if your spear damage is ahead of what a typical build has by this pond, cells grow tougher to
    take back part of that lead (more so in later ponds), so a pure weapon build still has to work for ponds 8-10 */
-const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4, 3.8,4.2,4.6,5,5.4];const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05);
+const PAR_OFF=[1.1,1.4,1.6,2,2.2,2.7,3.2,3.6,4,4.4, 3.8,4.2,4.6,5,5.4];
+/* offence counts everything that multiplies spear damage per second: burst size, Heavy spears and fire rate. PAR_X is what a typical build has by then. */
+const PAR_X=[1,1,1.15,1.3,1.5,1.7,1.9,2.2,2.5,2.8, 2.6,2.8,3,3.2,3.4];
+const offence=()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*ST2.burst()*(PL.adv.w>=4?1.4:1)*ST2.cd()/PAR_X[pondI()];
 const adapt=()=>Math.pow(Math.max(1,offence()/PAR_OFF[pondI()]),Math.min(0.85,0.25+0.06*pondI()));
-const dHp=()=>DIFF.hp[pondI()]*(1+0.5*loopN()),DEADLY=[1,1.15,1.22,1.28,1.32,1.35,1.35,1.35,1.35,1.35, 1.35,1.35,1.35,1.35,1.35],dDmg=()=>DIFF.dmg[pondI()]*DEADLY[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
+const dHp=()=>DIFF.hp[pondI()]*(1+0.3*loopN()),DEADLY=[1,1.15,1.22,1.28,1.32,1.35,1.35,1.35,1.35,1.35, 1.35,1.35,1.35,1.35,1.35],dDmg=()=>DIFF.dmg[pondI()]*DEADLY[pondI()]*(1+0.25*loopN()),dAg=()=>Math.min(1.2,DIFF.aggr[pondI()]+0.15*loopN());
 const ATTACKERS=new Set(['hunter','shooter','swarm','charger','parasite','armored']);const isAttacker=c=>!!SP[c.kind]&&(ATTACKERS.has(SP[c.kind].ai)||c.kind==='vibrio'||c.kind==='didinium'||c.kind==='diph');
 /* a hit cell calls its neighbours: attackers nearby turn on you for a while and stop running from you */
 function packAlert(o){const R=DIFF.pack[pondI()]+(loopN()?4:0);if(!R||o.boss)return;const T=3+pondI()*0.7;if(isAttacker(o))o.aggro=Math.max(o.aggro||0,T);for(const c of cells){if(c===o||c===player||c.ally||c.remote||c.boss||c.eater||!isAttacker(c))continue;if(Math.hypot(c.x-o.x,c.z-o.z)<R)c.aggro=Math.max(c.aggro||0,T)}}
@@ -1838,7 +1890,7 @@ let gripTipT=0;function canGrip(big,small){if(!(big===player||big.ally)||small.b
 function speciesPool(){const lv=LI(),oc=isOcean(),out=[];for(const k in SP){const s=SP[k];if(!s.w||s.lvl>lv)continue;if(S.sub){if(!s.u&&!s.both)continue}else if(s.u||oc!==!!s.o)continue;let w=s.w;if(!S.sub){if(s.lvl===lv)w*=2.2;else if(s.lvl<lv-3)w*=0.3}out.push([k,w])}return out}
 function addEliteWall(c){const t=Math.min(WALLS.length-1,Math.floor(c.lvl/30));const m=new THREE.Mesh(new THREE.TorusGeometry(1.15,0.09,6,36).rotateX(Math.PI/2),toon(WALLCOL[t]));m.position.y=0.15;c.g.add(m);c.wallMesh=m}
 function spawnNPC(){const pool=speciesPool();let tot=0;for(const q of pool)tot+=q[1];let r=rand()*tot,kind=pool[0][0];for(const q of pool){r-=q[1];if(r<=0){kind=q[0];break}}
-  const m=SP[kind].mult;const b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));const pf=LI();
+  const m=SP[kind].mult;let b=Math.max(SP[kind].ai==='swarm'?1.2:3,player.b*(m[0]+rand()*(m[1]-m[0])));if(isBact(kind)&&stageOf(player)>=3&&!isOcean())b=Math.min(b,1.5);/* past the microscopic stages bacteria stay bacteria-sized */const pf=LI();
   for(let k=0;k<30;k++){const t=openTiles[(rand()*openTiles.length)|0];const [x,z]=tileCenterRandom(t);const d=Math.hypot(x-player.x,z-player.z);
     if(d>(spawnNear?9:20)+player.r*6&&d<(spawnNear?24:55)+player.r*8&&!pointInRock(x,z)){const lv=Math.max(1+DIFF.floor[pf],Math.round(PL.lvl*(0.7+rand()*0.5)));const elite=lv>=Math.max(4,12-pf)&&rand()<0.12+lv/500+0.03*pf;
       const ex=()=>({lvl:lv,elite,hpMul:(1+lv*0.06)*(elite?1.8:1)*dHp()*adapt()*(SP[kind].ai==='armored'||SP[kind].tough?2:1),dmgMul:(1+lv*0.04)*(elite?1.3:1)*dDmg(),spdMul:1+Math.min(0.4,lv*0.004)+0.25*dAg()});
@@ -1870,11 +1922,11 @@ function eatSmall(c){const isP=c===player||c.ally===true,rr=c.r;if(c.boss)return
   for(let ti=0;ti<3;ti++){const mul=D[FT[ti].k];if(!mul)continue;const p=FP[ti],m=rr+FT[ti].s;
     for(let i=p.n-1;i>=0;i--){const dx=p.x[i]-c.x,dz=p.z[i]-c.z;if(dx*dx+dz*dz<m*m){const v=FT[ti].v*mul;
       if(isP){grow(c,v*0.8*geneM('food',0.06));S.pmf=Math.min(100,S.pmf+1+v*0.5);if(rand()<0.35)floatText(p.x[i],p.z[i],'+'+(Math.round(v*10)/10),true);sfx('eat',v);nutrient(v,p.x[i],p.z[i]);S.tutAte=(S.tutAte||0)+1}else grow(c,v*0.4);killFood(ti,i)}}}
-  if(D.cope)for(let i=0;i<CMAX;i++){if(!cpOn[i]||c.r<=cps[i]*1.15)continue;if(isP&&(D.cope===2&&cps[i]>0.45))continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,m=rr+cps[i]*0.5;if(dx*dx+dz*dz<m*m){
+  if(D.cope)for(let i=0;i<CMAX;i++){if(!cpOn[i]||c.r<=cps[i]*1.15)continue;if(isP&&(D.cope===2&&cps[i]>0.7))continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,m=rr+cps[i]*0.5;if(dx*dx+dz*dz<m*m){
     if(c.kind==='euglena'&&daylight>0.3)continue;
     grow(c,cpVal[i]*(isP?geneM('food',0.06):0.4));if(isP){S.pmf=Math.min(100,S.pmf+2+cpVal[i]);floatText(cpx[i],cpz[i],'+'+cpVal[i],true);sfx('eat',cpVal[i]);nutrient(cpVal[i],cpx[i],cpz[i])}killCope(i)}}
   if(isP)for(let i=0;i<DMAX;i++){if(!dOn[i])continue;const dx=dx_[i]-c.x,dz=dz_[i]-c.z;if(dx*dx+dz*dz<(rr+.15)*(rr+.15)){grow(c,1);S.pmf=Math.min(100,S.pmf+2);nutrient(1,dx_[i],dz_[i]);killDebris(i)}}}
-function nearestCope(c,range,maxS){let bi=-1,bd=range*range;for(let i=0;i<CMAX;i+=2){if(!cpOn[i]||cps[i]*1.15>=maxS)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return bi}
+function nearestCope(c,range,maxS){if(!copeOK()||isBact(c.kind))return -1;let bi=-1,bd=range*range;for(let i=0;i<CMAX;i+=2){if(!cpOn[i]||cps[i]*1.15>=maxS)continue;const dx=cpx[i]-c.x,dz=cpz[i]-c.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return bi}
 
 /* ---- nutrient cycle: detritivores -> ammonium -> nitrifiers -> nitrate -> algae & you ---- */
 const PUFF=[];const puffGeo=new THREE.TorusGeometry(1,0.12,6,20).rotateX(Math.PI/2);
@@ -2017,7 +2069,7 @@ function interactions(dt){const p=player,pst=stageOf(p);
       a.x-=nx*ov*wa;a.z-=nz*ov*wa;b.x+=nx*ov*wb;b.z+=nz*ov*wb}}
   for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(!c.eater)continue;const e=c.eater;if(!cells.includes(e)){c.eater=null;continue}
     c.eatT+=dt;const k=Math.min(1,dt*8);c.x+=(e.x-c.x)*k;c.z+=(e.z-c.z)*k;c.g.scale.setScalar(c.r*Math.max(0.01,1-c.eatT/0.45));
-    if(c.eatT>=0.45){const nt0=S.nt;grow(e,c.b*((e===p||e.ally)?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.ally&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p||e.ally){gainXP(clamp(c.b/e.b,0.4,3)*(c.elite?2:1));geneKill(c.kind);S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(S.nt-nt0)+' nt',1.5);sfx('gulp')}
+    if(c.eatT>=0.45){const nt0=S.nt;grow(e,c.b*((e===p||e.ally)?0.7:e.kind==='amoeba'?0.12:0.35));if(e!==p&&!e.ally&&!e.boss){e.b=Math.min(e.b,e.b0*1.5);e.r=radiusOf(e.b)}if(e===p||e.ally){gainXP(clamp(c.b/e.b,0.4,3)*(c.elite?2:1));geneKill(c.kind);cardKill(c.kind,c.boss);/* swallowing a species whole identifies it too */S.eaten++;S.pmf=Math.min(100,S.pmf+20);nutrient(Math.round(c.b*0.35),c.x,c.z);toast('Engulfed '+(c.kind==='amoeba'?'an amoeba!':SP[c.kind].name)+'  +'+Math.round(S.nt-nt0)+' nt',1.5);sfx('gulp')}
       if(c===p){c.eater=null;continue}disposeCell(c)}}}
 function startEngulf(big,small){if(small.remote){if(big===player){Net.hit(small,0,true);small.eatCd=3;grow(player,small.b*0.5);toast('You swallowed '+(small.nm||'another player')+'!',2);sfx('gulp')}return}if(big.remote)return;if(small===player&&S.iframe>0)return;if(big.kind==='amoeba')big.full=8;small.eater=big;small.eatT=0;if(small===player)killPlayer(big.kind==='amoeba'?'Swallowed by an amoeba.':'Swallowed by a bigger cell.')}
 function animateOrganelles(c,t,dt){const o=c.org;if(!o)return;
@@ -2121,13 +2173,18 @@ function playStep(step,t){const Y=Music.style,beat=60/(Y.bpm*Music.tempo),per=Y.
   if(e===0)Music.pattern=Y.comp[(rand()*Y.comp.length)|0];
   for(const h of Music.pattern||[])if(h[0]===bi&&h[1]===off){const vel=0.05+rand()*0.025;const arp=Y.drums==='brush'?0.06:Y.drums==='bossa'?0.006:0.012;ch.v.forEach((m,k)=>ep(m,t+k*arp,Y.drums==='brush'?beat*2.5:beat*0.7,vel,Y.drums==='bossa'))}
   if(rand()<Y.vibe&&bar%4!==3){const pool=ch.v.map(m=>m+12).concat(ch.v.map(m=>m+24));vibe(pool[(rand()*pool.length)|0],t)}}
-function schedule(){const ctx=Music.ctx;while(Music.next<ctx.currentTime+0.2){if(Music.pending&&Music.step%(Music.style.meter*2)===0){Music.style=Music.pending;Music.pending=null;Music.step=0}
+function schedule(){const ctx=Music.ctx;if(Music.next<ctx.currentTime-0.05)Music.next=ctx.currentTime+0.05;/* after a throttled or suspended stretch, skip the missed notes instead of scheduling a burst */while(Music.next<ctx.currentTime+0.2){if(Music.pending&&Music.step%(Music.style.meter*2)===0){Music.style=Music.pending;Music.pending=null;Music.step=0}
   const Y=Music.style,beat=60/(Y.bpm*Music.tempo);playStep(Music.step,Music.next);Music.next+=(Music.step%2===0?beat*Y.swing:beat*(1-Y.swing));Music.step++}}
 function setStyle(i){const s=STYLES[i%STYLES.length];if(!Music.style)Music.style=s;else if(Music.style!==s)Music.pending=s}
 function startMusic(){if(!Music.ctx&&!audioInit())return;const ctx=Music.ctx;ctx.resume();if(!Music.style)setStyle(LV().style);musicSub(!!S.sub);if(!Music.started){Music.started=true;Music.step=0;Music.next=ctx.currentTime+0.15;Music.timer=setInterval(schedule,30)}
   Music.master.gain.cancelScheduledValues(ctx.currentTime);Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,ctx.currentTime,0.4)}
-function toggleMusic(){Music.on=!Music.on;$('sound').textContent=Music.on?'♪ Music on':'♪ Music off';if(Music.ctx)Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.3);else if(Music.on)startMusic()}
+function toggleMusic(){Music.on=!Music.on;$('sound').textContent=Music.on?'♪ Music on':'♪ Music off';if(Music.ctx){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.3);try{musicLevel()}catch(e){}}else if(Music.on)startMusic()}
 $('sound').addEventListener('click',()=>{if(!Music.ctx){Music.on=true;startMusic();$('sound').textContent='♪ Music on';return}toggleMusic()});
+/* Audio lifecycle (Play core app quality): silence the music on the pause menu, and suspend all audio while the app is in the background. */
+function musicLevel(){const ctx=Music.ctx;if(!ctx||!Music.master)return;Music.master.gain.cancelScheduledValues(ctx.currentTime);Music.master.gain.setTargetAtTime(Music.on&&!pauseHush?0.55*SET.music:0,ctx.currentTime,0.25)}
+function audioAwayState(away){audioAway=away;const ctx=Music.ctx;if(!ctx)return;if(away){if(ctx.state==='running')ctx.suspend().catch(()=>{})}else if(ctx.state!=='running'){ctx.resume().then(()=>{Music.next=Math.max(Music.next,ctx.currentTime+0.05)}).catch(()=>{})}}
+document.addEventListener('visibilitychange',()=>audioAwayState(document.hidden));
+addEventListener('pagehide',()=>audioAwayState(true));addEventListener('pageshow',()=>{if(!document.hidden)audioAwayState(false)});
 function sfx(kind,v=1){const ctx=Music.ctx;if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime;const o=ctx.createOscillator(),g=ctx.createGain();g.connect(Music.sfx);o.connect(g);
   const env=(a,len)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(a,t+0.01);g.gain.exponentialRampToValueAtTime(0.0003,t+len)};
   if(kind==='eat'){o.type='sine';o.frequency.setValueAtTime(500+v*40,t);o.frequency.exponentialRampToValueAtTime(900+v*60,t+0.07);env(0.12,0.12)}
@@ -2408,8 +2465,13 @@ function renderBranch(){const cur=brOf(player);const leaf=(i,x,y)=>{const B=BRAN
   $('brBody').querySelectorAll('[data-b]').forEach(el=>{const pick=()=>{const i=+el.dataset.b;if(tierOf(player)>0&&brOf(player)!==i){toast('You already took a step down the '+BRANCH[brOf(player)].name+' branch.',2.4);return}player.parts.br=i;renderBranch();renderEvo();refreshEvo()};el.addEventListener('click',pick);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')pick()})})}
 
 /* ---------- ocean creature AI ---------- */
+/* Who hunts you in the ocean depends on what you are (your branch), not how far along it you are (QA 2026-12-13: sponge eaters chased jellyfish). */
+const OCEAN_PREY={hermissenda:['hydra','cnid'],spanishshawl:['hydra','cnid'],fireworm:['hydra','cnid'],cots:['hydra','cnid'],glaucus:['hydra','cnid'],pteraeolidia:['hydra','cnid'],
+  reggoddess:['pori'],annae:['pori'],phyllidia:['pori'],seabunny:['pori'],ceratosoma:['pori'],mosaicstar:['pori'],nembrothak:['tuni'],batfish:['cnid','tuni']};
+const oceanPrey=sp=>sp._prey||(sp._prey=OCEAN_PREY[Object.keys(SP).find(x=>SP[x]===sp)]||[]);
+const preyKey=p=>{const t=tierOf(p),b=BRANCH[brOf(p)];return t>=1&&b?b.k:stageOf(p)>=4?'hydra':null};
 function oceanAI(c,sp,dt,threat,flee,pd,wander){const p=player;let speed=0,want=c.a,turn=1.5;const sz=Math.pow(0.6/Math.max(0.3,c.r),0.2);
-  const hunts=sp.eats&&sp.eats.length&&p&&!S.dead&&sp.eats.includes(stageOf(p))&&!(S.camo>0)&&!(c.blind>0);
+  const hunts=sp.eats&&sp.eats.length&&p&&!S.dead&&preyKey(p)&&oceanPrey(sp).includes(preyKey(p))&&!(S.camo>0)&&!(c.blind>0);
   const touch=pd<c.r+p.r+0.3&&!S.dead;
   switch(sp.ai){
     case 'nudi':{speed=0.9*sz;turn=1.6;if(hunts&&pd<16+c.r*2){want=Math.atan2(p.z-c.z,p.x-c.x);speed=2.2*sz;if(touch&&c.cool<=0){damage(p,14*clamp(c.r/p.r,.5,2),c);c.cool=0.9}}
@@ -2559,7 +2621,7 @@ function frame(now){requestAnimationFrame(frame);
   const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
   if(S.started&&!paused){
     pulls.length=0;updateDay(dt);
-    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const cur=snapState(),sn=S.snap||cur,dx=player.x,dz=player.z;Object.assign(PL,JSON.parse(JSON.stringify(sn.pl)));S.nt=sn.nt;disposeCell(player);spawnPlayer(sn.b,Object.assign({},sn.parts));dropRemains(dx,dz,cur);renderEvo();renderAbil();renderCharges()}}
+    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const cur=snapState(),sn=S.snap||cur,dx=player.x,dz=player.z;Object.assign(PL,JSON.parse(JSON.stringify(sn.pl)));S.nt=sn.nt;disposeCell(player);spawnPlayer(sn.b,Object.assign({},sn.parts));dropRemains(dx,dz,cur);weaponGuard(600);renderEvo();renderAbil();renderCharges()}}
     else updatePlayer(dt);
     pollPads();updateP2(dt);for(const c of cells){if(c!==player&&!c.eater&&!c.remote&&!c.ally)updateNPC(c,dt,t)}
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
@@ -2590,10 +2652,12 @@ function frame(now){requestAnimationFrame(frame);
   if(S.started&&!paused&&lmb&&player&&canShoot()&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
-  renderViews()}
+  /* while a menu or card pauses the game, redraw only a few times a second (battery) */
+  if(!paused||(pausedDrawT-=dt)<=0||viewDirty){pausedDrawT=0.25;viewDirty=false;renderViews()}}
+let pausedDrawT=0,viewDirty=true;addEventListener('resize',()=>{viewDirty=true});
 
 /* ================= boot ================= */
-function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
+function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;floraDensity();Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
   if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs();clearFood()}
@@ -2624,7 +2688,7 @@ document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>
 function beginPlay(){$('start').hidden=true;S.started=true;if(coop&&!P2)spawnP2();if(!coop&&P2){disposeCell(P2);P2=null}if(Music.on)startMusic();syncPause()}
 $('go').addEventListener('click',()=>{level=0;S.food=0;startLevel(seed,null,10,8);beginPlay();saveGame(S.snap);tut.on=!LS.get('pd-tut1',false);tut.i=0;showBrief()});
 $('contBtn').addEventListener('click',()=>{const sv=LS.get('pd-save1',null);if(!sv)return;level=sv.level|0;seed=sv.seed|0;seedEl.value=seed;setHash();Object.assign(PL,JSON.parse(JSON.stringify(sv.snap.pl)));
-  startLevel(level?seed+level*101:seed,Object.assign({},sv.snap.parts),sv.snap.b,sv.snap.nt);S.food=sv.snap.food||0;if(sv.snap.food)S.snap.food=sv.snap.food;beginPlay();tut.on=false;showBrief()});
+  startLevel(level?seed+level*101:seed,Object.assign({},sv.snap.parts),sv.snap.b,sv.snap.nt);S.food=sv.snap.food||0;if(sv.snap.food)S.snap.food=sv.snap.food;if(sv.snap.pondT){S.pondT=sv.snap.pondT;S.snap.pondT=sv.snap.pondT}/* a boss checkpoint keeps its timer, so the boss comes straight back */beginPlay();tut.on=false;showBrief()});
 /* ---------- save ---------- */
 function saveGame(snap){LS.set('pd-save1',{v:1,level,seed,snap,name:cName,t:Date.now()})}
 /* ---------- creature name ---------- */
@@ -2658,13 +2722,16 @@ $('brGo').addEventListener('click',closeBrief);
 const kn=a=>'<kbd>'+keyName(BIND[a])+'</kbd>';
 const tut={on:false,i:0,mv:0,lx:0,lz:0,ate0:0};
 const TUT=[
- {h:()=>'Swim with '+kn('up')+kn('left')+kn('down')+kn('right')+' or the left stick. The mouse or right stick aims.',start(){tut.mv=0;tut.lx=player.x;tut.lz=player.z},done(){tut.mv+=Math.hypot(player.x-tut.lx,player.z-tut.lz);tut.lx=player.x;tut.lz=player.z;return tut.mv>8}},
+ {h:()=>touchUI?'Touch and hold anywhere to swim there. Your cell follows your finger.':'Swim with '+kn('up')+kn('left')+kn('down')+kn('right')+' or the left stick. The mouse or right stick aims.',start(){tut.mv=0;tut.lx=player.x;tut.lz=player.z},done(){tut.mv+=Math.hypot(player.x-tut.lx,player.z-tut.lz);tut.lx=player.x;tut.lz=player.z;return tut.mv>8}},
  {h:()=>'You are a bacterium, so you absorb dissolved nutrients: the glowing yellow specks. Swim through a cloud of them.',start(){tut.ate0=S.tutAte||0},done(){return (S.tutAte||0)-tut.ate0>=10}},
- {h:()=>'Press '+kn('dodge')+' (or A) to dodge-roll through danger. Dodging costs energy, the PMF bar.',start(){S.tutDodge=0},done(){return S.tutDodge}},
- {h:()=>'Eating earns nucleotides (nt). Press '+kn('evolve')+' (or Start) to open Evolve. On the Weapons tab, buy the Type VI spear.',start(){S.tutBuy=0;evoTab='Weapons';const c=PARTS.find(P=>P.id==='t6ss').cost(0);if(!player.parts.t6ss&&S.nt<c){const g=Math.ceil(c-S.nt);S.nt=c;toast('+'+g+' nt to get you started',2)}},done(){return S.tutBuy}},
+ {h:()=>touchUI?'Tap <b>Dodge</b> at the bottom of the screen to dodge-roll through danger. Dodging costs energy, the PMF bar.':'Press '+kn('dodge')+' (or A) to dodge-roll through danger. Dodging costs energy, the PMF bar.',start(){S.tutDodge=0},done(){return S.tutDodge}},
+ {h:()=>touchUI?'Eating earns nucleotides (nt). Tap <b>Evolve</b> at the top right. On the Weapons tab, buy the Type VI spear. Then tap <b>Spear</b>, or tap with a second finger, to shoot.':'Eating earns nucleotides (nt). Press '+kn('evolve')+' (or Start) to open Evolve. On the Weapons tab, buy the Type VI spear.',start(){S.tutBuy=0;evoTab='Weapons';const c=PARTS.find(P=>P.id==='t6ss').cost(0);if(!player.parts.t6ss&&S.nt<c){const g=Math.ceil(c-S.nt);S.nt=c;toast('+'+g+' nt to get you started',2)}},done(){return S.tutBuy}},
  {h:()=>'Eating also fills the Food bar. When it is full, the pond boss appears. Keep eating and growing!',start(){},done(){const g=LV().goal*loopMul()*GOALX;return S.food>=g*0.25}},
 ];
 function tutShow(){if(!tut.on){$('tut').hidden=true;return}const T=TUT[tut.i];$('tutStep').textContent=(tut.i+1)+'/'+TUT.length;$('tutTxt').innerHTML=T.h();$('tut').hidden=false;T.start()}
+let touchUI=!!(window.matchMedia&&matchMedia('(hover: none) and (pointer: coarse)').matches);
+function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);if(tut.on&&!$('tut').hidden)$('tutTxt').innerHTML=TUT[tut.i].h()}
+document.body.classList.toggle('touch',touchUI);
 function tutEnd(msg){tut.on=false;$('tut').hidden=true;LS.set('pd-tut1',true);if(msg)toast(msg,3.5)}
 function tutTick(){if(tut.on&&level>0){tutEnd();return}if(!tut.on||$('tut').hidden||S.dead)return;if(TUT[tut.i].done()){sfx('evolve');tut.i++;if(tut.i>=TUT.length)tutEnd('Tutorial done! Press Esc any time for the menu and the Field Guide.');else tutShow()}}
 $('tutSkip').addEventListener('click',()=>tutEnd('Tutorial skipped. Press Esc any time for the menu.'));
@@ -2706,7 +2773,7 @@ function renderGuide(){$('gTabs').innerHTML=GTABS.map(([k,n])=>`<button class="g
   else if(gTab==='trophies')h=renderTrophyTab();
   else if(gTab==='ponds')h='<div class="glist">'+LEVELS.map((L,i)=>{const E=ENV[i],open=i<=level||i<=(LS.get('pd-save1',{}).level||0);return open?`<div class="gitem"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ${esc(L.name)}</b><span class="m">${esc(E.env)}</span><span>${esc(E.desc)}</span>${completionHTML(i)}<div class="wtest">${waterTestHTML(E)}</div><span class="note">Real world: ${esc(E.fact)}</span></div>`:`<div class="gitem locked"><b>${i<PONDS?i+1+'.':'Ocean '+(i-PONDS+1)+'.'} ???</b><span class="m">${i<PONDS?'Reach this pond to read about it.':'Unlocks after pond 10 (New Game+).'}</span></div>`}).join('')+`<div class="gitem"><b>Every pond: the substratum</b><span class="m">${ENV_SUB.env}</span><span>${ENV_SUB.desc}</span><span class="note">Real world: ${ENV_SUB.fact}</span></div></div>`;
   else if(gTab==='species')h='<p class="note">Swim close to a creature to add it. Sizes are typical real lengths. In the game everything is squeezed onto one screen, so sizes are not to scale.</p><div class="ggrid">'+sp.sort((a,b)=>SP[a].lvl-SP[b].lvl).map(k=>{const q=SP[k];return guideSeen.includes(k)?`<div class="gitem"><b>${esc(q.name)}</b><span class="m">${q.sci?'<i>'+esc(q.sci)+'</i> · ':''}${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)} · about ${q.len||REAL[q.shape]||'?'}</span><span>${esc(q.blurb||ROLE[q.ai]||'')}</span>${q.diet?'<span class="note">Eats: '+esc(q.diet)+'</span>':''}${cardsKilled[cardKeyOf(k)]?`<button class="ghost" data-card="${cardKeyOf(k)}">Field card</button>`:''}</div>`:`<div class="gitem locked"><b>???</b><span class="m">${q.lvl>=PONDS?'Ocean '+(q.lvl-PONDS+1):'Pond '+(q.lvl+1)}</span></div>`}).join('')+'</div>';
-  else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. PDB entries other than the motor ones (8UCS, 8UPL, 6YKM) still need checking on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
+  else if(gTab==='machines')h='<p class="note">Real molecular machines and organisms. Tap a PDB code to see the real structure on RCSB.</p><div class="glist">'+CODEX.slice(0,21).map(r=>`<div class="gitem"><b>${esc(r[0])}</b><span>${esc(r[1])}</span>${r[2]==='—'?'':'<span class="m">PDB: '+r[2].split(' · ').map(id=>`<a href="https://www.rcsb.org/structure/${id}" target="_blank" rel="noopener">${id}</a>`).join(' ')+'</span>'}</div>`).join('')+'</div>';
   else if(gTab==='tips'){const seen=Object.keys(TIPS).filter(k=>tipsSeen.includes(k));h='<div class="glist">'+(seen.length?seen.map(k=>`<div class="gitem"><b>${TIPS[k][0]}</b><span>${TIPS[k][1]}</span></div>`).join(''):'<p class="note">Tips you meet in the game collect here.</p>')+'</div>'}
   else h='<div class="glist">'+[['Sizes','A bacterium is about 2 µm, a Paramecium 0.2 mm, a copepod 1 mm and a crayfish 8 cm. The game squeezes them together so you can see them. The scale bar shows your real size.'],['Diets','Bacteria cannot swallow anything. They absorb dissolved molecules through their membrane. Swallowing (phagocytosis) only came with eukaryotes, and catching copepods takes an animal like Hydra.'],['Evolution','You evolve within one life. Real evolution happens across many generations, by mutation and selection, over millions of years.'],['Bacteria to Hydra','A bacterium cannot turn into a eukaryote. Eukaryotes arose once, about 2 billion years ago, when an archaeal host took in a bacterium that became the mitochondrion.'],['Genes','Bacteria really do pick up genes from others (horizontal gene transfer). Animals mostly cannot.'],['Water surface','The ripples above you would be far, far above a real microbe.'],['Hydra in the sea','True Hydra live only in fresh water. In the ocean you are really playing a hydroid, a marine relative in the same class, Hydrozoa.'],['Branches, not a ladder','Sponges, jellyfish, sea squirts and cuttlefish are separate branches of the animal tree. None of them evolved from another. In the ocean you step down one branch to your chosen target.'],['Sea squirts are our cousins','Tunicates are chordates, so they are closer to you than to any jellyfish. They have no stinging cells.'],['Who eats whom','Sea slugs here hunt the real prey of their species: hydroids, sponges or sea squirts. They ignore forms they do not eat.']].map(r=>`<div class="gitem"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+'</div>';
   $('gBody').innerHTML=h;const pg=$('pgShow');if(pg)pg.addEventListener('click',()=>PlayAch.show());$('gBody').querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.card,cardsKilled[b.dataset.card],true)))}
@@ -2761,7 +2828,7 @@ function kcClear(){if(!KC)return;cancelAnimationFrame(KC.raf);if(KC.g){KC.sc.rem
 function kcStop(){kcClear()}
 function renderCardsTab(){const keys=cardKeys().sort((a,b)=>(cardsKilled[a]?0:1)-(cardsKilled[b]?0:1));const n=keys.filter(k=>cardsKilled[k]).length;
   return `<p class="note">The first time you beat a new kind of creature, its field card is added here: real taxonomy, a real photo and what it does in a real pond. ${n} of ${keys.length} collected.</p><div class="cgrid">`+keys.map(k=>{const C=cardData(k),got=cardsKilled[k],P=(typeof GUIDE_PICS!=='undefined'&&GUIDE_PICS[k])||null;
-    const where=SP[k]?'Pond '+(SP[k].lvl+1)+(SP[k].u?' mud':''):'Boss';
+    const where=SP[k]?(SP[k].lvl>=PONDS?'Ocean '+(SP[k].lvl-PONDS+1):'Pond '+(SP[k].lvl+1)+(SP[k].u?' mud':'')):'Boss';
     return got?`<button class="ctile" data-card="${k}">${P?`<img src="${P.img}" alt="">`:'<span class="noimg"></span>'}<b>${esc(cardName(k,got))}</b><i>${esc(C.sci)}</i></button>`:`<div class="ctile locked"><b>???</b><span class="m">${where}</span></div>`}).join('')+'</div>'}
 
 /* ---------- classroom mode ----------
@@ -3024,12 +3091,17 @@ function levelRoster(i){if(rosterCache[i])return rosterCache[i];const L=LEVELS[i
   return rosterCache[i]=[...ks]}
 function levelDone(i){const r=levelRoster(i);return r.filter(k=>cardsKilled[k]).length}
 function levelPct(i){const r=levelRoster(i);return r.length?Math.floor(levelDone(i)/r.length*100):0}
+let miles=LS.get('pd-miles1',{});function saveMiles(){LS.set('pd-miles1',miles);try{trophyCheck()}catch(e){}}
 const lvPlace=i=>(i<PONDS?'Pond '+(i+1):'Ocean '+(i-PONDS+1))+': '+LEVELS[i].name;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
 const TROPHIES=[...LEVELS.map((L,i)=>({id:'lv'+i,name:L.name+' surveyed',tier:i<5?'b':i<PONDS?'s':'g',lv:i,
     desc:'Identify every species in '+lvPlace(i)+' ('+levelRoster(i).length+' species, bosses included).'})),
   {id:'ponds',name:'Freshwater naturalist',tier:'g',desc:'Survey all 10 ponds to 100%.',test:()=>TROPHIES.slice(0,PONDS).every(t=>trophies[t.id])},
   {id:'ocean',name:'Marine biologist',tier:'g',desc:'Survey all 5 ocean habitats to 100%.',test:()=>TROPHIES.slice(PONDS,PONDS+OCEANS).every(t=>trophies[t.id])},
+  {id:'boss1',name:'First boss down',tier:'b',desc:'Beat your first boss.',test:()=>miles.bosses>=1},
+  {id:'boss10',name:'Boss hunter',tier:'s',desc:'Beat 10 bosses (substratum bosses count).',test:()=>miles.bosses>=10},
+  {id:'hydra',name:'Animal at last',tier:'s',desc:'Evolve into a Hydra.',test:()=>!!miles.hydra},
+  {id:'pond10',name:'Out of the ponds',tier:'g',desc:'Beat the pond 10 boss.',test:()=>!!miles.pond10},
   {id:'plat',name:'Master naturalist',tier:'p',desc:'Earn every other trophy.',test:()=>TROPHIES.every(t=>t.id==='plat'||trophies[t.id])}];
 TROPHIES.forEach(t=>t.key=slug(t.name));
 let trophies=LS.get('pd-troph1',{});const trophyQ=[];
@@ -3067,7 +3139,7 @@ trophyCheck(true);PlayAch.init();
 (function(){const C=window.Capacitor,App=C&&C.Plugins&&C.Plugins.App;if(!App)return;
   const esc=()=>{dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));dispatchEvent(new KeyboardEvent('keyup',{key:'Escape'}))};
   App.addListener('backButton',()=>{const t=topOverlay();if(t&&t.id==='start'){App.exitApp();return}if(!t&&S.started&&!S.levelDone){openPause(true);return}esc()});
-  App.addListener('pause',()=>{if(S.started&&!S.levelDone&&!topOverlay())openPause(true)})})();
+  App.addListener('pause',()=>{audioAwayState(true);if(S.started&&!S.levelDone&&!topOverlay())openPause(true)});App.addListener('resume',()=>audioAwayState(false))})();
 /* ---------- visible genes: every absorbed gene changes how your cell looks ---------- */
 /* Each gene comes from a species you ate four of. What it adds depends on how that species lives:
    fast swimmers give an extra flagellum, hunters give spines (extrusomes), toxic species give a glowing toxin sac,
