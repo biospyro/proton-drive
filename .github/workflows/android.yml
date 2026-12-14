@@ -24,6 +24,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Cache Gradle downloads so each run asks Maven Central for far less (it rate-limits shared runners with HTTP 429).
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle*
+            mobile/android/**/gradle-wrapper.properties
       - run: npm ci
       - name: Copy the game into the Android project
         run: node prepare.js && npx cap sync android
