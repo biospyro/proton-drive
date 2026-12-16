@@ -133,6 +133,7 @@ html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline
 .tag{position:fixed;font:700 12px var(--f-body);background:var(--paper-solid);border:1.5px solid var(--line);border-radius:6px;padding:0 6px;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
 .dmg.good{text-shadow:0 2px 0 var(--teal),2px 0 0 var(--teal),-2px 0 0 var(--teal),0 -2px 0 var(--teal)}
 .overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,60,70,.35);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
+#gl{transition:filter .25s ease,transform .25s ease}body.paused #gl{filter:blur(5px) brightness(.85);transform:scale(1.02)}body.paused .overlay{background:rgba(14,44,54,.48)}
 .card{max-width:600px;width:100%;max-height:calc(100% - 32px);overflow-y:auto;background:var(--paper-solid);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
 .card h1{font-family:var(--f-display);font-weight:700;font-size:38px;margin:0;color:var(--coral);line-height:1;text-wrap:balance}
 .card h3{font-family:var(--f-display);font-weight:600;font-size:15px;margin:0;color:var(--teal)}
@@ -249,6 +250,9 @@ body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,bo
 @media (max-width:560px){.treewrap{grid-template-columns:1fr}#treeSide{grid-template-columns:100px 1fr}#evoPrev{max-width:100px}#treeBox{max-height:46vh}}
 .finds{display:grid;gap:4px}.frow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.find{display:grid;justify-items:center;gap:3px;min-width:84px;max-width:96px;padding:5px;font-size:11px;line-height:1.15}.find img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line)}
 #findToast{top:calc(84px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:1px;text-align:left;padding:8px 12px;min-height:48px;max-width:220px;z-index:4;transform:translateX(130%);transition:transform .35s ease;cursor:pointer}
+@media (max-width:560px){body #findToast,body #dnaToast{max-width:calc(100vw - 214px - env(safe-area-inset-right,0px));min-width:0}}
+@media (max-height:420px){body #findToast{min-height:0;padding:5px 10px}body #dnaToast{top:calc(150px + env(safe-area-inset-top,0px));padding:5px 10px}}
+body:has(#findToast.show) #scale,body:has(#dnaToast.on) #scale{visibility:hidden}
 #findToast.show{transform:none}#findToast b{font-size:14px}#findToast small{font-size:11px;color:var(--teal)}
 .lvcard.completes{box-shadow:0 0 0 3px #ffd25a,3px 3px 0 var(--line)}.lvcard .cbn{display:block;font-size:14px!important;color:#9a5b00}.lvcard .cbd{display:block;font-size:11.5px;line-height:1.25;color:var(--ink)}
 @media (max-height:420px){#lvlWin{margin:0;font-size:11.5px}.combotrack{margin:2px 0}.combotrack i{width:26px;height:26px;font-size:14px}}
@@ -1489,7 +1493,7 @@ function eukInterior(c,g,p,memMat,memGeo){
 function organelleDecals(g,p,s=1){addDecal(g,flat(0.3*s,0.5),'#8f5bb5',-0.05*s,0.42*s,0.05*s);addDecal(g,GEO.dot,'#5b2d80',-0.05*s,0.5*s,0.05*s,1.2*s,1.2*s);
   if(p.parts.mito)for(let k=0;k<3;k++)addDecal(g,flat(0.11*s,0.5,8),'#ff9a3c',(0.45-k*0.4)*s,0.4*s,(k%2?0.4:-0.4)*s,1.9,1,k);
   if(p.parts.chloro)for(let k=0;k<4;k++)addDecal(g,flat(0.13*s,0.4,8),'#3c9a3c',(0.55-k*0.35)*s,0.4*s,(k%2?-0.5:0.5)*s*0.8,1.5,1)}
-function buildPlayer(c){
+function buildPlayer(c){viewDirty=true;
   const g=new THREE.Group(),p=c,st=stageOf(p);syncFormStats(p);const plan=st>=3&&st<=4?forkPick(3,p.parts):null;
   Object.assign(c,{flag:null,cilia:null,pili:null,sheath:null,arms:null,whip:null,whips:null,spinner:null,org:null,tent:null,bell:null,eyes:null,tubes:null,siph:null,fin:null,ftent:null,bands:null,cEyes:null,wobble:null});
   if(st>=5){const fs=formStep(p),B=BRANCH[brOf(p)].k;c.mat=toonU(fs.col,B==='cnid'?{transparent:true,opacity:0.45,depthWrite:false}:B==='tuni'&&tierOf(p)>1?{transparent:true,opacity:0.72,depthWrite:false}:B==='moll'?{transparent:true,opacity:1}:undefined)}else c.mat=toonU(st===4&&p.parts.chloro?'#7cc46a':st===4?'#e8b48f':PLAYER_COL,st===1||st===3?{transparent:true,opacity:st===3?0.5:0.38,depthWrite:false}:undefined);
@@ -1598,7 +1602,7 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
 const OVS=['killCard','keysPop','settings','tipCard','codex','pause','brief','branchPop','lvlPop','evoPop','levelDone','start'];
 let audioAway=false,pauseHush=false;
-function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);const h=S.started&&(!$('pause').hidden||!$('settings').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
+function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);document.body.classList.toggle('paused',paused&&S.started);const h=S.started&&(!$('pause').hidden||!$('settings').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
   const st='Move '+PL.mv+' · Wpn '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st;$('lvlBadge').hidden=!PL.pend}
 
@@ -2057,7 +2061,7 @@ const ABIL=[
   {id:'pilus',get key(){return kLbl('pilus')},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
   {id:'spear',get key(){return kLbl('spear')},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
   {id:'toxin',get key(){return kLbl('toxin')},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
-  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
+  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&(stageOf(player)>0||bldOn()),fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
   {id:'cnido',get key(){return kLbl('cnido')},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido&&!player.parts.bp_cil&&!player.parts.bp_vol,fire:fireCnido,cd:()=>S.cd.cnido/3},
   {id:'suck',get key(){return kLbl('cnido')},name:'Suction',has:()=>stageOf(player)<5&&!!player.parts.bp_cil,fire:fireSuck,cd:()=>S.cd.cnido/4.5},
   {id:'orbs',get key(){return kLbl('cnido')},name:'Daughters',has:()=>stageOf(player)<5&&!!player.parts.bp_vol,fire:fireOrbs,cd:()=>S.cd.cnido/9},
@@ -2985,15 +2989,17 @@ function frame(now){requestAnimationFrame(frame);
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   /* while a menu or card pauses the game, redraw only a few times a second (battery) */
-  if(!paused||(pausedDrawT-=dt)<=0||viewDirty){pausedDrawT=0.25;viewDirty=false;renderViews()}}
-let pausedDrawT=0,viewDirty=true;addEventListener('resize',()=>{viewDirty=true});
+  /* behind a menu or card the pond is frozen (blurred by CSS): redraw only for a short settle after a resize or a new pond/body */
+  if(viewDirty){viewDirty=false;pausedDrawT=0.6}
+  if(!paused||(pausedDrawT-=dt)>0)renderViews()}
+var pausedDrawT=0,viewDirty=true;addEventListener('resize',()=>{viewDirty=true});
 
 /* ================= boot ================= */
 function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;floraDensity();Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
   if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs();clearFood()}
-function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.pondT=0;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
+function startLevel(sd,parts,b,nt){viewDirty=true;if(!parts)resetPL();S.sub=false;S.pondT=0;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
   if(S.started){saveGame(S.snap);showBrief()}}
 function snapState(){return {pl:JSON.parse(JSON.stringify(PL)),parts:Object.assign({},player.parts),b:player.b,nt:S.nt}}
 function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.nt,hp=player.hp;
@@ -3048,7 +3054,8 @@ function waterTestHTML(E){return [['Light',E.light],['Oxygen',E.o2],['Carbon',E.
 function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent=level<PONDS?'Pond '+(level+1)+' of '+PONDS:'Ocean '+(LI()-PONDS+1)+' of '+OCEANS+' · New Game+'+(oceanRound()?' · round '+(oceanRound()+1):'');$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
   const st=stageOf(player);$('brGoal').textContent=(isOcean()?oceanHint()+' ':'')+'As a '+stName(player.parts).toLowerCase()+' you eat '+(st>=5?formDietTxt(player):DIET_TXT[st])+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'')+' Danger: '+DANGER[pondI()]+(loopN()?' (tougher round '+(loopN()+1)+')':'')+'.'+(pondI()>=5?' Big cells here must be wounded before you can engulf them, and an attack calls their neighbours.':pondI()>=2?' Hitting a hunter calls the hunters around it.':'');
   $('brFact').textContent='Real world: '+E.fact;$('brief').hidden=false;syncPause();setTimeout(()=>$('brGo').focus(),50)}
-function closeBrief(){$('brief').hidden=true;syncPause();if(isOcean()&&!brOf(player)&&!S.sub)setTimeout(()=>openBranch(true),250);if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
+function bldOn(){try{return !!BLD.on}catch(e){return false}}
+function closeBrief(){$('brief').hidden=true;syncPause();if(isOcean()&&!brOf(player)&&!S.sub&&!bldOn())setTimeout(()=>openBranch(true),250);if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
 $('brGo').addEventListener('click',closeBrief);
 /* ---------- tutorial ---------- */
 const kn=a=>'<kbd>'+keyName(BIND[a])+'</kbd>';
@@ -3885,7 +3892,7 @@ const BLD=(()=>{
       <div class="seedrow big"><button id="bdGo">Dive in</button><button class="ghost" id="bdExport">Export specimen card</button></div></div></div></div></div>`));
   OVS.splice(OVS.indexOf('start'),0,'builderPop');
   $('dailyBtn').insertAdjacentHTML('afterend','<button id="builderBtn" title="Build your own organism from DNA you have harvested">Organism Builder</button>');
-  const st=document.createElement('style');st.textContent=`#dnaToast{position:fixed;top:calc(140px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:1px;padding:7px 12px;max-width:260px;z-index:4;transform:translateX(130%);transition:transform .35s ease;pointer-events:none}#dnaToast.on{transform:none}#dnaToast b{font-family:var(--f-display);font-size:14px}
+  const st=document.createElement('style');st.textContent=`#dnaToast{position:fixed;top:calc(158px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:1px;padding:7px 12px;max-width:260px;z-index:4;transform:translateX(130%);transition:transform .35s ease;pointer-events:none}#dnaToast.on{transform:none}#dnaToast b{font-family:var(--f-display);font-size:14px}
   .bldcard{max-width:900px;width:min(900px,96vw);max-height:calc(100% - 16px);overflow-y:auto;gap:8px}.bldgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}.bldgrid>*{min-width:0}
   #bdPrev{width:100%;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#e9f7f4,#bfe0dc);touch-action:none;display:block}
   .bdname{display:flex;gap:6px;margin:6px 0}.bdname input{flex:1;min-width:0;font:600 15px var(--f-display);padding:8px 10px;border:2px solid var(--line);border-radius:10px;min-height:44px}.bdname button{min-width:48px;min-height:44px}
