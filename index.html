@@ -291,10 +291,12 @@ body.vpad #tpad{display:block}
 body.tc-stick #tpad .tk{opacity:.35}
 body.vpad #abil{left:auto;right:max(10px,env(safe-area-inset-right,0px));transform:none;flex-wrap:nowrap;justify-content:flex-end;max-width:none;padding:5px;gap:5px}
 body.vpad #abil .slot{width:54px;height:50px}
-body.touch #charges,body.vpad #mini{display:none!important}
-body.vpad #scale{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.touch #charges{display:none!important}
+body.vpad #mini{display:block!important;left:auto;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:3px}body.vpad #minic{width:76px;height:76px;border-radius:7px}
+body.vpad #scale{bottom:calc(166px + env(safe-area-inset-bottom,0px))}
+@media (orientation:portrait){body.vpad #scale{bottom:calc(232px + env(safe-area-inset-bottom,0px))}}body.vpad:has(#tut:not([hidden])) #scale{display:none}
 @media (max-width:820px) and (max-height:560px){body.vpad #boss,body.vpad #evtBan{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:calc(100% - 400px);min-width:0}body.vpad #evtBan{white-space:normal;text-align:center}}
-@media (max-height:420px),(max-width:820px) and (max-height:560px) and (orientation:landscape){body.vpad #tut{bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:420px),(max-width:820px) and (max-height:560px) and (orientation:landscape){body.vpad #tut{bottom:calc(162px + env(safe-area-inset-bottom,0px))}}
 .tnode.sealed{opacity:.55;border-style:dashed;background:repeating-linear-gradient(135deg,#eef0ee 0 6px,#dde3e0 6px 12px);color:var(--dim);text-decoration:line-through;animation:none}
 #treeDet .fork{margin:4px 0;padding:5px 8px;border-radius:8px;background:#fff4d6;border:1.5px solid #d9a21a;font-size:12.5px}#treeDet .fork.sealed{background:#eee;border-color:#9aa;text-decoration:none}
 </style>
@@ -2306,7 +2308,7 @@ function updatePlayer(dt){
     const ext=Math.min(1,P.t/0.12);setLine(P.line,p.x,p.z,lerp(p.x,tx,ext),lerp(p.z,tz,ext));
     if(P.t>0.12&&P.hit&&alive&&!P.lashed&&forkPick(1)==='pilus'){P.lashed=1;damage(P.target,22*clamp(p.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1),p);lineFlash(p.x,p.z,P.target.x,P.target.z,0xffe27a,0.15)}
     if(P.t>0.12&&P.hit){if(alive&&P.target.r<p.r&&!P.target.boss){const o=P.target,ox=p.x-o.x,oz=p.z-o.z,d=Math.hypot(ox,oz);if(d>0.01){o.x+=ox/d*15*dt;o.z+=oz/d*15*dt}}
-      else{const ox=tx-p.x,oz=tz-p.z,d=Math.hypot(ox,oz);if(d>p.r+0.3){p.vx=ox/d*12;p.vz=oz/d*12}}}
+      else if(!P.target){const ox=tx-p.x,oz=tz-p.z,d=Math.hypot(ox,oz);if(d>p.r+0.3){p.vx=ox/d*12;p.vz=oz/d*12}}}
     if(P.t>0.65||(P.t>0.12&&!P.hit)){scene.remove(P.line);P.line.geometry.dispose();P.line.material.dispose();S.pil=null}}
   if(p.tent){S.tentT-=dt;if(S.tentT<=0){S.tentT=p.parts.gsh?0.24:0.35;const T=p.tent,reach=(T.reach||2.9)*p.r*(p.parts.gsh?1.15:1);T.aim.fill(null);let used=0;
     for(const o of cells){if(o===p||o.eater||used>=T.TN)continue;if(o.ally||(o.remote&&(o.dead||!Net.pvpWith(o))))continue;const d=Math.hypot(o.x-p.x,o.z-p.z);if(d<reach+o.r&&d>p.r*0.6){const ang=Math.atan2(o.z-p.z,o.x-p.x);
