@@ -133,6 +133,7 @@ html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline
 .tag{position:fixed;font:700 12px var(--f-body);background:var(--paper-solid);border:1.5px solid var(--line);border-radius:6px;padding:0 6px;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap}
 .dmg.good{text-shadow:0 2px 0 var(--teal),2px 0 0 var(--teal),-2px 0 0 var(--teal),0 -2px 0 var(--teal)}
 .overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,60,70,.35);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
+#gl{transition:filter .25s ease,transform .25s ease}body.paused #gl{filter:blur(5px) brightness(.85);transform:scale(1.02)}body.paused .overlay{background:rgba(14,44,54,.48)}
 .card{max-width:600px;width:100%;max-height:calc(100% - 32px);overflow-y:auto;background:var(--paper-solid);border:2px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:18px;padding:22px;display:grid;gap:12px}
 .card h1{font-family:var(--f-display);font-weight:700;font-size:38px;margin:0;color:var(--coral);line-height:1;text-wrap:balance}
 .card h3{font-family:var(--f-display);font-weight:600;font-size:15px;margin:0;color:var(--teal)}
@@ -249,6 +250,9 @@ body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,bo
 @media (max-width:560px){.treewrap{grid-template-columns:1fr}#treeSide{grid-template-columns:100px 1fr}#evoPrev{max-width:100px}#treeBox{max-height:46vh}}
 .finds{display:grid;gap:4px}.frow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.find{display:grid;justify-items:center;gap:3px;min-width:84px;max-width:96px;padding:5px;font-size:11px;line-height:1.15}.find img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line)}
 #findToast{top:calc(84px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:1px;text-align:left;padding:8px 12px;min-height:48px;max-width:220px;z-index:4;transform:translateX(130%);transition:transform .35s ease;cursor:pointer}
+@media (max-width:560px){body #findToast,body #dnaToast{max-width:calc(100vw - 214px - env(safe-area-inset-right,0px));min-width:0}}
+@media (max-height:420px){body #findToast{min-height:0;padding:5px 10px}body #dnaToast{top:calc(150px + env(safe-area-inset-top,0px));padding:5px 10px}}
+body:has(#findToast.show) #scale,body:has(#dnaToast.on) #scale{visibility:hidden}
 #findToast.show{transform:none}#findToast b{font-size:14px}#findToast small{font-size:11px;color:var(--teal)}
 .lvcard.completes{box-shadow:0 0 0 3px #ffd25a,3px 3px 0 var(--line)}.lvcard .cbn{display:block;font-size:14px!important;color:#9a5b00}.lvcard .cbd{display:block;font-size:11.5px;line-height:1.25;color:var(--ink)}
 @media (max-height:420px){#lvlWin{margin:0;font-size:11.5px}.combotrack{margin:2px 0}.combotrack i{width:26px;height:26px;font-size:14px}}
@@ -1489,7 +1493,7 @@ function eukInterior(c,g,p,memMat,memGeo){
 function organelleDecals(g,p,s=1){addDecal(g,flat(0.3*s,0.5),'#8f5bb5',-0.05*s,0.42*s,0.05*s);addDecal(g,GEO.dot,'#5b2d80',-0.05*s,0.5*s,0.05*s,1.2*s,1.2*s);
   if(p.parts.mito)for(let k=0;k<3;k++)addDecal(g,flat(0.11*s,0.5,8),'#ff9a3c',(0.45-k*0.4)*s,0.4*s,(k%2?0.4:-0.4)*s,1.9,1,k);
   if(p.parts.chloro)for(let k=0;k<4;k++)addDecal(g,flat(0.13*s,0.4,8),'#3c9a3c',(0.55-k*0.35)*s,0.4*s,(k%2?-0.5:0.5)*s*0.8,1.5,1)}
-function buildPlayer(c){
+function buildPlayer(c){viewDirty=true;
   const g=new THREE.Group(),p=c,st=stageOf(p);syncFormStats(p);const plan=st>=3&&st<=4?forkPick(3,p.parts):null;
   Object.assign(c,{flag:null,cilia:null,pili:null,sheath:null,arms:null,whip:null,whips:null,spinner:null,org:null,tent:null,bell:null,eyes:null,tubes:null,siph:null,fin:null,ftent:null,bands:null,cEyes:null,wobble:null});
   if(st>=5){const fs=formStep(p),B=BRANCH[brOf(p)].k;c.mat=toonU(fs.col,B==='cnid'?{transparent:true,opacity:0.45,depthWrite:false}:B==='tuni'&&tierOf(p)>1?{transparent:true,opacity:0.72,depthWrite:false}:B==='moll'?{transparent:true,opacity:1}:undefined)}else c.mat=toonU(st===4&&p.parts.chloro?'#7cc46a':st===4?'#e8b48f':PLAYER_COL,st===1||st===3?{transparent:true,opacity:st===3?0.5:0.38,depthWrite:false}:undefined);
@@ -1598,7 +1602,7 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'d
   if(PL.pend)setTimeout(maybeOpenLvl,350)}
 const OVS=['killCard','keysPop','settings','tipCard','codex','pause','brief','branchPop','lvlPop','evoPop','levelDone','start'];
 let audioAway=false,pauseHush=false;
-function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);const h=S.started&&(!$('pause').hidden||!$('settings').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
+function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);document.body.classList.toggle('paused',paused&&S.started);const h=S.started&&(!$('pause').hidden||!$('settings').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
   const st='Move '+PL.mv+' · Wpn '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st;$('lvlBadge').hidden=!PL.pend}
 
@@ -1824,16 +1828,16 @@ function firePilus(){if(formFire('pilus'))return;const p=player;if(!canAct())ret
   S.pil={t:0,target:best,tx:p.x+dx*bt,tz:p.z+dz*bt,hit:!!best||rockT!==null,line:makeLine()};sfx('pilus')}
 function fireSpear(){if(formFire('spear'))return;const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
   const ang=ptrAng();/* aim is fixed when you fire, so burst shots don't follow the steering finger */
-  const shoot=()=>{if(!player||S.dead)return;launch(player,ang,{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
+  const shoot=()=>{if(!player||S.dead)return;launch(player,ang,{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1)*(S.fpSpear||1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
   const n=ST2.burst();for(let k=0;k<n;k++)setTimeout(shoot,k*90);Water.drop(p.x,p.z,1.2,0.05)}
 function fireToxin(){if(formFire('toxin'))return;const p=player;if(!canAct())return;if(!p.parts.toxin){toast('Evolve an AB toxin gland first');return}if(S.cd.toxin>0||S.pmf<25)return;S.pmf-=25;S.rd=0.8;S.cd.toxin=forkPick(1)==='toxin'?4:6;launchToxin(p,0x9bdc5a);sfx('toxin')}
-function fireEngulf(){if(formFire('engulf'))return;const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
+function fireEngulf(){if(formFire('engulf'))return;const p=player;if(!canAct())return;if(!p.parts.cup){toast('Evolve a phagocytic cup first');return}if(stageOf(p)===0&&!(()=>{try{return BLD.on}catch(e){return false}})()){toast('The cup needs a eukaryote body');return}if(S.cd.engulf>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.engulf=2.6;S.lunge=0.55;sfx('lunge')}
 /* Round 4 fork 3 actives: Ciliate Suction burst and Colony Daughters. They share the cnidocyte key / B button / branch slot. */
 function fireSuck(){const p=player;if(!canAct()||S.cd.cnido>0||S.pmf<18)return;S.pmf-=18;S.rd=0.8;S.cd.cnido=4.5;S.suck=1.2;sfx('lunge');launchWave(p,p.r*4+3,0,'#7fd0e0',14)}
 function fireOrbs(){const p=player;if(!canAct()||S.cd.cnido>0||S.pmf<22)return;S.pmf-=22;S.rd=0.8;S.cd.cnido=9;clearOrbs();const n=p.parts.gonid?5:3,life=stageOf(p)===4?12:9;S.orbs=[];
   for(let k=0;k<n;k++){const m=withOut(new THREE.SphereGeometry(0.42,14,10),toon(k%2?'#6fc06a':'#9fd88a'),1.12);scene.add(m);S.orbs.push({m,a:k/n*Math.PI*2,life})}sfx('evolve');floatText(p.x,p.z,'Daughters!',true)}
 function clearOrbs(){if(S.orbs)for(const o of S.orbs){scene.remove(o.m);o.m.traverse(x=>{if(x.geometry)x.geometry.dispose()})}S.orbs=null}
-function updateForks(p,dt,st){const f1=forkPick(1),f3=forkPick(3);
+function updateForks(p,dt,st){const f1=forkPick(1),f3=forkPick(3);try{BLD.tick(p,dt)}catch(e){}
   if(S.suck>0){S.suck-=dt;const R=p.r*(st===4?5:3.6)+3,mul=(p.parts.trich?1.5:1)*clamp(p.r/0.9,0.8,3);pulls.push({x:p.x,z:p.z,r:R,s:14});
     for(const o of cells){if(o===p||o.ally||o.remote||o.eater||o.dead)continue;const dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz);if(d>R+o.r)continue;
       if(!o.boss&&o.r<p.r&&d>0.01){o.x+=dx/d*9*dt;o.z+=dz/d*9*dt}if(d<p.r*1.5+o.r){damage(o,34*mul*dt,p);if((p.parts.trich||st===4)&&!o.boss&&!(o.stun>0))o.stun=0.4}}}
@@ -2057,7 +2061,7 @@ const ABIL=[
   {id:'pilus',get key(){return kLbl('pilus')},name:'Pilus',has:()=>player.parts.pilus&&stageOf(player)<5,fire:firePilus,cd:()=>S.cd.pilus/1.0},
   {id:'spear',get key(){return kLbl('spear')},get name(){return fName('spear','Spear')},has:()=>stageOf(player)>=5||player.parts.t6ss,fire:fireSpear,cd:()=>S.cd.spear/fCd('spear',0.7)},
   {id:'toxin',get key(){return kLbl('toxin')},get name(){return fName('toxin','Toxin')},has:()=>stageOf(player)>=5?!!formAct('toxin'):player.parts.toxin,fire:fireToxin,cd:()=>S.cd.toxin/fCd('toxin',6)},
-  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&stageOf(player)>0,fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
+  {id:'engulf',get key(){return kLbl('engulf')},get name(){return fName('engulf','Engulf')},has:()=>stageOf(player)>=5?!!formAct('engulf'):player.parts.cup&&(stageOf(player)>0||bldOn()),fire:fireEngulf,cd:()=>S.cd.engulf/fCd('engulf',2.6)},
   {id:'cnido',get key(){return kLbl('cnido')},name:'Cnido­cytes',has:()=>stageOf(player)>=5?isCnidarian(player):player.parts.cnido&&!player.parts.bp_cil&&!player.parts.bp_vol,fire:fireCnido,cd:()=>S.cd.cnido/3},
   {id:'suck',get key(){return kLbl('cnido')},name:'Suction',has:()=>stageOf(player)<5&&!!player.parts.bp_cil,fire:fireSuck,cd:()=>S.cd.cnido/4.5},
   {id:'orbs',get key(){return kLbl('cnido')},name:'Daughters',has:()=>stageOf(player)<5&&!!player.parts.bp_vol,fire:fireOrbs,cd:()=>S.cd.cnido/9},
@@ -2985,15 +2989,17 @@ function frame(now){requestAnimationFrame(frame);
   if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   /* while a menu or card pauses the game, redraw only a few times a second (battery) */
-  if(!paused||(pausedDrawT-=dt)<=0||viewDirty){pausedDrawT=0.25;viewDirty=false;renderViews()}}
-let pausedDrawT=0,viewDirty=true;addEventListener('resize',()=>{viewDirty=true});
+  /* behind a menu or card the pond is frozen (blurred by CSS): redraw only for a short settle after a resize or a new pond/body */
+  if(viewDirty){viewDirty=false;pausedDrawT=0.6}
+  if(!paused||(pausedDrawT-=dt)>0)renderViews()}
+var pausedDrawT=0,viewDirty=true;addEventListener('resize',()=>{viewDirty=true});
 
 /* ================= boot ================= */
 function setQuality(q,auto){quality=clamp(q,0,canSim?2:0);if(!auto)qualityAuto=false;floraDensity();Water.setup();resize();buildSnow();if(floorMat){floorMat.uniforms.uSim.value=Water.res?1:0;floorMat.uniforms.uHd.value.set(1/(Water.res||256),1/(Water.res||256));floorMat.uniforms.uH.value=Water.rtA?Water.rtA.texture:Water.blank}}
 function clearWorld(){Net.clear();clearRemains();for(const c of cells.slice())disposeCell(c);for(let i=0;i<CMAX;i++)killCope(i);for(let i=0;i<DMAX;i++)killDebris(i);for(let i=0;i<BMAX;i++)bOn[i]=0;
   for(const p of projectiles){scene.remove(p.m);projPool[p.m.userData.key].push(p.m)}projectiles.length=0;for(const c of clouds){scene.remove(c.m)}clouds.length=0;for(const w of waves)scene.remove(w.m);waves.length=0;
   if(S.pil){scene.remove(S.pil.line);S.pil=null}clearPuffs();clearFood()}
-function startLevel(sd,parts,b,nt){if(!parts)resetPL();S.sub=false;S.pondT=0;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
+function startLevel(sd,parts,b,nt){viewDirty=true;if(!parts)resetPL();S.sub=false;S.pondT=0;S.surfBeaten=false;S.seedNow=sd;buildArea(sd,parts,b,nt,0);S.snap=snapState();
   if(S.started){saveGame(S.snap);showBrief()}}
 function snapState(){return {pl:JSON.parse(JSON.stringify(PL)),parts:Object.assign({},player.parts),b:player.b,nt:S.nt}}
 function goSub(down){const keep=Object.assign({},player.parts),b=player.b,nt=S.nt,hp=player.hp;
@@ -3048,7 +3054,8 @@ function waterTestHTML(E){return [['Light',E.light],['Oxygen',E.o2],['Carbon',E.
 function showBrief(){const L=LV(),E=ENVL();$('brNum').textContent=level<PONDS?'Pond '+(level+1)+' of '+PONDS:'Ocean '+(LI()-PONDS+1)+' of '+OCEANS+' · New Game+'+(oceanRound()?' · round '+(oceanRound()+1):'');$('brName').textContent=L.name;$('brEnv').textContent=E.env;$('brDesc').textContent=E.desc;$('brTest').innerHTML=waterTestHTML(E);
   const st=stageOf(player);$('brGoal').textContent=(isOcean()?oceanHint()+' ':'')+'As a '+stName(player.parts).toLowerCase()+' you eat '+(st>=5?formDietTxt(player):DIET_TXT[st])+'. Fill the Food bar to bring out the boss, then beat it to open the grate north. A siphon leads down to the substratum.'+(syms.length?' Symbionts with you: '+syms.map(q=>q.name).join(', ')+'.':'')+' Danger: '+DANGER[pondI()]+(loopN()?' (tougher round '+(loopN()+1)+')':'')+'.'+(pondI()>=5?' Big cells here must be wounded before you can engulf them, and an attack calls their neighbours.':pondI()>=2?' Hitting a hunter calls the hunters around it.':'');
   $('brFact').textContent='Real world: '+E.fact;$('brief').hidden=false;syncPause();setTimeout(()=>$('brGo').focus(),50)}
-function closeBrief(){$('brief').hidden=true;syncPause();if(isOcean()&&!brOf(player)&&!S.sub)setTimeout(()=>openBranch(true),250);if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
+function bldOn(){try{return !!BLD.on}catch(e){return false}}
+function closeBrief(){$('brief').hidden=true;syncPause();if(isOcean()&&!brOf(player)&&!S.sub&&!bldOn())setTimeout(()=>openBranch(true),250);if(tut.on&&level===0)tutShow();if(syms.length)tipLater('symbiont');if(o2Now()<0.4&&stageOf(player)>=1)tipLater('lowo2');setTimeout(maybeOpenLvl,200)}
 $('brGo').addEventListener('click',closeBrief);
 /* ---------- tutorial ---------- */
 const kn=a=>'<kbd>'+keyName(BIND[a])+'</kbd>';
@@ -3757,9 +3764,186 @@ const Daily=(()=>{
     else if(!$('dailyDone').hidden&&k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()},true);
   PG.ready.then(ok=>{if(ok&&!$('dailyPop').hidden)$('dpBoard').hidden=false});
   return {get on(){return D.on},get state(){return D},challenge,begin,finish,openPop,dayKey,records:load,streak,PG}})();
+/* ================= Round 4 PR 2: Organism Builder (free play) =================
+   Kills harvest unique genetic traits (pd-traits1, backfilled from pd-cards1). The builder mixes unlocked traits into a custom organism,
+   shows it live in 3D on the shared #kcGl renderer, keeps 3 blueprints (pd-builds1), exports a specimen card and launches free play
+   without touching the story save (pd-save1). */
+const BLD=(()=>{
+  const TRAITS={
+    coccus:{cat:'shape',name:'Simple coccus',st:0,how:'Starter'},
+    rod:{cat:'shape',name:'Rod (bacillus)',st:0},
+    cluster:{cat:'shape',name:'Coccus cluster',st:0},
+    comma:{cat:'shape',name:'Comma (vibrio)',st:0},
+    filament:{cat:'shape',name:'Filament',st:0},
+    spindle:{cat:'shape',name:'Spindle',st:1},
+    frustule:{cat:'shape',name:'Glass frustule',st:1},
+    amoeboid:{cat:'shape',name:'Amoeboid',st:1},
+    slipper:{cat:'shape',name:'Ciliate slipper',st:1},
+    sphere:{cat:'shape',name:'Colonial sphere',st:2},
+    polyp:{cat:'shape',name:'Polyp',st:3},
+    flag1:{cat:'app',name:'Single flagellum',how:'Starter',fx:'Steady swimming.'},
+    periflag:{cat:'app',name:'Side flagella',fx:'Peritrichous flagella: faster and more agile.'},
+    eyespot:{cat:'app',name:'Red eyespot',fx:'Tactical readout: live boss hints and danger marks.'},
+    cilia:{cat:'app',name:'Cilia fringe',fx:'Feeding vortex that pulls food in.'},
+    tentacles:{cat:'app',name:'Stinging tentacles',fx:'Tentacles sting anything close, all by themselves.'},
+    dart:{cat:'atk',name:'Basic dart',how:'Starter',fx:'A Type VI spear shot.'},
+    t6burst:{cat:'atk',name:'Type VI burst spear',fx:'Harder-hitting spear volleys.'},
+    autospear:{cat:'atk',name:'Auto-spear',fx:'Your spear fires at the nearest cell on its own.'},
+    toxin:{cat:'atk',name:'AB toxin cloud',fx:'A poison cloud around you.'},
+    engulf:{cat:'skill',name:'Phagocytic engulf',fx:'Lunge and swallow a smaller cell.'},
+    suction:{cat:'skill',name:'Suction vortex',fx:'Pull prey into your mouth and shred it.'},
+    orbs:{cat:'skill',name:'Daughter-cell orbs',fx:'Allied daughters orbit you and grind enemies.'},
+    cnido:{cat:'skill',name:'Cnidocyte ring',fx:'A ring of stinging darts in every direction.'},
+    chain:{cat:'pas',name:'Chain',fx:'Cells in a chain share the load: 20% less damage.'},
+    photo:{cat:'pas',name:'Photosynthesis',fx:'Grow and heal in daylight.'},
+    silica:{cat:'pas',name:'Silica shell armor',fx:'A glass wall: 20% less damage.'},
+    tun:{cat:'pas',name:'Cryptobiotic tun shield',fx:'Below 35% HP you curl up and cannot be hurt for 2 s (every 20 s).'}};
+  const STARTER=['coccus','flag1','dart'];
+  /* species or boss key -> traits it carries (first kill of a carrier unlocks the ones you do not have yet) */
+  const FROM={ecoli:['rod','periflag'],
+    thiocapsa:['cluster','autospear'],nitrobacter:['cluster','autospear'],paracoccus:['cluster','autospear'],nitrococcus:['cluster','autospear'],nitrosococcus:['cluster','autospear'],chromatium:['cluster','autospear'],sb1:['cluster','autospear'],sb4:['cluster','autospear'],
+    enterococcus:['cluster','chain'],
+    vibrio:['comma','t6burst'],nitrosovibrio:['comma'],desulfovibrio:['comma'],sb3:['comma'],
+    diph:['toxin'],
+    cyano:['filament','photo'],anabaena:['filament','photo'],oscillatoria:['filament','photo'],planktothrix:['filament','photo'],aphanizomenon:['filament','photo'],
+    euglena:['spindle','eyespot'],
+    diatomC:['frustule','silica'],diatomP:['frustule','silica'],pinnularia:['frustule','silica'],fragilaria:['frustule','silica'],asterionella:['frustule','silica'],
+    amoeba:['amoeboid','engulf'],naegleria:['amoeboid','engulf'],acanthamoeba:['amoeboid','engulf'],pelomyxa:['amoeboid','engulf'],sb5:['amoeboid','engulf'],
+    paramecium:['slipper','cilia'],euplotes:['slipper','cilia'],stylonychia:['slipper','cilia'],blepharisma:['slipper','cilia'],
+    volvox:['sphere','orbs'],volvoxs:['sphere','orbs'],volvoxd:['sphere','orbs'],pandorina:['sphere','orbs'],eudorina:['sphere','orbs'],
+    stentor:['suction'],spirostomum:['suction'],spirost:['suction'],
+    tardigrade:['tun'],
+    bluebottle:['polyp','tentacles','cnido'],hydra:['polyp','tentacles','cnido']};
+  const HINT={};for(const k in FROM)for(const t of FROM[k])if(!HINT[t])HINT[t]=k;
+  const hintTxt=t=>{const k=HINT[t];if(!k)return '';if(k==='hydra')return 'Reach the Hydra body in the story, or defeat a bluebottle';const s=SP[k]||BOSS[k];return 'Defeat '+(s?s.name.split(',')[0].split(' (')[0]:k)};
+  const PAL=[['Seafoam mint','#9fe0c8'],['Lilac mist','#c9b6e8'],['Peach coral','#ffb59a'],['Buttercup cream','#f8e7a1'],['Sky periwinkle','#a9bff2'],['Sage leaf','#b5cf9a'],['Blush rose','#f3b6c4'],['Lavender dusk','#a99ad0'],['Apricot sun','#ffc678'],['Glacier aqua','#9ed8e6'],['Sand ochre','#dcc08a'],['Soft slate','#9aa8b4']];
+  let have=LS.get('pd-traits1',null);
+  function save(){LS.set('pd-traits1',have)}
+  function grant(keys,quiet){const got=[];for(const k of keys){const list=FROM[k];if(!list)continue;for(const t of list)if(!have[t]){have[t]=Date.now();got.push(t)}}if(got.length){save();if(!quiet)dnaToast(got)}return got}
+  if(!have||typeof have!=='object'){have={};for(const t of STARTER)have[t]=1;const ck=LS.get('pd-cards1',{})||{};grant(Object.keys(ck).concat(Object.values(ck).map(v=>v&&v.b).filter(Boolean)),true);if(LS.get('pd-miles1',{}).hydra)grant(['hydra'],true);save()}
+  for(const t of STARTER)have[t]=have[t]||1;
+  /* corner toast, only for brand-new traits */
+  const mk=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+  document.body.appendChild(mk('<div id="dnaToast" class="panel" role="status" aria-live="polite"><span class="lbl">DNA harvested</span><b id="dnaTxt"></b></div>'));
+  let dnaT=0;function dnaToast(list){$('dnaTxt').textContent=list.map(t=>TRAITS[t].name).join(' + ');const el=$('dnaToast');el.classList.add('on');clearTimeout(dnaT);dnaT=setTimeout(()=>el.classList.remove('on'),3200)}
+  {const o=cardKill;cardKill=function(kind,boss){try{grant([kind,boss].filter(Boolean))}catch(e){}return o.apply(this,arguments)}}
+  {const o=saveMiles;saveMiles=function(){try{if(miles.hydra&&!have.polyp)grant(['hydra'])}catch(e){}return o.apply(this,arguments)}}
+  /* blueprints */
+  const DEF={name:'',shape:'coccus',app:'flag1',atk:'dart',skill:'',pas:'',mem:'#9fe0c8',acc:'#a99ad0'};
+  let bp=Object.assign({},DEF,LS.get('pd-bp-cur',{}));let slots=LS.get('pd-builds1',[null,null,null]);if(!Array.isArray(slots))slots=[null,null,null];
+  const valid=(t,cat)=>!t||(TRAITS[t]&&TRAITS[t].cat===cat&&have[t]);
+  function fix(){for(const [k,c] of [['shape','shape'],['app','app'],['atk','atk'],['skill','skill'],['pas','pas']])if(!valid(bp[k],c))bp[k]=c==='shape'?'coccus':c==='app'?'flag1':c==='atk'?'dart':'';if(!bp.name)bp.name=randomName()}
+  /* procedural body from a blueprint */
+  function body(c,g,b){const sh=b.shape,body=(geo,s)=>bodyOf(c,geo,s);c.mat=toonU(b.mem);c.mat.color.offsetHSL(0,0.18,-0.1);/* pastel swatches read as white under toon light without a nudge */
+    if(sh==='comma'){g.add(body(GEO.comma))}
+    else if(sh==='spindle'||sh==='frustule'||sh==='slipper'){const k={spindle:'euglena',frustule:'diatomC',slipper:'paramecium'}[sh];const cc={kind:k};const gg=buildSpecies(cc);if(cc.hpWrap)gg.remove(cc.hpWrap);cc.mat.dispose();gg.traverse(m=>{if(m.material===cc.mat)m.material=c.mat});g.add(gg);c.cilia=cc.cilia||null;c.flag=cc.flag||null}
+    else if(sh==='amoeboid')amoebaBody(c,g,'#8a7a62');
+    else if(sh==='sphere')genBody(c,g,'colony');
+    else if(sh==='polyp'){g.add(body(new THREE.CylinderGeometry(0.72,0.82,0.5,22),1.07));const hyp=withOut(new THREE.ConeGeometry(0.3,0.4,10).translate(0,0.4,0),toon('#d99a78'),1.1);g.add(hyp)}
+    else genBody(c,g,sh==='filament'?'filament':sh==='cluster'?'cluster':sh==='rod'?'rod':'coccus');
+    const a=b.app;
+    if(a==='flag1'&&!c.flag)addFlag(c,g,-1.0,0,0,0.9);
+    if(a==='periflag')for(let k=0;k<6;k++){const x=-0.7+k*0.28,sd=k%2?1:-1;addFlag(c,g,x,sd*0.5,sd*0.6,0.55)}
+    if(a==='eyespot')addDecal(g,GEO.dot,'#e5272d',0.7,0.62,0.15,1.8,1.8);
+    if(a==='cilia'&&!c.cilia)addCilia(c,g,26,1.1,0.95);
+    if(a==='tentacles')for(let k=0;k<7;k++){const ang=k/7*Math.PI*2,t=withOut(new THREE.CylinderGeometry(0.05,0.11,1.5,6).rotateZ(Math.PI/2).translate(0.75,0,0),c.mat,1.15);t.position.set(Math.cos(ang)*0.6,0.1,Math.sin(ang)*0.6);t.rotation.y=-ang;g.add(t)}
+    /* accent: every decal, flagellum and organelle takes the accent colour */
+    const acc=new THREE.Color(b.acc),mats=new Map();g.traverse(m=>{if(!m.isMesh&&!m.isInstancedMesh)return;const mt=m.material;if(!mt||mt===c.mat||mt===OUT||mt.side===THREE.BackSide||!mt.color)return;if(!mats.has(mt)){const n=mt.clone();n.color.lerp(acc,0.75);mats.set(mt,n)}m.material=mats.get(mt)})}
+  function stageFor(b){return (TRAITS[b.shape]||{}).st||0}
+  function partsFor(b){const st=stageFor(b),q={stator:3,flagella:1};if(st>=1)q.stage1=1;if(st>=2)q.stage2=1;if(st>=3)q.stage3=1;
+    if(b.app==='periflag'){q.flagella=4;q.stator=6}if(b.app==='eyespot')q.chemo=1;if(b.app==='cilia')q.cilia=1;
+    if(b.atk==='toxin')q.toxin=1;else q.t6ss=1;
+    if(b.skill==='engulf')q.cup=1;if(b.skill==='suction')q.bp_cil=1;if(b.skill==='orbs')q.bp_vol=1;if(b.skill==='cnido')q.cnido=1;
+    if(b.pas==='photo')q.chloro=1;if(b.pas==='silica')q.wall=1;return q}
+  /* free-play state */
+  const F={on:false,rule:'survival',bp:null,tunCd:0,tentT:0};
+  const RULES={survival:['Free-Play survival','Normal pond, and a new boss rises every time you beat one.'],peaceful:['Peaceful pond','Nothing can hurt you. Explore, hunt and harvest DNA.'],rush:['Boss rush','The boss comes out right away, and again after each win.']};
+  {const o=buildPlayer;buildPlayer=function(c){if(!F.on||!F.bp||c.kind!=='player')return o.apply(this,arguments);const g=new THREE.Group();
+    Object.assign(c,{flag:null,cilia:null,pili:null,sheath:null,arms:null,whip:null,whips:null,spinner:null,org:null,tent:null,bell:null,eyes:null,tubes:null,siph:null,fin:null,ftent:null,bands:null,cEyes:null,wobble:null});
+    body(c,g,F.bp);if(c.parts.cilia||c.parts.bp_cil){const v=new THREE.Mesh(GEO.ring,softMat(0x1f9e8f,0.35));scene.add(v);c.vortex=v}hpBar(c,g);c.hpWrap.visible=false;return g}}
+  {const o=saveGame;saveGame=function(){if(!F.on)return o.apply(this,arguments)}}
+  {const o=openGate;openGate=function(){if(F.on)return;return o.apply(this,arguments)}}
+  {const o=showLevelDone;showLevelDone=function(){if(F.on){toast('Free play stays in this habitat. A new boss will rise.',2.5);return}return o.apply(this,arguments)}}
+  {const o=bossDefeated;bossDefeated=function(b){const r=o.apply(this,arguments);if(F.on&&!S.sub){setTimeout(()=>{if(!F.on)return;S.bossSpawned=false;S.levelDone=0;S.food=F.rule==='rush'?LV().goal*loopMul()*GOALX:0;S.pondT=999;if(gate&&gate.open)try{gate.open=false}catch(e){}},F.rule==='rush'?2500:6000)}return r}}
+  {const o=damage;damage=function(t,amt,att){if(F.on&&t===player){if(F.rule==='peaceful')return;if(isOcean()&&stageOf(player)<5)amt*=0.1;const b=F.bp;if(b.pas==='chain')amt*=0.8;if(b.pas==='tun'&&F.tunCd<=0&&player.hp-amt<35&&!S.dead){F.tunCd=20;S.iframe=Math.max(S.iframe,2);floatText(player.x,player.z,'tun!',true);return}}return o.apply(this,arguments)}}
+  function tick(p,dt){if(!F.on||!F.bp)return;const b=F.bp;F.tunCd-=dt;
+    if(b.atk==='t6burst')S.fpSpear=1.35;else S.fpSpear=1;
+    if(b.atk==='autospear'&&!SET.af&&!S.dead&&S.cd.spear<=0&&S.pmf>22){SET.af=true;try{autoFire()}finally{SET.af=false}}
+    if(b.app==='tentacles'&&(F.tentT-=dt)<=0){F.tentT=0.4;let n=0;const reach=p.r*2.8+0.6;for(const o of cells){if(n>=3)break;if(o===p||o.ally||o.remote||o.eater||o.dead)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<reach+o.r){n++;damage(o,9*clamp(p.r/Math.max(0.2,o.r),0.6,2.5),p);lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12)}}}
+    if(b.pas==='photo'&&daylight>0.3)p.hp=Math.min(100,p.hp+dt*2*daylight)}
+  function launch(){fix();F.on=true;F.bp=Object.assign({},bp);F.rule=$('bdRule').value||'survival';const hab=+$('bdHab').value||0;
+    $('builderPop').hidden=true;$('start').hidden=true;coop=false;tut.on=false;$('tut').hidden=true;try{if(Daily.on)Daily.state.on=false}catch(e){}
+    level=hab;S.food=0;resetPL();PL.pend=2+Math.min(hab,9);const wasOn=S.started;cName=bp.name;$('cName').textContent=cName;$('cName').hidden=!cName;
+    const st=stageFor(bp),b=[30,120,220,400][st]+hab*15;startLevel(1000+Math.floor(Math.random()*900000),partsFor(bp),b,60+hab*10);
+    if(F.rule==='rush'){S.food=LV().goal*loopMul()*GOALX;S.pondT=999}
+    if(!wasOn){beginPlay();showBrief()}else{showBrief()}
+    $('brNum').textContent='Free play · '+RULES[F.rule][0];$('brGoal').textContent=RULES[F.rule][1]+' Your story save is not touched.'}
+  /* ----- UI ----- */
+  const CATS=[['shape','Body shape'],['app','Appendage'],['atk','Primary attack'],['skill','Active skill'],['pas','Passive trait']];
+  document.body.appendChild(mk(`<div id="builderPop" class="overlay" hidden><div class="card bldcard" role="dialog" aria-label="Organism Builder">
+    <div class="evohead"><h2>Organism Builder</h2><span class="lbl" id="bdCount"></span><button class="ghost" id="bdClose">Close</button></div>
+    <div class="bldgrid"><div class="bldleft"><canvas id="bdPrev" width="320" height="320" aria-label="Your custom organism, drag to spin"></canvas>
+      <div class="bdname"><input id="bdName" maxlength="25" aria-label="Name"><button class="ghost" id="bdRand" title="Random name">🎲</button></div>
+      <div class="lbl">Membrane colour</div><div class="sw" id="bdMem"></div><div class="lbl">Accent / organelles / flagella</div><div class="sw" id="bdAcc"></div></div>
+    <div class="bldright"><div id="bdPick"></div>
+      <div class="lbl">Blueprints</div><div class="bdslots" id="bdSlots"></div>
+      <div class="bdlaunch"><label><span class="lbl">Habitat</span><select id="bdHab"></select></label><label><span class="lbl">Rules</span><select id="bdRule">${Object.keys(RULES).map(k=>`<option value="${k}">${RULES[k][0]}</option>`).join('')}</select></label></div>
+      <p class="note" id="bdNote"></p>
+      <div class="seedrow big"><button id="bdGo">Dive in</button><button class="ghost" id="bdExport">Export specimen card</button></div></div></div></div></div>`));
+  OVS.splice(OVS.indexOf('start'),0,'builderPop');
+  $('dailyBtn').insertAdjacentHTML('afterend','<button id="builderBtn" title="Build your own organism from DNA you have harvested">Organism Builder</button>');
+  const st=document.createElement('style');st.textContent=`#dnaToast{position:fixed;top:calc(158px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;gap:1px;padding:7px 12px;max-width:260px;z-index:4;transform:translateX(130%);transition:transform .35s ease;pointer-events:none}#dnaToast.on{transform:none}#dnaToast b{font-family:var(--f-display);font-size:14px}
+  .bldcard{max-width:900px;width:min(900px,96vw);max-height:calc(100% - 16px);overflow-y:auto;gap:8px}.bldgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}.bldgrid>*{min-width:0}
+  #bdPrev{width:100%;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#e9f7f4,#bfe0dc);touch-action:none;display:block}
+  .bdname{display:flex;gap:6px;margin:6px 0}.bdname input{flex:1;min-width:0;font:600 15px var(--f-display);padding:8px 10px;border:2px solid var(--line);border-radius:10px;min-height:44px}.bdname button{min-width:48px;min-height:44px}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin:3px 0 6px}.sw button{min-height:44px;min-width:0;padding:0;border:2px solid var(--line);border-radius:9px}.sw button.sel{outline:3px solid var(--coral);outline-offset:1px}
+  .bdcat{margin-bottom:6px}.bdcat .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}.bdcat .chips button{min-height:44px;font-size:12.5px;padding:4px 9px;text-align:left;line-height:1.15}.bdcat .chips button.sel{background:var(--teal);color:#fff}.bdcat .chips button.locked{opacity:.5;border-style:dashed}.bdcat .chips small{display:block;font-size:10px;opacity:.85}
+  .bdslots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:3px 0 6px}.bdslots div{display:grid;gap:3px;border:1.5px solid rgba(34,52,60,.3);border-radius:10px;padding:5px;font-size:12px;background:#fff}.bdslots button{min-height:40px;font-size:12px;padding:3px}
+  .bdlaunch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bdlaunch label{display:grid;gap:2px;min-width:0}.bdlaunch select{width:100%;min-width:0;min-height:44px;font:600 13px var(--f-body);border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff}
+  @media (max-width:700px),(max-height:460px){.bldgrid{grid-template-columns:minmax(0,190px) minmax(0,1fr)}.bldcard h2{font-size:20px}}@media (max-width:520px){.bldgrid{grid-template-columns:1fr}#bdPrev{max-width:220px;margin:0 auto}}`;document.head.appendChild(st);
+  const cnt=()=>Object.keys(TRAITS).filter(t=>have[t]).length;
+  function render(){fix();$('bdCount').textContent=cnt()+' / '+Object.keys(TRAITS).length+' traits';$('bdName').value=bp.name;
+    $('bdMem').innerHTML=PAL.map(([n,c])=>`<button data-mem="${c}" title="${n}" aria-label="${n}" style="background:${c}" class="${bp.mem===c?'sel':''}"></button>`).join('');
+    $('bdAcc').innerHTML=PAL.map(([n,c])=>`<button data-acc="${c}" title="${n}" aria-label="${n}" style="background:${c}" class="${bp.acc===c?'sel':''}"></button>`).join('');
+    $('bdPick').innerHTML=CATS.map(([cat,label])=>{const ts=Object.keys(TRAITS).filter(t=>TRAITS[t].cat===cat);const none=cat==='skill'||cat==='pas'?`<button data-t="" data-c="${cat}" class="ghost${!bp[cat]?' sel':''}">None</button>`:'';
+      return `<div class="bdcat"><span class="lbl">${label}</span><div class="chips">${none}${ts.map(t=>{const T=TRAITS[t],ok=!!have[t];return `<button class="ghost${bp[cat]===t?' sel':''}${ok?'':' locked'}" data-t="${t}" data-c="${cat}" title="${ok?(T.fx||''):hintTxt(t)}">${ok?'':'🔒 '}${T.name}${ok?'':`<small>${hintTxt(t)}</small>`}</button>`}).join('')}</div></div>`}).join('');
+    $('bdSlots').innerHTML=slots.map((s,i)=>`<div><b>${s?esc(s.name):'Empty slot '+(i+1)}</b><button class="ghost" data-save="${i}">Save here</button><button class="ghost" data-load="${i}" ${s?'':'disabled'}>Load</button></div>`).join('');
+    const sv=LS.get('pd-save1',null),reach=sv?sv.level||0:0;
+    $('bdHab').innerHTML=LEVELS.map((L,i)=>i<PONDS+OCEANS?`<option value="${i}" ${i===(+$('bdHab').value||0)?'selected':''}>${i<PONDS?'Pond '+(i+1):'Ocean '+(i-PONDS+1)}: ${esc(L.name)}${i>2&&i>reach?' (not reached in story yet)':''}</option>`:'').join('');
+    const T=k=>bp[k]?TRAITS[bp[k]].name:'none';$('bdNote').textContent=`${bp.name}: a ${stName(partsFor(bp)).toLowerCase()} with ${T('app').toLowerCase()}, ${T('atk').toLowerCase()}, skill ${T('skill').toLowerCase()} and passive ${T('pas').toLowerCase()}. `+(RULES[$('bdRule').value]||RULES.survival)[1];
+    LS.set('pd-bp-cur',bp);prev()}
+  $('builderPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mem){bp.mem=b.dataset.mem;render()}else if(b.dataset.acc){bp.acc=b.dataset.acc;render()}
+    else if(b.dataset.c!==undefined&&b.dataset.t!==undefined){const t=b.dataset.t;if(t&&!have[t]){toast(hintTxt(t)+' to unlock '+TRAITS[t].name,2.2);return}bp[b.dataset.c]=t;render()}
+    else if(b.dataset.save!==undefined){slots[+b.dataset.save]=Object.assign({},bp);LS.set('pd-builds1',slots);render();toast('Blueprint saved',1.4)}
+    else if(b.dataset.load!==undefined){const s=slots[+b.dataset.load];if(s){bp=Object.assign({},DEF,s);render()}}});
+  $('bdName').addEventListener('input',e=>{bp.name=String(e.target.value).replace(/[\u0000-\u001f]/g,'').slice(0,25);LS.set('pd-bp-cur',bp)});
+  $('bdRand').addEventListener('click',()=>{bp.name=randomName();render()});$('bdRule').addEventListener('change',render);
+  $('bdClose').addEventListener('click',()=>open(false));$('builderBtn').addEventListener('click',()=>open(true));$('bdGo').addEventListener('click',launch);$('bdExport').addEventListener('click',exportCard);
+  addEventListener('keydown',e=>{if($('builderPop').hidden)return;const k=(e.key||'').toLowerCase();if(k==='escape'){open(false);e.stopImmediatePropagation()}else if(e.target.tagName!=='INPUT'&&k!=='enter'&&k!==' '&&k!=='tab'&&!k.startsWith('arrow'))e.stopImmediatePropagation()},true);
+  function open(on){$('builderPop').hidden=!on;syncPause();if(on){render();setTimeout(()=>{$('bdGo').focus({preventScroll:true});document.querySelector('.bldcard').scrollTop=0},50)}else stopPrev()}
+  /* live preview on the shared field-card renderer (no new WebGL context) */
+  const PV={raf:0,g:null,yaw:0.6,pitch:0.55,drag:null};
+  {const cv=$('bdPrev');cv.addEventListener('pointerdown',e=>{PV.drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});cv.addEventListener('pointermove',e=>{if(!PV.drag)return;PV.yaw+=(e.clientX-PV.drag.x)*0.012;PV.pitch=clamp(PV.pitch+(e.clientY-PV.drag.y)*0.01,-1.2,1.4);PV.drag={x:e.clientX,y:e.clientY}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,()=>{PV.drag=null}))}
+  function model(b){const c={kind:'bp',parts:{},r:1};const g=new THREE.Group();body(c,g,b);g.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));piv.userData.c=c;return piv}
+  function dispose(g){if(!g)return;g.traverse(m=>{if(m.geometry&&m.geometry!==GEO.dot&&!Object.values(GEO).includes(m.geometry))m.geometry.dispose()});const c=g.userData.c;if(c&&c.mat)c.mat.dispose()}
+  function stopPrev(){cancelAnimationFrame(PV.raf);if(PV.g&&typeof KC!=='undefined'&&KC){KC.sc.remove(PV.g);dispose(PV.g)}PV.g=null}
+  function prev(){stopPrev();try{kcInit();if(KC.g)kcClear();PV.g=model(bp);KC.sc.add(PV.g);const cv=$('bdPrev'),ctx=cv.getContext('2d');KC.r.setPixelRatio(1);KC.r.setSize(cv.width,cv.height,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();
+    let last=performance.now();const loop=now=>{if(!PV.g||$('builderPop').hidden)return;const dts=Math.min(0.05,(now-last)/1000);last=now;if(!PV.drag)PV.yaw+=dts*0.7;PV.g.rotation.set(PV.pitch,PV.yaw,0);KC.r.render(KC.sc,KC.cam);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(KC.r.domElement,0,0,cv.width,cv.height);PV.raf=requestAnimationFrame(loop)};PV.raf=requestAnimationFrame(loop)}catch(e){console.warn('builder preview',e)}}
+  /* specimen card export: reuses the specimen card sheet (save / share / print as PDF) */
+  function exportCard(){fix();stopPrev();let pic;try{kcInit();const g=model(bp);g.rotation.set(0.75,0.5,0);KC.sc.add(g);const r=KC.r,size=640;r.setPixelRatio(1);r.setSize(size,size,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();r.render(KC.sc,KC.cam);pic=document.createElement('canvas');pic.width=pic.height=size;pic.getContext('2d').drawImage(r.domElement,0,0);KC.sc.remove(g);dispose(g)}catch(e){console.warn(e);toast('Could not draw the card on this device',2);prev();return}
+    const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fbf6e8';x.fillRect(0,0,W,H);x.strokeStyle='#22343c';x.lineWidth=10;x.strokeRect(30,30,W-60,H-60);
+    x.fillStyle=bp.mem;x.globalAlpha=0.35;x.beginPath();x.arc(W/2,520,380,0,7);x.fill();x.globalAlpha=1;x.drawImage(pic,W/2-400,120,800,800);
+    x.fillStyle='#22343c';x.textAlign='center';x.font='700 76px Fredoka, Trebuchet MS, sans-serif';x.fillText(bp.name,W/2,1000);x.font='600 34px Nunito Sans, sans-serif';x.fillStyle='#1f9e8f';x.fillText('Custom organism · Grocel Organism Builder',W/2,1050);
+    x.textAlign='left';x.fillStyle='#22343c';x.font='600 32px Nunito Sans, sans-serif';const rows=CATS.map(([k,l])=>[l,bp[k]?TRAITS[bp[k]].name:'None']);rows.forEach(([l,v],i)=>{x.fillStyle='#5f7680';x.fillText(l,110,1120+i*42);x.fillStyle='#22343c';x.fillText(v,450,1120+i*42)});
+    x.fillStyle=bp.mem;x.fillRect(W-230,1110,60,60);x.fillStyle=bp.acc;x.fillRect(W-160,1110,60,60);x.strokeRect(W-230,1110,60,60);x.strokeRect(W-160,1110,60,60);
+    cv.toBlob(b=>{shareBlob=b;if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(b);$('builderPop').hidden=true;shFrom='builderPop';$('shareCard').hidden=false;$('shImg').src=shareURL;$('shMsg').textContent='';
+      const C=window.Capacitor,nat=C&&C.isNativePlatform&&C.isNativePlatform();$('shShare').hidden=!(nat||(navigator.canShare&&navigator.canShare({files:[new File([b],'grocel-'+bp.name+'.png',{type:'image/png'})]})));$('shSave').hidden=!!nat;$('shPrint').hidden=!!nat||typeof window.print!=='function';syncPause()},'image/png')}
+  {const o=openShare;openShare=function(on){const r=o.apply(this,arguments);if(!on&&!$('builderPop').hidden)prev();return r}}
+  return {get on(){return F.on},F,TRAITS,FROM,get have(){return have},grant,open,launch,partsFor,get bp(){return bp},set bp(v){bp=Object.assign({},DEF,v)},tick,render}})();
 camera.position.set(player.x,20,player.z+10);
 requestAnimationFrame(frame);
-window.__game={VJ,TT,forkPick,sealMsg,abilSlots:()=>abilSlots().map(A=>A.id),buyId:id=>buy(PARTS.find(P=>P.id===id)),Daily,levelRoster,levelPct,get trophies(){return trophies},TROPHIES,cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
+window.__game={BLD,VJ,TT,forkPick,sealMsg,abilSlots:()=>abilSlots().map(A=>A.id),buyId:id=>buy(PARTS.find(P=>P.id===id)),Daily,levelRoster,levelPct,get trophies(){return trophies},TROPHIES,cardKill,showCard,get cardsKilled(){return cardsKilled},DIFF,aim,fireSpear,doDodge,beginPlay,get pondI(){return pondI()},S,cells,get player(){return player},get level(){return level},grow:n=>grow(player,n),setDay:v=>{dayClock=v*DAY_LEN},setQuality,get quality(){return quality},Water,Music,
   get creekPh(){return creekPh},rebuild:()=>{rebuildPlayer();renderAbil();renderEvo()},get WORLD(){return WORLD},get remains(){return remains},launch,makeCell,PL,pickLvl,gainXP,get gate(){return gate},openGate,Net,goLevel:n=>{level=n;startLevel(seed+level*101,null,10,8)},goSub,get siphon(){return siphon},get P2(){return P2},projCount:()=>projectiles.length,dmg:(o,a,att)=>damage(o,a,att),setCoop:v=>{coop=v},get PUFF(){return PUFF},get syms(){return syms},SP,spawnNPC,getRemains:()=>remains,hurtBoss:v=>{if(S.boss)damage(S.boss,v/S.boss.armor,player)},charge:()=>{for(const k in S.charge)S.charge[k]=100},FP,foodCount,dietOf,ENVL,o2Now,tut,TUT,saveGame,tipQ,get tipsSeen(){return tipsSeen},showBrief,closeBrief,openPause,openSettings,stageOf:()=>stageOf(player),eat:()=>eatSmall(player),get evoTab(){return evoTab},canBuyId:id=>{const P=PARTS.find(P=>P.id===id);return [canBuy(P),P.req&&P.req(player),P.cost(0)]}};
 })();
 </script>
