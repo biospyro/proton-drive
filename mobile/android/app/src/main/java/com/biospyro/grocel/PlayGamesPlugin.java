@@ -8,7 +8,6 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.gms.games.PlayGames;
-import com.google.android.gms.games.PlayGamesSdk;
 import com.google.android.gms.games.leaderboard.LeaderboardVariant;
 
 /**
@@ -27,14 +26,8 @@ public class PlayGamesPlugin extends Plugin {
 
     @Override
     public void load() {
-        String appId = getContext().getString(R.string.app_id).trim();
-        if (appId.isEmpty()) return;
-        try {
-            PlayGamesSdk.initialize(getContext());
-            ready = true;
-        } catch (Exception e) {
-            ready = false;
-        }
+        // GrocelApp starts Play Games when the process starts; this only covers the case where that did not run.
+        ready = GrocelApp.playGamesReady || GrocelApp.initPlayGames((android.app.Application) getContext().getApplicationContext());
     }
 
     private String boardId() {

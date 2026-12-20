@@ -39,6 +39,9 @@ dependencies {
     implementation project(':capacitor-android')
     // Google Play Games: trophies (achievements) and the daily challenge leaderboard (PlayGamesPlugin.java).
     implementation "com.google.android.gms:play-services-games-v2:20.1.2"
+    // Google Play Billing: the one-time $2.99 "Unlock Full Game" purchase (BillingPlugin.java). Adds the BILLING permission.
+    // Version 8: Play stopped accepting new apps and updates built with Billing 7 after Nov 1, 2026.
+    implementation "com.android.billingclient:billing:8.3.0"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

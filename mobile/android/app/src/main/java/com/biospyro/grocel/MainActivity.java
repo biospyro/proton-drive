@@ -14,6 +14,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Local plugin: Google Play Games achievements and daily leaderboard (off until res/values/games-ids.xml is filled in).
         registerPlugin(PlayGamesPlugin.class);
+        // Local plugin: Google Play Billing for the one-time "Unlock Full Game" purchase (grocel_full_unlock).
+        registerPlugin(BillingPlugin.class);
         super.onCreate(savedInstanceState);
         // Keep the screen on while playing, and hide the status and navigation bars (swipe from an edge to show them).
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

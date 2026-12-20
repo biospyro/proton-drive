@@ -109,6 +109,22 @@ If you already did the achievements setup above, skip steps 1, 2 and 5 below.
 
 Commit `games-ids.xml` and the next build has the leaderboard. Leaving `leaderboard_daily` empty hides the leaderboard; leaving `app_id` empty keeps Play Games switched off entirely, so the app never asks players to sign in.
 
+## Full-game unlock ($2.99, Google Play Billing)
+
+The Android app is free to try: Ponds 1 and 2 (bosses, substratum, Forks 1 and 2, Field Guide cards, saves and their trophies) are free.
+Pond 3 and later, Ocean New Game+, the Organism Builder and the Daily Challenge need one non-consumable in-app product.
+The web and desktop builds are never gated.
+
+- Play Console > Monetize with Play > Products > One-time products: product id `grocel_full_unlock`, $2.99, active.
+- `BillingPlugin.java` (Play Billing Library 8) gives the game `queryProduct`, `purchase` and `restorePurchases`. A purchase is
+  acknowledged as soon as Play reports it PURCHASED (Play refunds unacknowledged purchases after 3 days), and every
+  `restorePurchases` acknowledges anything still unacknowledged.
+- The game caches the unlock in localStorage `pd-unlock1` so it works offline, and asks Play again on every launch and resume.
+  If Play answers "not owned" (a refund) the cache is cleared; if Play can't be reached the cache is kept.
+- Settings has "Restore purchase", and so does the unlock window.
+- Testing: add tester accounts under Play Console > Setup > License testing so they can buy with Google's test card for $0.
+  In a browser, `index.html?demo=1` turns the gate on with a pretend store (`?demo=1&owned=1` pretends the account owns it).
+
 ## Notes
 
 - three.js is bundled, so the game runs offline. The Google fonts load when online and fall back to system fonts offline.
