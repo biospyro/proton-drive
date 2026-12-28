@@ -37,39 +37,26 @@ body{background:#7fd3d6;color:var(--ink);font-family:var(--f-body);font-size:14p
 #warp{position:fixed;top:calc(140px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:14px;background:var(--paper-solid);border:2px solid var(--line);font-family:var(--f-display);font-weight:700;font-size:calc(17px*var(--ui,1));pointer-events:none;text-align:center;z-index:4}
 #nightv{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(4,10,30,0) 22%,rgba(4,10,30,.55) 62%,rgba(2,6,20,.9) 100%)}
 .panel{position:fixed;background:var(--paper);border:2px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 rgba(34,52,60,.85)}
-#stats{top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));padding:6px 9px;width:168px;display:grid;gap:3px;max-height:calc(100% - 170px);overflow-y:auto;border-radius:11px}
+
 .mrow{display:grid;grid-template-columns:30px 1fr 26px;gap:5px;align-items:center;font-family:var(--f-data);font-size:10.5px}.mrow .lbl{font-size:9.5px;letter-spacing:.04em}.mrow span:last-child{text-align:right}.mrow .bar{height:7px}
 .bar.thin{height:4px;border-width:1px}
-#idRow{grid-template-columns:30px 1fr 32px}#idbar i{background:var(--sky);transition:width .5s}#idRow.full #idbar i{background:#e2b129}#idRow.pulse #idbar{animation:idp .8s}
-@keyframes idp{0%{box-shadow:0 0 0 0 rgba(90,169,230,.9)}100%{box-shadow:0 0 0 8px rgba(90,169,230,0)}}
 .cmp{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;font-family:var(--f-data);font-size:11px}.cmp .bar{height:8px}.cmp .bar i{background:var(--sky)}.cmp.full .bar i{background:#e2b129}
 .gitem.troph{grid-template-columns:auto 1fr;gap:10px;align-items:start}.gitem.troph>div{display:grid;gap:3px}.gitem.troph .cup svg{width:30px;height:30px}
 #p2hud{top:calc(64px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));padding:6px 9px;width:168px;display:grid;gap:3px;border-radius:11px}
+/* the only gauges in play: two see-through bars along the top */
+#bars{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));right:calc(24px + 200px*var(--ui,1) + env(safe-area-inset-right,0px));display:flex;gap:10px;pointer-events:none;z-index:2}
+.vbar{position:relative;flex:1 1 0;min-width:0;max-width:280px;height:calc(22px*var(--ui,1));box-sizing:border-box;border-radius:999px;overflow:hidden;background:rgba(12,34,44,.32);border:1.5px solid rgba(255,255,255,.6)}
+.vbar i{position:absolute;left:0;top:0;bottom:0;width:100%;transition:width .15s}#hpbar i{background:rgba(82,184,74,.68)}#pmfbar i{background:rgba(24,158,178,.68)}
+.vbar span{position:relative;height:100%;display:flex;justify-content:space-between;align-items:center;padding:0 10px;color:#fff;font:700 calc(12.5px*var(--ui,1))/1 var(--f-body);text-shadow:0 1px 2px rgba(12,34,44,.95),0 0 3px rgba(12,34,44,.7)}
+#hpbar.low i{background:rgba(226,70,58,.8)}#hpbar.low{animation:lowhp 1s ease-in-out infinite}@keyframes lowhp{50%{border-color:#ff7f6e;box-shadow:0 0 0 3px rgba(255,90,70,.45)}}
 #splitLine{position:fixed;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--line);pointer-events:none}
-#stage{font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--coral);line-height:1.1;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
-#cName{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .namerow input{width:220px;font-size:15px}
-#stage small{font-size:11px;color:var(--dim);font-family:var(--f-body);font-weight:700}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-family:var(--f-data);font-size:11px;font-variant-numeric:tabular-nums}
 .row b{font-weight:700}
 .lbl{color:var(--dim);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--f-body);font-weight:700}
 .bar{height:8px;border-radius:5px;background:rgba(34,52,60,.12);overflow:hidden;border:1.5px solid var(--line)}
 .bar i{display:block;height:100%;width:50%}
-#hpbar i{background:var(--leaf)}
-#pmfbar i{background:var(--teal)}
 .sec{border-top:2px dashed rgba(34,52,60,.2);padding-top:6px;display:grid;gap:5px}
-#motor{display:flex;gap:10px;align-items:center}
-#motorc{width:56px;height:56px;flex:none}
-#motortxt{font-family:var(--f-data);font-size:11px;line-height:1.5;color:var(--dim)}
-#motortxt b{color:var(--coral)}
-.chg{display:grid;grid-template-columns:16px 1fr;gap:5px;align-items:center;font-size:10.5px}
-.chg kbd{font-family:var(--f-data);font-size:10.5px;border:1.5px solid var(--line);border-radius:4px;text-align:center;background:#fff}
-.chg.full kbd{background:var(--sun)}
-.chg .bar{height:6px}
-.chg .bar i{background:var(--berry)}
-#clock{top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 12px;display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:14px;white-space:nowrap}
-#clockc{width:28px;height:28px}
-#boss{top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:6px 12px;width:min(360px,calc(100% - 32px));display:grid;gap:4px}
 #evo{top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;padding:6px}
 #evoBtn{position:relative;font-size:15px;padding:8px 14px}#evoBtn kbd{font-size:11px;opacity:.7;margin-left:4px}
 .evocard{gap:10px}.branchcard{max-width:760px;gap:8px}.clado{width:100%;height:auto}.clado .br{fill:none;stroke:var(--ink);stroke-width:3}.clado .node{fill:var(--ink)}.clado .nl{font:600 12px var(--f-body);fill:var(--dim)}.clado .you{font:700 13px var(--f-body);fill:var(--teal)}.clado .leaf{cursor:pointer}.clado .leaf rect{fill:var(--paper-solid);stroke:var(--ink);stroke-width:2}.clado .leaf.sel rect,.clado .leaf:hover rect,.clado .leaf:focus rect{fill:#ffe7b0}.clado text{text-anchor:middle}.clado .leaf .cn{font:700 14px var(--f-display);fill:var(--coral)}.clado .leaf .tg{font:600 12px var(--f-body);fill:var(--ink)}.clado .leaf .sc{font:italic 11px var(--f-body);fill:var(--dim)}.clado text.nl,.clado text.you{text-anchor:start}.steps{margin:4px 0 0;padding-left:20px;font-size:13px;display:grid;gap:6px}.steps li.done b{color:var(--teal)}.steps span{color:var(--dim)}.evohead{display:flex;align-items:center;gap:12px}.evohead h2{font-family:var(--f-display);font-size:24px;margin:0;color:var(--coral);flex:1}
@@ -133,13 +120,9 @@ html.pad button:focus,html.pad input:focus{outline:4px solid var(--teal);outline
 .note{font-size:12px;color:var(--dim)}
 @media (max-width:820px){
   #evolist{grid-template-columns:1fr}
-  #stats{width:176px;padding:8px 10px;gap:4px;max-height:45%}
-  #motor{display:none}
   #mini{display:none}
-  #clock{top:auto;bottom:calc(130px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));transform:none}
   #abil{left:max(8px,env(safe-area-inset-left,0px));transform:none;max-width:calc(100% - 100px);justify-content:flex-start}
   .slot{width:50px;height:48px}
-  #boss{top:auto;bottom:calc(180px + env(safe-area-inset-bottom,0px))}
   #evtBan{top:auto;bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 }
 .panel,.card{zoom:var(--ui,1)}
@@ -149,7 +132,6 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 #tut{bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 32px));padding:9px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4;border-color:var(--teal);box-shadow:3px 3px 0 var(--teal)}
 #tut b.step{font-family:var(--f-display);color:var(--teal);white-space:nowrap}#tut span{flex:1}#tut kbd{font-family:var(--f-data);font-size:11px;border:1.5px solid var(--line);border-radius:4px;padding:0 4px;background:#fff}
 .wtest{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:12.5px}.wtest .bar{height:9px}.wtest .bar i{background:var(--sky)}.wtest .w{font-family:var(--f-data);font-size:11px;color:var(--dim)}
-.envrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--f-data);font-size:9px;color:var(--dim);text-align:center}.envrow .bar{height:5px;border-width:1px;margin-top:1px}.envrow .bar i{background:var(--sky)}.envrow .lowo i{background:var(--coral)}
 .pausecard{max-width:380px;text-align:center}.menu{display:grid;gap:8px}.menu button{font-size:14px;padding:8px}
 .setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap}.setrow input[type=range]{width:180px;accent-color:var(--teal)}.setrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}.seg{display:flex;gap:4px}
 #scale{bottom:calc(52px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));padding:4px 8px;font-family:var(--f-data);font-size:10.5px;display:grid;gap:2px;justify-items:end}
@@ -158,7 +140,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 .glist{display:grid;gap:8px}.gitem{border:1.5px solid rgba(34,52,60,.25);border-radius:10px;padding:8px 10px;background:#fff;font-size:13px;line-height:1.45;display:grid;gap:3px}.gitem b{font-family:var(--f-display);font-weight:600;font-size:14px}.gitem .m{font-family:var(--f-data);font-size:11px;color:var(--dim)}.gitem.locked{opacity:.5}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 :root.cb{--leaf:#3f8fe0;--berry:#e69f00;--coral:#d55e00}
-@media (max-width:820px){#tut{bottom:auto;top:calc(186px + env(safe-area-inset-top,0px))}#evo{gap:4px;padding:4px}#evo button{padding:5px 7px;font-size:11.5px}#evoBtn{font-size:13px!important}#evoBtn kbd{display:none}}
+@media (max-width:820px){#tut{bottom:auto;top:calc(80px + env(safe-area-inset-top,0px))}#evo{gap:4px;padding:4px}#evo button{padding:5px 7px;font-size:11.5px}#evoBtn{font-size:13px!important}#evoBtn kbd{display:none}}
 .kcard{max-width:860px;gap:10px}.kchead{display:flex;justify-content:space-between;align-items:center;gap:10px}.kchead .lbl{font-family:var(--f-display);font-weight:600;color:var(--coral);font-size:15px}
 .kcgrid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:start}
 .kcpics{display:grid;gap:10px}.kcmodel{position:relative;aspect-ratio:1/1;border:2px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,#e9f7f4,#bfe0dc);overflow:hidden}
@@ -192,14 +174,11 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 @media (max-width:640px){#dailyHud{top:auto;bottom:calc(230px + env(safe-area-inset-bottom,0px))}}
 
 /* QA 2026-12-13: touch screens get touch prompts and 48 dp in-game buttons; short landscape screens (phones, foldable cover, tabletop) get a compact HUD. */
-body.touch .slot .k,body.touch #evoBtn kbd,body.touch #qzOpts kbd,body.touch .chg kbd,body.touch .overlay kbd{display:none}
+body.touch .slot .k,body.touch #evoBtn kbd,body.touch #qzOpts kbd,body.touch .overlay kbd{display:none}
 @media (pointer:coarse){#evo button,#sound{min-height:48px;min-width:48px}.overlay button{min-height:44px}#kcClose{min-width:64px}}
 @media (pointer:coarse){#scale{bottom:calc(66px + env(safe-area-inset-bottom,0px))}#tutSkip{min-height:44px;min-width:56px}#p2hud{top:calc(78px + env(safe-area-inset-top,0px))}}
-body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,body:has(#evtBan:not([hidden])) #toast{top:calc(150px + env(safe-area-inset-top,0px))}
-@media (max-width:820px) and (orientation:portrait){#tut{top:calc(214px + env(safe-area-inset-top,0px))}}
-@media (max-height:420px){
-  #envRow,#motor{display:none}#stats{max-height:calc(100% - 20px)}
-}
+body:has(#dailyHud:not([hidden])) #toast,body:has(#evtBan:not([hidden])) #toast{top:calc(150px + env(safe-area-inset-top,0px))}
+@media (max-width:820px) and (orientation:portrait){#tut{top:calc(84px + env(safe-area-inset-top,0px))}}
 @media (max-height:420px),(max-width:820px) and (max-height:560px) and (orientation:landscape){
   #tut{top:auto!important;bottom:calc(118px + env(safe-area-inset-bottom,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none;width:min(360px,calc(100% - 300px));font-size:12.5px;padding:7px 10px}
 }
@@ -218,7 +197,6 @@ body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,bo
 @media (max-width:760px),(max-height:460px){.treewrap{grid-template-columns:minmax(0,1fr) 190px}#evoPrev{max-width:120px}.evocard .evohead h2{font-size:20px}#evoPrev{max-width:90px}.evocard{gap:6px}}
 @media (max-width:560px){.treewrap{grid-template-columns:1fr}#treeSide{grid-template-columns:100px 1fr}#evoPrev{max-width:100px}}
 .finds{display:grid;gap:4px}.find{display:grid;justify-items:center;gap:3px;padding:5px;font-size:11px;line-height:1.15}.find img{object-fit:cover;border-radius:8px;border:1.5px solid var(--line)}
-#afBtn.on{background:var(--teal);color:#fff}
 .edge{position:fixed;pointer-events:none;opacity:0;z-index:3}.edge.on{animation:edgef .45s ease-out}
 #edge-l{left:0;top:0;bottom:0;width:60px;background:linear-gradient(90deg,rgba(255,70,50,.55),transparent)}#edge-r{right:0;top:0;bottom:0;width:60px;background:linear-gradient(270deg,rgba(255,70,50,.55),transparent)}
 #edge-t{top:0;left:0;right:0;height:50px;background:linear-gradient(180deg,rgba(255,70,50,.55),transparent)}#edge-b{bottom:0;left:0;right:0;height:50px;background:linear-gradient(0deg,rgba(255,70,50,.55),transparent)}
@@ -227,7 +205,7 @@ body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,bo
 @media (max-height:420px){#pause .pausecard{max-width:540px}#pause .pausecard .menu{grid-template-columns:repeat(3,1fr)}#pause .pausecard .menu #pShare,#pause .pausecard .menu .danger{grid-column:auto}#pause .pausecard h1{display:none}}
 .tnode.g-weapons{border-left:6px solid #e2603f}.tnode.g-defence{border-left:6px solid #d7a22a}.tnode.g-organelles{border-left:6px solid #5fae4a}.tnode.g-motility{border-left:6px solid #3aa8d8}.tnode.g-sensory{border-left:6px solid #2a9d8f}.tnode.g-polyp{border-left:6px solid #9a6ad0}
 #treeSvg .esym{font:600 10.5px var(--f-body);fill:#5d7040}#treeSvg .clade{font:700 11px var(--f-data);fill:var(--teal);letter-spacing:.03em}
-#evoPrev{cursor:grab}#bossHint{display:block;font:600 11.5px/1.25 var(--f-body);color:var(--teal);margin-top:3px}
+#evoPrev{cursor:grab}
 .edgeArrow{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;z-index:3;display:grid;place-items:center;font-size:24px;filter:drop-shadow(0 2px 0 rgba(34,52,60,.8))}
 #perkStrip{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}#perkStrip span{font:600 11px var(--f-body);padding:3px 8px;border-radius:999px;border:1.5px solid var(--line);background:#fff7d6}#perkStrip:empty{display:none}
 .tolbox{width:100%;min-width:0;box-sizing:border-box;overflow:auto;max-height:min(58vh,560px);border:1.5px solid rgba(34,52,60,.3);border-radius:12px;background:rgba(255,255,255,.4)}.tolin{display:inline-block}#gBody{min-width:0;max-width:100%}#codex .evohead{min-width:0}#gCount{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (max-width:900px){#gSpec .t{display:none}}#gSpec{min-width:48px;min-height:44px}
@@ -237,7 +215,7 @@ body:has(#dailyHud:not([hidden])) #toast,body:has(#boss:not([hidden])) #toast,bo
 .pausecard .menu{grid-template-columns:1fr 1fr}.pausecard .menu #pResume,.pausecard .menu #pShare{grid-column:1/-1}.pausecard .menu .danger{grid-column:1/-1;color:#a8432f}
 @media (max-height:420px){
   .card{padding:12px 16px;gap:8px;max-height:calc(100% - 16px)}.overlay{padding-top:8px;padding-bottom:8px}
-  .card h1{font-size:24px!important;margin:0}.pausecard .note{display:none}
+  .card h1{font-size:24px!important;margin:0}.pausecard .note:not(.ver){display:none}
   .startcard>p:first-of-type{display:none}.startcard h1{font-size:30px!important}.wordmark svg{width:200px}
   .kcgrid{grid-template-columns:200px 1fr!important;gap:12px}.kcphoto img{aspect-ratio:3/2}
 }
@@ -252,20 +230,18 @@ body.vpad #tpad{display:block}
 body.tc-stick #tpad .tk{opacity:.35}
 body.vpad #abil{left:auto;right:max(10px,env(safe-area-inset-right,0px));transform:none;flex-wrap:nowrap;justify-content:flex-end;max-width:none;padding:5px;gap:5px}
 body.vpad #abil .slot{width:54px;height:50px}
-body.touch #charges{display:none!important}
 body.vpad #mini{display:block!important;left:auto;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:3px}body.vpad #minic{width:76px;height:76px;border-radius:7px}
 body.vpad #scale{bottom:calc(166px + env(safe-area-inset-bottom,0px))}
 @media (orientation:portrait){body.vpad #scale{bottom:calc(232px + env(safe-area-inset-bottom,0px))}}body.vpad:has(#tut:not([hidden])) #scale{display:none}
-@media (max-width:560px){body.vpad #clock{max-width:calc(100% - 120px - env(safe-area-inset-right,0px));box-sizing:border-box}}
 @media (max-height:360px){body.vpad #minic{width:64px;height:64px}}
 @media (max-width:400px){body.vpad:has(#dailyHud:not([hidden])) #scale{display:none}}
-@media (max-width:820px) and (max-height:560px){body.vpad #boss,body.vpad #evtBan{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:calc(100% - 400px);min-width:0}body.vpad #evtBan{white-space:normal;text-align:center}}
+@media (max-width:820px) and (max-height:560px){body.vpad #evtBan{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;width:calc(100% - 400px);min-width:0}body.vpad #evtBan{white-space:normal;text-align:center}}
 @media (max-height:420px),(max-width:820px) and (max-height:560px) and (orientation:landscape){body.vpad #tut{bottom:calc(162px + env(safe-area-inset-bottom,0px))}}
 /* Round 5 polish: touch HUD stacking. #boss/#evtBan sit below the 48 dp #evo row, #toast below #boss, no overlap with #tpad, #mini or the corner notes */
-@media (min-width:821px){body.vpad #boss,body.vpad #evtBan{top:calc(78px + env(safe-area-inset-top,0px))}body.vpad #clock{left:calc(184px + env(safe-area-inset-left,0px));transform:none}}
-@media (max-width:820px) and (max-height:560px){body.vpad #boss,body.vpad #evtBan{top:calc(72px + env(safe-area-inset-top,0px));left:calc(192px + env(safe-area-inset-left,0px));transform:none;width:min(300px,calc(100% - 388px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}}
+@media (min-width:821px){body.vpad #evtBan{top:calc(78px + env(safe-area-inset-top,0px))}}
+@media (max-width:820px) and (max-height:560px){body.vpad #evtBan{top:calc(72px + env(safe-area-inset-top,0px));left:calc(192px + env(safe-area-inset-left,0px));transform:none;width:min(300px,calc(100% - 388px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}}
 @media (max-width:420px) and (orientation:portrait){body.vpad #codexBtn{display:none}}
-@media (max-width:820px) and (orientation:portrait){body.vpad #toast,body.vpad:has(#boss:not([hidden])) #toast,body.vpad:has(#dailyHud:not([hidden])) #toast,body.vpad:has(#evtBan:not([hidden])) #toast{top:calc(242px + env(safe-area-inset-top,0px))}}
+@media (max-width:820px) and (orientation:portrait){body.vpad #toast,body.vpad:has(#dailyHud:not([hidden])) #toast,body.vpad:has(#evtBan:not([hidden])) #toast{top:calc(242px + env(safe-area-inset-top,0px))}}
 @media (max-width:400px){body.vpad #abil{padding:4px;gap:3px}body.vpad #abil .slot{width:48px;height:48px}}
 .tnode.sealed{opacity:.55;border-style:dashed;background:repeating-linear-gradient(135deg,#eef0ee 0 6px,#dde3e0 6px 12px);color:var(--dim);text-decoration:line-through}
 /* Approachable pass 2026-12-27: nothing here stops the game. Level-ups, evolution picks and pond names are see-through bands; news goes to the corner log. */
@@ -286,7 +262,6 @@ body.picking #bigpop{top:66%}
 .lvcard.completes{box-shadow:0 0 0 3px #ffd25a}
 .gitem{align-content:start}
 .nti{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
-#ntRow{grid-template-columns:30px 1fr 46px;cursor:pointer}#ntRow .nti{width:20px;height:20px}#ntbar i{background:var(--sun);transition:width .3s}#ntRow span:last-child{white-space:nowrap;font-weight:700}
 #log{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:3;display:grid;gap:5px;justify-items:end;width:230px;pointer-events:none;zoom:var(--ui,1)}
 .logline{display:block;text-align:left;font:600 12px/1.3 var(--f-body);color:#fff;background:rgba(12,34,44,.62);border:0;border-left:4px solid var(--sun);border-radius:8px;box-shadow:none;padding:5px 9px;max-width:100%;overflow-wrap:break-word;animation:logon .25s ease-out;transition:opacity .45s}
 .logline b{display:block;font:600 13px/1.2 var(--f-display);color:#ffe9a8}.logline.off{opacity:0}button.logline{pointer-events:auto;cursor:pointer}button.logline:hover{background:rgba(12,34,44,.85)}.logline .lgi{float:left;margin:1px 7px 0 0}
@@ -296,7 +271,6 @@ body.coop #log{top:calc(150px + env(safe-area-inset-top,0px))}
 .flav{font-style:italic;color:#2b6f78;font-weight:700}
 #wordPop{z-index:9}.libcard{max-width:940px;width:100%;height:calc(100% - 24px);box-sizing:border-box;grid-template-rows:auto auto auto minmax(0,1fr);gap:8px;overflow:hidden}#libList{overflow-y:auto}#libFind{font:600 16px var(--f-body);padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box}.wordcard{max-width:420px;gap:8px}.wordcard h1{font-size:30px;color:#1766c2}#wdSay{font-family:var(--f-data);color:var(--dim)}
 .slot.fresh{animation:fresh .7s ease-in-out 6}@keyframes fresh{50%{background:var(--sun);transform:scale(1.12)}}
-#boss{width:auto;max-width:min(360px,calc(100% - 32px));padding:5px 12px;text-align:center}#boss #bossHint{margin:0;font-size:13px}
 /* one dark backdrop at a time: a menu opened from the pause menu replaces it on screen */
 body:has(#settings:not([hidden])) #pause,body:has(#keysPop:not([hidden])) #pause,body:has(#codex:not([hidden])) #pause,body:has(#killCard:not([hidden])) #codex{visibility:hidden}
 /* Perks window: one fixed size, so nothing moves when you tap around the tree */
@@ -314,12 +288,13 @@ body:has(#settings:not([hidden])) #pause,body:has(#keysPop:not([hidden])) #pause
 #shLens{align-self:center;justify-self:center;width:min(100%,70vh);aspect-ratio:1;border-radius:50%;border:8px solid var(--line);box-sizing:border-box;background:radial-gradient(circle at 40% 35%,#e3f6f1,#a9d9d4)}
 #shBody{overflow-y:auto;display:grid;gap:16px;align-content:start;padding-right:6px}.shname h1{font-size:2.6em;overflow-wrap:anywhere}#shBody section{display:grid;gap:6px;border-top:2px solid var(--line);padding-top:10px}#shBody h2 small{color:var(--dim)}
 .shgenes{list-style:none;margin:0;padding:0;display:grid;gap:7px}.shgenes li{display:grid;grid-template-columns:18px auto 1fr;gap:0 8px;align-items:center}.shgenes li i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}.shgenes small{grid-column:2/-1;color:var(--dim)}.shgenes span{color:var(--teal);font-weight:700}
+.shstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 16px}.shstats>div{display:grid;gap:2px;align-content:start}.shstats small{color:var(--dim)}.shstats b{font:600 1.2em/1.15 var(--f-display)}.shstats .nti{margin-right:.25em}.shstats .bar i{background:var(--teal)}
 .shperks{display:flex;flex-wrap:wrap;gap:6px}.shperks span{border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;background:#fff7d6;font-weight:600}
 #shImg{grid-column:1/-1;width:100%;height:100%;min-height:0;object-fit:contain}#shareCard .menu{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#shareCard .menu .note{flex:1;min-width:0}#shareCard .menu button{min-height:44px}
 /* species found, at the end of a pond: they wrap, so every name stays on screen */
 .frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}.find{min-width:0;max-width:none;align-content:start;overflow-wrap:anywhere;hyphens:auto}.find img{width:100%;height:auto;aspect-ratio:4/3}
-@media (max-width:1000px){#lvlPop{padding-left:200px;padding-right:200px}#log{width:200px}}
-@media (max-height:460px){body:has(#log>:nth-child(2)) #scale{visibility:hidden}#lvlPop{top:calc(62px + env(safe-area-inset-top,0px));padding:5px 206px 7px 190px;gap:4px}#lvlTitle{font-size:19px}#lvlCards{gap:6px}.lvcard{padding:5px 8px;font-size:11.5px;line-height:1.2;gap:2px}.lvcard b{font-size:14px;padding-right:0}#log{width:186px;top:calc(78px + env(safe-area-inset-top,0px))}#log .logline:nth-last-child(n+3){display:none}#bigpop{top:38%}#bigpop b{font-size:30px}.sheet>.card{font-size:15px}#shLens{width:min(100%,62vh)}}
+@media (max-width:1000px){#lvlPop{padding-left:14px;padding-right:14px}#log{width:200px}}
+@media (max-height:460px){body:has(#log>:nth-child(2)) #scale{visibility:hidden}#lvlPop{top:calc(62px + env(safe-area-inset-top,0px));padding:5px 14px 7px;gap:4px}#lvlTitle{font-size:19px}#lvlCards{gap:6px}.lvcard{padding:5px 8px;font-size:11.5px;line-height:1.2;gap:2px}.lvcard b{font-size:14px;padding-right:0}#log{width:186px;top:calc(78px + env(safe-area-inset-top,0px))}#log .logline:nth-last-child(n+3){display:none}#bigpop{top:38%}#bigpop b{font-size:30px}.sheet>.card{font-size:15px}#shLens{width:min(100%,62vh)}}
 @media (max-width:760px),(max-height:460px){.evocard{height:calc(100% - 12px)}}
 @media (max-height:460px){.evobar{margin:-50px 190px 0 96px}}
 @media (max-width:640px) and (orientation:portrait){
@@ -329,12 +304,33 @@ body:has(#settings:not([hidden])) #pause,body:has(#keysPop:not([hidden])) #pause
   #shareCard>.card{grid-template-columns:1fr;grid-template-rows:30vh minmax(0,1fr) auto}#shLens{width:auto;height:100%}}
 body.touch .lvcard kbd{display:none}
 body.picking #dailyHud{visibility:hidden}
-@media (max-height:460px),(max-width:640px){#ntRow .nti{width:16px;height:16px}#stats{gap:3px;padding:6px 9px}}
-@media (max-height:460px){body.picking #clock{visibility:hidden}}
 @media (max-height:350px){#log .logline:nth-last-child(n+2){display:none}}
-@media (max-height:460px) and (max-width:720px){#lvlPop{padding-right:12px}body.picking #log{visibility:hidden}}
-@media (min-width:761px) and (max-width:1000px){#lvlPop{padding-right:222px}}
-@media (max-width:380px) and (orientation:portrait){#stats{width:150px}}
+@media (max-height:460px),(min-width:641px) and (max-width:1000px){body.picking #log{visibility:hidden}}
+/* Clear view 2026-12-28: no frames around the buttons, nothing in the top left but the two bars, and the middle of the screen stays open */
+#evo,#abil,body.vpad #abil{background:none;border:0;box-shadow:none;padding:0}#evo .ghost,#abil .slot{background:rgba(255,255,255,.8)}#abil .slot.on{background:var(--sun)}#abil .slot.ready{background:#ffe1ec}
+#scale{background:rgba(12,34,44,.32);border:0;box-shadow:none;color:#fff;text-shadow:0 1px 2px rgba(12,34,44,.95)}#scaleBar{border-color:#fff}#scaleSub{color:#fff}#mini{opacity:.88;box-shadow:none}
+body.vpad #codexBtn{display:none}
+#evtBan,body.vpad #evtBan{top:calc(46px + env(safe-area-inset-top,0px));bottom:auto}
+body:has(#dailyHud:not([hidden])) #evtBan{top:calc(88px + env(safe-area-inset-top,0px))}
+@media (min-width:641px){#dailyHud{top:calc(46px + env(safe-area-inset-top,0px))}}
+@media (max-width:820px) and (orientation:portrait),(max-width:640px){#bars{flex-direction:column;gap:5px}.vbar{flex:none;width:100%}#evtBan,body.vpad #evtBan{top:calc(74px + env(safe-area-inset-top,0px))}}
+/* short landscape phones: tutorial line under the bars, size label beside the pad, so both sides stay free */
+@media (max-height:460px),(max-width:820px) and (max-height:560px) and (orientation:landscape){
+  body.vpad #tut{top:calc(44px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:max(14px,env(safe-area-inset-left,0px));right:auto;transform:none;width:min(430px,calc(100% - 240px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+  body.vpad #evtBan{left:max(14px,env(safe-area-inset-left,0px));transform:none;width:auto;max-width:calc(100% - 240px)}}
+@media (orientation:landscape){body.vpad #scale{bottom:max(10px,env(safe-area-inset-bottom,0px));right:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 106px);display:flex;gap:7px;align-items:center;border-radius:999px}body.vpad:has(#tut:not([hidden])) #scale{display:flex}}
+/* boss name and health along the bottom, out of the way of your own bars */
+#boss{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(620px,calc(100% - 340px));pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(12,34,44,.95),0 0 6px rgba(12,34,44,.7);display:grid;gap:3px}
+#bossName{font:600 calc(17px*var(--ui,1))/1.1 var(--f-display)}#bossHint{font:700 calc(13px*var(--ui,1))/1.2 var(--f-body);color:#ffe27a}#bossHint:empty{display:none}
+#bossBar{position:relative;height:calc(11px*var(--ui,1));border-radius:3px;overflow:hidden;background:rgba(12,20,26,.55);border:1.5px solid rgba(255,255,255,.55)}#bossBar i{position:absolute;left:0;top:0;bottom:0;width:100%}#bossFill{background:rgba(196,32,44,.9)}#bossLag{background:rgba(255,206,92,.85);transition:width .9s ease-out .35s}
+body.vpad #boss{bottom:max(14px,env(safe-area-inset-bottom,0px))}body.vpad:has(#boss:not([hidden])) #scale{display:none}
+@media (orientation:landscape) and (max-width:1000px){body.vpad #boss{left:calc(max(14px,env(safe-area-inset-left,0px)) + 108px);right:calc(max(10px,env(safe-area-inset-right,0px)) + 180px);width:auto;transform:none}}
+@media (max-width:820px) and (orientation:portrait){#boss,body.vpad #boss{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));width:calc(100% - 28px)}body:has(#boss:not([hidden])) #log{top:calc(140px + env(safe-area-inset-top,0px))}body:has(#boss:not([hidden])) #evtBan{top:calc(140px + env(safe-area-inset-top,0px))}}
+#evoBtn{background:linear-gradient(90deg,rgba(255,194,61,.95) var(--evo,0%),rgba(255,240,205,.85) var(--evo,0%))}
+.lvcard.save{background:rgba(236,232,220,.8)}#growBtn{justify-self:start;font-size:14px;min-height:44px;padding:8px 14px;display:flex;gap:6px;align-items:center}#evoNext{flex:1;min-width:0;text-align:right;font-weight:700;color:#8a5200;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}
+@media (max-height:560px){#evoPrev{max-width:96px}}@media (max-height:460px),(max-width:600px){#evoNext{display:none}}.evohead{min-width:0}.evocard{grid-template-columns:minmax(0,1fr)}
+@media (max-width:820px) and (orientation:portrait){body.vpad #toast{top:calc(330px + env(safe-area-inset-top,0px))!important}}
+@media (max-width:760px) and (orientation:landscape){#toast{max-width:calc(100vw - 420px)}}
 </style>
 </head><body>
 
@@ -342,30 +338,16 @@ body.picking #dailyHud{visibility:hidden}
 <div id="vignette"></div>
 <div id="nightv"></div><div id="bigpop"><b></b><span></span></div><div id="warp" hidden></div><div id="flash"></div>
 
-<div id="stats" class="panel" aria-live="polite">
-  <div id="cName" title="Your creature"></div>
-  <div id="stage"><span id="stageName">Bacterium</span><small id="lvlName">Pond 1</small></div>
-  <div class="row"><b id="sLvl">Lv 1</b><span id="sBio">10 fg</span></div>
-  <div class="bar thin" title="Experience to next level"><i id="lvlFill" style="width:0%;background:var(--coral)"></i></div>
-  <div class="mrow" title="Membrane health"><span class="lbl">HP</span><div class="bar" id="hpbar"><i></i></div><span id="sHp">100</span></div>
-  <div class="mrow" id="pmfRow" title="Energy"><span class="lbl" id="pmfLbl">PMF</span><div class="bar" id="pmfbar"><i></i></div><span id="sPmf">100</span></div>
-  <div class="mrow" id="ntRow" data-word="nucleotide" role="button" title="Nucleotides (nt): the letters of DNA. Fill the bar to evolve. Tap to read more."><span id="ntIc"></span><div class="bar" id="ntbar"><i></i></div><span id="sNt">0 nt</span></div>
-  <div class="mrow" id="idRow" title="Species identified in this level"><span class="lbl">ID</span><div class="bar" id="idbar"><i></i></div><span id="sId">0%</span></div>
-  <div class="envrow" id="envRow" title="Water test for this pond: light, oxygen, dissolved carbon, nitrogen and phosphorus"><div>☀<div class="bar"><i id="ev0"></i></div></div><div>O₂<div class="bar" id="evO"><i id="ev1"></i></div></div><div>C<div class="bar"><i id="ev2"></i></div></div><div>N<div class="bar"><i id="ev3"></i></div></div><div>P<div class="bar"><i id="ev4"></i></div></div></div>
-  <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats" style="white-space:nowrap">Move 0 · Atk 0 · Def 0</span></div>
-  <div id="motor" hidden><canvas id="motorc" width="112" height="112"></canvas><div id="motortxt"><b id="sRpm"></b><span id="sDir"></span><span id="sStat"></span></div></div>
-  <div class="sec" id="charges" hidden><div id="chgList" style="display:grid;gap:3px"></div></div>
-</div>
+<div id="bars" aria-label="Your health and energy"><div class="vbar" id="hpbar"><i></i><span><b>HP</b><b id="sHp">100</b></span></div><div class="vbar" id="pmfbar"><i></i><span><b>Energy</b><b id="sPmf">100</b></span></div></div>
 <div id="p2hud" class="panel" hidden><div class="row"><b style="color:#3f8fe0;font-family:var(--f-display)">Player 2</b><span id="p2State"></span></div><div class="mrow"><span class="lbl">HP</span><div class="bar" id="p2hp"><i style="background:var(--leaf)"></i></div><span id="p2hpT">100</span></div></div>
 <div id="splitLine" hidden></div>
 
-<div id="clock" class="panel"><canvas id="clockc" width="56" height="56"></canvas><span id="clockTxt">Morning</span></div>
-<div id="boss" class="panel" hidden><small id="bossHint"></small></div>
+<div id="boss" hidden><small id="bossHint"></small><b id="bossName"></b><div id="bossBar" role="meter" aria-label="Boss health"><i id="bossLag"></i><i id="bossFill"></i></div></div>
 
-<div id="evo" class="panel"><button id="evoBtn" title="See your perks (V)">Perks <kbd>V</kbd></button><button class="ghost" id="codexBtn" title="Field Guide (C)" hidden>Guide</button><button class="ghost" id="afBtn" title="Attack the nearest creature automatically">Auto</button><button class="ghost" id="keysBtn" title="Menu (Esc)">☰ Menu</button></div>
+<div id="evo" class="panel"><button id="evoBtn" title="See your perks (V)">Perks <kbd>V</kbd></button><button class="ghost" id="codexBtn" title="Field Guide (C)" hidden>Guide</button><button class="ghost" id="keysBtn" title="Menu (Esc)">☰ Menu</button></div>
 <div id="lvlPop" role="group" aria-label="Pick an upgrade" hidden><div class="bt"><b id="lvlTitle"></b><span id="lvlSub"></span></div><div id="lvlCards"></div></div>
 <div id="evoPop" class="overlay" hidden><div class="card evocard" role="dialog" aria-label="Perks">
-  <div class="evohead"><h2>Perks</h2><b id="evoNt" class="word" data-word="nucleotide" role="button" tabindex="0"></b><button class="ghost" id="cladoBtn" hidden>Cladogram</button><button class="ghost" id="evoClose" title="Close (V or Esc)">Close</button></div>
+  <div class="evohead"><h2>Perks</h2><span id="evoNext"></span><b id="evoNt" class="word" data-word="nucleotide" role="button" tabindex="0"></b><button class="ghost" id="cladoBtn" hidden>Cladogram</button><button class="ghost" id="evoClose" title="Close (V or Esc)">Close</button></div>
   <div class="evobar"><div id="evoTabs" role="tablist"></div><div class="tzoom"><button class="ghost" id="tzOut" aria-label="Zoom out">−</button><button class="ghost" id="tzIn" aria-label="Zoom in">+</button></div></div>
   <div class="treewrap"><div id="treeBox"><div id="treeIn"><svg id="treeSvg"></svg><div id="evolist"></div></div></div>
   <aside id="treeSide"><canvas id="evoPrev" width="320" height="320" aria-label="Your organism"></canvas><div id="treeDet"></div></aside></div>
@@ -396,6 +378,7 @@ body.picking #dailyHud{visibility:hidden}
       <div class="seedrow"><span class="lbl">Graphics</span><button class="ghost sel" data-q="auto">Auto</button><button class="ghost" data-q="2">High</button><button class="ghost" data-q="1">Medium</button><button class="ghost" data-q="0">Low</button></div>
       <div class="seedrow"><label for="seed" class="lbl">Seed</label><input id="seed" inputmode="numeric"><button class="ghost" id="regen">New pond layout</button></div>
     </details>
+    <p class="note ver"></p>
   </div>
 </div>
 
@@ -405,13 +388,12 @@ body.picking #dailyHud{visibility:hidden}
 <div id="pause" class="overlay" hidden><div class="card pausecard" role="dialog" aria-label="Paused"><h1 style="font-size:30px">Paused</h1>
   <div class="menu"><button id="pResume">Resume</button><button class="ghost" id="pGuide">Field Guide</button><button class="ghost" id="pKeys">Controls</button><button class="ghost" id="pSet">Settings</button><button id="sound" class="ghost" title="Music (M)">♪ Music on</button><button class="ghost danger" id="pQuit">Quit to title</button></div>
   <div id="perkStrip" aria-label="Your build"></div>
-  <p class="note">The game saves when you enter a pond and when a boss appears. Quitting takes you back to that point.</p></div></div>
+  <p class="note">The game saves when you enter a pond and when a boss appears. Quitting takes you back to that point.</p><p class="note ver"></p></div></div>
 <div id="settings" class="overlay" hidden><div class="card" role="dialog" aria-label="Settings" style="max-width:480px"><h1 style="font-size:28px">Settings</h1>
   <label class="setrow"><span>Music volume</span><input type="range" id="setMusic" min="0" max="100"></label>
   <label class="setrow"><span>Sound effects</span><input type="range" id="setSfx" min="0" max="100"></label>
   <div class="setrow"><span>Text and panel size</span><div class="seg"><button class="ghost" data-ui="0.85">Small</button><button class="ghost" data-ui="1">Normal</button><button class="ghost" data-ui="1.15">Large</button><button class="ghost" data-ui="1.3">Huge</button></div></div>
   <div class="setrow"><span>Haptics</span><div class="seg"><button class="ghost" data-hap="1">On</button><button class="ghost" data-hap="0">Off</button></div></div>
-  <div class="setrow"><span>Auto</span><div class="seg"><button class="ghost" data-af="0">Off</button><button class="ghost" data-af="1" title="Attack the nearest creature automatically">On</button></div></div>
   <div class="setrow"><span>Movement keys</span><div class="seg"><button class="ghost" data-mv="screen" title="W always moves up the screen">Screen: W is up</button><button class="ghost" data-mv="ship" title="W swims forward, A and D turn your cell, S backs up">Ship: W is forward</button></div></div>
   <p class="note" style="margin:-4px 0 4px">Ship mode steers like a boat: W swims where your cell faces, A and D turn it, S backs up. Controllers always use the stick direction.</p>
   <div class="setrow" id="tcRow"><span>Touch pad</span><div class="seg"><button class="ghost" data-tc="dpad" title="Snaps to 8 directions">D-Pad</button><button class="ghost" data-tc="stick" title="Analog, any angle">Stick</button></div></div>
@@ -423,7 +405,7 @@ body.picking #dailyHud{visibility:hidden}
   <button id="setClose">Done</button></div></div>
 
 <div id="keysPop" class="overlay" hidden><div class="card" role="dialog" aria-label="Controls">
-  <h1 style="font-size:28px">Controls</h1><p class="sub">Click a button, then press the key you want. Esc cancels. Controller buttons are fixed: left stick move, right stick aim, RB shoot, A dodge, RT sprint, LT tumble, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials (left, up and right pick an upgrade while the cards show), Start perks, Back menu. F11 or Alt+Enter switches full screen (also in Settings, which a controller can reach from the Back menu).</p>
+  <h1 style="font-size:28px">Controls</h1><p class="sub">Click a button, then press the key you want. Esc cancels. Controller buttons are fixed: left stick move, right stick aim, RB shoot where you aim (attacks also fire on their own), A dodge, RT sprint, LT tumble, LB pilus, X toxin, Y engulf, B cnidocytes, d-pad specials (left, up and right pick an upgrade while the cards show), Start perks, Back menu. F11 or Alt+Enter switches full screen (also in Settings, which a controller can reach from the Back menu).</p>
   <div id="keysList" class="klist"></div>
   <div class="seedrow"><button class="ghost" id="keysReset">Reset to defaults</button><button id="keysClose">Done</button></div>
 </div></div>
@@ -847,8 +829,11 @@ const turnToward=(a,b,m)=>a+clamp(angDiff(a,b),-m,m);
 const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let touchUI=!!(window.matchMedia&&matchMedia('(hover: none) and (pointer: coarse)').matches);
+/* Shown on the start screen and in the menu. mobile/prepare.js checks VERSION against mobile/package.json and fills in BUILD, the number Google Play shows. */
+const VERSION='0.9.2',BUILD='';
+document.querySelectorAll('.ver').forEach(e=>e.textContent='Version '+VERSION+' · '+(BUILD?'build '+BUILD:'web'));
 const SET=Object.assign({music:0.8,sfx:0.8,ui:1,cb:false,mv:'screen',tc:'dpad'},LS.get('pd-set1',{}));
-function applySettings(){document.documentElement.style.setProperty('--ui',SET.ui);{const ab=document.getElementById('afBtn');if(ab){ab.classList.toggle('on',!!SET.af);ab.setAttribute('aria-pressed',!!SET.af)}}document.documentElement.classList.toggle('cb',!!SET.cb);try{syncTC()}catch(e){}
+function applySettings(){document.documentElement.style.setProperty('--ui',SET.ui);document.documentElement.classList.toggle('cb',!!SET.cb);try{syncTC()}catch(e){}
   let mu=null;try{mu=Music}catch(e){}if(mu&&mu.ctx){try{musicLevel()}catch(e){Music.master.gain.setTargetAtTime(Music.on?0.55*SET.music:0,Music.ctx.currentTime,0.1)}Music.sfx.gain.value=0.5*SET.sfx}}
 applySettings();
 
@@ -1624,8 +1609,8 @@ const canEngulfCells=c=>c===player?stageOf(player)>=1&&!isSponge(player):c.ally|
 /* ================= kill-based level-ups (Movement / Attack / Defence) ================= */
 const MAXLV=150;
 function p_has_spear(){return player&&player.parts.t6ss}
-const PL={lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{},ev:0/* parts grown since the last new body */};
-function resetPL(){Object.assign(PL,{lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{},anox:0,ev:0})}
+const PL={lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{},ev:0/* parts grown since the last new body */,want:''/* the upgrade the player is saving up for */};
+function resetPL(){Object.assign(PL,{lvl:1,xp:0,mv:0,wp:0,df:0,win:[],adv:{w:0,m:0,d:0},perk:{},pend:0,hist:[],genes:{spd:0,dmg:0,def:0,regen:0,food:0},gk:{},kc:{},anox:0,ev:0,want:''})}
 const geneM=(k,per)=>1+per*((PL.genes&&PL.genes[k])||0);
 const GENEOF={runner:'spd',denitrifier:'regen',swarm:'spd',hunter:'dmg',shooter:'dmg',charger:'dmg',toxic:'dmg',armored:'def',sessile:'def',parasite:'def',filter:'regen',detritivore:'food',nitrifier:'regen',drift:'food'};
 const GENE_OLD={ecoli:'spd',vibrio:'dmg',diph:'dmg',cyano:'food',euglena:'food',diatomC:'def',diatomP:'def',amoeba:'def',paramecium:'spd',didinium:'dmg',cyclops:'dmg'};
@@ -1683,8 +1668,6 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[STATK[k]]++;PL.hist
 const OVS=['wordPop','libPop','killCard','keysPop','settings','codex','pause','branchPop','evoPop','levelDone','start'];/* lvlPop and brief are bands over the running game, so they are not here */
 let audioAway=false,pauseHush=false;
 function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);document.body.classList.toggle('paused',paused&&S.started);const h=S.started&&$('settings').hidden&&(!$('pause').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
-function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
-  const st='Move '+PL.mv+' · Atk '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st){$('sStats').textContent=st;$('sStats').style.fontSize=st.length>25?'8.5px':st.length>21?'9.5px':''}}
 
 /* ================= day / night ================= */
 const DAY_LEN=150;let dayClock=DAY_LEN*0.12,daylight=1,dayCount=1;
@@ -1705,7 +1688,7 @@ const S={nt:0,pmf:100,running:true,started:false,dead:0,pil:null,cd:{pilus:0,spe
 function spawnPlayer(b,parts){let x=WORLD/2,z=WORLD/2;for(let k=0;k<200;k++){const t=openTiles[(rand()*openTiles.length)|0];[x,z]=tileCenterRandom(t);if(!pointInRock(x,z)&&tileAt(x,z)===W)break}player=makeCell('player',x,z,b,parts);player.hp=100;try{TT.on=false;clearOrbs();S.suck=0}catch(e){}}
 const keys={};let ptrSX=innerWidth/2,ptrSY=innerHeight/2,rmb=false,ptrActive=false;const hold={tumble:false,sprint:false};
 const ptr={x:0,z:0};
-const ACTIONS=[['up','Swim up','w'],['down','Swim down','s'],['left','Swim left','a'],['right','Swim right','d'],['spear','Type VI spear (also left-click)','e'],['pilus','Pilus grapple (also right-click)','q'],['toxin','Toxin cloud','f'],['engulf','Engulfing lunge','r'],['cnido','Cnidocyte volley','g'],['dodge','Dodge roll',' '],['sprint','Sprint (hold)','shift'],['tumble','Tumble (hold, bacteria only)','x'],['sp1','Special 1: enzyme burst','1'],['sp2','Special 2: ATP overdrive','2'],['sp3','Special 3: photon flare','3'],['sp4','Special 4: water jet','4'],['evolve','Perks','v'],['codex','Field guide','c'],['music','Music on or off','m'],
+const ACTIONS=[['up','Swim up','w'],['down','Swim down','s'],['left','Swim left','a'],['right','Swim right','d'],['spear','Aim an extra attack (also left-click)','e'],['pilus','Pilus grapple (also right-click)','q'],['toxin','Toxin cloud','f'],['engulf','Engulfing lunge','r'],['cnido','Cnidocyte volley','g'],['dodge','Dodge roll',' '],['sprint','Sprint (hold)','shift'],['tumble','Tumble (hold, bacteria only)','x'],['sp1','Special 1: enzyme burst','1'],['sp2','Special 2: ATP overdrive','2'],['sp3','Special 3: photon flare','3'],['sp4','Special 4: water jet','4'],['evolve','Perks','v'],['codex','Field guide','c'],['music','Music on or off','m'],
   ['p2up','Player 2: swim up','arrowup'],['p2down','Player 2: swim down','arrowdown'],['p2left','Player 2: swim left','arrowleft'],['p2right','Player 2: swim right','arrowright'],['p2spear','Player 2: spear','enter'],['p2dodge','Player 2: dodge','/'],['p2sprint','Player 2: sprint (hold)','.']];
 const BIND={};function resetBinds(){for(const a of ACTIONS)BIND[a[0]]=a[2]}resetBinds();
 try{const v=JSON.parse(localStorage.getItem('pd-bind1')||'null');if(v)for(const a of ACTIONS)if(typeof v[a[0]]==='string')BIND[a[0]]=v[a[0]]}catch(e){}
@@ -1858,8 +1841,9 @@ function shake(a,t){if(RMOT)return;shakeA=Math.max(shakeT>0?shakeA:0,a);shakeT=M
 function hurtFx(att,amt){if(!att||att===player||!Number.isFinite(att.x))return;if(att.boss&&amt>4)shake(0.35,0.3);
   const v=new THREE.Vector3(att.x,0,att.z).project(camera);if(Math.abs(v.x)<1&&Math.abs(v.y)<1)return;
   const side=Math.abs(v.x)>Math.abs(v.y)?(v.x>0?'r':'l'):(v.y>0?'t':'b');const el=$('edge-'+side);if(!el)return;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
-/* Auto: uses the spear (or your form's main weapon) at the nearest creature in range, so touch players can focus on moving. */
-function autoFire(){if(!SET.af||!player||S.dead||paused)return;const p=player,f1=forkPick(1),alt=!canShoot()&&(f1==='toxin'&&p.parts.toxin?'toxin':f1==='pilus'&&p.parts.pilus?'pilus':null);if(!canShoot()&&!alt)return;if(alt?S.cd[alt]>0||S.pmf<30:S.cd.spear>0||S.pmf<22)return;const R=alt==='toxin'?2+p.r*2.2:alt==='pilus'?4+p.r*4.5:10+p.r*2;let best=null,bd=R*R;
+/* Your main attack fires on its own at the nearest creature in range, so you only steer and dodge. It always leaves enough energy for one dodge. */
+const ATK_KEEP=20;
+function autoFire(){if(!player||S.dead||paused)return;const p=player,f1=forkPick(1),alt=!canShoot()&&(f1==='toxin'&&p.parts.toxin?'toxin':f1==='pilus'&&p.parts.pilus?'pilus':null);if(!canShoot()&&!alt)return;const F=alt?null:formAct('spear'),cost=alt==='toxin'?25:alt==='pilus'?8:F?F[2]:10;if(S.cd[alt||'spear']>0||S.pmf<cost+ATK_KEEP)return;const R=alt==='toxin'?2+p.r*2.2:alt==='pilus'?4+p.r*4.5:10+p.r*2;let best=null,bd=R*R;
   for(const o of cells){if(o===p||o.ally||o.remote||o.dead||o.eater)continue;const dx=o.x-p.x,dz=o.z-p.z;let d=dx*dx+dz*dz;if(o.boss)d*=0.5;if(d<bd){bd=d;best=o}}
   if(!best)return;S.autoA=Math.atan2(best.z+(best.vz||0)*0.25-p.z,best.x+(best.vx||0)*0.25-p.x);try{alt==='toxin'?fireToxin():alt==='pilus'?firePilus():fireSpear()}finally{S.autoA=null}}
 function launchWave(att,max,dmg,col,speed=9){if(att===player)Net.fx({k:'w',m:Math.round(max*10)/10,c:col,s:speed});const m=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.8,depthWrite:false}));scene.add(m);waves.push({x:att.x,z:att.z,r:att.r*0.8,max,dmg,owner:att,m,hit:new Set(),speed});Water.drop(att.x,att.z,3+att.r,0.12)}
@@ -1880,7 +1864,7 @@ function damage(o,amt,att){
   if(o.hp>0&&(o.boss?BOSS[o.boss].fl:SP[o.kind]&&SP[o.kind].fl))oceanDefend(o,att);
   if(o.kind==='paramecium'&&att&&att!==o&&o.cool<=0){for(let k=0;k<8;k++)launch(o,k/8*Math.PI*2,{col:'#ffd6e6',dmg:8,speed:12,range:3+o.r,size:0.6});o.cool=2.5}
   if(o.hp<=0)lyse(o,att)}
-function lyse(o,att){if(att===player&&o!==player&&player&&!S.dead&&forkPick(2)==='cup')player.hp=Math.min(100,player.hp+4);/* Apex predatory sustain */if(o.kind==='volvoxd'&&(att===player||(att&&att.ally))&&player&&!S.dead){player.hp=Math.min(100,player.hp+6);S.pmf=Math.min(100,S.pmf+15);floatText(o.x,o.z,'+HP +PMF',true)}if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b*0.08)),0);const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
+function lyse(o,att){if(att===player&&o!==player&&player&&!S.dead&&forkPick(2)==='cup')player.hp=Math.min(100,player.hp+4);/* Apex predatory sustain */if(o.kind==='volvoxd'&&(att===player||(att&&att.ally))&&player&&!S.dead){player.hp=Math.min(100,player.hp+6);S.pmf=Math.min(100,S.pmf+15);floatText(o.x,o.z,'+HP +Energy',true)}if(!o.boss)foodCluster(o.x,o.z,Math.min(14,4+Math.round(o.b*0.08)),0);const n=Math.min(o.boss?60:30,Math.max(3,Math.round(o.b*0.5)));for(let k=0;k<n;k++){const a=rand()*6.28,d=rand()*o.r*1.6;spawnDebris(o.x+Math.cos(a)*d,o.z+Math.sin(a)*d)}
   for(let k=0;k<Math.min(10,n/2);k++)spawnBubble(o.x+(rand()-.5)*o.r*2,o.z+(rand()-.5)*o.r*2,0.6+rand()*0.8);
   if(att===player||(att&&att.ally))cardKill(o.kind,o.boss);
   if(att===player&&S.suck>0&&player.parts.bp_cil&&!S.dead){player.hp=Math.min(100,player.hp+3);floatText(player.x,player.z,'+3 HP',true)}
@@ -1900,7 +1884,7 @@ function dropRemains(x,z,st){const lost=remains;clearRemains();if(lost)toast('Yo
   const g=new THREE.Group();const core=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),new THREE.MeshBasicMaterial({color:'#9ff7ff'}));const ring=new THREE.Mesh(GEO.fatRing,new THREE.MeshBasicMaterial({color:'#e8fbff',transparent:true,opacity:0.7,depthWrite:false}));ring.scale.setScalar(1.3);g.add(core,ring);g.position.set(x,0.8,z);scene.add(g);
   remains={x,z,st,m:g,ring}}
 function updateRemains(t){if(!remains||!player||S.dead)return;remains.m.position.y=0.8+Math.sin(t*3)*0.2;remains.ring.scale.setScalar(1.3+0.25*Math.sin(t*4));
-  if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){const st=remains.st,base=S.snap?S.snap.nt:0;if(st.pl.lvl>=PL.lvl)Object.assign(PL,JSON.parse(JSON.stringify(st.pl)));S.nt=st.nt+Math.max(0,S.nt-base);for(const k in st.parts)player.parts[k]=Math.max(+player.parts[k]||0,+st.parts[k]||0);player.b=Math.max(player.b,st.b);player.r=radiusOf(player.b);rebuildPlayer();renderEvo();renderAbil();renderCharges();floatText(player.x,player.z,'RESTORED',true);toast('You got your remains back: level '+PL.lvl+', '+Math.floor(S.nt)+' nt and every evolution.',3);sfx('evolve');clearRemains()}}
+  if(Math.hypot(player.x-remains.x,player.z-remains.z)<player.r+1){const st=remains.st,base=S.snap?S.snap.nt:0;if(st.pl.lvl>=PL.lvl)Object.assign(PL,JSON.parse(JSON.stringify(st.pl)));S.nt=st.nt+Math.max(0,S.nt-base);for(const k in st.parts)player.parts[k]=Math.max(+player.parts[k]||0,+st.parts[k]||0);player.b=Math.max(player.b,st.b);player.r=radiusOf(player.b);rebuildPlayer();renderEvo();renderAbil();floatText(player.x,player.z,'RESTORED',true);toast('You got your remains back: level '+PL.lvl+', '+Math.floor(S.nt)+' nt and every evolution.',3);sfx('evolve');clearRemains()}}
 function canAct(){return player&&!S.dead&&!S.levelDone}
 function doDodge(){if(!canAct()||S.cd.dodge>0||S.roll>0)return;if(S.pmf<20){toast('Too tired to dodge',0.8);return}{const b=S.boss;if(b&&b.latch>0){b.latch=0;b.stun=2.5;b.crit=2.5;b.cool=4;b.x-=Math.cos(b.la)*2;b.z-=Math.sin(b.la)*2;toast('Shaken off! It is stunned: 2x damage.',2);floatText(b.x,b.z,'STUN',true)}}shake(0.12,0.15);S.pmf-=20*(PL.adv.m>=3?0.6:1);S.rd=0.8*(PL.adv.m>=2?0.5:1);S.cd.dodge=0.75*(PL.adv.m>=2?0.6:1);S.tutDodge=1;S.roll=0.26;S.iframe=0.42+0.12*pk('dmm');if(pk('mww')){S.cd.spear=0;S.cd.pilus=0}if(PL.adv.m>=4)launchWave(player,4+player.r*2,6,'#5ad1ff',16);S.rollA=Math.hypot(ptr.x-player.x,ptr.z-player.z)>0.5?ptrAng():player.a;sfx('lunge')}
 function firePilus(){if(formFire('pilus'))return;const p=player;if(!canAct())return;if(!p.parts.pilus){toast('Evolve a Type IV pilus first');return}if(S.cd.pilus>0||S.pmf<8)return;S.pmf-=8;S.rd=0.8;S.cd.pilus=forkPick(1)==='pilus'?0.75:1.0;
@@ -1908,7 +1892,7 @@ function firePilus(){if(formFire('pilus'))return;const p=player;if(!canAct())ret
   for(const o of cells){if(o===p||o.eater)continue;const ox=o.x-p.x,oz=o.z-p.z,t=ox*dx+oz*dz;if(t<0||t>bt)continue;if(Math.abs(ox*dz-oz*dx)<o.r+0.25){bt=t;best=o}}
   let rockT=null;for(let t=p.r;t<bt;t+=0.4){if(pointInRock(p.x+dx*t,p.z+dz*t)){rockT=t;break}}if(rockT!==null){best=null;bt=rockT;S.anchorT=2.5;if(S.boss)floatText(p.x,p.z,'anchored',true)}
   S.pil={t:0,target:best,tx:p.x+dx*bt,tz:p.z+dz*bt,hit:!!best||rockT!==null,line:makeLine()};sfx('pilus')}
-function fireSpear(){if(formFire('spear'))return;const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7;S.stabAnim=0.25;
+function fireSpear(){if(formFire('spear'))return;const p=player;if(!canAct())return;if(!p.parts.t6ss){toast('Evolve a Type VI spear first');return}if(S.cd.spear>0||S.pmf<10)return;S.pmf-=10;S.rd=0.8;S.cd.spear=0.7*(S.fpRate||1);S.stabAnim=0.25;
   const ang=ptrAng();/* aim is fixed when you fire, so burst shots don't follow the steering finger */
   const shoot=()=>{if(!player||S.dead)return;launch(player,ang,{col:PL.adv.w>=5?'#b6ff5c':'#ff7f5c',dmg:30*clamp(player.r/0.9,0.8,1.5)*(PL.adv.w>=4?1.4:1)*(S.fpSpear||1),size:(1+player.r*0.4)*(PL.adv.w>=4?1.5:1)});const pr=projectiles[projectiles.length-1];if(PL.adv.w>=3)pr.pierce=2+PL.adv.w;if(PL.adv.w>=5)pr.slow=1.5;sfx('spear')};
   const n=ST2.burst();for(let k=0;k<n;k++)setTimeout(shoot,k*90);Water.drop(p.x,p.z,1.2,0.05)}
@@ -1951,7 +1935,7 @@ function spawnBoss(){const L=LV(),p=player;let x=p.x,z=p.z;for(let k=0;k<60;k++)
     S.snap=snapState();S.snap.food=S.food;S.snap.pondT=S.pondT;saveGame(S.snap);log('Checkpoint saved')}bigPop('BOSS FIGHT!',BOSS[L.boss].name,2.6,'#ff8f7a');tipLater('boss');sfx('die');Water.drop(x,z,8,0.3)}
 /* Never let a boss checkpoint leave the player with no way to deal damage. */
 function weaponGuard(){const p=player;if(!p||isOcean()||!S.boss||stageOf(p)>0||p.parts.t6ss||p.parts.toxin||p.parts.pilus)return;const c=PARTS.find(P=>P.id==='t6ss').cost(0);if(S.nt<c)S.nt=c}
-function bossDefeated(o){teleHide();miles.bosses=(miles.bosses||0)+1;if(!S.sub&&level===PONDS-1)miles.pond10=1;saveMiles();toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;if(S.sub){S.subBeaten=true;gainXP(6);{const g=LEVELS[LI()].goal*loopMul()*GOALX;S.surfFood=(S.surfFood||0)+0.35*g;if(PL.lvl+PL.pend<MAXLV)PL.pend++;const first=!PL.anox;PL.anox=1;log('Substratum cleared','+1 level-up.'+(first?' You also adapted to low oxygen.':''))}setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
+function bossDefeated(o){$('boss').hidden=true;teleHide();miles.bosses=(miles.bosses||0)+1;if(!S.sub&&level===PONDS-1)miles.pond10=1;saveMiles();toast('You beat '+BOSS[o.boss].name.split(',')[0]+'!',3);sfx('evolve');S.nt+=S.sub?50:80;if(S.sub){S.subBeaten=true;gainXP(6);{const g=LEVELS[LI()].goal*loopMul()*GOALX;S.surfFood=(S.surfFood||0)+0.35*g;if(PL.lvl+PL.pend<MAXLV)PL.pend++;const first=!PL.anox;PL.anox=1;log('Substratum cleared','+1 level-up.'+(first?' You also adapted to low oxygen.':''))}setTimeout(()=>{if(siphon&&S.sub){siphon.open=true;toast('A vent opened in the substratum (the glowing ring on your map). Swim into it to go back up.',4.5)}},1500)}else{S.surfBeaten=true;setTimeout(()=>{if(!S.sub)openGate()},2500)}}
 function showLevelDone(){const ni=LIof(level+1),nx=LEVELS[ni];$('ldTitle').textContent=LV().name+' cleared!';let btn=level+1<PONDS?'Swim to the next pond':'Swim to the next reef';
   if(level===PONDS-1){$('ldText').textContent='You cleared all ten ponds! New Game+ unlocked: the ocean. A flood carries you out to sea as a Hydra. Five real marine habitats wait. Pick a branch of the animal tree and grow towards a new target. You keep every evolution and level.';btn='Swim out to sea (New Game+)'}
   else if(LI()===PONDS+OCEANS-1){$('ldText').textContent='You cleared the ocean! It starts again from the tide pool, tougher, and you keep your form.';btn='Start the next ocean round'}
@@ -2065,8 +2049,8 @@ const PARTS=[
   {grp:'Organelles',id:'mito',name:'Mitochondria',protein:'Endosymbiont with ATP synthase',pdb:'5ARA',cost:()=>40,req:p=>!stageOf(p)?'Become a Eukaryote first':''},
   {grp:'Organelles',id:'chloro',name:'Chloroplasts',protein:'Endosymbiont with photosystem II',pdb:'3WU2',cost:()=>50,req:p=>!stageOf(p)?'Become a Eukaryote first':''},
   {grp:'Organelles',id:'vacuole',name:'Contractile vacuole',protein:'Water-pumping vacuole with V-ATPase',pdb:'3J9T',cost:()=>30,req:p=>!stageOf(p)?'Become a Eukaryote first':''},
-  {grp:'Motility',id:'stator',name:'Stator unit',protein:'MotA₅B₂ proton channel',pdb:'6YKM',max:11,cost:n=>3+n*2,req:p=>stageOf(p)?'Bacteria only':''},
-  {grp:'Motility',id:'flagella',name:'Extra flagellum',protein:'FliC filament on a FlgE hook',pdb:'1UCU',max:6,cost:n=>n*14,req:p=>stageOf(p)?'Bacteria only':''},
+  {grp:'Motility',id:'stator',name:'Stator unit',protein:'MotA₅B₂ proton channel',pdb:'6YKM',max:11,cost:n=>3+n*2,req:p=>stageOf(p)?'Only bacteria can grow more of these. You are a Eukaryote now.':''},
+  {grp:'Motility',id:'flagella',name:'Extra flagellum',protein:'FliC filament on a FlgE hook',pdb:'1UCU',max:6,cost:n=>n*14,req:p=>stageOf(p)?'Only bacteria can grow more of these. You are a Eukaryote now.':''},
   {grp:'Motility',id:'pilus',name:'Type IV pilus',protein:'PilA pilin, PilT retraction motor',pdb:'2HI2',cost:()=>9},
   {grp:'Motility',id:'cilia',name:'Cilia',protein:'9+2 axoneme, dynein arms',pdb:'6U42',cost:()=>45,req:p=>!stageOf(p)?'Become a Eukaryote first':''},
   {grp:'Weapons',id:'t6ss',name:'Type VI spear',protein:'VipA/VipB contractile sheath',pdb:'3J9G',cost:()=>9},
@@ -2103,22 +2087,23 @@ for(const P of PARTS){if(!forkOf(P.id))continue;const r0=P.req;P.req=p=>sealMsg(
 const evolist=$('evolist');
 const canBuy=P=>{if(P.show&&!P.show())return false;if(P.tier)return tierOf(player)<P.tier&&!(P.req&&P.req(player))&&S.nt>=P.cost(0);const have=player.parts[P.id]||0;return have<(P.max||1)&&!(P.req&&P.req(player))&&S.nt>=P.cost(have)};
 /* ================= evolving =================
-   There is no shop. Nucleotides pile up on their own, and when there are enough the game either grows the next body for you
-   or shows up to three cards in a see-through band while play goes on. Order: choices that shape the run, then a new body, then parts. */
+   Nucleotides pile up on their own. As soon as there are enough for anything, the game shows up to three cards in a see-through band while play goes on.
+   Picking a card you cannot pay for yet saves up for it, and it grows on its own later. A new body always saves up on its own.
+   Order: what the player is saving for, choices that shape the run, a new body, then parts. In the Perks window the player can grow or queue anything that is open. */
 const partById=id=>PARTS.find(P=>P.id===id);
 const partOpen=P=>(!P.show||P.show())&&partHave(P)<(P.max||1)&&!(P.req&&P.req(player));
 const partCost=P=>P.cost(partHave(P));
-function nextEvo(){if(!player||S.dead)return null;const free=bldOn(),most=a=>Math.max(...a.map(partCost));
-  if(!free)for(const F of FORKS){if(forkPick(F.n))continue;const ops=F.opts.map(o=>partById(o.parts[0])).filter(partOpen);if(ops.length>1)return {kind:'fork',fork:F,ops,need:most(ops)}}
+function nextEvo(){if(!player||S.dead)return null;const free=bldOn(),least=a=>Math.min(...a.map(partCost));
+  if(PL.want){const W=partById(PL.want);if(W&&partOpen(W))return {kind:'want',ops:[W],need:partCost(W)};PL.want=''}
+  if(!free)for(const F of FORKS){if(forkPick(F.n))continue;const ops=F.opts.map(o=>partById(o.parts[0])).filter(partOpen);if(ops.length>1)return {kind:'fork',fork:F,ops,need:least(ops)}}
   if(!free){const B=PARTS.find(P=>P.grp==='Body'&&(!P.show||P.show())&&!partHave(P));if(B&&partOpen(B))return {kind:'body',ops:[B],need:partCost(B)}}
   /* one part from each group first, cheapest first, so a pick is always a real choice */
   const pool=PARTS.filter(P=>P.grp!=='Body'&&!isOcean()&&partOpen(P)&&!(free&&forkOf(P.id))).sort((a,b)=>partCost(a)-partCost(b)),ops=[];
   for(const P of pool)if(ops.length<3&&!ops.some(q=>q.grp===P.grp))ops.push(P);
   for(const P of pool)if(ops.length<3&&!ops.includes(P))ops.push(P);
-  return ops.length?{kind:ops.length>1?'pick':'body',ops,need:most(ops)}:null}
+  return ops.length?{kind:ops.length>1?'pick':'body',ops,need:least(ops)}:null}
 let picking=null,pickT=0,evoCd=0;
 const NT_ICON='<svg class="nti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l5.9 3.4v6.8L8 14.8l-5.9-3.4V4.6z" fill="#ffc23d" stroke="#22343c" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.8 10.6V5.4l4.4 5.2V5.4" fill="none" stroke="#22343c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('ntIc').innerHTML=NT_ICON;
 const ntH=n=>NT_ICON+Math.floor(n)+' nt';
 /* the band: up to three cards over the running game. Tap one, press 1 to 3, or use the d-pad (left, up, right). */
 function showBand(title,sub,cards){const padK=['←','↑','→'];$('lvlTitle').textContent=title;$('lvlSub').textContent=sub;
@@ -2129,17 +2114,20 @@ function closeBand(){picking=null;$('lvlPop').hidden=true;document.body.classLis
 /* a short guard stops a key or tap meant for the fight from choosing a card the moment it appears */
 function pickCard(i){if(!picking||paused||S.dead||performance.now()-pickT<350)return;const c=picking.ids[i];if(!c)return;
   if(picking.kind==='lvl'){pickLvl(c);return}
-  const P=partById(c);closeBand();evoCd=5;if(canBuy(P))buy(P)}
+  const P=partById(c);closeBand();evoCd=5;growNext(P)}
+/* grow it now, or save up for it */
+function growNext(P){if(canBuy(P)){buy(P);return}PL.want=P.id;S.said=P.id;log('Saving up: '+P.name,'It grows by itself at '+partCost(P)+' nt.',()=>{treeTab='body';openEvo(true)},{icon:NT_ICON});if(!$('evoPop').hidden)renderEvo()}
 function evoTick(dt){if(!S.started||paused||!player)return;
   if(S.dead||S.levelDone>0){if(picking)closeBand();return}
   if(evoCd>0)evoCd-=dt;
   if(picking)return;
   if(PL.pend){maybeOpenLvl();if(picking)return}
   if(evoCd>0||!$('brief').hidden||(tut.on&&tut.i<TUT_EVO))return;
-  const E=nextEvo();if(!E||S.nt<E.need)return;
-  if(E.kind==='body'){evoCd=5;buy(E.ops[0]);return}
+  const E=nextEvo();if(!E)return;const solo=E.kind==='body'||E.kind==='want';
+  if(S.nt<E.need){if(solo&&S.said!==E.ops[0].id){S.said=E.ops[0].id;log('Next: '+E.ops[0].name,'It grows by itself at '+E.need+' nt.',()=>{treeTab='body';openEvo(true)},{icon:NT_ICON})}return}
+  if(solo){evoCd=5;buy(E.ops[0]);return}
   picking={kind:'part',ids:E.ops.map(P=>P.id)};sfx('evolve');
-  showBand(E.fork?E.fork.name:'Evolve!',E.fork?'This choice shapes your whole run.':'Pick one.',E.ops.map(P=>{const fo=E.fork&&forkOf(P.id);return {name:fo?fo[1].label:P.name,flav:P.fl,eff:P.effect,foot:ntH(partCost(P)),cls:'g-'+P.grp.toLowerCase().replace(/ /g,'-')}}))}
+  showBand(E.fork?E.fork.name:'Evolve!',E.fork?'This choice shapes your whole run.':'Pick one.',E.ops.map(P=>{const fo=E.fork&&forkOf(P.id);return {name:fo?fo[1].label:P.name,flav:P.fl,eff:P.effect,foot:S.nt>=partCost(P)?ntH(partCost(P)):NT_ICON+Math.floor(S.nt)+' / '+partCost(P)+' nt · saves up',cls:'g-'+P.grp.toLowerCase().replace(/ /g,'-')+(S.nt>=partCost(P)?'':' save')}}))}
 /* a run that starts with many level-ups (Ocean, daily) spreads most of them evenly and leaves a few to pick */
 function spreadLevels(keep){const seq='wwwdddmmm';let i=0;while(PL.pend>keep){const k=seq[i++%seq.length];PL.pend--;PL.lvl++;PL[{m:'mv',w:'wp',d:'df'}[k]]++;PL.hist.push(k);PL.win.push(k);if(PL.win.length===3){PL.adv[k]++;PL.win=[]}}}
 /* The Perks window is a map, not a shop: it shows what you have, what is coming and what each thing does. Upgrades arrive on their own while you play.
@@ -2156,7 +2144,7 @@ function treeLayout(){/* New Game+ starts from your last pond body, so the pond 
   return trunk.map(id=>({id,kids:((TREE_BR[id]||[]).concat(id==='_root'?extra:[])).filter(k=>{const P=partById(k);return P&&(!P.show||P.show())})}))}
 function nodeState(P){if(!P)return 'own';const have=partHave(P),max=P.max||1;if(have>=max)return 'own';if(sealMsg(P.id))return 'sealed';return have>0?'part':partOpen(P)?'next':'lock'}
 function openEvo(on){if(on&&(!S.started||S.levelDone))return;$('evoPop').hidden=!on;syncPause();if(on){treeScroll=true;treeSel=null;renderEvo()}evoPrev(on)}
-function renderEvo(){if($('evoPop').hidden)return;$('cladoBtn').hidden=!isOcean();$('evoNt').innerHTML=ntH(S.nt);
+function renderEvo(){if($('evoPop').hidden)return;$('cladoBtn').hidden=!isOcean();$('evoNt').innerHTML=ntH(S.nt);{const E=nextEvo();$('evoNext').textContent=E&&(E.kind==='want'||E.kind==='body')?'Next: '+E.ops[0].name+', '+E.need+' nt':''}
   $('evoTabs').innerHTML=[['body','Body'],['level','Level perks']].map(([k,n])=>`<button class="ghost${treeTab===k?' sel':''}" role="tab" aria-selected="${treeTab===k}" data-tt="${k}">${n}</button>`).join('');
   $('evoTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{treeTab=b.dataset.tt;treeSel=null;treeScroll=true;renderEvo()}));
   const [h,svg,W,H]=treeTab==='body'?bodyTree():levelTree();
@@ -2171,7 +2159,7 @@ function bodyTree(){const cols=treeLayout(),X=i=>14+i*140,Y=k=>26+k*70;let h='',
     h+=`<button class="tnode trunk ${st}" data-id="${c.id}" style="left:${X(i)}px;top:${Y(0)}px">${c.id==='_root'?'Bacterium':P.name}<small>${c.id==='_root'?'Start':st==='own'?'✓':partCost(P)+' nt'}</small></button>`;
     if(i>0){const own=st==='own';svg+=`<line x1="${X(i-1)+120}" y1="${Y(0)+26}" x2="${X(i)}" y2="${Y(0)+26}" stroke="${own?'#2a9d8f':'#8a9a9a'}" stroke-width="${own?4:2.5}" ${own?'':'stroke-dasharray="6 5"'}/>`}
     c.kids.forEach((k,j)=>{const Q=partById(k),s2=nodeState(Q),have=partHave(Q),max=Q.max||1,sub=TREE_SUB[k]?16:0;maxK=Math.max(maxK,j+1);
-      h+=`<button class="tnode ${s2} g-${Q.grp.toLowerCase().replace(/ /g,'-')}" data-id="${k}" style="left:${X(i)+8+sub}px;top:${Y(j+1)}px">${Q.name}<small>${s2==='own'?'✓':(max>1?have+'/'+max+' · ':'')+Q.cost(have)+' nt'}</small></button>`;
+      h+=`<button class="tnode ${s2} g-${Q.grp.toLowerCase().replace(/ /g,'-')}" data-id="${k}" style="left:${X(i)+8+sub}px;top:${Y(j+1)}px">${Q.name}<small>${s2==='own'?'✓':s2==='part'&&!partOpen(Q)?have+'/'+max:(max>1?have+'/'+max+' · ':'')+Q.cost(have)+' nt'}${PL.want===k?' · next':''}</small></button>`;
       svg+=`<path d="M${X(i)+2+sub} ${Y(j)+(j?52:50)} V${Y(j+1)+26} H${X(i)+8+sub}" fill="none" stroke="${on(s2)?'#2a9d8f':'#8a9a9a'}" stroke-width="2.5" ${on(s2)?'':'stroke-dasharray="5 4"'}/>`})});
   {const CL={stage3:'Metazoa',stage4:'Eumetazoa'};const b=isOcean()&&BRANCH[brOf(player)];if(b){if(b.k==='moll'||b.k==='tuni'){CL.form1='Bilateria';CL.form2=b.k==='moll'?'Protostomia':'Deuterostomia'}else if(b.k==='pori'){CL.stage4='Porifera branch: sister to all other animals'}else CL.form1='Cnidaria'}
    cols.forEach((c,i)=>{if(CL[c.id])svg+=`<text x="${X(i)+2}" y="${Y(0)-5}" class="clade">${CL[c.id]}</text>`})}
@@ -2192,7 +2180,8 @@ function renderTreeDet(){const d=$('treeDet'),id=treeSel||'_root',box=(h3,fl,ef,
   const P=partById(id);if(!P)return box('Bacterium','Small cell. Big plans.','You start as one cell with no nucleus. Eat to collect nucleotides, and new parts grow on their own.');
   const have=partHave(P),max=P.max||1,full=have>=max,seal=sealMsg(P.id),why=full?'':P.req?P.req(player):'';
   const link=P.pdb?` <a class="pdb" href="https://www.rcsb.org/structure/${P.pdb}" target="_blank" rel="noopener">See the real structure</a>`:'';
-  box(P.name+(max>1?` <small class="pdb">${have}/${max}</small>`:''),P.fl,P.effect,(full?'<p class="got">✓ Yours</p>':why?`<p class="why">${linkWords(why)}</p>`:`<p class="why">Comes up as you collect ${ntH(partCost(P))}</p>`)+`<details><summary>The biology</summary>${linkWords(P.sci||'')} ${linkWords('Built from: '+P.protein)}.${link}</details>`)}
+  box(P.name+(max>1?` <small class="pdb">${have}/${max}</small>`:''),P.fl,P.effect,(full?'<p class="got">✓ Yours</p>':why?`<p class="why">${linkWords(why)}</p>`:P.tier?`<p class="why">Grows by itself at ${ntH(partCost(P))}</p>`:S.nt>=partCost(P)?`<button id="growBtn">Grow now ${ntH(partCost(P))}</button>`:PL.want===P.id?`<p class="got">Saving up: ${Math.floor(S.nt)} / ${partCost(P)} nt. It grows by itself.</p>`:`<button class="ghost" id="growBtn">Save up for this ${NT_ICON}${Math.floor(S.nt)} / ${partCost(P)} nt</button>`)+`<details><summary>The biology</summary>${linkWords(P.sci||'')} ${linkWords('Built from: '+P.protein)}.${link}</details>`);
+  const gb=$('growBtn');if(gb)gb.addEventListener('click',()=>{if(S.dead||partHave(P)!==have||!partOpen(P))return;if(picking&&picking.kind==='part')closeBand();evoCd=Math.max(evoCd,2);growNext(P)})}
 const zoomTree=d=>{treeZoom=clamp(Math.round((treeZoom+d)*100)/100,0.55,1.4);renderEvo()};
 $('tzIn').addEventListener('click',()=>zoomTree(0.15));$('tzOut').addEventListener('click',()=>zoomTree(-0.15));
 /* live preview of your organism: borrows the field-card renderer (one WebGL context for both) and copies each frame into a 2D canvas */
@@ -2205,7 +2194,7 @@ function evoPrev(on){cancelAnimationFrame(EP.raf);if(EP.g&&typeof KC!=='undefine
     let last=performance.now();const loop=now=>{if(!EP.g||$('evoPop').hidden)return;const dts=Math.min(0.05,(now-last)/1000);last=now;if(!EP.drag)EP.yaw+=dts*0.7;EP.g.rotation.set(EP.pitch,EP.yaw,0);KC.r.render(KC.sc,KC.cam);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(KC.r.domElement,0,0,cv.width,cv.height);EP.raf=requestAnimationFrame(loop)};EP.raf=requestAnimationFrame(loop)}
   catch(e){console.warn('evo preview',e)}}
 function buy(P){const p=player,have=P.tier?(tierOf(p)>=P.tier?1:0):p.parts[P.id]||0;if(have>=(P.max||1))return;if(P.tier&&tierOf(p)!==P.tier-1)return;if(P.req&&P.req(p))return;const c=P.cost(have);if(S.nt<c)return;if(P.id==='stage4'){miles.hydra=1;setTimeout(saveMiles,0)}if(P.id==='stage3'&&!isOcean())setTimeout(()=>log('A bigger world','You are a millimetre long. Bacteria are specks now, and baby copepods are food.'),900);
-  S.nt-=c;if(!P.tier)p.parts[P.id]=have+1;PL.ev=P.grp==='Body'?0:(PL.ev|0)+1;if(P.id==='bp_cil')p.parts.cilia=p.parts.cilia||1;rebuildPlayer();if(!$('evoPop').hidden)evoPrev(true);buzz('evolve');renderEvo();renderAbil();renderCharges();sfx('evolve');
+  S.nt-=c;if(PL.want===P.id)PL.want='';if(!P.tier)p.parts[P.id]=have+1;PL.ev=P.grp==='Body'?0:(PL.ev|0)+1;if(P.id==='bp_cil')p.parts.cilia=p.parts.cilia||1;rebuildPlayer();if(!$('evoPop').hidden)evoPrev(true);buzz('evolve');renderEvo();renderAbil();sfx('evolve');
   if(P.tier){p.parts.form=P.tier;rebuildPlayer();renderAbil();renderEvo();bigPop(formStep(p).form.toUpperCase()+'!',P.tier===4?'You reached your target.':'One clade closer to your target.',2.4,'#8ff0c0')}else if(P.grp==='Body'){bigPop(stName(p.parts).toUpperCase()+'!',P.fl,2.4,'#8ff0c0');log('New menu','You eat '+DIET_TXT[stageOf(p)]+'.')}else toast(P.name+' grown')}
 $('evoBtn').addEventListener('click',()=>openEvo(true));$('cladoBtn').addEventListener('click',()=>{openEvo(false);openBranch(true)});$('branchClose').addEventListener('click',()=>openBranch(false));$('evoClose').addEventListener('click',()=>openEvo(false));$('evoPop').addEventListener('pointerdown',e=>{if(e.target.id==='evoPop')openEvo(false)});
 
@@ -2214,7 +2203,7 @@ const CHG=[{k:'protein',n:1,key:'1',part:'ribo',name:'Ribosomes · ER',sp:'Enzym
 /* controller glyphs: the ability bar, charge list and new-ability cards show pad buttons once a controller is in use */
 const PADGLYPH={sprint:'RT',dodge:'A',tumble:'LT',pilus:'LB',spear:'RB',toxin:'X',engulf:'Y',cnido:'B',sp1:'D-pad ↑',sp2:'D-pad →',sp3:'D-pad ↓',sp4:'D-pad ←'};
 const kLbl=a=>lastInput==='pad'&&PADGLYPH[a]?PADGLYPH[a]:keyName(BIND[a]);let glyphMode='kb';
-function syncGlyphs(){if(glyphMode===lastInput)return;document.documentElement.classList.toggle('pad',lastInput==='pad');if(!player)return;glyphMode=lastInput;try{renderAbil();renderCharges()}catch(e){}}
+function syncGlyphs(){if(glyphMode===lastInput)return;document.documentElement.classList.toggle('pad',lastInput==='pad');if(!player)return;glyphMode=lastInput;try{renderAbil()}catch(e){}}
 const ABIL=[
   {id:'sprint',get key(){return kLbl('sprint')},name:'Sprint',has:()=>true,hold:'sprint'},
   {id:'dodge',get key(){return kLbl('dodge')},name:'Dodge',has:()=>true,fire:()=>doDodge(),cd:()=>S.cd.dodge/0.75},
@@ -2230,8 +2219,8 @@ const ABIL=[
 ];
 /* a new ability just glows in the bar for a few seconds: the button itself shows what is new */
 let abilKnown=null;const abilNew={};function abilFresh(){const now=ABIL.filter(A=>{try{return A.has()}catch(e){return false}}).map(A=>A.id);if(abilKnown&&S.started)for(const id of now)if(!abilKnown.has(id))abilNew[id]=performance.now()+4200;abilKnown=new Set(now)}
-/* with Auto on, the game fires the main attack, so its button leaves the bar */
-const autoSlot=()=>!SET.af?null:canShoot()?'spear':['toxin','pilus'].includes(forkPick(1))?forkPick(1):null;
+/* the main attack fires on its own, so it has no button */
+const autoSlot=()=>canShoot()?'spear':['toxin','pilus'].includes(forkPick(1))?forkPick(1):null;
 /* On touch the bar is at most 4 slots: primary attack, branch active, dodge, one special. Sprint and tumble become pad gestures. Keyboard and controller keep every binding. */
 function abilSlots(){const has=A=>{try{return A.has()}catch(e){return false}},by=id=>ABIL.find(A=>A.id===id);if(!touchUI||coop)return ABIL.filter(A=>has(A)&&A.id!==autoSlot());
   const acts=['spear','toxin','pilus','engulf','cnido','suck','orbs'].map(by).filter(has),fk=(typeof forkPick==='function')?forkPick:()=>null;
@@ -2244,8 +2233,6 @@ function renderAbil(){abilFresh();const el=$('abil');el.innerHTML='';for(const A
   else d.addEventListener('pointerdown',e=>{e.preventDefault();A.fire()});el.appendChild(d)}}
 function refreshAbil(){for(const A of ABIL){const d=$('ab-'+A.id);if(!d)continue;if(A.cd)d.querySelector('.cd').style.height=clamp(A.cd(),0,1)*100+'%';
   if(A.hold)d.classList.toggle('on',A.hold==='sprint'?isSprint():isTumble());if(A.special)d.classList.toggle('ready',S.charge[A.special]>=100)}}
-function renderCharges(){const have=CHG.filter(c=>player.parts[c.part]);$('charges').hidden=!have.length;$('chgList').innerHTML=have.map(c=>`<div class="chg" id="chg-${c.k}" title="${c.name}"><kbd>${kLbl('sp'+c.n)}</kbd><div><div class="row" style="font-size:10px"><span>${c.sp}</span><span id="chgp-${c.k}">0%</span></div><div class="bar"><i id="chgb-${c.k}" style="width:0"></i></div></div></div>`).join('')}
-function refreshCharges(){for(const c of CHG){const b=$('chgb-'+c.k);if(!b)continue;const v=Math.floor(S.charge[c.k]);b.style.width=v+'%';$('chgp-'+c.k).textContent=v>=100?'Ready':v+'%';$('chg-'+c.k).classList.toggle('full',v>=100)}}
 const isSprint=()=>!!(kd('sprint')||hold.sprint||(PADS.p1&&PADS.p1.held.RT));
 const isTumble=()=>!!(kd('tumble')||hold.tumble||(PADS.p1&&PADS.p1.held.LT));
 
@@ -2621,21 +2608,7 @@ function sfx(kind,v=1){const ctx=Music.ctx;if(!ctx||ctx.state!=='running')return
   o.start(t);o.stop(t+1)}
 
 /* ================= HUD ================= */
-const motorCtx=$('motorc').getContext('2d');let motorAng=0;
-function drawMotor(dt){if(stageOf(player)!==0)return;const ctx=motorCtx,p=player,run=S.running,rpm=(p.parts.stator/11)*18000*(S.pmf>4?1:0.35);
-  motorAng+=(run?1:-1)*rpm/18000*6*dt;ctx.clearRect(0,0,112,112);ctx.save();ctx.translate(56,56);
-  ctx.strokeStyle='#22343c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,32,0,7);ctx.stroke();
-  ctx.fillStyle='#1f9e8f';for(let k=0;k<34;k++){const a=motorAng+k/34*Math.PI*2;ctx.beginPath();ctx.arc(Math.cos(a)*32,Math.sin(a)*32,2.5,0,7);ctx.fill()}
-  const rr=run?45:20;ctx.fillStyle='#ffc23d';ctx.lineWidth=1.5;
-  for(let k=0;k<p.parts.stator;k++){const a=k/p.parts.stator*Math.PI*2-Math.PI/2;ctx.save();ctx.translate(Math.cos(a)*rr,Math.sin(a)*rr);ctx.rotate(a);ctx.fillRect(-4,-5,8,10);ctx.strokeRect(-4,-5,8,10);ctx.restore()}
-  ctx.fillStyle='#ff7f5c';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();ctx.stroke();ctx.restore();
-  $('sRpm').textContent=Math.round(rpm/100)*100+' rpm';$('sDir').textContent=run?'CCW · run':'CW · tumble';$('sStat').textContent=p.parts.stator+' stators'}
-const clockCtx=$('clockc').getContext('2d');
-function drawClock(){const ctx=clockCtx,ph=dayClock/DAY_LEN;ctx.clearRect(0,0,56,56);ctx.save();ctx.translate(28,28);
-  ctx.fillStyle='#24557a';ctx.beginPath();ctx.arc(0,0,25,0,7);ctx.fill();ctx.fillStyle='#7fd3d6';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,25,Math.PI,0);ctx.fill();
-  ctx.strokeStyle='#22343c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,25,0,7);ctx.stroke();
-  const a=Math.PI+ph*Math.PI*2;ctx.fillStyle=daylight>0.15?'#ffc23d':'#f2f0e6';ctx.beginPath();ctx.arc(Math.cos(a)*16,Math.sin(a)*16,7,0,7);ctx.fill();ctx.lineWidth=2;ctx.stroke();ctx.restore();
-  const txt=daylight<0.15?'Night':ph<0.25?'Morning':ph<0.5?'Afternoon':'Dusk';$('clockTxt').textContent=`${LV().name} · Day ${dayCount} · ${txt}`}
+const dayPart=()=>{const ph=dayClock/DAY_LEN;return daylight<0.15?'Night':ph<0.25?'Morning':ph<0.5?'Afternoon':'Dusk'};
 const miniCtx=$('minic').getContext('2d');
 
 /* Chemoreceptor readout: one live line telling you how to counter the boss right now. */
@@ -2715,18 +2688,17 @@ function drawMini(){const ctx=miniCtx,s=160/WORLD;ctx.drawImage(floorCanvas,0,0,
   for(const c of cells){if(c===player)continue;ctx.fillStyle=c.boss?'#c6487a':(c.remote||c.ally)?c.colHex:SP[c.kind].col;ctx.beginPath();ctx.arc(c.x*s,c.z*s,c.boss?6:Math.max(1.8,c.r*s*1.3),0,7);ctx.fill();if(c.boss){ctx.strokeStyle='#22343c';ctx.lineWidth=2;ctx.stroke()}}
   miniPings(ctx,s);if(!S.dead){ctx.fillStyle=PLAYER_COL;ctx.strokeStyle='#22343c';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(player.x*s,player.z*s,3.5,0,7);ctx.fill();ctx.stroke()}}
 const REALUM=[2,30,200,1000,10000,10000,10000,10000,10000];
+const sizeTxt=()=>{const u=REALUM[stageOf(player)];return u>=1e6?u/1e6+' m':u>=10000?u/10000+' cm':u>=1000?u/1000+' mm':u+' µm'};
 function drawScale(){const st=stageOf(player),umPerU=REALUM[st]/(2*Math.max(0.2,player.r)),h=13+player.r*9,pxPerU=(P2?innerHeight:innerHeight)/(2*1.118*h*Math.tan(25*Math.PI/180));
   const umPerPx=umPerU/pxPerU,target=umPerPx*70;const p10=Math.pow(10,Math.floor(Math.log10(target)));let nice=p10;for(const m of [1,2,5,10])if(m*p10<=target)nice=m*p10;
   const px=Math.round(nice/umPerPx),lab=nice>=10000?(nice/10000)+' cm':nice>=1000?(nice/1000)+' mm':nice+' µm';$('scaleBar').style.width=px+'px';if($('scaleTxt').textContent!==lab)$('scaleTxt').textContent=lab;
-  const you='you ≈ '+(REALUM[st]>=1e6?REALUM[st]/1e6+' m':REALUM[st]>=10000?REALUM[st]/10000+' cm':REALUM[st]>=1000?REALUM[st]/1000+' mm':REALUM[st]+' µm');if($('scaleSub').textContent!==you)$('scaleSub').textContent=you}
-function drawHUD(){const st=stageOf(player),L=LV();$('sBio').textContent=Math.round(player.b)+' fg';{const E=nextEvo();$('sNt').textContent=Math.floor(S.nt)+' nt';$('ntbar').firstElementChild.style.width=(E?Math.min(100,S.nt/E.need*100):100)+'%'}
-  $('sHp').textContent=Math.max(0,Math.round(player.hp));$('hpbar').firstElementChild.style.width=Math.max(0,player.hp)+'%';
+  const you='you ≈ '+sizeTxt();if($('scaleSub').textContent!==you)$('scaleSub').textContent=you}
+function drawHUD(){{const E=nextEvo();$('evoBtn').style.setProperty('--evo',(E?clamp(S.nt/E.need*100,0,100):0)+'%')}
+  $('sHp').textContent=Math.max(0,Math.round(player.hp));$('hpbar').firstElementChild.style.width=Math.max(0,player.hp)+'%';$('hpbar').classList.toggle('low',player.hp<30);
   $('sPmf').textContent=Math.round(S.pmf);$('pmfbar').firstElementChild.style.width=S.pmf+'%';
-  $('pmfLbl').textContent=st===0?'PMF':'ATP';$('stageName').textContent=stName(player.parts);$('lvlName').textContent=placeName();
   $('p2hud').hidden=!P2;$('splitLine').hidden=!P2;if(P2){$('p2hp').firstElementChild.style.width=Math.max(0,P2.hp)+'%';$('p2hpT').textContent=Math.max(0,Math.round(P2.hp));$('p2State').textContent=P2.dead>0?'back in '+Math.ceil(P2.dead):Math.round(P2.b)+' fg'}
-  {const E=ENVL(),o=o2Now(),v=[E.light*(0.25+0.75*daylight),o,E.c,E.n,E.p];for(let k=0;k<5;k++)$('ev'+k).style.width=Math.round(v[k]*100)+'%';$('evO').classList.toggle('lowo',o<0.35)}
   drawScale();
-  {const t=S.boss&&player.parts.chemo?bossHint(S.boss):'',b=$('boss');b.hidden=!t;if($('bossHint').textContent!==t)$('bossHint').textContent=t}refreshCharges()}
+  {const o=S.boss,b=$('boss');b.hidden=!o;if(o){const t=player.parts.chemo?bossHint(o):'',n=BOSS[o.boss].name,w=clamp(o.hp,0,100)+'%';if($('bossHint').textContent!==t)$('bossHint').textContent=t;if($('bossName').textContent!==n)$('bossName').textContent=n;$('bossFill').style.width=$('bossLag').style.width=w}}}
 /* the pond itself announces the boss: the water trembles as it gets close, and the boss shows its wounds in words */
 function bossCues(){const c=S.cue|0,b=S.boss;if(b){if(c<3&&b.hp<50){S.cue=3;floatText(b.x,b.z,'It is hurt!',true)}else if(c<4&&b.hp<20){S.cue=4;floatText(b.x,b.z,'Almost done!',true)}return}
   if(S.bossSpawned||S.sub)return;const f=S.food/(LV().goal*loopMul()*GOALX);if(c<1&&f>0.5){S.cue=1;log('Something big is stirring','Keep eating to draw it out.')}else if(c<2&&f>0.9){S.cue=2;shake(0.3,0.6);Water.drop(player.x+6,player.z,8,0.2);log('It is close','Get ready.')}}
@@ -3122,7 +3094,7 @@ function frame(now){requestAnimationFrame(frame);
   let dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;if(hitStop>0){hitStop-=dt;dt*=0.06}
   if(S.started&&!paused){
     pulls.length=0;updateDay(dt);
-    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const cur=snapState(),sn=S.snap||cur,dx=player.x,dz=player.z;Object.assign(PL,JSON.parse(JSON.stringify(sn.pl)));S.nt=sn.nt;disposeCell(player);spawnPlayer(sn.b,Object.assign({},sn.parts));dropRemains(dx,dz,cur);weaponGuard();renderAbil();renderCharges()}}
+    if(S.dead){S.dead-=dt;if(S.dead<=0){S.dead=0;const cur=snapState(),sn=S.snap||cur,dx=player.x,dz=player.z;Object.assign(PL,JSON.parse(JSON.stringify(sn.pl)));S.nt=sn.nt;disposeCell(player);spawnPlayer(sn.b,Object.assign({},sn.parts));dropRemains(dx,dz,cur);weaponGuard();renderAbil()}}
     else updatePlayer(dt);
     pollPads();updateP2(dt);for(const c of cells){if(c!==player&&!c.eater&&!c.remote&&!c.ally)updateNPC(c,dt,t)}
     for(const c of cells){if(c.eater||c.remote||(c===player&&S.dead))continue;c.x+=c.vx*dt;c.z+=c.vz*dt;{const fl=flowAt(c.x,c.z);if(fl&&!c.boss){c.x+=fl[0]*dt;c.z+=fl[1]*dt}}if(rockPush(c)&&c.kind==='paramecium')c.back=0.5;eatSmall(c)}
@@ -3141,8 +3113,8 @@ function frame(now){requestAnimationFrame(frame);
   if(floorMat)floorMat.uniforms.uT.value=t;
   for(const c of cells)animateCell(c,t,dt);
   updateFloatText(dt);
-  if((hudT-=dt)<=0){hudT=0.1;drawHUD();refreshAbil();drawClock()}
-  drawMotor(dt);
+  if((hudT-=dt)<=0){hudT=0.1;drawHUD();refreshAbil()}
+  
   if((miniT-=dt)<=0){miniT=0.25;drawMini()}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').textContent=''}
   if(flashT>0){flashT-=dt;$('flash').style.opacity=Math.max(0,flashT*1.6)}
@@ -3151,7 +3123,7 @@ function frame(now){requestAnimationFrame(frame);
   if(P2){const h2=13+P2.r*9;camPos2.set(P2.x,h2,P2.z+h2*0.5);camera2.position.lerp(camPos2,Math.min(1,dt*4));camera2.lookAt(camera2.position.x,0,camera2.position.z-h2*0.5)}
   if(snow){snow.material.uniforms.uT.value=t;snow.material.uniforms.uC.value.set(camera.position.x,0,camera.position.z-h*0.5)}
   if(S.started&&!paused&&lmb&&player&&canShoot()&&S.cd.spear<=0&&S.pmf>=10)fireSpear();
-  if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);renderLvlHud()}
+  if(S.started){Net.update(dt,t);updateRemains(t);updateGate(dt,t);}
   Water.uniforms(t);if(S.started&&!paused)Water.step();
   /* while a menu or card pauses the game, redraw only a few times a second (battery) */
   /* behind a menu or card the pond is frozen (blurred by CSS): redraw only for a short settle after a resize or a new pond/body */
@@ -3179,7 +3151,7 @@ function buildArea(sd,parts,b,nt,food){evClear();S.evt=null;S.evtDone=0;S.evtAt=
   spawnNear=true;for(let k=0;k<12;k++)spawnNPC();spawnNear=false;for(let k=0;k<30;k++)maintain();
   for(let k=0;k<30;k++){const a=rand()*6.28,d=6+rand()*24;spawnCope(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,rand()<.7?0:1)}
   for(let k=0;k<26;k++){const a=rand()*6.28,d=3+rand()*26;foodCluster(player.x+Math.cos(a)*d,player.z+Math.sin(a)*d,8+((rand()*6)|0))}
-  renderEvo();renderAbil();renderCharges();setStyle(L.style);musicSub(!!S.sub);buildSymbionts();if(coop)spawnP2(p2b);
+  renderEvo();renderAbil();setStyle(L.style);musicSub(!!S.sub);buildSymbionts();if(coop)spawnP2(p2b);
   Net.onLevel()}
 Water.init();resize();buildSnow();
 const seedEl=$('seed');let seed=(()=>{const d=new Date();let h=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();h=Math.imul(h^0x9e3779b9,2654435761)>>>0;return h%900000+100000})();try{const m=/^#p(\d{1,9})$/.exec(location.hash);if(m)seed=+m[1]}catch(e){}seedEl.value=seed;
@@ -3205,7 +3177,7 @@ function randomName(){let n;const r=Math.random();
     if(r<0.5)n=pick('ABCDEFGHJKLMPRSTVZ'.split(''))+'-'+a;else if(r<0.7)n+=' '+pick(NAME_T)}
   return n.slice(0,25)}
 let cName=String(LS.get('pd-name1','')||'').slice(0,25);
-function setName(n){cName=String(n||'').replace(/[\u0000-\u001f]/g,'').slice(0,25);LS.set('pd-name1',cName);$('cName').textContent=cName;$('cName').hidden=!cName;if($('cNameIn').value!==cName)$('cNameIn').value=cName}
+function setName(n){cName=String(n||'').replace(/[\u0000-\u001f]/g,'').slice(0,25);LS.set('pd-name1',cName);if($('cNameIn').value!==cName)$('cNameIn').value=cName}
 $('cNameIn').addEventListener('input',e=>setName(e.target.value));
 $('nameRand').addEventListener('click',()=>setName(randomName()));
 if(!cName)cName=randomName();setName(cName);
@@ -3230,7 +3202,7 @@ const TUT=[
  {h:()=>touchUI?(tcMode()==='stick'?'Drag the <b>stick</b> to swim. Push past the rim to sprint. Or tap the water.':'Hold the <b>pad</b> to swim. Push past the rim to sprint. Or tap the water.'):'Swim with '+kn('up')+kn('left')+kn('down')+kn('right')+' or the left stick. The mouse or right stick aims.',start(){tut.mv=0;tut.lx=player.x;tut.lz=player.z},done(){tut.mv+=Math.hypot(player.x-tut.lx,player.z-tut.lz);tut.lx=player.x;tut.lz=player.z;return tut.mv>8}},
  {h:()=>'Swim through the glowing yellow specks to eat them.',start(){tut.ate0=S.tutAte||0},done(){return (S.tutAte||0)-tut.ate0>=10}},
  {h:()=>touchUI?'Tap <b>Dodge</b> to roll out of danger. It costs energy.':'Press '+kn('dodge')+' (or A) to roll out of danger. It costs energy.',start(){S.tutDodge=0},done(){return S.tutDodge}},
- {h:()=>'Eating fills your '+NT_ICON+' <b>nt</b> bar. nt is short for '+linkWords('nucleotides')+', the letters of DNA. When it is full, you evolve. '+(touchUI?'Tap a card.':'Pick a card with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or a click.'),start(){const E=nextEvo();if(!forkPick(1)&&E&&S.nt<E.need)S.nt=E.need},done(){return !!forkPick(1)}},
+ {h:()=>'Eating gives you '+NT_ICON+' <b>nt</b>, short for '+linkWords('nucleotides')+', the letters of DNA. Collect enough and you evolve. '+(touchUI?'Tap a card.':'Pick a card with <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or a click.'),start(){const E=nextEvo();if(!forkPick(1)&&E&&S.nt<E.need)S.nt=E.need},done(){return !!forkPick(1)}},
  {h:()=>'You evolve on your own from here. Keep eating, and watch out: something big lives in this pond.',start(){},done(){return S.food>=LV().goal*loopMul()*GOALX*0.25}},
 ];
 function tutShow(){if(!tut.on){$('tut').hidden=true;return}const T=TUT[tut.i];$('tutStep').textContent=(tut.i+1)+'/'+TUT.length;$('tutTxt').innerHTML=T.h();$('tut').hidden=false;T.start()}
@@ -3318,8 +3290,8 @@ const WORDS={
  golgi:['Golgi','GOL-jee','The shipping department.','A stack of membranes that packs proteins and sends them where they are needed.','Golgi'],
  protein:['Protein','PROH-teen','The parts every machine is built from.','A folded chain molecule that does most of the work in a cell.','proteins?'],
  mitochondria:['Mitochondria','my-tuh-KON-dree-uh','Swallowed a power plant. Kept it.','Organelles that use oxygen to turn food into ATP. They were once free-living bacteria. One is a mitochondrion.','mitochondri(?:a|on)'],
- atp:['ATP','ay-tee-PEE','Battery charge.','The small molecule cells use to carry energy. Your energy bar as a Eukaryote.','ATP'],
- pmf:['Proton motive force (PMF)','PROH-ton MOH-tiv fors','A dam full of protons, ready to go.','Energy stored by pumping protons across a membrane. Bacteria use it to spin their flagella. Your energy bar as a bacterium.','PMF|proton motive force'],
+ atp:['ATP','ay-tee-PEE','Battery charge.','The small molecule cells use to carry energy. As a Eukaryote, this is what fills your Energy bar.','ATP'],
+ pmf:['Proton motive force (PMF)','PROH-ton MOH-tiv fors','A dam full of protons, ready to go.','Energy stored by pumping protons across a membrane. Bacteria use it to spin their flagella. As a bacterium, this is what fills your Energy bar.','PMF|proton motive force'],
  chloroplast:['Chloroplast','KLOR-uh-plast','Free lunch, as long as the sun is up.','The organelle that does photosynthesis. It was once a free-living cyanobacterium.','chloroplasts?'],
  photosynthesis:['Photosynthesis','foh-toh-SIN-thuh-sis','Eating sunlight.','Using light to turn carbon dioxide and water into sugar, usually giving off oxygen.','photosynthes(?:is|ises|ise)'],
  endosymbiosis:['Endosymbiosis','en-doh-sim-by-OH-sis','The best roommate deal in history.','One cell living inside another so that both do well. Mitochondria and chloroplasts began this way.','endosymbio(?:sis|nts?)'],
@@ -3495,7 +3467,7 @@ function cardData(k){if(CARDS[k])return CARDS[k];const q=SP[k]&&SP[k].sci&&SP[k]
 function cardKeys(){const s=new Set(Object.keys(CARDS));for(const k in SP)if(SP[k].sci&&SP[k].tax&&!CARD_OF[k])s.add(k);for(const k in BOSS)if(BOSS[k].sci&&BOSS[k].tax&&!CARD_OF[k])s.add(k);return [...s]}
 function cardKeyOf(kind,boss){const k=boss||kind;if(!k)return null;const c=CARD_OF[k]||k;return cardData(c)?c:null}
 function cardKill(kind,boss){const key=cardKeyOf(kind,boss);if(!key||cardsKilled[key]||cardQ.some(q=>q.key===key))return;
-  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};pondFinds.push(key);LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]});updIdHud();trophyCheck(false)}
+  cardsKilled[key]={k:boss?'boss':kind,b:boss||null,t:Date.now()};pondFinds.push(key);LS.set('pd-cards1',cardsKilled);cardQ.push({key,ref:cardsKilled[key]});trophyCheck(false)}
 /* First-kill cards: classroom mode keeps the full card (and its quiz) straight away; otherwise a tappable line in the corner log, so the game keeps flowing. */
 function cardPump(){if(!cardQ.length||!S.started||S.dead>0)return;let cls=false;try{cls=CLS.on}catch(e){}
   if(cls){if(topOverlay()||(tut.on&&!$('tut').hidden))return;const q=cardQ.shift();showCard(q.key,q.ref,false);return}
@@ -3763,7 +3735,7 @@ window.__class={CLS,cardKeys,cardQuestion,placeQuestion,quizShow,quizPick,quizCl
 function openPause(on){if(on&&(!S.started||topOverlay()))return;if(on)renderPerks();$('pause').hidden=!on;syncPause();if(on)setTimeout(()=>$('pResume').focus(),50);else setTimeout(maybeOpenLvl,200)}
 $('pResume').addEventListener('click',()=>openPause(false));$('pGuide').addEventListener('click',()=>openCodex(true));$('pKeys').addEventListener('click',()=>openKeys(true));$('pSet').addEventListener('click',()=>openSettings(true));
 $('pQuit').addEventListener('click',()=>{try{location.reload()}catch(e){}});
-function renderSettings(){$('setMusic').value=Math.round(SET.music*100);$('setSfx').value=Math.round(SET.sfx*100);$('setCb').checked=!!SET.cb;document.querySelectorAll('[data-ui]').forEach(b=>b.classList.toggle('sel',+b.dataset.ui===SET.ui));document.querySelectorAll('[data-mv]').forEach(b=>b.classList.toggle('sel',b.dataset.mv===(SET.mv||'screen')));document.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('sel',+b.dataset.af===(SET.af?1:0)));document.querySelectorAll('[data-tc]').forEach(b=>b.classList.toggle('sel',b.dataset.tc===(SET.tc||'dpad')));document.querySelectorAll('[data-hap]').forEach(b=>b.classList.toggle('sel',+b.dataset.hap===(SET.hap===false||RMOT?0:1)));}
+function renderSettings(){$('setMusic').value=Math.round(SET.music*100);$('setSfx').value=Math.round(SET.sfx*100);$('setCb').checked=!!SET.cb;document.querySelectorAll('[data-ui]').forEach(b=>b.classList.toggle('sel',+b.dataset.ui===SET.ui));document.querySelectorAll('[data-mv]').forEach(b=>b.classList.toggle('sel',b.dataset.mv===(SET.mv||'screen')));document.querySelectorAll('[data-tc]').forEach(b=>b.classList.toggle('sel',b.dataset.tc===(SET.tc||'dpad')));document.querySelectorAll('[data-hap]').forEach(b=>b.classList.toggle('sel',+b.dataset.hap===(SET.hap===false||RMOT?0:1)));}
 function openSettings(on){$('settings').hidden=!on;if(on)renderSettings();syncPause()}
 function saveSet(){LS.set('pd-set1',SET);applySettings()}
 /* the volume sliders touch only the sound, never the layout, and each step answers with a short beep at the new loudness */
@@ -3774,8 +3746,6 @@ $('setSfx').addEventListener('input',e=>{SET.sfx=e.target.value/100;LS.set('pd-s
 $('setCb').addEventListener('change',e=>{SET.cb=e.target.checked;saveSet()});
 document.querySelectorAll('[data-ui]').forEach(b=>b.addEventListener('click',()=>{SET.ui=+b.dataset.ui;saveSet();renderSettings()}));
 document.querySelectorAll('[data-hap]').forEach(b=>b.addEventListener('click',()=>{SET.hap=+b.dataset.hap===1;saveSet();renderSettings();if(SET.hap)buzz('hit')}));
-document.querySelectorAll('[data-af]').forEach(b=>b.addEventListener('click',()=>{SET.af=+b.dataset.af===1;saveSet();renderSettings()}));
-$('afBtn').addEventListener('click',()=>{SET.af=!SET.af;saveSet();renderSettings();toast(SET.af?'Auto on':'Auto off',1.2)});
 document.querySelectorAll('[data-tc]').forEach(b=>b.addEventListener('click',()=>{SET.tc=b.dataset.tc;saveSet();renderSettings();vpadReset();if(tut.on&&!$('tut').hidden)$('tutTxt').innerHTML=TUT[tut.i].h()}));
 document.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',()=>{SET.mv=b.dataset.mv;saveSet();renderSettings();if(typeof renderKeys==='function')try{renderKeys()}catch(e){}}));
 /* full screen: Electron asks the window (F11 / Alt+Enter are caught in main.js), the web uses the Fullscreen API, the Android app is always full screen */
@@ -3801,7 +3771,7 @@ const FS=(function(){const D=window.grocelDesktop||null,C=window.Capacitor,nat=!
 window.__fs=FS;
 $('setTips').addEventListener('click',()=>{tipsSeen=[];LS.set('pd-tips',[]);LS.set('pd-tut1',false);toast('The tutorial will run on your next new game, and tips will show again.',3)});
 $('setClose').addEventListener('click',()=>openSettings(false));$('setBtn1').addEventListener('click',()=>openSettings(true));
-function applyKeys(){if(player){renderAbil();renderCharges()}}
+function applyKeys(){if(player){renderAbil()}}
 function renderKeys(){const rows=ACTIONS.filter(a=>coop||!a[0].startsWith('p2'));$('keysList').innerHTML=rows.map(a=>`<div class="krow"><span>${a[1]}</span><button class="ghost${rebinding===a[0]?' sel':''}" data-bind="${a[0]}">${rebinding===a[0]?'Press a key…':keyName(BIND[a[0]])}</button></div>`).join('');
   $('keysList').querySelectorAll('[data-bind]').forEach(b=>b.addEventListener('click',()=>{rebinding=b.dataset.bind;renderKeys()}));applyKeys()}
 function openKeys(on){$('keysPop').hidden=!on;rebinding=null;if(on)renderKeys();syncPause();if(!on)setTimeout(maybeOpenLvl,200)}
@@ -3840,13 +3810,6 @@ function trophyCheck(quiet){let got=0;for(const t of TROPHIES){if(trophies[t.id]
   if(got)LS.set('pd-troph1',trophies)}
 function trophyPump(){if(!trophyQ.length||!S.started||topOverlay())return;const t=trophyQ.shift(),T=TIER[t.tier];log(T[0]+' trophy',t.name,()=>{gTab='trophies';openCodex(true)},{icon:'<span style="color:'+T[1]+'">'+CUP+'</span>',t:10});sfx('evolve')}
 setInterval(trophyPump,500);
-/* HUD bar: species identified in the level you are in. */
-let idHudLast='';
-function updIdHud(){const i=LI(),r=levelRoster(i),n=levelDone(i),p=levelPct(i),sig=i+':'+n;if(sig===idHudLast)return;
-  const grew=idHudLast&&idHudLast.split(':')[0]===String(i);idHudLast=sig;
-  $('idbar').firstElementChild.style.width=p+'%';$('sId').textContent=p+'%';$('idRow').title=n+' of '+r.length+' species identified in '+LEVELS[i].name+' (bosses included). 100% earns a trophy.';
-  $('idRow').classList.toggle('full',p>=100);if(grew){$('idRow').classList.remove('pulse');void $('idRow').offsetWidth;$('idRow').classList.add('pulse')}}
-setInterval(updIdHud,400);
 function completionHTML(i){const r=levelRoster(i),n=levelDone(i),p=levelPct(i);
   return `<div class="cmp${p>=100?' full':''}"><span>Identified ${n}/${r.length}</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b>${trophies['lv'+i]?'<span class="cup" title="Trophy earned" style="color:'+TIER[TROPHIES[i].tier][1]+'">'+CUP+'</span>':''}</div>`}
 const CUP='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" stroke="#22343c" stroke-width="1.4" stroke-linejoin="round" d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.6V17h3v3H8v-3h3v-2.4A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3zM4 8a2 2 0 0 0 2 2h1V8zM20 8h-3v2h1a2 2 0 0 0 2-2z"/></svg>';
@@ -3995,10 +3958,17 @@ function shareCanvas(){
   x.textAlign='right';x.fillStyle=SUB;x.font='600 18px '+FB;x.fillText('Lineage real to the genus.',W-80,H-78);x.fillText('Grocelia is a genus of your own.',W-80,H-52);
   return cv}
 function shareFileName(){return 'grocel-'+((cName||'organism').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'organism')+'.png'}
+/* everything the play screen leaves out: level, size, evolution progress and the water around you */
+function statsHTML(){const p=player,E=nextEvo(),st=stageOf(p),bar=v=>`<div class="bar"><i style="width:${clamp(Math.round(v*100),0,100)}%"></i></div>`,top=PL.lvl>=MAXLV,xp=top?1:PL.xp/needXP(PL.lvl+PL.pend),pct=levelPct(LI()),N=ENVL();
+  const cell=(n,v,x='')=>`<div><small>${n}</small><b>${v}</b>${x}</div>`;
+  return `<section><h2>Stats</h2><div class="shstats">${cell('Level',PL.lvl+(top?' (max)':''),bar(xp))}${cell('HP',Math.max(0,Math.round(p.hp)),bar(p.hp/100))}${cell('Energy',Math.round(S.pmf),bar(S.pmf/100))}${cell('Next evolution',E?NT_ICON+Math.min(E.need,Math.floor(S.nt))+' / '+E.need+' nt':'Fully evolved',E?bar(S.nt/E.need):'')}${cell('Move',PL.mv)}${cell('Attack',PL.wp)}${cell('Defence',PL.df)}${cell('Size','≈ '+sizeTxt(),`<small>${Math.round(p.b)} fg</small>`)}${st===0&&!isOcean()&&p.parts.stator?cell('Flagellar motor',(Math.round(p.parts.stator/11*180)*100).toLocaleString('en-US')+' rpm',`<small>${p.parts.stator} stators</small>`):''}</div>
+  <p>Energy is what you spend to dodge, sprint and attack. ${st===0?'In a bacterium it is '+linkWords('proton motive force')+' (PMF): protons pushed across the membrane, ready to flow back.':'In a '+linkWords('Eukaryote')+' it is '+linkWords('ATP')+', made by '+linkWords('mitochondria')+'.'} nt is short for ${linkWords('nucleotides')}, the letters of DNA you eat to evolve.</p></section>
+  <section><h2>The water here</h2><p>${esc(placeName())}: ${esc(LV().name)}. Day ${dayCount}, ${dayPart().toLowerCase()}. ${pct}% of the species here identified.</p><div class="wtest">${waterTestHTML({light:N.light*(0.25+0.75*daylight),o2:o2Now(),c:N.c,n:N.n,p:N.p})}</div></section>`}
 /* the specimen card on screen: the sheet is the whole screen, with your organism, its lineage, its genes and its perks */
 function sheetHTML(){const tax=myTaxonomy(),kinds=myGenes(),old=pondGenes(),perks=perkNames(),keys=cardKeys(),ids=keys.filter(k=>cardsKilled[k]).length;
   const genes=kinds.map(k=>{const sp=SP[k],t=GTRAIT_INFO[traitOfKind(k)],g=sp.ai?GENEOF[sp.ai]||'food':GENE_OLD[k]||'food';return `<li><i style="background:${t[1]}"></i><b>${geneLabel(traitOfKind(k))}</b><span>+${GENENAME[g]}</span><small>from ${esc(sp.name.split(' (')[0])}</small></li>`}).join('');
   return `<div class="shname"><h1>${esc(cName||'My organism')}</h1><p class="kcsci"><i>${esc(tax[tax.length-1][1])}</i></p><p>${linkWords(stName(player.parts))} · Level ${PL.lvl} · ${ids} of ${keys.length} species identified</p></div>
+  ${statsHTML()}
   <section><h2>${linkWords('Genes')} absorbed <small>${kinds.length}</small></h2>${genes?`<ul class="shgenes">${genes}</ul>`:'<p>None yet. Beat four of the same species and you take one of its genes.</p>'}${old?`<p>Your ${old} pond gene${old>1?'s':''} still boost${old>1?'':'s'} your stats.</p>`:''}</section>
   <section><h2>Perks <small>${perks.length}</small></h2>${perks.length?'<p class="shperks">'+perks.map(p=>`<span>${esc(p)}</span>`).join('')+'</p>':'<p>None yet. Three level-ups make a perk.</p>'}</section>
   <section><h2>Lineage</h2><table class="kctax">${tax.map(([r,v])=>`<tr><th>${r}</th><td>${linkWords(esc(v))}</td></tr>`).join('')}</table><p>Collected in ${esc(LV().name)}. The lineage is real down to the genus; Grocelia is a genus of your own.</p></section>`}
@@ -4164,7 +4134,7 @@ const BLD=(()=>{
     tentacles:{cat:'app',name:'Stinging tentacles',fx:'Tentacles sting anything close, all by themselves.'},
     dart:{cat:'atk',name:'Basic dart',how:'Starter',fx:'A Type VI spear shot.'},
     t6burst:{cat:'atk',name:'Type VI burst spear',fx:'Harder-hitting spear volleys.'},
-    autospear:{cat:'atk',name:'Auto-spear',fx:'Your spear fires at the nearest cell on its own.'},
+    autospear:{cat:'atk',name:'Quick spear',fx:'Your spear fires a third more often.'},
     toxin:{cat:'atk',name:'AB toxin cloud',fx:'A poison cloud around you.'},
     engulf:{cat:'skill',name:'Phagocytic engulf',fx:'Lunge and swallow a smaller cell.'},
     suction:{cat:'skill',name:'Suction vortex',fx:'Pull prey into your mouth and shred it.'},
@@ -4241,8 +4211,7 @@ const BLD=(()=>{
   {const o=bossDefeated;bossDefeated=function(b){const r=o.apply(this,arguments);if(F.on&&!S.sub){setTimeout(()=>{if(!F.on)return;S.bossSpawned=false;S.levelDone=0;S.food=F.rule==='rush'?LV().goal*loopMul()*GOALX:0;S.pondT=999;if(gate&&gate.open)try{gate.open=false}catch(e){}},F.rule==='rush'?2500:6000)}return r}}
   {const o=damage;damage=function(t,amt,att){if(F.on&&t===player){if(F.rule==='peaceful')return;if(isOcean()&&stageOf(player)<5)amt*=0.1;const b=F.bp;if(b.pas==='chain')amt*=0.8;if(b.pas==='tun'&&F.tunCd<=0&&player.hp-amt<35&&!S.dead){F.tunCd=20;S.iframe=Math.max(S.iframe,2);floatText(player.x,player.z,'tun!',true);return}}return o.apply(this,arguments)}}
   function tick(p,dt){if(!F.on||!F.bp)return;const b=F.bp;F.tunCd-=dt;
-    if(b.atk==='t6burst')S.fpSpear=1.35;else S.fpSpear=1;
-    if(b.atk==='autospear'&&!SET.af&&!S.dead&&S.cd.spear<=0&&S.pmf>22){SET.af=true;try{autoFire()}finally{SET.af=false}}
+    S.fpSpear=b.atk==='t6burst'?1.35:1;S.fpRate=b.atk==='autospear'?0.75:1;
     if(b.app==='tentacles'&&(F.tentT-=dt)<=0){F.tentT=0.4;let n=0;const reach=p.r*2.8+0.6;for(const o of cells){if(n>=3)break;if(o===p||o.ally||o.remote||o.eater||o.dead)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<reach+o.r){n++;damage(o,9*clamp(p.r/Math.max(0.2,o.r),0.6,2.5),p);lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12)}}}
     if(b.pas==='photo'&&daylight>0.3)p.hp=Math.min(100,p.hp+dt*2*daylight)}
   function launch(){fix();stopPrev();F.on=true;F.bp=Object.assign({},bp);F.rule=$('bdRule').value||'survival';const hab=+$('bdHab').value||0;
@@ -4250,7 +4219,7 @@ const BLD=(()=>{
     level=hab;S.food=0;resetPL();
     /* survival scaling: a custom organism arrives with the upgrades a story player would have by this habitat, plus 3 free picks */
     {const B=Math.round(Math.min(hab,13)*2.6),w=Math.round(B*0.5),d=Math.round(B*0.35),m=B-w-d;Object.assign(PL,{lvl:1+B,wp:w,df:d,mv:m});PL.adv={w:Math.floor(w/6),d:Math.floor(d/6),m:Math.floor(m/6)};PL.pend=3}
-    const wasOn=S.started;cName=bp.name;$('cName').textContent=cName;$('cName').hidden=!cName;
+    const wasOn=S.started;cName=bp.name;
     const st=stageFor(bp),b=[30,120,220,400][st]+hab*15;const q=partsFor(bp);if(hab>=4&&hab<10){q.wall=1;q.capsule=1}startLevel(1000+Math.floor(Math.random()*900000),q,b,60+hab*10);
     if(F.rule==='rush'){S.food=LV().goal*loopMul()*GOALX;S.pondT=999}
     if(!wasOn){beginPlay();showBrief()}else{showBrief()}
