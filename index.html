@@ -169,7 +169,7 @@ details#opts{width:100%;text-align:left;border-top:2px dashed rgba(34,52,60,.2);
 .kctext{display:grid;gap:8px;align-content:start}.kctext h2{margin:0;font-family:var(--f-display);font-size:24px;line-height:1.1;color:var(--ink)}.kcsci{color:var(--teal);font-size:15px}
 .kctax{border-collapse:collapse;font-size:12.5px;width:100%}.kctax th{text-align:left;font:600 10.5px var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:3px 10px 3px 0;width:1%;white-space:nowrap}.kctax td{padding:3px 0;border-bottom:1px solid rgba(34,52,60,.12)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.ctile{display:grid;gap:3px;justify-items:start;text-align:left;border:1.5px solid rgba(34,52,60,.25);border-radius:10px;padding:6px;background:#fff;font:12px var(--f-body);color:var(--ink);cursor:pointer}
-.ctile img,.ctile .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#dfe9e6;display:grid;place-items:center;font:700 22px var(--f-display);color:var(--dim)}.ctile b{font-family:var(--f-display);font-weight:600;font-size:12.5px;line-height:1.2}.ctile i{color:var(--dim);font-size:11px}.ctile.locked{cursor:default;opacity:.6;border-style:dashed;align-content:center;min-height:52px}.ctile .m{font:10.5px var(--f-data);color:var(--dim)}
+.ctile img,.ctile .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#dfe9e6;display:grid;place-items:center;font:700 22px var(--f-display);color:var(--dim)}.ctile b{font-family:var(--f-display);font-weight:600;font-size:12.5px;line-height:1.2}.ctile i{color:var(--dim);font-size:11px}.ctile.locked{cursor:default;opacity:.6;border-style:dashed;align-content:center;min-height:52px}.ctile{align-content:start}.ctile img,.ctile .noimg{height:auto;align-self:start;min-width:0;max-width:100%;box-sizing:border-box}.ctile b,.ctile i{min-width:0;overflow-wrap:anywhere}.ctile .m{font:10.5px var(--f-data);color:var(--dim)}
 @media (max-width:640px){.kcgrid{grid-template-columns:1fr}.kcpics{grid-template-columns:1fr 1fr}.kcard{padding:14px}.kctext h2{font-size:20px}}
 @media (max-height:520px) and (min-width:641px){.kcgrid{grid-template-columns:minmax(0,220px) 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -294,7 +294,7 @@ body.picking #bigpop{top:66%}
 body.coop #log{top:calc(150px + env(safe-area-inset-top,0px))}
 .word{color:#1766c2;font-weight:700;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer}.word:focus-visible{outline:2px solid #1766c2;outline-offset:2px}
 .flav{font-style:italic;color:#2b6f78;font-weight:700}
-#wordPop{z-index:9}.wordcard{max-width:420px;gap:8px}.wordcard h1{font-size:30px;color:#1766c2}#wdSay{font-family:var(--f-data);color:var(--dim)}
+#wordPop{z-index:9}.libcard{max-width:940px;width:100%;height:calc(100% - 24px);box-sizing:border-box;grid-template-rows:auto auto auto minmax(0,1fr);gap:8px;overflow:hidden}#libList{overflow-y:auto}#libFind{font:600 16px var(--f-body);padding:9px 12px;border:2px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box}.wordcard{max-width:420px;gap:8px}.wordcard h1{font-size:30px;color:#1766c2}#wdSay{font-family:var(--f-data);color:var(--dim)}
 .slot.fresh{animation:fresh .7s ease-in-out 6}@keyframes fresh{50%{background:var(--sun);transform:scale(1.12)}}
 #boss{width:auto;max-width:min(360px,calc(100% - 32px));padding:5px 12px;text-align:center}#boss #bossHint{margin:0;font-size:13px}
 /* one dark backdrop at a time: a menu opened from the pause menu replaces it on screen */
@@ -352,7 +352,7 @@ body.picking #dailyHud{visibility:hidden}
   <div class="mrow" id="ntRow" data-word="nucleotide" role="button" title="Nucleotides (nt): the letters of DNA. Fill the bar to evolve. Tap to read more."><span id="ntIc"></span><div class="bar" id="ntbar"><i></i></div><span id="sNt">0 nt</span></div>
   <div class="mrow" id="idRow" title="Species identified in this level"><span class="lbl">ID</span><div class="bar" id="idbar"><i></i></div><span id="sId">0%</span></div>
   <div class="envrow" id="envRow" title="Water test for this pond: light, oxygen, dissolved carbon, nitrogen and phosphorus"><div>☀<div class="bar"><i id="ev0"></i></div></div><div>O₂<div class="bar" id="evO"><i id="ev1"></i></div></div><div>C<div class="bar"><i id="ev2"></i></div></div><div>N<div class="bar"><i id="ev3"></i></div></div><div>P<div class="bar"><i id="ev4"></i></div></div></div>
-  <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats">Move 0 · Atk 0 · Def 0</span></div>
+  <div class="row" style="font-size:10.5px;color:var(--dim)"><span id="sStats" style="white-space:nowrap">Move 0 · Atk 0 · Def 0</span></div>
   <div id="motor" hidden><canvas id="motorc" width="112" height="112"></canvas><div id="motortxt"><b id="sRpm"></b><span id="sDir"></span><span id="sStat"></span></div></div>
   <div class="sec" id="charges" hidden><div id="chgList" style="display:grid;gap:3px"></div></div>
 </div>
@@ -389,7 +389,7 @@ body.picking #dailyHud{visibility:hidden}
     <div class="seedrow namerow"><label for="cNameIn" class="lbl">Name</label><input id="cNameIn" maxlength="25" autocomplete="off" spellcheck="false" placeholder="Name your microbe"><button class="ghost" id="nameRand" title="Random name">🎲 Random</button></div>
     <div class="seedrow big"><button id="contBtn" hidden>Continue ♪</button><button id="go">New game ♪</button><button class="ghost" id="ngBtn" hidden>Ocean · New Game+</button></div>
     <p class="note" id="contInfo" hidden></p>
-    <div class="seedrow"><button class="ghost" id="keysBtn2">Controls</button><button class="ghost" id="setBtn1">Settings</button><button class="ghost" id="guideBtn1">Field Guide</button></div>
+    <div class="seedrow"><button class="ghost" id="keysBtn2">Controls</button><button class="ghost" id="setBtn1">Settings</button><button class="ghost" id="guideBtn1">Field Guide</button><button class="ghost" id="libBtn">Library</button></div>
     <details id="opts"><summary>More options (players, graphics, pond seed)</summary>
       <div class="seedrow"><span class="lbl">Players</span><button class="ghost sel" data-pl="1">1 player</button><button class="ghost" data-pl="2">2 players, split screen</button></div>
       <p class="note">Player 2 uses a controller, or the arrow keys with Enter to shoot and / to dodge. You share evolutions and nucleotides.</p>
@@ -400,6 +400,7 @@ body.picking #dailyHud{visibility:hidden}
 </div>
 
 <div id="brief" role="status" hidden><span class="lbl" id="brNum">Pond 1 of 10</span><h1 id="brName">Pond</h1><p id="brEnv"></p><p id="brGoal"></p></div>
+<div id="libPop" class="overlay" hidden><div class="card libcard" role="dialog" aria-label="Library"><div class="evohead"><h2>Library</h2><span class="lbl" id="libCount"></span><button class="ghost" id="libClose">Close</button></div><input id="libFind" type="search" placeholder="Search words" aria-label="Search words" autocomplete="off"><p class="note" id="libNote">Blue words anywhere in the game open these entries. Capital letters show which part to say louder.</p><div id="libList"></div></div></div>
 <div id="wordPop" class="overlay" hidden><div class="card wordcard" role="dialog" aria-label="Word"><h1 id="wdName"></h1><span id="wdSay"></span><p class="flav" id="wdFlav"></p><p id="wdText"></p><button id="wdOk">Got it</button></div></div>
 <div id="pause" class="overlay" hidden><div class="card pausecard" role="dialog" aria-label="Paused"><h1 style="font-size:30px">Paused</h1>
   <div class="menu"><button id="pResume">Resume</button><button class="ghost" id="pGuide">Field Guide</button><button class="ghost" id="pKeys">Controls</button><button class="ghost" id="pSet">Settings</button><button id="sound" class="ghost" title="Music (M)">♪ Music on</button><button class="ghost danger" id="pQuit">Quit to title</button></div>
@@ -1639,20 +1640,26 @@ const ADV={w:['Twin spear burst','Triple spear burst','Piercing spears','Heavy s
 const ADVX={w:[['Double tap.','You fire 2 spears at once, and every hit does 12% more damage.'],['Three is a party.','You fire 3 spears at once, and every hit does 12% more damage.'],['Line them up.','Your spears go through the first cell and hit the one behind it.'],['Bring the big one.','Your spears are bigger and do 40% more damage.'],['Sting now, hurt later.','Your spears slow down whatever they hit.']],
   m:[['Redline it.','You swim 8% faster.'],['Blink and you miss it.','Your dodge is ready 40% sooner and your energy refills faster.'],['Slippery when wet.','Dodging costs 40% less energy.'],['Leave them a present.','Each dodge sends out a shockwave.'],['Was that a cell or a comet?','You swim another 8% faster.']],
   d:[['Chain mail, bacteria style.','You take about 9% less damage.'],['Plant armour. Tougher than it sounds.','You take about 9% less damage.'],['Crab shell chic.','You take about 9% less damage.'],['A glass house that throws back.','You take about 9% less damage.'],['Set in stone.','You take about 9% less damage.'],['The toughest stuff nature makes.','You take about 9% less damage.']]};
+/* the same advancements in ocean words: animals have no spears, flagella or bacterial walls */
+const ADVO={w:[['Twin burst','Double tap.','You attack twice at once, and every hit does 12% more damage.'],['Triple burst','Three is a party.','You attack three times at once, and every hit does 12% more damage.'],['Piercing shots','Line them up.','Your shots go through the first animal and hit the one behind it.'],['Heavy shots','Bring the big one.','Your shots are bigger and do 40% more damage.'],['Venom tips','Sting now, hurt later.','Your shots slow down whatever they hit.']],
+  m:[['Swim overdrive'],['Quick recovery'],['Slipstream'],['Afterimage'],['Top speed','Was that a fish or a comet?']],
+  d:[['Tough skin','Rub some sand on it.'],['Thick skin','Sticks and stones.'],['Leathery hide','Vintage. Very durable.'],['Reef-hard body','Part animal, part rock.'],['Battle scars','Every one has a story.'],['Unbreakable','Go on. Try.']]};
+const advName=(k,i)=>ADV[k][i]&&(isOcean()?ADVO[k][i][0]:ADV[k][i]);
+const advText=(k,i)=>ADVX[k][i]&&(isOcean()?[ADVO[k][i][1]||ADVX[k][i][0],ADVO[k][i][2]||ADVX[k][i][1]]:ADVX[k][i]);
 const PERKS={
-  'mww':{name:'Hit and run',fl:'Dodge. Stab. Repeat.',desc:'Every dodge gets your spear and pilus ready again.'},
-  'dww':{name:'Spiked wall',fl:'Hugs cost extra.',desc:'Anything that hits you takes damage back.'},
+  'mww':{name:'Hit and run',fl:'Dodge. Stab. Repeat.',desc:'Every dodge gets your attacks ready again.'},
+  'dww':{name:'Spiky skin',fl:'Hugs cost extra.',desc:'Anything that hits you takes damage back.'},
   'mmw':{name:'Skirmisher',fl:'Run and gun.',desc:'You do 12% more damage while sprinting.'},
-  'dmm':{name:'Slippery membrane',fl:'Like a wet bar of soap.',desc:'You stay untouchable for longer when you dodge.'},
-  'ddw':{name:'Counter-shot',fl:'Return to sender.',desc:'Getting hit fires a spear back at the attacker.'},
-  'ddm':{name:'Self-repair',fl:'Walk it off.',desc:'Your membrane slowly heals itself.'},
+  'dmm':{name:'Slippery skin',fl:'Like a wet bar of soap.',desc:'You stay untouchable for longer when you dodge.'},
+  'ddw':{name:'Counter-shot',fl:'Return to sender.',desc:'Getting hit fires a shot back at the attacker.'},
+  'ddm':{name:'Self-repair',fl:'Walk it off.',desc:'You slowly heal yourself.'},
   'dmw':{name:'Adaptive',fl:'Jack of all cells.',desc:'+1 to every level, and full health and energy.'}};
 const PNAME={m:'Movement',w:'Attack',d:'Defence'},PIC={m:'➶',w:'✦',d:'⬢'},STATK={m:'mv',w:'wp',d:'df'};
 const PCARD={m:['Gotta go fast.','You swim faster and your energy refills sooner.'],w:['Hit harder.','You do 5% more damage and attack sooner.'],d:['Built different.','You take about 4% less damage.']};
 const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
 const comboKey=a=>a.slice().sort().join('');
 /* what a finished set of three picks gives: [name, flavour line, effect] */
-function comboGain(ck){const k=ck[0];if(ck===k.repeat(3)){const i=PL.adv[k],x=ADVX[k][i]||[PCARD[k][0],k==='w'?'You do another 12% more damage.':k==='m'?'You swim another 8% faster.':'You take about 9% less damage.'];return [ADV[k][i]||PNAME[k]+' mastery '+roman(i+1),x[0],x[1]]}
+function comboGain(ck){const k=ck[0];if(ck===k.repeat(3)){const i=PL.adv[k],x=advText(k,i)||[PCARD[k][0],k==='w'?'You do another 12% more damage.':k==='m'?'You swim another 8% faster.':'You take about 9% less damage.'];return [advName(k,i)||PNAME[k]+' mastery '+roman(i+1),x[0],x[1]]}
   const P=PERKS[ck];return [P.name+(PL.perk[ck]?' '+roman(PL.perk[ck]+1):''),P.fl,P.desc]}
 const pk=k=>PL.perk[k]||0;
 const ST2={dmg:()=>(1+0.05*PL.wp)*(1+0.12*PL.adv.w)*geneM('dmg',0.05)*(isSprint()?1+0.12*pk('mmw'):1)*(S.camoStrike>0?1.8:1),
@@ -1673,11 +1680,11 @@ function pickLvl(k){if(!PL.pend)return;PL.pend--;PL.lvl++;PL[STATK[k]]++;PL.hist
   closeBand();rebuildPlayer();renderAbil();
   const col={m:'#5ad1ff',w:'#ff7f5c',d:'#ffd36b'}[k];launchWave(player,6+player.r*3,0,col,14);waves[waves.length-1].ghost=true;if(gain){screenFlash();launchWave(player,10+player.r*4,0,'#ffffff',18);waves[waves.length-1].ghost=true}
   S.pop=0.45;sfx(gain?'evolve':'gulp');floatText(player.x,player.z,'+'+PNAME[k].toUpperCase(),true);if(gain)log('Perk: '+gain[0],gain[2],()=>{treeTab='level';openEvo(true)})}
-const OVS=['wordPop','killCard','keysPop','settings','codex','pause','branchPop','evoPop','levelDone','start'];/* lvlPop and brief are bands over the running game, so they are not here */
+const OVS=['wordPop','libPop','killCard','keysPop','settings','codex','pause','branchPop','evoPop','levelDone','start'];/* lvlPop and brief are bands over the running game, so they are not here */
 let audioAway=false,pauseHush=false;
 function syncPause(){paused=OVS.some(id=>id!=='start'&&!$(id).hidden);document.body.classList.toggle('paused',paused&&S.started);const h=S.started&&$('settings').hidden&&(!$('pause').hidden||!$('keysPop').hidden);if(h!==pauseHush){pauseHush=h;musicLevel()}}
 function renderLvlHud(){const t='Lv '+PL.lvl+(PL.lvl>=MAXLV?' (max)':'');if($('sLvl').textContent!==t)$('sLvl').textContent=t;$('lvlFill').style.width=(PL.lvl>=MAXLV?100:Math.min(100,PL.xp/needXP(PL.lvl+PL.pend)*100))+'%';
-  const st='Move '+PL.mv+' · Atk '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st)$('sStats').textContent=st}
+  const st='Move '+PL.mv+' · Atk '+PL.wp+' · Def '+PL.df;if($('sStats').textContent!==st){$('sStats').textContent=st;$('sStats').style.fontSize=st.length>25?'8.5px':st.length>21?'9.5px':''}}
 
 /* ================= day / night ================= */
 const DAY_LEN=150;let dayClock=DAY_LEN*0.12,daylight=1,dayCount=1;
@@ -1803,7 +1810,7 @@ function pollPads(){const list=(navigator.getGamepads?[...navigator.getGamepads(
   const ov=topOverlay();
   if(ov&&lastInput==='pad'&&!ov.contains(document.activeElement)){const els=[...ov.querySelectorAll('button:not([disabled])')].filter(e=>e.offsetParent);const f=els.find(e=>!e.classList.contains('ghost'))||els[0];if(f)f.focus({preventScroll:true})}
   for(const st of sts){if(!ov)continue;if(st.nav)padNav(st.nav);if(st.hit.A&&document.activeElement&&ov.contains(document.activeElement))document.activeElement.click();
-    if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='killCard')closeCard();else if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='wordPop')closeWord();else if(ov.id==='branchPop')openBranch(false)}
+    if(st.hit.B||(st.hit.START&&(ov.id==='evoPop'||ov.id==='pause'))||(st.hit.BACK&&ov.id==='codex')){if(ov.id==='killCard')closeCard();else if(ov.id==='evoPop')openEvo(false);else if(ov.id==='codex')openCodex(false);else if(ov.id==='keysPop')openKeys(false);else if(ov.id==='settings')openSettings(false);else if(ov.id==='pause')openPause(false);else if(ov.id==='wordPop')closeWord();else if(ov.id==='libPop')openLib(false);else if(ov.id==='branchPop')openBranch(false)}
     if(st.hit.START&&ov.id==='start')($('contBtn').hidden?$('go'):$('contBtn')).click()}
   if(ov||!S.started)return;const p=PADS.p1;
   if(p&&p.active)lastInput='pad';
@@ -2105,7 +2112,7 @@ function nextEvo(){if(!player||S.dead)return null;const free=bldOn(),most=a=>Mat
   if(!free)for(const F of FORKS){if(forkPick(F.n))continue;const ops=F.opts.map(o=>partById(o.parts[0])).filter(partOpen);if(ops.length>1)return {kind:'fork',fork:F,ops,need:most(ops)}}
   if(!free){const B=PARTS.find(P=>P.grp==='Body'&&(!P.show||P.show())&&!partHave(P));if(B&&partOpen(B))return {kind:'body',ops:[B],need:partCost(B)}}
   /* one part from each group first, cheapest first, so a pick is always a real choice */
-  const pool=PARTS.filter(P=>P.grp!=='Body'&&partOpen(P)&&!(free&&forkOf(P.id))).sort((a,b)=>partCost(a)-partCost(b)),ops=[];
+  const pool=PARTS.filter(P=>P.grp!=='Body'&&!isOcean()&&partOpen(P)&&!(free&&forkOf(P.id))).sort((a,b)=>partCost(a)-partCost(b)),ops=[];
   for(const P of pool)if(ops.length<3&&!ops.some(q=>q.grp===P.grp))ops.push(P);
   for(const P of pool)if(ops.length<3&&!ops.includes(P))ops.push(P);
   return ops.length?{kind:ops.length>1?'pick':'body',ops,need:most(ops)}:null}
@@ -2141,7 +2148,9 @@ const TREE_BR={_root:['t6ss','toxin','pilus','chemo','stator','flagella','wall',
 const TREE_SUB={capsule:'wall'};/* upgrades that build on the one above them */
 let treeSel=null,treeZoom=innerHeight<460?0.85:1,treeTab='body',treeScroll=false;
 const partHave=P=>P.tier?(tierOf(player)>=P.tier?1:0):player.parts[P.id]||0;
-function treeLayout(){const trunk=['_root','stage1','stage2','stage3','stage4'];if(isOcean())trunk.push('form1','form2','form3','form4');
+function treeLayout(){/* New Game+ starts from your last pond body, so the pond half of the tree stays behind */
+  if(isOcean())return ['stage4','form1','form2','form3','form4'].map(id=>({id,kids:[]}));
+  const trunk=['_root','stage1','stage2','stage3','stage4'];
   const placed=new Set(trunk);Object.values(TREE_BR).forEach(a=>a.forEach(x=>placed.add(x)));
   const extra=PARTS.filter(P=>!placed.has(P.id)&&(!P.show||P.show())).map(P=>P.id);
   return trunk.map(id=>({id,kids:((TREE_BR[id]||[]).concat(id==='_root'?extra:[])).filter(k=>{const P=partById(k);return P&&(!P.show||P.show())})}))}
@@ -2171,14 +2180,14 @@ function bodyTree(){const cols=treeLayout(),X=i=>14+i*140,Y=k=>26+k*70;let h='',
 const LANES=[['m','Movement','motility',['mmw','dmm']],['w','Attack','weapons',['mww','dww']],['d','Defence','defence',['ddw','ddm','dmw']]];
 function levelTree(){const X=i=>14+i*140;let h='',svg='',y=14;const line=(d,on)=>{svg+=`<path d="${d}" fill="none" stroke="${on?'#2a9d8f':'#8a9a9a'}" stroke-width="2.5" ${on?'':'stroke-dasharray="5 4"'}/>`};
   for(const [k,name,grp,combos] of LANES){const n=PL.adv[k];h+=`<button class="tnode trunk own g-${grp}" data-id="l:${k}" style="left:${X(0)}px;top:${y}px">${name}<small>Level ${PL[STATK[k]]}</small></button>`;
-    ADV[k].forEach((a,i)=>{const st=i<n?'own':i===n?'next':'lock';h+=`<button class="tnode ${st} g-${grp}" data-id="a:${k}${i}" style="left:${X(i+1)}px;top:${y}px">${a}<small>${st==='own'?'✓':PIC[k].repeat(3)}</small></button>`;line(`M${X(i)+(i?112:120)} ${y+26} H${X(i+1)}`,i<n)});
+    ADV[k].forEach((_,i)=>{const a=advName(k,i),st=i<n?'own':i===n?'next':'lock';h+=`<button class="tnode ${st} g-${grp}" data-id="a:${k}${i}" style="left:${X(i+1)}px;top:${y}px">${a}<small>${st==='own'?'✓':PIC[k].repeat(3)}</small></button>`;line(`M${X(i)+(i?112:120)} ${y+26} H${X(i+1)}`,i<n)});
     combos.forEach((c,i)=>{const r=PL.perk[c]||0;h+=`<button class="tnode ${r?'own':'next'} combo" data-id="c:${c}" style="left:${X(i)+20}px;top:${y+70}px">${PERKS[c].name}${r?' '+roman(r):''}<small>${c.split('').map(q=>PIC[q]).join('')}</small></button>`;line(`M${X(0)+10} ${y+52} V${y+61} H${X(i)+76} V${y+70}`,r>0)});
     y+=146}
   return [h,svg,X(6)-10,y]}
 function renderTreeDet(){const d=$('treeDet'),id=treeSel||'_root',box=(h3,fl,ef,more)=>{d.innerHTML=`<h3>${linkWords(h3)}</h3><p class="flav">${fl}</p><p class="ef">${linkWords(ef)}</p>${more||''}`};
   if(id[1]===':'){const t=id[0],k=id.slice(2),recipe=c=>`<p class="why">${c.split('').map(q=>PNAME[q]).join(' + ')}, in any order.</p>`;
     if(t==='l')return box(PNAME[k]+' level '+PL[STATK[k]],PCARD[k][0],PCARD[k][1]);
-    if(t==='a'){const A=ADVX[k[0]][+k[1]];return box(ADV[k[0]][+k[1]],A[0],A[1],PL.adv[k[0]]>+k[1]?'<p class="got">✓ Yours</p>':recipe(k[0].repeat(3)))}
+    if(t==='a'){const A=advText(k[0],+k[1]);return box(advName(k[0],+k[1]),A[0],A[1],PL.adv[k[0]]>+k[1]?'<p class="got">✓ Yours</p>':recipe(k[0].repeat(3)))}
     const P=PERKS[k];return box(P.name+(PL.perk[k]?' '+roman(PL.perk[k]):''),P.fl,P.desc,(PL.perk[k]?'<p class="got">✓ Yours. Repeat the combo to make it stronger.</p>':'')+recipe(k))}
   const P=partById(id);if(!P)return box('Bacterium','Small cell. Big plans.','You start as one cell with no nucleus. Eat to collect nucleotides, and new parts grow on their own.');
   const have=partHave(P),max=P.max||1,full=have>=max,seal=sealMsg(P.id),why=full?'':P.req?P.req(player):'';
@@ -2191,7 +2200,7 @@ let EP={raf:0,g:null,yaw:0,pitch:0.5,drag:null};
 {const cv=document.getElementById('evoPrev');cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{EP.drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!EP.drag)return;EP.yaw+=(e.clientX-EP.drag.x)*0.012;EP.pitch=clamp(EP.pitch+(e.clientY-EP.drag.y)*0.01,-1.2,1.4);EP.drag={x:e.clientX,y:e.clientY}});const up=()=>{EP.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',up)}
 function evoPrev(on){cancelAnimationFrame(EP.raf);if(EP.g&&typeof KC!=='undefined'&&KC){KC.sc.remove(EP.g)}EP.g=null;if(!on||!player)return;
   try{kcInit();if(KC.g)kcClear();const hw=player.hpWrap;if(hw)hw.visible=false;const g=player.g.clone();if(hw)hw.visible=true;g.position.set(0,0,0);g.rotation.set(0,0,0);
-    const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));KC.sc.add(piv);EP.g=piv;
+    const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));kcSolo();KC.sc.add(piv);EP.g=piv;
     const cv=$('evoPrev'),ctx=cv.getContext('2d');KC.r.setPixelRatio(1);KC.r.setSize(cv.width,cv.height,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();const t0=performance.now();
     let last=performance.now();const loop=now=>{if(!EP.g||$('evoPop').hidden)return;const dts=Math.min(0.05,(now-last)/1000);last=now;if(!EP.drag)EP.yaw+=dts*0.7;EP.g.rotation.set(EP.pitch,EP.yaw,0);KC.r.render(KC.sc,KC.cam);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(KC.r.domElement,0,0,cv.width,cv.height);EP.raf=requestAnimationFrame(loop)};EP.raf=requestAnimationFrame(loop)}
   catch(e){console.warn('evo preview',e)}}
@@ -3374,6 +3383,72 @@ const WORDS={
  chromatophore:['Chromatophore','kroh-MAT-uh-for','Skin with a colour picker.','A tiny sac of pigment that a cuttlefish can stretch to change colour in a flash.','chromatophores?'],
  radula:['Radula','RAJ-oo-luh','A tongue with teeth on it.','The scraping, toothed tongue of snails and other molluscs.','radula'],
  rhopalia:['Rhopalia','roh-PAY-lee-uh','Eyes on stalks, minus the brain.','The sense clubs around a jellyfish\'s bell. In box jellies they carry real eyes.','rhopali(?:a|um)'],
+ species:['Species','SPEE-sheez','One entry on the roster.','A kind of living thing. In animals, members of a species can have young together.','species'],
+ phylum:['Phylum','FY-lum','Team colours, at the highest level.','A big group of related living things, such as molluscs or cnidarians. Many are phyla.','phyl(?:um|a)'],
+ genus:['Genus','JEE-nus','The surname that comes first.','A group of closely related species, and the first half of a scientific name. In Hydra vulgaris the genus is Hydra.','genus|genera'],
+ ancestor:['Ancestor','AN-ses-ter','Great-great-great-a-billion-greats-grandcell.','A living thing that later ones descend from.','ancestors?'],
+ evolution:['Evolution','ev-uh-LOO-shun','The longest-running update in history.','How groups of living things change over many generations. Real evolution takes populations and lots of time, not one busy cell.','evolution'],
+ microbe:['Microbe','MY-krohb','Small enough to ignore. Do not.','Any living thing too small to see without a microscope.','microbes?'],
+ protist:['Protist','PROH-tist','Not a plant. Not an animal. Not sorry.','A Eukaryote that is not an animal, plant or fungus. Most are single cells.','protists?'],
+ archaea:['Archaea','ar-KEE-uh','Bacteria lookalikes with a secret.','Single cells with no nucleus that form their own domain of life. Many live in extreme places.','archaea'],
+ virus:['Virus','VY-rus','Not quite alive. Still a problem.','A packet of genes that must get inside a cell to make copies of itself.','virus(?:es)?'],
+ fungi:['Fungi','FUN-jy','Neither plant nor animal, and closer to you.','Mushrooms, moulds and yeasts. They soak up food from what they grow on. One is a fungus.','fung(?:i|us)'],
+ plankton:['Plankton','PLANK-tun','Goes with the flow. Always.','Living things that drift with the water. Plant-like ones are phytoplankton and animals are zooplankton.','(?:phyto|zoo)?plankton'],
+ crustacean:['Crustacean','krus-TAY-shun','Armour on the outside, snacks on the inside.','Animals with a hard outer skin and jointed legs, such as crabs, shrimp and copepods.','crustaceans?'],
+ amphipod:['Amphipod','AM-fih-pod','Swims sideways and owns it.','A small crustacean that is flattened from side to side.','amphipods?'],
+ isopod:['Isopod','EYE-suh-pod','A woodlouse with a snorkel.','A crustacean that is flattened from top to bottom, with seven pairs of similar legs.','isopods?'],
+ ostracod:['Ostracod','OS-truh-kod','A shrimp in a clam costume.','A tiny crustacean that lives between two hinged shells. Also called a seed shrimp.','ostracods?'],
+ rotifer:['Rotifer','ROH-tih-fer','Spins its face to eat.','A tiny animal with a ring of beating cilia that looks like a turning wheel.','rotifers?'],
+ tardigrade:['Tardigrade','TAR-dih-grayd','Cannot be bothered to die.','A water bear: an eight-legged animal under 1 mm long that can dry out and wake up years later.','tardigrades?|water bears?'],
+ mollusc:['Mollusc','MOL-usk','Soft body, endless loadouts.','Soft-bodied animals such as snails, clams, sea slugs and cuttlefish.','molluscs?|mollusca'],
+ echinoderm:['Echinoderm','ih-KY-nuh-derm','Five-sided and spiky about it.','Sea stars, urchins and sea cucumbers. They move on hundreds of tiny tube feet.','echinoderms?|echinodermata'],
+ urchin:['Sea urchin','SEE UR-chin','A living caltrop.','A round echinoderm covered in spines that scrapes algae off rocks.','(?:sea )?urchins?'],
+ seacucumber:['Sea cucumber','SEE KYOO-kum-ber','The vacuum cleaner of the sea floor.','A long, soft echinoderm. Many swallow sand and digest the food in it.','sea cucumbers?'],
+ tubefeet:['Tube feet','TOOB feet','Hundreds of tiny suction cups.','Water-filled feet that sea stars and urchins use to walk, grip and feed.','tube feet'],
+ sponge:['Sponge','SPUNJ','No brain, no stomach, no worries.','A simple animal that pumps water through its body and eats what it catches.','sponges?'],
+ coral:['Coral','KOR-ul','Tiny animals, giant cities.','Colonies of small cnidarian polyps. Many build stony skeletons that form reefs.','corals?'],
+ zooxanthellae:['Zooxanthellae','zoh-uh-zan-THEL-ee','Solar panels you can rent.','Algae that live inside corals and other animals and feed them sugar made from sunlight. One is a zooxanthella.','zooxanthella[e]?'],
+ dinoflagellate:['Dinoflagellate','dy-noh-FLAJ-uh-lut','Spins, glows, occasionally ruins the beach.','A single-celled Eukaryote with two flagella. Some glow in the dark and some cause red tides.','dinoflagellates?'],
+ bioluminescence:['Bioluminescence','by-oh-loo-mih-NES-ens','Built-in RGB lighting.','Light made by a living thing.','bioluminescen(?:ce|t)'],
+ foraminifera:['Foraminifera','fuh-ram-ih-NIF-er-uh','One cell. One very fancy shell.','Single-celled Eukaryotes that live in shells full of small holes. Their shells help build beaches and limestone.','foraminifer(?:a|ans?)|forams?'],
+ kelp:['Kelp','KELP','A forest that waves back.','Large brown seaweed that forms underwater forests.','kelp'],
+ reef:['Reef','REEF','The busiest city in the sea.','A ridge under the sea, often built by corals, where huge numbers of species live.','reefs?'],
+ bloom:['Bloom','BLOOM','When algae go viral.','A sudden burst of algae or bacteria that can colour the water.','blooms?'],
+ larva:['Larva','LAR-vuh','The awkward early levels.','A young animal that looks very different from the adult. Many are larvae.','larva[e]?|larval'],
+ predator:['Predator','PRED-uh-ter','The reason you have a dodge button.','An animal or cell that hunts others for food.','predators?'],
+ filterfeeder:['Filter feeder','FIL-ter FEE-der','Eats soup. All day.','An animal that strains small bits of food out of the water.','filter[- ]feed(?:ers?|ing)|filter feeds?'],
+ detritivore:['Detritivore','dih-TRY-tuh-vor','One creature\'s trash.','A living thing that eats dead bits of plants and animals.','detritivores?'],
+ keystone:['Keystone species','KEE-stohn SPEE-sheez','Remove one, crash the server.','A species that many others depend on. Without it the whole habitat changes.','keystone(?: species)?'],
+ habitat:['Habitat','HAB-ih-tat','Your home map.','The place where a living thing naturally lives.','habitats?'],
+ autotroph:['Autotroph','AW-tuh-trohf','Makes its own lunch.','A living thing that builds its food from simple chemicals, using light or chemical energy.','autotroph(?:s|ic)?'],
+ heterotroph:['Heterotroph','HET-er-uh-trohf','Steals someone else\'s lunch.','A living thing that must eat others, or what they make. You are one.','heterotroph(?:s|ic)?'],
+ enzyme:['Enzyme','EN-zym','The world\'s smallest speedrunners.','A protein that makes a chemical reaction happen much faster.','enzymes?'],
+ pigment:['Pigment','PIG-ment','Paint that does a job.','A coloured molecule. Some catch light for photosynthesis.','pigments?'],
+ cytoplasm:['Cytoplasm','SY-tuh-plaz-um','The jelly in the middle.','Everything inside a cell between the membrane and the nucleus.','cytoplasm'],
+ microtubule:['Microtubule','my-kroh-TOO-byool','Scaffolding and railway in one.','A tiny hollow protein tube that gives a Eukaryote cell its shape and carries cargo.','microtubules?'],
+ collagen:['Collagen','KOL-uh-jen','The glue that makes animals possible.','A strong, rope-like protein that holds animal bodies together.','collagen'],
+ spore:['Spore','SPOR','Save file, biology edition.','A tough resting or spreading cell that can wait out bad times.','(?:endo)?spores?'],
+ cyst:['Cyst','SIST','Curl up. Wait for the patch.','A resting stage with a tough coat that some microbes form when conditions are bad.','cysts?'],
+ heterocyst:['Heterocyst','HET-er-uh-sist','The one that skips lunch for the team.','A special cell in some cyanobacteria that turns nitrogen gas into food for its neighbours.','heterocysts?'],
+ nfix:['Nitrogen fixation','NY-truh-jen fik-SAY-shun','Fertiliser out of thin air.','Turning nitrogen gas into a form living things can use. Only some bacteria and archaea can do it.','nitrogen[- ]fix(?:ation|ers?|ing)|fix(?:es)? nitrogen'],
+ ammonium:['Ammonium','uh-MOH-nee-um','Smells bad. Feeds many.','A form of nitrogen released by waste and rot. Close relative of ammonia.','ammoni(?:um|a)'],
+ phosphorus:['Phosphorus','FOS-fer-us','Always the ingredient you run out of.','An element every cell needs for DNA, ATP and membranes.','phosph(?:orus|ate)'],
+ sulfide:['Sulfide','SUL-fyd','The rotten egg special.','A smelly, often toxic form of sulfur found in mud with no oxygen. Some bacteria use it for energy.','(?:hydrogen )?sulfides?'],
+ methane:['Methane','MEE-thayn','Pond burps.','A gas made by some archaea in mud with no oxygen.','methane'],
+ quorum:['Quorum sensing','KWOR-um SEN-sing','The group chat.','Bacteria sensing chemical signals to tell how many of them are around, then acting together.','quorum sensing'],
+ antibiotic:['Antibiotic','an-tee-by-OT-ik','A debuff for bacteria.','A substance that kills bacteria or stops them growing.','antibiotics?'],
+ infection:['Infection','in-FEK-shun','Uninvited guests, multiplying.','When germs get into a body and grow there.','infections?'],
+ mucus:['Mucus','MYOO-kus','Gross. Extremely useful.','A slippery slime many living things use to protect themselves, move or trap food.','mucus'],
+ venom:['Venom','VEN-um','Poison with a delivery service.','A toxin that is injected by a sting or bite.','venom(?:ous)?'],
+ siphon:['Siphon','SY-fun','Water in, water out.','A tube some animals use to move water. Tunicates feed through theirs and cuttlefish jet with theirs.','siphons?'],
+ mantle:['Mantle','MAN-tul','A cloak that builds the shell.','The fold of tissue that covers a mollusc\'s body. In cuttlefish it pumps the water jet.','mantle'],
+ cerata:['Cerata','suh-RAH-tuh','A mohawk full of stolen stingers.','The finger-like bumps on the back of some nudibranchs. They work as gills and can hold stinging cells.','cerata'],
+ gill:['Gill','GIL','Lungs for the wet.','A thin body part that takes oxygen out of water.','gills?'],
+ nervenet:['Nerve net','NURV net','Thinking, without a brain.','A simple web of nerve cells with no brain, found in cnidarians.','nerve net'],
+ invertebrate:['Invertebrate','in-VUR-tuh-brut','No backbone, no problem.','An animal without a backbone. Most animals are.','invertebrates?'],
+ chordate:['Chordate','KOR-dayt','Your side of the family.','Animals that have a notochord at some stage, including fish, tunicates and you.','chordat(?:es?|a)'],
+ bilaterian:['Bilaterian','by-luh-TEER-ee-un','Left side, right side, front and back.','Animals whose left and right sides mirror each other, at least when young.','bilateri(?:ans?|a)'],
+ regeneration:['Regeneration','rih-jen-uh-RAY-shun','Respawn, one limb at a time.','Growing back a lost or damaged body part.','regenerat(?:ion|es?)'],
 };
 const WORD_RE=Object.keys(WORDS).map(k=>[k,WORDS[k][4]]).sort((a,b)=>b[1].length-a[1].length);
 const WORD_ALL=new RegExp('\\b(?:'+WORD_RE.map(([k,r])=>'(?<'+k+'>'+r+')').join('|')+')\\b','gi');
@@ -3386,7 +3461,13 @@ $('wdOk').addEventListener('click',closeWord);$('wordPop').addEventListener('poi
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('[data-word]');if(!w)return;e.preventDefault();e.stopPropagation();openWord(w.dataset.word)},true);
 addEventListener('keydown',e=>{const k=e.key;if(!$('wordPop').hidden){if(k==='Escape'||k==='Enter'||k===' '){e.preventDefault();closeWord()}e.stopImmediatePropagation();return}
   if((k==='Enter'||k===' ')&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.word){e.preventDefault();e.stopImmediatePropagation();openWord(document.activeElement.dataset.word)}},true);
-function renderWordsTab(){return '<p class="note">Blue words anywhere in the game open these entries. Capital letters show which part to say louder.</p><div class="ggrid">'+Object.keys(WORDS).sort((a,b)=>WORDS[a][0].localeCompare(WORDS[b][0])).map(k=>{const w=WORDS[k];return `<div class="gitem"><b>${esc(w[0])}</b><span class="m">${esc(w[1])}</span><i class="flav">${esc(w[2])}</i><span>${esc(w[3])}</span></div>`}).join('')+'</div>'}
+const wordsGrid=q=>{q=(q||'').trim().toLowerCase();const ks=Object.keys(WORDS).filter(k=>!q||(WORDS[k][0]+' '+WORDS[k][3]).toLowerCase().includes(q)).sort((a,b)=>{const p=k=>q&&WORDS[k][0].toLowerCase().startsWith(q)?0:1;return p(a)-p(b)||WORDS[a][0].localeCompare(WORDS[b][0])});
+  return ks.length?'<div class="ggrid">'+ks.map(k=>{const w=WORDS[k];return `<div class="gitem"><b>${esc(w[0])}</b><span class="m">${esc(w[1])}</span><i class="flav">${esc(w[2])}</i><span>${linkWords(esc(w[3]),k)}</span></div>`}).join('')+'</div>':'<p class="note">No word matches that. Try a shorter search.</p>'};
+function renderWordsTab(){return '<p class="note">'+$('libNote').textContent+'</p>'+wordsGrid()}
+/* the Library on the start screen: every word, with a search box */
+function openLib(on){$('libPop').hidden=!on;syncPause();if(on){$('libFind').value='';$('libList').innerHTML=wordsGrid();$('libPop').querySelector('.card').scrollTop=0;$('libCount').textContent=Object.keys(WORDS).length+' words';setTimeout(()=>$('libClose').focus({preventScroll:true}),30)}}
+$('libBtn').addEventListener('click',()=>openLib(true));$('libClose').addEventListener('click',()=>openLib(false));$('libFind').addEventListener('input',()=>{$('libList').innerHTML=wordsGrid($('libFind').value)});
+addEventListener('keydown',e=>{if($('libPop').hidden||!$('wordPop').hidden)return;if(e.key==='Escape'){e.preventDefault();openLib(false);e.stopImmediatePropagation()}else if(e.target===$('libFind'))e.stopImmediatePropagation()},true);
 /* Tree of Life: every field-card species placed by its real taxonomy, joined at the most recent common ancestor (MRCA) of each fork. Unfound species stay as ??? */
 let tolZoom=1;
 function renderTolTab(){const root={n:'LUCA',k:{},leaves:[]};for(const key of cardKeys()){const C=cardData(key);if(!C||!C.tax)continue;const parts=C.tax.split('|').map(x=>x.replace(/^~/,''));let nd=root;
@@ -3457,13 +3538,15 @@ function kcModel(ref){try{kcInit();if(EP.g){cancelAnimationFrame(EP.raf);KC.sc.r
     const c={kind:ref.k,boss:ref.b||undefined,x:0,z:0,vx:0,vz:0,a:0,b:40,b0:40,r:1,hp:100,flash:0,cool:1,parts:{stator:3,flagella:1}};
     const g=buildSpecies(c);if(c.hpWrap)g.remove(c.hpWrap);if(c.vortex){c.vortex=null}
     const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
-    const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));KC.sc.add(piv);KC.g=piv;KC.c=c;
+    const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));kcSolo();KC.sc.add(piv);KC.g=piv;KC.c=c;
     const cv=$('kcGl'),w=cv.clientWidth||200,h=cv.clientHeight||w;KC.r.setPixelRatio(Math.min(2,devicePixelRatio||1));KC.r.setSize(w,h,false);KC.cam.aspect=w/h;KC.cam.updateProjectionMatrix();
     KC.t0=performance.now();const loop=now=>{if(!KC||!KC.g)return;const t=(now-KC.t0)/1000;KC.g.rotation.set(0.35+0.45*Math.sin(t*0.6),t*0.9,0.2*Math.sin(t*0.45));
       if(KC.c.whip)KC.c.whip.rotation.y=0.4*Math.sin(t*9);if(KC.c.wheels)KC.c.wheels.forEach(w=>w.rotation.y=t*6);KC.r.render(KC.sc,KC.cam);KC.raf=requestAnimationFrame(loop)};KC.raf=requestAnimationFrame(loop)}
   catch(e){console.warn('card model',e)}}
 function kcClear(){if(!KC)return;cancelAnimationFrame(KC.raf);if(KC.g){KC.sc.remove(KC.g);if(KC.c&&KC.c.mat)KC.c.mat.dispose()}KC.g=null;KC.c=null}
 function kcStop(){kcClear()}
+/* every preview (field card, Perks window, Organism Builder) draws from this one scene, so empty it before adding a model */
+function kcSolo(){if(KC)KC.sc.children.filter(o=>!o.isLight).forEach(o=>KC.sc.remove(o))}
 function renderCardsTab(){const keys=cardKeys().sort((a,b)=>(cardsKilled[a]?0:1)-(cardsKilled[b]?0:1));const n=keys.filter(k=>cardsKilled[k]).length;
   return `<p class="note">The first time you beat a new kind of creature, its field card is added here: real taxonomy, a real photo and what it does in a real pond. ${n} of ${keys.length} collected.</p><div class="cgrid">`+keys.map(k=>{const C=cardData(k),got=cardsKilled[k];
     const where=SP[k]?(SP[k].lvl>=PONDS?'Ocean '+(SP[k].lvl-PONDS+1):'Pond '+(SP[k].lvl+1)+(SP[k].u?' mud':'')):'Boss';
@@ -3796,11 +3879,17 @@ var GTRAIT_INFO={flag:['Extra flagellum','#3a6f7a','More flagella, more push. So
   glow:['Metabolic membranes','#2fd4be','Folded membranes packed with enzymes, as in nitrifying bacteria.'],
   gran:['Storage granules','#e0a030','Starch, glycogen or polyphosphate kept for lean times.']};
 var GM=null,GGEO=null;
+/* what an ocean gene is called: the same boosts, in words that fit an animal */
+var OTRAIT={flag:'Faster swimming',spine:'Harder hits',sac:'Borrowed venom',scale:'Tougher body',glow:'Quicker energy',gran:'Better feeding'};
+const geneLabel=t=>isOcean()?OTRAIT[t]:GTRAIT_INFO[t][0];
+/* in the ocean the specimen card lists ocean genes only; pond genes keep their boost but are not shown as body parts */
+const myGenes=()=>Object.keys(PL.gk||{}).filter(k=>SP[k]&&(!isOcean()||SP[k].o));
+const pondGenes=()=>isOcean()?Object.keys(PL.gk||{}).filter(k=>SP[k]&&!SP[k].o).length:0;
 function geneTraits(){const n={flag:[],spine:[],sac:[],scale:[],glow:[],gran:[]};
-  for(const k in (PL.gk||{})){const t=traitOfKind(k);if(t)n[t].push(k)}
+  for(const k of myGenes()){const t=traitOfKind(k);if(t)n[t].push(k)}
   return n}
 function traitOfKind(k){const sp=SP[k];if(!sp)return null;const g=sp.ai?(GENEOF[sp.ai]||'food'):(GENE_OLD[k]||'food');return (sp.ai==='toxic'||k==='diph')?'sac':(GTRAIT_OF[g]||'gran')}
-function geneTraitName(k){const t=traitOfKind(k);return t?'new trait: '+GTRAIT_INFO[t][0].toLowerCase():''}
+function geneTraitName(k){const t=traitOfKind(k);return t?'new trait: '+geneLabel(t).toLowerCase():''}
 function geneInit(){if(GM)return;
   GM={spine:toonU('#a8325e'),scale:toonU('#d8f0ff',{transparent:true,opacity:0.92}),gran:toonU('#e0a030'),
     sac:toonU('#b6ff5a',{emissive:new THREE.Color('#3cff1a'),emissiveIntensity:0.6,transparent:true,opacity:0.9}),
@@ -3812,6 +3901,7 @@ function geneInit(){if(GM)return;
 var GRIM=[[1.0,0.55],[1.1,0.95],[1.05,1.05],[1.15,1.0],[0.8,0.8],[0.95,0.95]];var GTOP=[0.53,0.36,0.3,0.4,0.28,0.5],GHY=[0.55,0.5,0.45,0.42,0.3,0.5];
 function geneDeco(c,g,st){
   if(c.geneIM)c.geneIM.forEach(m=>{if(m.dispose)m.dispose()});c.geneIM=[];c.geneFx=false;
+  if(isOcean())return;/* sponges, jellies, tunicates and molluscs have their own bodies: no pond flagella, spines or scales on them */
   if(!PL.gk||!Object.keys(PL.gk).length)return;geneInit();
   const T=geneTraits(),si=Math.min(5,st),rx=GRIM[si][0],rz=GRIM[si][1],ty=GTOP[si],d=new THREE.Object3D();
   const inst=(geo,mat,n,place)=>{const m=new THREE.InstancedMesh(geo,mat,n);for(let i=0;i<n;i++){d.position.set(0,0,0);d.rotation.set(0,0,0);d.scale.set(1,1,1);place(i,n);d.updateMatrix();m.setMatrixAt(i,d.matrix)}m.frustumCulled=false;g.add(m);c.geneIM.push(m);return m};
@@ -3860,7 +3950,7 @@ function myTaxonomy(){const p=player,st=stageOf(p),P=p.parts;let L;
   else L=[['Domain','Eukaryota'],['Kingdom','Animalia'],['Phylum','Cnidaria'],['Class','Hydrozoa'],['Family','Hydridae']];
   const ep=(String(cName||'nova').toLowerCase().normalize('NFD').replace(/[^a-z]/g,'')||'nova').slice(0,14);
   L.push(['Genus','Grocelia'],['Species','Grocelia '+(/[aeiou]$/.test(ep)?ep.replace(/[aeiou]$/,'')+'ae':ep+'ii')]);return L}
-function perkNames(){const out=[];for(const k of ['w','m','d'])for(let i=0;i<PL.adv[k];i++)if(ADV[k][i])out.push(ADV[k][i]);
+function perkNames(){const out=[];for(const k of ['w','m','d'])for(let i=0;i<PL.adv[k];i++)if(ADV[k][i])out.push(advName(k,i));
   for(const ck in PL.perk)if(PL.perk[ck]&&PERKS[ck])out.push(PERKS[ck].name+' '+roman(PL.perk[ck]));return out}
 /* Specimen card: a naturalist's plate from a field notebook. 1080x1350 PNG; the same image is printed for Save as PDF. */
 function shareCanvas(){
@@ -3884,7 +3974,7 @@ function shareCanvas(){
   /* scale bar */
   x.textAlign='left';x.font='600 18px '+FB;x.fillStyle=SUB;const sb=($('scaleTxt')&&$('scaleTxt').textContent)||'';if(sb){x.fillRect(80,cy+R-20,90,4);x.fillText('Scale bar on screen: '+sb,80,cy+R+6)}
   /* name block */
-  const tax=myTaxonomy(),T=geneTraits(),ngen=Object.keys(PL.gk||{}).length,perks=perkNames();
+  const tax=myTaxonomy(),T=geneTraits(),ngen=myGenes().length,perks=perkNames();
   x.textAlign='center';x.fillStyle=INK;let fs=60;const nm=cName||'My organism';x.font='700 '+fs+'px '+FD;while(x.measureText(nm).width>W-200&&fs>34){fs-=4;x.font='700 '+fs+'px '+FD}x.fillText(nm,cx,cy+R+86);
   x.font='italic 600 30px '+FB;x.fillStyle=ACC;x.fillText(tax[tax.length-1][1],cx,cy+R+126);
   const keys=cardKeys(),ids=keys.filter(k=>cardsKilled[k]).length;
@@ -3895,7 +3985,7 @@ function shareCanvas(){
   col(80,'Lineage');let y=y0+44;for(const [rk,v] of tax.slice(0,-1)){if(y>H-150)break;x.font='600 17px '+FB;x.fillStyle=SUB;x.fillText(rk,80,y);x.font='600 19px '+FB;x.fillStyle=INK;x.fillText(fit(v,190),180,y);y+=31}
   col(395,'Genes');y=y0+44;if(!ngen){x.font='600 18px '+FB;x.fillStyle=SUB;x.fillText('None absorbed yet.',395,y)}
   for(const t in T){if(!T[t].length)continue;if(y>H-150)break;const I=GTRAIT_INFO[t];x.fillStyle=I[1];x.beginPath();x.arc(405,y-6,9,0,7);x.fill();x.lineWidth=2;x.strokeStyle=INK;x.stroke();
-    x.fillStyle=INK;x.font='700 19px '+FB;x.fillText(fit(I[0]+(T[t].length>1?' ×'+T[t].length:''),255),422,y);y+=31}
+    x.fillStyle=INK;x.font='700 19px '+FB;x.fillText(fit(geneLabel(t)+(T[t].length>1?' ×'+T[t].length:''),255),422,y);y+=31}
   col(710,'Combo perks');y=y0+44;if(!perks.length){x.font='600 18px '+FB;x.fillStyle=SUB;x.fillText('None yet.',710,y)}
   for(const t of perks){if(y>H-150)break;x.font='600 19px '+FB;x.fillStyle=INK;x.fillText('• '+fit(t,280),710,y);y+=31}
   /* footer */
@@ -3906,10 +3996,10 @@ function shareCanvas(){
   return cv}
 function shareFileName(){return 'grocel-'+((cName||'organism').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'organism')+'.png'}
 /* the specimen card on screen: the sheet is the whole screen, with your organism, its lineage, its genes and its perks */
-function sheetHTML(){const tax=myTaxonomy(),kinds=Object.keys(PL.gk||{}).filter(k=>SP[k]),perks=perkNames(),keys=cardKeys(),ids=keys.filter(k=>cardsKilled[k]).length;
-  const genes=kinds.map(k=>{const sp=SP[k],t=GTRAIT_INFO[traitOfKind(k)],g=sp.ai?GENEOF[sp.ai]||'food':GENE_OLD[k]||'food';return `<li><i style="background:${t[1]}"></i><b>${t[0]}</b><span>+${GENENAME[g]}</span><small>from ${esc(sp.name.split(' (')[0])}</small></li>`}).join('');
+function sheetHTML(){const tax=myTaxonomy(),kinds=myGenes(),old=pondGenes(),perks=perkNames(),keys=cardKeys(),ids=keys.filter(k=>cardsKilled[k]).length;
+  const genes=kinds.map(k=>{const sp=SP[k],t=GTRAIT_INFO[traitOfKind(k)],g=sp.ai?GENEOF[sp.ai]||'food':GENE_OLD[k]||'food';return `<li><i style="background:${t[1]}"></i><b>${geneLabel(traitOfKind(k))}</b><span>+${GENENAME[g]}</span><small>from ${esc(sp.name.split(' (')[0])}</small></li>`}).join('');
   return `<div class="shname"><h1>${esc(cName||'My organism')}</h1><p class="kcsci"><i>${esc(tax[tax.length-1][1])}</i></p><p>${linkWords(stName(player.parts))} · Level ${PL.lvl} · ${ids} of ${keys.length} species identified</p></div>
-  <section><h2>${linkWords('Genes')} absorbed <small>${kinds.length}</small></h2>${genes?`<ul class="shgenes">${genes}</ul>`:'<p>None yet. Beat four of the same species and you take one of its genes.</p>'}</section>
+  <section><h2>${linkWords('Genes')} absorbed <small>${kinds.length}</small></h2>${genes?`<ul class="shgenes">${genes}</ul>`:'<p>None yet. Beat four of the same species and you take one of its genes.</p>'}${old?`<p>Your ${old} pond gene${old>1?'s':''} still boost${old>1?'':'s'} your stats.</p>`:''}</section>
   <section><h2>Perks <small>${perks.length}</small></h2>${perks.length?'<p class="shperks">'+perks.map(p=>`<span>${esc(p)}</span>`).join('')+'</p>':'<p>None yet. Three level-ups make a perk.</p>'}</section>
   <section><h2>Lineage</h2><table class="kctax">${tax.map(([r,v])=>`<tr><th>${r}</th><td>${linkWords(esc(v))}</td></tr>`).join('')}</table><p>Collected in ${esc(LV().name)}. The lineage is real down to the genus; Grocelia is a genus of your own.</p></section>`}
 var shareBlob=null,shareURL='',shFrom='';
@@ -4155,7 +4245,7 @@ const BLD=(()=>{
     if(b.atk==='autospear'&&!SET.af&&!S.dead&&S.cd.spear<=0&&S.pmf>22){SET.af=true;try{autoFire()}finally{SET.af=false}}
     if(b.app==='tentacles'&&(F.tentT-=dt)<=0){F.tentT=0.4;let n=0;const reach=p.r*2.8+0.6;for(const o of cells){if(n>=3)break;if(o===p||o.ally||o.remote||o.eater||o.dead)continue;if(Math.hypot(o.x-p.x,o.z-p.z)<reach+o.r){n++;damage(o,9*clamp(p.r/Math.max(0.2,o.r),0.6,2.5),p);lineFlash(p.x,p.z,o.x,o.z,0xffffff,0.12)}}}
     if(b.pas==='photo'&&daylight>0.3)p.hp=Math.min(100,p.hp+dt*2*daylight)}
-  function launch(){fix();F.on=true;F.bp=Object.assign({},bp);F.rule=$('bdRule').value||'survival';const hab=+$('bdHab').value||0;
+  function launch(){fix();stopPrev();F.on=true;F.bp=Object.assign({},bp);F.rule=$('bdRule').value||'survival';const hab=+$('bdHab').value||0;
     $('builderPop').hidden=true;$('start').hidden=true;coop=false;tut.on=false;$('tut').hidden=true;try{if(Daily.on)Daily.state.on=false}catch(e){}
     level=hab;S.food=0;resetPL();
     /* survival scaling: a custom organism arrives with the upgrades a story player would have by this habitat, plus 3 free picks */
@@ -4215,10 +4305,10 @@ const BLD=(()=>{
   function model(b){const c={kind:'bp',parts:{},r:1};const g=new THREE.Group();body(c,g,b);g.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());const piv=new THREE.Group();g.position.sub(ctr);piv.add(g);piv.scale.setScalar(3/Math.max(0.5,sz.x,sz.z,sz.y*1.4));piv.userData.c=c;return piv}
   function dispose(g){if(!g)return;g.traverse(m=>{if(m.geometry&&m.geometry!==GEO.dot&&!Object.values(GEO).includes(m.geometry))m.geometry.dispose()});const c=g.userData.c;if(c&&c.mat)c.mat.dispose()}
   function stopPrev(){cancelAnimationFrame(PV.raf);if(PV.g&&typeof KC!=='undefined'&&KC){KC.sc.remove(PV.g);dispose(PV.g)}PV.g=null}
-  function prev(){stopPrev();try{kcInit();if(KC.g)kcClear();PV.g=model(bp);KC.sc.add(PV.g);const cv=$('bdPrev'),ctx=cv.getContext('2d');KC.r.setPixelRatio(1);KC.r.setSize(cv.width,cv.height,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();
+  function prev(){stopPrev();try{kcInit();if(KC.g)kcClear();PV.g=model(bp);kcSolo();KC.sc.add(PV.g);const cv=$('bdPrev'),ctx=cv.getContext('2d');KC.r.setPixelRatio(1);KC.r.setSize(cv.width,cv.height,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();
     let last=performance.now();const loop=now=>{if(!PV.g||$('builderPop').hidden)return;const dts=Math.min(0.05,(now-last)/1000);last=now;if(!PV.drag)PV.yaw+=dts*0.7;PV.g.rotation.set(PV.pitch,PV.yaw,0);KC.r.render(KC.sc,KC.cam);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(KC.r.domElement,0,0,cv.width,cv.height);PV.raf=requestAnimationFrame(loop)};PV.raf=requestAnimationFrame(loop)}catch(e){console.warn('builder preview',e)}}
   /* specimen card export: reuses the specimen card sheet (save / share / print as PDF) */
-  function exportCard(){fix();stopPrev();let pic;try{kcInit();const g=model(bp);g.rotation.set(0.75,0.5,0);KC.sc.add(g);const r=KC.r,size=640;r.setPixelRatio(1);r.setSize(size,size,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();r.render(KC.sc,KC.cam);pic=document.createElement('canvas');pic.width=pic.height=size;pic.getContext('2d').drawImage(r.domElement,0,0);KC.sc.remove(g);dispose(g)}catch(e){console.warn(e);toast('Could not draw the card on this device',2);prev();return}
+  function exportCard(){fix();stopPrev();let pic;try{kcInit();const g=model(bp);g.rotation.set(0.75,0.5,0);kcSolo();KC.sc.add(g);const r=KC.r,size=640;r.setPixelRatio(1);r.setSize(size,size,false);KC.cam.aspect=1;KC.cam.updateProjectionMatrix();r.render(KC.sc,KC.cam);pic=document.createElement('canvas');pic.width=pic.height=size;pic.getContext('2d').drawImage(r.domElement,0,0);KC.sc.remove(g);dispose(g)}catch(e){console.warn(e);toast('Could not draw the card on this device',2);prev();return}
     const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fbf6e8';x.fillRect(0,0,W,H);x.strokeStyle='#22343c';x.lineWidth=10;x.strokeRect(30,30,W-60,H-60);
     x.fillStyle=bp.mem;x.globalAlpha=0.35;x.beginPath();x.arc(W/2,520,380,0,7);x.fill();x.globalAlpha=1;x.drawImage(pic,W/2-400,120,800,800);
     x.fillStyle='#22343c';x.textAlign='center';x.font='700 76px Fredoka, Trebuchet MS, sans-serif';x.fillText(bp.name,W/2,1000);x.font='600 34px Nunito Sans, sans-serif';x.fillStyle='#1f9e8f';x.fillText('Custom organism · Grocel Organism Builder',W/2,1050);
